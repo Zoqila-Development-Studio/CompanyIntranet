@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "Email to Password keyboard focus",
+    "visible 2px focus outline",
+    "password reset opens with keyboard and closes with Escape"
+  ],
+  "signInButtonContrast": 7.789324774660409
+}

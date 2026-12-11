@@ -1,0 +1,12 @@
+[
+  {
+    "port": 5186,
+    "primary": "90 10.810811% 29.019608%",
+    "overrideApplied": false
+  },
+  {
+    "port": 5187,
+    "primary": "210 65.384615% 20.392157%",
+    "overrideApplied": true
+  }
+]
