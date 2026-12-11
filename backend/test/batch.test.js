@@ -8,7 +8,7 @@ if (
   throw Error("Use an isolated local review database");
 const { query, pool } = require("../src/database/connection");
 const s = require("../src/booking/service"),
-  { writeBatch } = require("../src/booking/batch");
+  { writeBatch, actionBatch } = require("../src/booking/batch");
 let admin, user, area, rooms;
 const booking = (room, day, extra = {}) => ({
   room_id: room,
@@ -245,4 +245,104 @@ test("calendar date filters resolve each area midnight rather than the first roo
     });
     assert.equal(utc.length, 0);
   });
+});
+test("bulk approval and owner cancellation apply every revision in one transaction", async () => {
+  await query("UPDATE booking_rooms SET policy=? WHERE id IN (?,?)", [
+    '{"approvals":true}',
+    ...rooms,
+  ]);
+  const made = await writeBatch(user, {
+      bookings: rooms.map((room) => booking(room, 20)),
+    }),
+    items = made.ids.map((id) => ({ id, revision: 1 }));
+  await assert.rejects(
+    actionBatch(user, { action: "approve", items }),
+    (e) => e.status === 403,
+  );
+  await actionBatch(admin, {
+    action: "approve",
+    items,
+    reason: "Room plan approved",
+  });
+  const rows = await query(
+    "SELECT status,revision FROM booking_reservations WHERE id IN (?,?)",
+    made.ids,
+  );
+  assert.ok(
+    rows.every((row) => row.status === "approved" && row.revision === 2),
+  );
+  await actionBatch(user, {
+    action: "cancel",
+    items: made.ids.map((id) => ({ id, revision: 2 })),
+  });
+  assert.ok(
+    (
+      await query(
+        "SELECT status FROM booking_reservations WHERE id IN (?,?)",
+        made.ids,
+      )
+    ).every((row) => row.status === "cancelled"),
+  );
+});
+test("a stale revision or an unauthorised booking rolls back every earlier bulk change", async () => {
+  const made = await writeBatch(user, {
+    bookings: rooms.map((room) => booking(room, 21)),
+  });
+  await assert.rejects(
+    actionBatch(admin, {
+      action: "approve",
+      items: [
+        { id: made.ids[0], revision: 1 },
+        { id: made.ids[1], revision: 2 },
+      ],
+    }),
+    (e) => e.status === 409,
+  );
+  assert.ok(
+    (
+      await query(
+        "SELECT status,revision FROM booking_reservations WHERE id IN (?,?)",
+        made.ids,
+      )
+    ).every((row) => row.status === "pending" && row.revision === 1),
+  );
+  const other = await s.writeBooking(admin, booking(rooms[1], 22));
+  await assert.rejects(
+    actionBatch(user, {
+      action: "cancel",
+      items: [
+        { id: made.ids[0], revision: 1 },
+        { id: other.ids[0], revision: 1 },
+      ],
+    }),
+    (e) => e.status === 403,
+  );
+  assert.equal(
+    (
+      await query("SELECT status FROM booking_reservations WHERE id=?", [
+        made.ids[0],
+      ])
+    )[0].status,
+    "pending",
+  );
+});
+test("simultaneous opposite-order bulk decisions produce a single consistent winner", async () => {
+  const made = await writeBatch(user, {
+      bookings: rooms.map((room) => booking(room, 23)),
+    }),
+    items = made.ids.map((id) => ({ id, revision: 1 }));
+  const attempts = await Promise.allSettled([
+    actionBatch(admin, { action: "approve", items }),
+    actionBatch(admin, { action: "cancel", items: [...items].reverse() }),
+  ]);
+  assert.equal(
+    attempts.filter((result) => result.status === "fulfilled").length,
+    1,
+  );
+  const rows = await query(
+    "SELECT status,revision FROM booking_reservations WHERE id IN (?,?)",
+    made.ids,
+  );
+  assert.equal(new Set(rows.map((row) => row.status)).size, 1);
+  assert.ok(rows.every((row) => row.revision === 2));
 });

@@ -14,6 +14,8 @@ export async function bookingRequest<T = any>(
   method = "GET",
   data?: unknown,
 ): Promise<T> {
+  if (!import.meta.env.VITE_API_URL)
+    throw new BookingApiError(0, { message: "Backend not configured" });
   const response = await fetch(bookingBase + path, {
     method,
     headers: {
@@ -76,9 +78,12 @@ export interface Reservation {
   kind: string;
   revision: number;
   can_edit: boolean;
+  can_edit_series?: boolean;
   series_id?: string;
   notes?: string;
   owner_id?: string;
+  owner_name?: string;
+  owner_email?: string;
   type?: string;
   private?: boolean;
   confirmed?: boolean;

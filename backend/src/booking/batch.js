@@ -91,4 +91,63 @@ async function writeBatch(user, raw, preview = false) {
     };
   });
 }
-module.exports = { writeBatch };
+async function actionBatch(user, raw) {
+  if (
+    !["cancel", "approve", "reject", "confirm"].includes(raw.action) ||
+    !Array.isArray(raw.items) ||
+    !raw.items.length ||
+    raw.items.length > 100 ||
+    typeof (raw.reason ?? "") !== "string" ||
+    String(raw.reason || "").length > 2000
+  )
+    throw new s.BookingError(
+      400,
+      "Choose an action and 1 to 100 booking revisions",
+    );
+  if (
+    raw.items.some(
+      (item) =>
+        !item ||
+        typeof item.id !== "string" ||
+        !/^[0-9a-f-]{36}$/i.test(item.id) ||
+        !Number.isSafeInteger(item.revision) ||
+        item.revision < 1,
+    ) ||
+    new Set(raw.items.map((item) => item.id)).size !== raw.items.length
+  )
+    throw new s.BookingError(400, "Invalid or duplicate booking revision");
+  return s.transaction(async (conn) => {
+    await conn.query(
+      "SELECT id FROM booking_global_policy WHERE id=1 FOR UPDATE",
+    );
+    const ids = raw.items.map((item) => item.id),
+      meta = await conn.query(
+        "SELECT b.id,b.room_id,r.area_id FROM booking_reservations b JOIN booking_rooms r ON r.id=b.room_id WHERE b.id IN (" +
+          ids.map(() => "?").join(",") +
+          ")",
+        ids,
+      );
+    if (meta.length !== ids.length)
+      throw new s.BookingError(404, "Booking not found");
+    for (const area of [...new Set(meta.map((item) => item.area_id))].sort())
+      await conn.query("SELECT id FROM booking_areas WHERE id=? FOR UPDATE", [
+        area,
+      ]);
+    for (const room of [...new Set(meta.map((item) => item.room_id))].sort())
+      await s.room(conn, room, true);
+    for (const item of raw.items)
+      await s.actionBooking(
+        user,
+        item.id,
+        raw.action,
+        {
+          revision: item.revision,
+          scope: "occurrence",
+          reason: raw.reason || "",
+        },
+        conn,
+      );
+    return { count: raw.items.length, action: raw.action };
+  });
+}
+module.exports = { writeBatch, actionBatch };

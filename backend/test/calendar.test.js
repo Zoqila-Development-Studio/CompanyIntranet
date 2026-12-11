@@ -117,6 +117,18 @@ test("plain, gzip, ZIP and bounded bzip2 decode without extracting files", () =>
     (e) => e.status === 400,
   );
 });
+test("a ZIP with a forged zero size is rejected before an unbounded inflate", () => {
+  const archive = new AdmZip();
+  archive.addFile("oversized.ics", Buffer.alloc(9 * 1024 * 1024, 65));
+  const bytes = archive.toBuffer(),
+    central = bytes.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]));
+  bytes.writeUInt32LE(0, 22);
+  bytes.writeUInt32LE(0, central + 24);
+  assert.throws(
+    () => decodeUpload({ format: "zip", base64: bytes.toString("base64") }),
+    (e) => e.status === 400 && e.message.includes("nonzero"),
+  );
+});
 test("recurrence, UTC exclusions, overrides and DST produce the correct reserved instants", () => {
   let text = calendar(
     "recurrence@test",

@@ -7,18 +7,39 @@ let verifiedAt = 0,
   zone = "Africa/Johannesburg",
   timer,
   generation = 0;
+let lastAccepted = 0;
 const $ = (id) => document.getElementById(id);
 const time = (value) =>
   new Intl.DateTimeFormat(navigator.language, {
     timeZone: zone,
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
   }).format(new Date(value));
+const day = (value) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: zone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(value));
+const dateTime = (value) =>
+  new Intl.DateTimeFormat(navigator.language, {
+    timeZone: zone,
+    dateStyle: "medium",
+    timeStyle: "medium",
+  }).format(new Date(value));
+const range = (start, end) =>
+  (day(start) === day(verifiedAt) ? time(start) : dateTime(start)) +
+  " – " +
+  (day(end) === day(start) ? time(end) : dateTime(end));
 function unverified(message) {
   $("status").textContent = "Status unverified";
   $("status").dataset.status = "Unknown";
   $("freshness").textContent = message;
   $("next").textContent = "";
+  $("reserved-heading").textContent = "Last verified reserved times";
+  $("empty").textContent = "Reserved times may be out of date.";
 }
 function tick() {
   const elapsed = performance.now() - receivedAt;
@@ -37,11 +58,16 @@ async function refresh() {
   clearTimeout(timer);
   const request = ++generation,
     started = performance.now();
+  const verification = Array.from(
+    crypto.getRandomValues(new Uint32Array(4)),
+  ).join("-");
+  const controller = new AbortController(),
+    timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch(endpoint + "/status", {
+    const response = await fetch(endpoint + "/status?request=" + verification, {
       cache: "no-store",
       credentials: "same-origin",
-      signal: AbortSignal.timeout(10000),
+      signal: controller.signal,
     });
     if (request !== generation) return;
     if (response.status === 401) {
@@ -57,6 +83,8 @@ async function refresh() {
       elapsed = performance.now() - started;
     if (
       !data ||
+      data.verification !== verification ||
+      verified <= lastAccepted ||
       !["Available", "Busy", "Closed"].includes(data.status) ||
       !Number.isFinite(verified) ||
       !Number.isFinite(until) ||
@@ -69,6 +97,7 @@ async function refresh() {
     zone = data.timezone;
     time(verified);
     verifiedAt = verified;
+    lastAccepted = verified;
     receivedAt = performance.now();
     validFor = until - verified - elapsed;
     $("pair").hidden = true;
@@ -77,13 +106,13 @@ async function refresh() {
     $("status").dataset.status = data.status;
     $("freshness").textContent = "Updated " + time(verifiedAt);
     $("next").textContent = data.next
-      ? "Next reserved: " + time(data.next.start) + " – " + time(data.next.end)
-      : "No further reservations today";
+      ? "Next reserved: " + range(data.next.start, data.next.end)
+      : "No upcoming reservations";
+    $("reserved-heading").textContent = "Today’s reserved times";
     $("blocks").replaceChildren(
       ...data.blocks.map((block) => {
         const li = document.createElement("li");
-        li.textContent =
-          time(block.start) + " – " + time(block.end) + " · Reserved";
+        li.textContent = range(block.start, block.end) + " · Reserved";
         return li;
       }),
     );
@@ -95,6 +124,8 @@ async function refresh() {
     if (request !== generation) return;
     verifiedAt = 0;
     unverified(error.message + " Status cannot be verified.");
+  } finally {
+    clearTimeout(timeout);
   }
   if (request === generation) timer = setTimeout(refresh, 15000);
 }
@@ -128,7 +159,16 @@ window.addEventListener("offline", () => {
   unverified("Offline. Data is stale.");
 });
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) refresh();
+  if (!document.hidden) {
+    verifiedAt = 0;
+    unverified("Checking live room status…");
+    refresh();
+  }
+});
+window.addEventListener("pageshow", () => {
+  verifiedAt = 0;
+  unverified("Checking live room status…");
+  refresh();
 });
 setInterval(tick, 1000);
 refresh();

@@ -174,9 +174,12 @@ export default function BookingAdmin({
     }
   };
   const displayUrl = edit?.id
-    ? bookingBase.replace(/\/api\/booking$/, "") +
-      "/boardroom-display/" +
-      edit.id
+    ? new URL(
+        bookingBase.replace(/\/api\/booking$/, "") +
+          "/boardroom-display/" +
+          edit.id,
+        window.location.origin,
+      ).href
     : "";
   return (
     <div className="space-y-6">

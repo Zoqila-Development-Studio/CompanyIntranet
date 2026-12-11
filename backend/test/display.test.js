@@ -23,7 +23,9 @@ function display(fetcher) {
     document: {
       getElementById: element,
       createElement: () => ({}),
-      addEventListener() {},
+      addEventListener(name, fn) {
+        events["document:" + name] = fn;
+      },
     },
     window: {
       addEventListener: (name, fn) => {
@@ -35,6 +37,8 @@ function display(fetcher) {
     Intl,
     navigator: { language: "en-ZA" },
     AbortSignal,
+    AbortController,
+    crypto: require("node:crypto").webcrypto,
     fetch: fetcher,
     setTimeout: () => 1,
     clearTimeout() {},
@@ -65,14 +69,22 @@ const payload = {
   next: null,
   blocks: [],
 };
+const response = (url, data = payload) => ({
+  ok: true,
+  json: async () => ({
+    data: {
+      ...data,
+      verification: new URL(url, "http://localhost").searchParams.get(
+        "request",
+      ),
+    },
+  }),
+});
 test("tablet status expires monotonically at server validity even with a different device date", async () => {
-  const d = display(async () => ({
-    ok: true,
-    json: async () => ({ data: payload }),
-  }));
+  const d = display(async (url) => response(url));
   await d.settle();
   assert.equal(d.element("status").textContent, "Available");
-  assert.equal(d.element("clock").textContent, "09:00");
+  assert.equal(d.element("clock").textContent, "09:00:00");
   d.advance(29999);
   assert.equal(d.element("status").textContent, "Available");
   d.advance(1);
@@ -90,4 +102,46 @@ test("a response arriving after the offline event cannot restore Available", asy
   resolve({ ok: true, json: async () => ({ data: payload }) });
   await d.settle();
   assert.equal(d.element("status").textContent, "Status unverified");
+});
+test("cached and non-advancing verification responses are stale until a fresh response arrives", async () => {
+  let count = 0,
+    first;
+  const d = display(async (url) => {
+    count++;
+    if (count === 1) {
+      first = response(url);
+      return first;
+    }
+    if (count === 2) return first;
+    if (count === 3) return response(url);
+    return response(url, { ...payload, verified_at: "2035-01-01T07:00:01Z" });
+  });
+  await d.settle();
+  assert.equal(d.element("status").textContent, "Available");
+  d.events.online();
+  await d.settle();
+  assert.equal(d.element("status").textContent, "Status unverified");
+  d.events.online();
+  await d.settle();
+  assert.equal(d.element("status").textContent, "Status unverified");
+  d.events.online();
+  await d.settle();
+  assert.equal(d.element("status").textContent, "Available");
+});
+test("returning to a suspended display clears availability before the next fetch completes", async () => {
+  let count = 0,
+    resolve;
+  const d = display(async (url) => {
+    if (++count === 1) return response(url);
+    return new Promise((r) => {
+      resolve = () =>
+        r(response(url, { ...payload, verified_at: "2035-01-01T07:00:01Z" }));
+    });
+  });
+  await d.settle();
+  d.events["document:visibilitychange"]();
+  assert.equal(d.element("status").textContent, "Status unverified");
+  resolve();
+  await d.settle();
+  assert.equal(d.element("status").textContent, "Available");
 });

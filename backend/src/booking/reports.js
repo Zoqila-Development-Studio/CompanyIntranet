@@ -66,14 +66,15 @@ const columns = [
   "type",
   "status",
   "owner_id",
+  "owner_name",
+  "owner_email",
   "notes",
 ];
-const csvCell = (value) =>
-  '"' +
-  String(value ?? "")
-    .replace(/^[=+@\-\t\r]/, "'\u0024&")
-    .replace(/"/g, '""') +
-  '"';
+const csvCell = (value) => {
+  let text = String(value ?? "");
+  if (/^[\s]*[=+@-]|^[\t\r\n]/u.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+};
 router.get("/reports", async (req, res, next) => {
   try {
     const rows = await s.transaction((conn) =>

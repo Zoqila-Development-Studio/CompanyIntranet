@@ -11,9 +11,11 @@ import {
 } from "lucide-react";
 import WorkspaceShell from "@/components/WorkspaceShell";
 import BookingAdmin from "@/components/BookingAdmin";
+import BookingRegister from "@/components/BookingRegister";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   bookingRequest as api,
+  bookingBase,
   downloadBookingReport,
   type BookingRoom,
   type Reservation,
@@ -618,10 +620,10 @@ export default function Boardrooms() {
                           room_id: roomId || undefined,
                         });
                         setSubscription(
-                          (import.meta.env.VITE_API_URL || "").replace(
-                            /\/api\/?$/,
-                            "",
-                          ) + r.path,
+                          new URL(
+                            bookingBase + r.path.replace(/^\/api\/booking/, ""),
+                            window.location.origin,
+                          ).href,
                         );
                         setSubscriptions(await api("/subscriptions"));
                       } catch (e) {
@@ -644,7 +646,7 @@ export default function Boardrooms() {
                 </div>
                 {subscription && (
                   <label className="mb-4 block text-sm">
-                    Private subscription URL ? treat it like a password
+                    Private subscription URL (keep this link private)
                     <Input readOnly value={subscription} />
                   </label>
                 )}
@@ -657,7 +659,7 @@ export default function Boardrooms() {
                       {x.room_id
                         ? rooms.find((r) => r.id === x.room_id)?.name
                         : "All permitted rooms"}{" "}
-                      ? {x.revoked ? "Revoked" : "Active"}
+                      · {x.revoked ? "Revoked" : "Active"}
                     </span>
                     {!x.revoked && (
                       <Button
@@ -680,8 +682,10 @@ export default function Boardrooms() {
                       (x) => !["cancelled", "rejected"].includes(x.status),
                     ).length
                   }{" "}
-                  active reservations ?{" "}
-                  {Math.round(
+                  active reservations ·{" "}
+                  {new Intl.NumberFormat(navigator.language, {
+                    maximumFractionDigits: 2,
+                  }).format(
                     activeRows
                       .filter(
                         (x) => !["cancelled", "rejected"].includes(x.status),
@@ -697,73 +701,82 @@ export default function Boardrooms() {
                 </p>
               </>
             )}
-            <div
-              className={`grid gap-3 ${view === "week" ? "lg:grid-cols-7" : view === "month" || view === "year" ? "lg:grid-cols-4" : "grid-cols-1"}`}
-            >
-              {days
-                .filter(
-                  (day) =>
-                    view !== "year" || activeRows.some((r) => onDay(r, day)),
-                )
-                .map((day) => {
-                  const bookings = activeRows.filter((r) => onDay(r, day));
-                  return (
-                    <section
-                      key={day.toISODate()}
-                      className="min-w-0 rounded-lg border bg-card p-3"
-                    >
-                      <h2 className="mb-3 border-b pb-2 text-sm font-semibold">
-                        {day.toLocaleString({
-                          weekday: "short",
-                          day: "numeric",
-                          month: "short",
-                        })}
-                      </h2>
-                      {bookings.length ? (
-                        bookings.map((row) => (
-                          <button
-                            key={row.id}
-                            onClick={() => openBooking(row)}
-                            className={`mb-2 block w-full rounded-md border-l-4 p-2.5 text-left hover:bg-muted ${row.status === "pending" ? "border-amber-500 bg-amber-500/10" : row.kind === "maintenance" ? "border-destructive bg-destructive/5" : row.status === "cancelled" || row.status === "rejected" ? "border-muted bg-muted/50 opacity-70" : "border-primary bg-primary/5"}`}
-                          >
-                            <span className="block text-xs font-medium">
-                              {DateTime.fromISO(row.start, {
-                                zone: row.timezone || zone,
-                              }).toISODate() !==
-                              DateTime.fromISO(row.end, {
-                                zone: row.timezone || zone,
-                              }).toISODate()
-                                ? DateTime.fromISO(row.start, {
-                                    zone: row.timezone || zone,
-                                  }).toLocaleString(DateTime.DATETIME_SHORT) +
-                                  " – " +
-                                  DateTime.fromISO(row.end, {
-                                    zone: row.timezone || zone,
-                                  }).toLocaleString(DateTime.DATETIME_SHORT)
-                                : time(row.start, row.timezone) +
-                                  " – " +
-                                  time(row.end, row.timezone)}
-                            </span>
-                            <span className="my-1 block break-words text-sm font-semibold">
-                              {row.title}
-                            </span>
-                            <span className="block text-xs text-muted-foreground">
-                              {row.room_name} ·{" "}
-                              {!area ? row.timezone + " · " : ""}
-                              {row.status}
-                              {row.confirmed === false ? " · tentative" : ""}
-                            </span>
-                          </button>
-                        ))
-                      ) : (
-                        <p className="py-3 text-xs text-muted-foreground">
-                          No reservations
-                        </p>
-                      )}
-                    </section>
-                  );
-                })}
-            </div>
+            {tab !== "calendar" ? (
+              <BookingRegister
+                rows={activeRows}
+                rooms={rooms}
+                onOpen={openBooking}
+                onRefresh={load}
+              />
+            ) : (
+              <div
+                className={`grid gap-3 ${view === "week" ? "lg:grid-cols-7" : view === "month" || view === "year" ? "lg:grid-cols-4" : "grid-cols-1"}`}
+              >
+                {days
+                  .filter(
+                    (day) =>
+                      view !== "year" || activeRows.some((r) => onDay(r, day)),
+                  )
+                  .map((day) => {
+                    const bookings = activeRows.filter((r) => onDay(r, day));
+                    return (
+                      <section
+                        key={day.toISODate()}
+                        className="min-w-0 rounded-lg border bg-card p-3"
+                      >
+                        <h2 className="mb-3 border-b pb-2 text-sm font-semibold">
+                          {day.toLocaleString({
+                            weekday: "short",
+                            day: "numeric",
+                            month: "short",
+                          })}
+                        </h2>
+                        {bookings.length ? (
+                          bookings.map((row) => (
+                            <button
+                              key={row.id}
+                              onClick={() => openBooking(row)}
+                              className={`mb-2 block w-full rounded-md border-l-4 p-2.5 text-left hover:bg-muted ${row.status === "pending" ? "border-amber-500 bg-amber-500/10" : row.kind === "maintenance" ? "border-destructive bg-destructive/5" : row.status === "cancelled" || row.status === "rejected" ? "border-muted bg-muted/50 opacity-70" : "border-primary bg-primary/5"}`}
+                            >
+                              <span className="block text-xs font-medium">
+                                {DateTime.fromISO(row.start, {
+                                  zone: row.timezone || zone,
+                                }).toISODate() !==
+                                DateTime.fromISO(row.end, {
+                                  zone: row.timezone || zone,
+                                }).toISODate()
+                                  ? DateTime.fromISO(row.start, {
+                                      zone: row.timezone || zone,
+                                    }).toLocaleString(DateTime.DATETIME_SHORT) +
+                                    " – " +
+                                    DateTime.fromISO(row.end, {
+                                      zone: row.timezone || zone,
+                                    }).toLocaleString(DateTime.DATETIME_SHORT)
+                                  : time(row.start, row.timezone) +
+                                    " – " +
+                                    time(row.end, row.timezone)}
+                              </span>
+                              <span className="my-1 block break-words text-sm font-semibold">
+                                {row.title}
+                              </span>
+                              <span className="block text-xs text-muted-foreground">
+                                {row.room_name} ·{" "}
+                                {!area ? row.timezone + " · " : ""}
+                                {row.status}
+                                {row.confirmed === false ? " · tentative" : ""}
+                              </span>
+                            </button>
+                          ))
+                        ) : (
+                          <p className="py-3 text-xs text-muted-foreground">
+                            No reservations
+                          </p>
+                        )}
+                      </section>
+                    );
+                  })}
+              </div>
+            )}
           </>
         )}
         <Dialog
@@ -1048,7 +1061,15 @@ export default function Boardrooms() {
                         }}
                       >
                         <option value="occurrence">This occurrence</option>
-                        <option value="series">Whole series</option>
+                        <option
+                          value="series"
+                          disabled={
+                            editing.can_edit_series === false &&
+                            !formRoom?.permissions.manage
+                          }
+                        >
+                          Whole series
+                        </option>
                       </select>
                     </label>
                   )}
@@ -1206,6 +1227,31 @@ export default function Boardrooms() {
                   )}
                 </>
               )}
+              {editing?.can_edit_series === false && (
+                <p role="status" className="text-sm text-muted-foreground">
+                  This series contains different owners or protected
+                  occurrences. Edit occurrences individually; authorised series
+                  approval and cancellation remain available.
+                </p>
+              )}
+              {editing?.series_id &&
+                !editing.can_edit &&
+                formRoom?.permissions.approve && (
+                  <label className="block text-sm">
+                    Approval scope
+                    <select
+                      aria-label="Approval scope"
+                      className={select}
+                      value={form.scope}
+                      onChange={(e) =>
+                        setForm({ ...form, scope: e.target.value })
+                      }
+                    >
+                      <option value="occurrence">This occurrence</option>
+                      <option value="series">Whole series</option>
+                    </select>
+                  </label>
+                )}
               {preview && (
                 <div
                   role="status"
@@ -1246,7 +1292,7 @@ export default function Boardrooms() {
                         {message.kind === "request"
                           ? "Information requested"
                           : "Booker response"}{" "}
-                        ? {message.author}
+                        · {message.author}
                       </p>
                       <time className="text-xs text-muted-foreground">
                         {DateTime.fromMillis(Number(message.created_ms), {
@@ -1272,7 +1318,7 @@ export default function Boardrooms() {
               {registration && editing && (
                 <section className="space-y-2 rounded border p-3">
                   <h3 className="font-medium">
-                    Registration ? {registration.count} /{" "}
+                    Registration · {registration.count} /{" "}
                     {registration.config.limit}
                   </h3>
                   <Button
@@ -1388,12 +1434,22 @@ export default function Boardrooms() {
                     <Button
                       type="button"
                       variant="outline"
-                      disabled={saving}
+                      disabled={
+                        saving ||
+                        (form.scope === "series" &&
+                          editing?.can_edit_series === false)
+                      }
                       onClick={() => save(true)}
                     >
                       Preview conflicts
                     </Button>
-                    <Button disabled={saving}>
+                    <Button
+                      disabled={
+                        saving ||
+                        (form.scope === "series" &&
+                          editing?.can_edit_series === false)
+                      }
+                    >
                       {saving ? "Saving…" : "Save booking"}
                     </Button>
                   </>

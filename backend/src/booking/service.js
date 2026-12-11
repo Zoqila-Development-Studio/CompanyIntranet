@@ -539,6 +539,8 @@ function redacted(row, p, user, r) {
     Object.assign(value, {
       notes: row.notes,
       owner_id: row.owner_id,
+      owner_name: row.owner_name,
+      owner_email: row.owner_email,
       type: row.type,
       private: !!row.private,
       confirmed: !!row.confirmed,
@@ -589,12 +591,23 @@ function canRemind(row, r, now = Date.now()) {
 }
 async function conflicts(conn, r, occurrences, exclude = []) {
   const all = [];
+  const ordered = [...occurrences].sort((a, b) => a.start - b.start),
+    internal = new Set();
+  for (let i = 0; i < ordered.length; i++)
+    for (
+      let j = i + 1;
+      j < ordered.length && ordered[j].start < ordered[i].end;
+      j++
+    ) {
+      internal.add(ordered[i]);
+      internal.add(ordered[j]);
+    }
   for (const o of occurrences) {
     const rows = await conn.query(
       `SELECT id FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms<? AND end_utc_ms>?${exclude.length ? " AND id NOT IN (" + exclude.map(() => "?").join(",") + ")" : ""} FOR UPDATE`,
       [r.id, o.end, o.start, ...exclude],
     );
-    if (rows.length)
+    if (rows.length || internal.has(o))
       all.push({
         date: DateTime.fromMillis(o.start, { zone: r.timezone }).toISODate(),
         start: new Date(o.start).toISOString(),
@@ -709,7 +722,7 @@ async function listBookings(conn, user, query = {}) {
             .toMillis()
         : end;
     const rows = await conn.query(
-      `SELECT *,UNIX_TIMESTAMP(created_at)*1000 created_utc_ms FROM booking_reservations WHERE room_id=? AND start_utc_ms<? AND end_utc_ms>?${query.mine === "true" ? " AND owner_id=?" : ""} ORDER BY start_utc_ms`,
+      `SELECT b.*,u.name owner_name,u.email owner_email,UNIX_TIMESTAMP(b.created_at)*1000 created_utc_ms FROM booking_reservations b LEFT JOIN users u ON u.id=b.owner_id WHERE b.room_id=? AND b.start_utc_ms<? AND b.end_utc_ms>?${query.mine === "true" ? " AND b.owner_id=?" : ""} ORDER BY b.start_utc_ms`,
       [r.id, areaEnd, areaStart, ...(query.mine === "true" ? [user.id] : [])],
     );
     for (const row of rows) {
@@ -729,7 +742,14 @@ async function listBookings(conn, user, query = {}) {
       const item = redacted(row, r.permissions, user, r);
       if (
         query.search &&
-        !JSON.stringify([item.title, item.notes, item.type, item.owner_id])
+        !JSON.stringify([
+          item.title,
+          item.notes,
+          item.type,
+          item.owner_id,
+          item.owner_name,
+          item.owner_email,
+        ])
           .toLowerCase()
           .includes(String(query.search).toLowerCase())
       )
@@ -805,6 +825,16 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
           : rows;
       if (previous.some((x) => x.room_id !== r.id))
         throw new BookingError(400, "Series cannot span rooms");
+      if (!p.manage && previous.some((row) => row.owner_id !== user.id))
+        throw new BookingError(
+          403,
+          "You cannot change other owners in this series",
+        );
+      if (new Set(previous.map((row) => row.owner_id)).size > 1)
+        throw new BookingError(
+          409,
+          "This series has different owners. Edit occurrences individually",
+        );
       if (
         !p.manage &&
         r.policy.approvedImmutable &&
@@ -952,6 +982,7 @@ async function actionBooking(
   id,
   action,
   { scope = "occurrence", revision, reason = "" } = {},
+  connection = null,
 ) {
   if (
     ![
@@ -974,7 +1005,7 @@ async function actionBooking(
       400,
       "A message of 1 to 2000 characters is required",
     );
-  return transaction(async (conn) => {
+  const work = async (conn) => {
     const meta = await conn.query(
       "SELECT room_id FROM booking_reservations WHERE id=?",
       [id],
@@ -1022,6 +1053,20 @@ async function actionBooking(
         : current;
     if (rows.some((row) => row.room_id !== r.id))
       throw new BookingError(400, "Series cannot span rooms");
+    if (
+      ((["cancel", "confirm"].includes(action) && !p.manage) ||
+        (action === "remind" && !p.approve) ||
+        action === "respond") &&
+      rows.some(
+        (row) =>
+          ["approved", "pending"].includes(row.status) &&
+          row.owner_id !== user.id,
+      )
+    )
+      throw new BookingError(
+        403,
+        "You cannot act for other owners in this series",
+      );
     if (!["approved", "pending"].includes(old.status))
       throw new BookingError(409, "Booking is no longer active");
     if (
@@ -1031,6 +1076,26 @@ async function actionBooking(
       old.status !== "pending"
     )
       throw new BookingError(409, "This action requires a pending booking");
+    if (action === "approve") {
+      if (!r.active || !r.area_active)
+        throw new BookingError(409, "Cannot approve an inactive room");
+      const active = rows.filter((row) =>
+          ["approved", "pending"].includes(row.status),
+        ),
+        overlap = await conflicts(
+          conn,
+          r,
+          active.map((row) => ({
+            start: Number(row.start_utc_ms),
+            end: Number(row.end_utc_ms),
+          })),
+          active.map((row) => row.id),
+        );
+      if (overlap.length)
+        throw new BookingError(409, "Approval conflicts", {
+          conflicts: overlap,
+        });
+    }
     for (const row of rows) {
       if (!["approved", "pending"].includes(row.status)) continue;
       if (
@@ -1046,20 +1111,6 @@ async function actionBooking(
         throw new BookingError(400, "Confirmation is disabled");
       if (action === "cancel" && !p.manage && !withinChangeWindow(row, r))
         throw new BookingError(400, "Outside cancellation window");
-      if (action === "approve") {
-        if (!r.active || !r.area_active)
-          throw new BookingError(409, "Cannot approve an inactive room");
-        const overlap = await conflicts(
-          conn,
-          r,
-          [{ start: Number(row.start_utc_ms), end: Number(row.end_utc_ms) }],
-          rows.map((x) => x.id),
-        );
-        if (overlap.length)
-          throw new BookingError(409, "Approval conflicts", {
-            conflicts: overlap,
-          });
-      }
       if (["more_info", "respond"].includes(action)) {
         await conn.query(
           "INSERT INTO booking_approval_messages (id,reservation_id,author_id,kind,body,created_ms) VALUES (?,?,?,?,?,?)",
@@ -1121,7 +1172,8 @@ async function actionBooking(
       await queueMail(conn, r, row.owner_id, row.id, action);
     }
     return { success: true };
-  });
+  };
+  return connection ? work(connection) : transaction(work);
 }
 module.exports = {
   BookingError,

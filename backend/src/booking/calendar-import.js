@@ -53,6 +53,10 @@ function decodeUpload(input) {
         invalid("ZIP files may contain at most 20 .ics calendars");
       if (entries.reduce((n, e) => n + e.header.size, 0) > MAX_BYTES)
         invalid("Decompressed calendars exceed 8 MB");
+      // AdmZip's inflater has no output bound for an expected size of zero.
+      // An empty .ics is invalid; reject it before calling the inflater.
+      if (entries.some((entry) => entry.header.size <= 0))
+        invalid("ZIP calendars must have a nonzero declared size");
       files = entries.map((e) => e.getData());
     } else if (format !== "ics") invalid("Unsupported calendar format");
     if (files.reduce((n, b) => n + b.length, 0) > MAX_BYTES)

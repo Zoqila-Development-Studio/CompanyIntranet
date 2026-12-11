@@ -115,12 +115,23 @@ test("availability is separate from detail access for direct reads and search", 
     assert.equal(r.body.data.title, "Busy");
     assert.equal(r.body.data.notes, undefined);
     assert.equal(r.body.data.owner_id, undefined);
+    assert.equal(r.body.data.owner_name, undefined);
+    assert.equal(r.body.data.owner_email, undefined);
     assert.equal(r.body.data.can_edit, false);
   }
   const searched = await json(
     "/reservations?" + range + "&room=" + room + "&search=secret",
   );
   assert.equal(searched.body.data.length, 0);
+  const byOwner = await json(
+    "/reservations?" +
+      range +
+      "&room=" +
+      room +
+      "&search=" +
+      encodeURIComponent(admin.id + "@example.invalid"),
+  );
+  assert.equal(byOwner.body.data.length, 0);
 });
 test("a live group detail grant enables details, and removal revokes it on the same JWT", async () => {
   await json("/rooms/" + room + "/grants", admin, "PUT", {
@@ -310,6 +321,57 @@ test("maintenance closures show Closed on a paired display and cancellation rest
     "Available",
   );
 });
+test("paired displays include the next future reservation and remain Closed when a room is deactivated", async () => {
+  const r = (
+      await json("/rooms", admin, "POST", {
+        name: "Future display room",
+        area_id: area,
+        policy: { open: "00:00", close: "24:00", allowMultiDay: true },
+      })
+    ).body.data.id,
+    device = await json("/rooms/" + r + "/devices", admin, "POST", {
+      name: "Future tablet",
+    }),
+    pair = await json("/display/" + r + "/pair", null, "POST", {
+      code: device.body.data.code,
+    }),
+    cookie = pair.headers.get("set-cookie").split(";")[0];
+  const start = new Date(Date.now() + 2 * 86400000).toISOString(),
+    end = new Date(Date.now() + 2 * 86400000 + 3600000).toISOString(),
+    reservation = await json("/reservations", admin, "POST", {
+      room_id: r,
+      title: "Future private title",
+      private: true,
+      start,
+      end,
+    });
+  const current = (
+    await json(
+      "/display/" + r + "/status?request=fixture-freshness",
+      null,
+      "GET",
+      null,
+      cookie,
+    )
+  ).body.data;
+  assert.equal(current.status, "Available");
+  assert.equal(current.next.start, start);
+  assert.equal(current.verification, "fixture-freshness");
+  assert.ok(!JSON.stringify(current).includes("Future private title"));
+  const closed = await json("/rooms/" + r, admin, "PUT", {
+    name: "Future display room",
+    area_id: area,
+    active: false,
+    policy: { open: "00:00", close: "24:00" },
+    ack_future: reservation.body.data.ids,
+  });
+  assert.equal(closed.status, 200);
+  assert.equal(
+    (await json("/display/" + r + "/status", null, "GET", null, cookie)).body
+      .data.status,
+    "Closed",
+  );
+});
 
 test("availability omits superseded revisions while authorised reports and history retain them", async () => {
   const r = (
@@ -358,6 +420,40 @@ test("availability omits superseded revisions while authorised reports and histo
     ).body.data.length,
     1,
   );
+});
+
+test("CSV neutralises formula/control prefixes and XLSX retains them as literal strings", async () => {
+  const r = (
+    await json("/rooms", admin, "POST", {
+      name: "Export literal test",
+      area_id: area,
+    })
+  ).body.data.id;
+  await json("/reservations", admin, "POST", {
+    room_id: r,
+    title: "=1+1 Formula check",
+    notes: "\n=1+2",
+    start: "2030-01-17T09:00",
+    end: "2030-01-17T10:00",
+  });
+  const csv = await request(
+      "/reports?" + range + "&room=" + r + "&format=csv",
+      admin,
+    ),
+    text = await csv.text();
+  assert.ok(text.includes('"\'=1+1 Formula check"'));
+  assert.ok(text.includes('"\'\n=1+2"'));
+  const xlsx = await request(
+      "/reports?" + range + "&room=" + r + "&format=xlsx",
+      admin,
+    ),
+    workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(Buffer.from(await xlsx.arrayBuffer()));
+  const sheet = workbook.getWorksheet("Bookings"),
+    headers = sheet.getRow(1).values;
+  const cell = sheet.getCell(2, headers.indexOf("title"));
+  assert.equal(cell.type, ExcelJS.ValueType.String);
+  assert.equal(cell.value, "=1+1 Formula check");
 });
 
 test("future availability review and historical retention are enforced through HTTP", async () => {

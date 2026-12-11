@@ -38,6 +38,10 @@ async function status(conn, r) {
   const current = rows.find(
     (x) => Number(x.start_utc_ms) <= now && Number(x.end_utc_ms) > now,
   );
+  const upcoming = await conn.query(
+    "SELECT start_utc_ms,end_utc_ms FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms>? ORDER BY start_utc_ms LIMIT 1",
+    [r.id, now],
+  );
   const window = s.operatingWindow(now, r);
   const closed =
     !r.active ||
@@ -61,7 +65,12 @@ async function status(conn, r) {
     verified_at: new Date(now).toISOString(),
     valid_until: new Date(validUntil).toISOString(),
     status: closed ? "Closed" : current ? "Busy" : "Available",
-    next: blocks.find((x) => Date.parse(x.start) > now) || null,
+    next: upcoming.length
+      ? {
+          start: new Date(Number(upcoming[0].start_utc_ms)).toISOString(),
+          end: new Date(Number(upcoming[0].end_utc_ms)).toISOString(),
+        }
+      : null,
     blocks,
   };
 }
@@ -118,13 +127,14 @@ router.get(
       if (!devices.length)
         throw new s.BookingError(401, "Display credential revoked. Pair again");
       const r = await s.room(conn, req.params.room);
-      if (!r.active || !r.area_active)
-        throw new s.BookingError(403, "Room display disabled");
       await conn.query("UPDATE booking_devices SET last_seen=? WHERE id=?", [
         Date.now(),
         devices[0].id,
       ]);
-      ok(res, await status(conn, r));
+      ok(res, {
+        ...(await status(conn, r)),
+        verification: String(req.query.request || "").slice(0, 100),
+      });
     });
   }),
 );
@@ -148,7 +158,7 @@ router.get(
         { id: token.user_id, role: token.role },
         {
           room: token.room_id || undefined,
-          include_history:'true',
+          include_history: "true",
           start: new Date(Date.now() - 7 * 86400000).toISOString(),
           end: new Date(Date.now() + 358 * 86400000).toISOString(),
         },
@@ -517,7 +527,7 @@ router.get(
   wrap(async (req, res) =>
     s.transaction(async (conn) => {
       const rows = await conn.query(
-        "SELECT *,UNIX_TIMESTAMP(created_at)*1000 created_utc_ms FROM booking_reservations WHERE id=?",
+        "SELECT b.*,u.name owner_name,u.email owner_email,UNIX_TIMESTAMP(b.created_at)*1000 created_utc_ms FROM booking_reservations b LEFT JOIN users u ON u.id=b.owner_id WHERE b.id=?",
         [req.params.id],
       );
       if (!rows.length) throw new s.BookingError(404, "Booking not found");
@@ -536,10 +546,40 @@ router.get(
           "SELECT rule FROM booking_series WHERE id=?",
           [row.series_id],
         );
-        value.recurrence = series.length ? s.json(series[0].rule) : null;
-        const starts = await conn.query(
-          "SELECT MIN(start_utc_ms) first_start FROM booking_reservations WHERE series_id=?",
+        const stored = series.length ? s.json(series[0].rule) : {},
+          pattern = Object.fromEntries(
+            [
+              "frequency",
+              "interval",
+              "count",
+              "weekdays",
+              "monthDay",
+              "nthWeekday",
+              "until",
+              "exceptions",
+            ]
+              .filter((key) => stored[key] !== undefined)
+              .map((key) => [key, stored[key]]),
+          );
+        value.recurrence = Object.keys(pattern).length ? pattern : null;
+        const members = await conn.query(
+          "SELECT room_id,owner_id,status,start_utc_ms,end_utc_ms FROM booking_reservations WHERE series_id=? AND status IN ('approved','pending')",
           [row.series_id],
+        );
+        value.can_edit_series =
+          members.every((item) => item.room_id === r.id) &&
+          new Set(members.map((item) => item.owner_id)).size <= 1 &&
+          (p.manage ||
+            members.every(
+              (item) =>
+                item.owner_id === req.user.id &&
+                s.withinChangeWindow(item, r) &&
+                !(r.policy.approvedImmutable && item.status === "approved"),
+            ));
+        if (!value.can_edit_series && !p.manage) value.recurrence = null;
+        const starts = await conn.query(
+          "SELECT MIN(start_utc_ms) first_start FROM booking_reservations WHERE series_id=? AND room_id=?",
+          [row.series_id, r.id],
         );
         value.series_start = new Date(
           Number(starts[0].first_start),
@@ -559,6 +599,12 @@ router.post(
   "/batch",
   wrap(async (req, res) =>
     ok(res, await require("./batch").writeBatch(req.user, req.body)),
+  ),
+);
+router.post(
+  "/batch/actions",
+  wrap(async (req, res) =>
+    ok(res, await require("./batch").actionBatch(req.user, req.body)),
   ),
 );
 router.post(
