@@ -265,6 +265,101 @@ test("private-safe room device pairing is single-use, room-scoped and revocable"
     401,
   );
 });
+test("maintenance closures show Closed on a paired display and cancellation restores availability", async () => {
+  const made = await json("/rooms", admin, "POST", {
+      name: "Maintenance display test",
+      area_id: area,
+      policy: { open: "00:00", close: "24:00" },
+    }),
+    r = made.body.data.id;
+  const device = await json("/rooms/" + r + "/devices", admin, "POST", {
+      name: "Maintenance tablet",
+    }),
+    pair = await json("/display/" + r + "/pair", null, "POST", {
+      code: device.body.data.code,
+    }),
+    cookie = pair.headers.get("set-cookie").split(";")[0];
+  assert.equal(
+    (await json("/display/" + r + "/status", null, "GET", null, cookie)).body
+      .data.status,
+    "Available",
+  );
+  const closure = await json("/reservations", admin, "POST", {
+      room_id: r,
+      title: "Private maintenance instructions",
+      kind: "maintenance",
+      start: new Date(Date.now() - 60000).toISOString(),
+      end: new Date(Date.now() + 60000).toISOString(),
+    }),
+    id = closure.body.data.ids[0];
+  const closed = await json(
+    "/display/" + r + "/status",
+    null,
+    "GET",
+    null,
+    cookie,
+  );
+  assert.equal(closed.body.data.status, "Closed");
+  assert.ok(
+    !JSON.stringify(closed.body).includes("Private maintenance instructions"),
+  );
+  await json("/reservations/" + id + "/cancel", admin, "POST", { revision: 1 });
+  assert.equal(
+    (await json("/display/" + r + "/status", null, "GET", null, cookie)).body
+      .data.status,
+    "Available",
+  );
+});
+
+test("availability omits superseded revisions while authorised reports and history retain them", async () => {
+  const r = (
+    await json("/rooms", admin, "POST", {
+      name: "History display test",
+      area_id: area,
+    })
+  ).body.data.id;
+  const old = (
+    await json("/reservations", admin, "POST", {
+      room_id: r,
+      title: "Original revision",
+      start: "2030-01-16T09:00",
+      end: "2030-01-16T10:00",
+    })
+  ).body.data.ids[0];
+  await json("/reservations/" + old, admin, "PUT", {
+    room_id: r,
+    title: "Updated revision",
+    start: "2030-01-16T10:00",
+    end: "2030-01-16T11:00",
+    revision: 1,
+  });
+  const active = (await json("/reservations?" + range + "&room=" + r, admin))
+    .body.data;
+  assert.equal(active.length, 1);
+  assert.equal(active[0].title, "Updated revision");
+  const history = (
+    await json(
+      "/reservations?" + range + "&room=" + r + "&include_history=true",
+      admin,
+    )
+  ).body.data;
+  assert.equal(history.length, 2);
+  assert.equal(history.find((row) => row.id === old).can_edit, false);
+  const report = (await json("/reports?" + range + "&room=" + r, admin)).body
+    .data;
+  assert.equal(report.rows.length, 2);
+  assert.equal(Object.values(report.summary)[0].count, 1);
+  assert.equal(
+    (
+      await json(
+        "/reservations?" + range + "&room=" + r + "&include_history=true",
+        reader,
+      )
+    ).body.data.length,
+    1,
+  );
+});
+
 test("future availability review and historical retention are enforced through HTTP", async () => {
   const metadata = {
     name: "HTTP review room",

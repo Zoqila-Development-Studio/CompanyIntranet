@@ -47,19 +47,39 @@ const defaults = {
   workingDays: [1, 2, 3, 4, 5],
   allowMultiDay: false,
   allowMultiRoom: true,
+  measureMaxToStart: true,
 };
-const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/);
+const closingTime = z.union([hhmm, z.literal("24:00")]);
 const policySchema = z
   .object({
     open: hhmm.optional(),
-    close: hhmm.optional(),
-    slotMinutes: z.number().int().min(1).max(1440).optional(),
+    close: closingTime.optional(),
+    slotMinutes: z
+      .number()
+      .min(1 / 60)
+      .max(1440)
+      .refine(
+        (value) => Math.abs(value * 60 - Math.round(value * 60)) < 0.000001,
+        "Use a whole number of seconds",
+      )
+      .optional(),
     forceSlots: z.boolean().optional(),
-    maxDurationMinutes: z.number().int().min(1).max(527040).optional(),
-    minAdvanceMinutes: z.number().int().min(0).max(527040).optional(),
-    maxAdvanceDays: z.number().int().min(0).max(3660).optional(),
-    minCancelMinutes: z.number().int().min(0).optional(),
-    maxCancelDays: z.number().int().min(0).max(3660).optional(),
+    maxDurationMinutes: z
+      .number()
+      .min(1 / 60)
+      .max(527040)
+      .nullable()
+      .optional(),
+    minAdvanceMinutes: z
+      .number()
+      .min(-527040)
+      .max(527040)
+      .nullable()
+      .optional(),
+    maxAdvanceDays: z.number().min(-3660).max(3660).nullable().optional(),
+    minCancelMinutes: z.number().min(-527040).max(527040).nullable().optional(),
+    maxCancelDays: z.number().min(-3660).max(3660).nullable().optional(),
     allowOwnChanges: z.boolean().optional(),
     approvals: z.boolean().optional(),
     privateDefault: z.boolean().optional(),
@@ -91,9 +111,14 @@ const policySchema = z
       .optional(),
     allowMultiDay: z.boolean().optional(),
     allowMultiRoom: z.boolean().optional(),
+    measureMaxToStart: z.boolean().optional(),
     periods: z
       .array(
-        z.object({ name: z.string().min(1).max(80), start: hhmm, end: hhmm }),
+        z.object({
+          name: z.string().min(1).max(80),
+          start: hhmm,
+          end: closingTime,
+        }),
       )
       .max(60)
       .optional(),
@@ -332,6 +357,7 @@ function expand(input, zone) {
         start.day,
         start.hour,
         start.minute,
+        start.second,
       ),
     ),
   };
@@ -366,6 +392,7 @@ function expand(input, zone) {
           day: d.getUTCDate(),
           hour: d.getUTCHours(),
           minute: d.getUTCMinutes(),
+          second: d.getUTCSeconds(),
         },
         { zone },
       );
@@ -389,36 +416,47 @@ function policyCheck(input, occurrences, r, manager) {
       b = DateTime.fromMillis(o.end, { zone: r.timezone });
     if (
       !manager &&
-      (o.start - now < p.minAdvanceMinutes * 60000 ||
-        o.start - now > p.maxAdvanceDays * 86400000)
+      ((p.minAdvanceMinutes !== null &&
+        o.start - now < p.minAdvanceMinutes * 60000) ||
+        (p.maxAdvanceDays !== null &&
+          (p.measureMaxToStart ? o.start : o.end) - now >
+            p.maxAdvanceDays * 86400000))
     )
       throw new BookingError(
         400,
         "Booking is outside the advance booking window",
       );
-    if (!manager && p.holidays.includes(a.toISODate()))
+    const firstWindow = operatingWindow(o.start, r),
+      lastWindow = operatingWindow(o.end - 1, r);
+    if (!manager && p.holidays.includes(firstWindow.start.toISODate()))
       throw new BookingError(400, "Bookings are not allowed on this holiday");
-    if (!manager && !p.weekdays.includes(a.weekday % 7))
+    if (!manager && !p.weekdays.includes(firstWindow.start.weekday % 7))
       throw new BookingError(400, "Bookings are not allowed on this weekday");
     if (input.kind === "maintenance" && manager) continue;
     if (!p.types.includes(input.type) || p.invalidTypes.includes(input.type))
       throw new BookingError(400, "Booking type is not allowed");
     if (
       !p.exemptTypes.includes(input.type) &&
+      p.maxDurationMinutes !== null &&
       o.end - o.start > p.maxDurationMinutes * 60000
     )
       throw new BookingError(400, "Booking exceeds maximum duration");
-    const multiDay = a.toISODate() !== b.minus({ milliseconds: 1 }).toISODate();
+    const multiDay =
+      firstWindow.start.toMillis() !== lastWindow.start.toMillis();
     if (
       (multiDay && !p.allowMultiDay) ||
-      a.toFormat("HH:mm") < p.open ||
-      a.toFormat("HH:mm") >= p.close ||
-      b.toFormat("HH:mm") < p.open ||
-      b.toFormat("HH:mm") > p.close
+      o.start < firstWindow.start.toMillis() ||
+      o.start >= firstWindow.end.toMillis() ||
+      o.end <= lastWindow.start.toMillis() ||
+      o.end > lastWindow.end.toMillis()
     )
       throw new BookingError(400, "Booking is outside operating hours");
     if (multiDay && !manager) {
-      for (let day = a.startOf("day"); day < b; day = day.plus({ days: 1 })) {
+      for (
+        let day = firstWindow.start.startOf("day");
+        day <= lastWindow.start;
+        day = day.plus({ days: 1 })
+      ) {
         if (
           p.holidays.includes(day.toISODate()) ||
           !p.weekdays.includes(day.weekday % 7)
@@ -426,25 +464,53 @@ function policyCheck(input, occurrences, r, manager) {
           throw new BookingError(400, "Booking crosses a closed date");
       }
     }
-    const origin = Number(p.open.slice(0, 2)) * 60 + Number(p.open.slice(3));
+    const slot = Math.round(p.slotMinutes * 60);
     if (
       p.forceSlots &&
-      ((a.hour * 60 + a.minute - origin) % p.slotMinutes ||
-        (b.hour * 60 + b.minute - origin) % p.slotMinutes ||
-        a.second ||
-        b.second)
+      ((o.start - firstWindow.start.toMillis()) % (slot * 1000) ||
+        (o.end - lastWindow.start.toMillis()) % (slot * 1000) ||
+        a.millisecond ||
+        b.millisecond)
     )
       throw new BookingError(400, "Use the configured slot length");
     if (
       p.periods.length &&
-      (!p.periods.some((x) => x.start === a.toFormat("HH:mm")) ||
-        !p.periods.some((x) => x.end === b.toFormat("HH:mm")))
+      (!p.periods.some((x) => {
+        let start = DateTime.fromISO(
+          firstWindow.start.toISODate() + "T" + x.start,
+          { zone: r.timezone },
+        );
+        if (start < firstWindow.start) start = start.plus({ days: 1 });
+        return start.toMillis() === o.start;
+      }) ||
+        !p.periods.some((x) => {
+          let end = DateTime.fromISO(
+            lastWindow.start.toISODate() + "T" + x.end,
+            { zone: r.timezone },
+          );
+          if (end <= lastWindow.start) end = end.plus({ days: 1 });
+          return end.toMillis() === o.end;
+        }))
     )
       throw new BookingError(400, "Select complete periods");
   }
   for (const f of p.customFields)
     if (f.required && !input.fields[f.key]?.trim())
       throw new BookingError(400, `${f.label} is required`);
+}
+function operatingWindow(instant, r) {
+  const local = DateTime.fromMillis(instant, { zone: r.timezone }),
+    date = local.toISODate();
+  let start = DateTime.fromISO(date + "T" + r.policy.open, {
+      zone: r.timezone,
+    }),
+    end = DateTime.fromISO(date + "T" + r.policy.close, { zone: r.timezone });
+  if (end <= start) end = end.plus({ days: 1 });
+  if (local < start && end.toISODate() !== start.toISODate()) {
+    start = start.minus({ days: 1 });
+    end = end.minus({ days: 1 });
+  }
+  return { start, end };
 }
 function redacted(row, p, user, r) {
   const own = row.owner_id === user.id,
@@ -457,7 +523,14 @@ function redacted(row, p, user, r) {
     status: row.status,
     kind: row.kind,
     title: canSee ? row.title : "Busy",
-    can_edit: p.manage || (own && p.book && r.policy.allowOwnChanges),
+    can_edit:
+      ["approved", "pending"].includes(row.status) &&
+      (p.manage ||
+        (own &&
+          p.book &&
+          r.policy.allowOwnChanges &&
+          !(r.policy.approvedImmutable && row.status === "approved") &&
+          withinChangeWindow(row, r))),
     can_remind: (own || p.approve) && canRemind(row, r),
     revision: row.revision,
     series_id: row.series_id,
@@ -481,6 +554,19 @@ function redacted(row, p, user, r) {
       registration: json(row.fields).__registration,
     });
   return value;
+}
+function withinChangeWindow(row, r, now = Date.now()) {
+  const ahead = (Number(row.start_utc_ms) - now) / 60000;
+  const maximumAhead =
+    (Number(r.policy.measureMaxToStart ? row.start_utc_ms : row.end_utc_ms) -
+      now) /
+    60000;
+  return (
+    (r.policy.minCancelMinutes === null ||
+      ahead >= r.policy.minCancelMinutes) &&
+    (r.policy.maxCancelDays === null ||
+      maximumAhead <= r.policy.maxCancelDays * 1440)
+  );
 }
 function canRemind(row, r, now = Date.now()) {
   if (!r.policy.remindersEnabled || row.status !== "pending") return false;
@@ -628,6 +714,12 @@ async function listBookings(conn, user, query = {}) {
     );
     for (const row of rows) {
       if (
+        !query.status &&
+        query.include_history !== "true" &&
+        !["approved", "pending"].includes(row.status)
+      )
+        continue;
+      if (
         ["cancelled", "rejected"].includes(row.status) &&
         !r.permissions.manage &&
         row.owner_id !== user.id
@@ -691,6 +783,8 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
       );
       if (!rows.length) throw new BookingError(404, "Booking not found");
       const old = rows[0];
+      if (!["approved", "pending"].includes(old.status))
+        throw new BookingError(409, "Booking is no longer active");
       if (!p.manage && (old.owner_id !== user.id || !r.policy.allowOwnChanges))
         throw new BookingError(403, "You cannot change this booking");
       if (!input.revision || old.revision !== input.revision)
@@ -711,6 +805,14 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
           : rows;
       if (previous.some((x) => x.room_id !== r.id))
         throw new BookingError(400, "Series cannot span rooms");
+      if (
+        !p.manage &&
+        r.policy.approvedImmutable &&
+        previous.some((row) => row.status === "approved")
+      )
+        throw new BookingError(403, "Approved bookings cannot be changed");
+      if (!p.manage && previous.some((row) => !withinChangeWindow(row, r)))
+        throw new BookingError(400, "Outside cancellation/edit window");
     }
     const occurrences = expand(input, r.timezone);
     if (!occurrences.length)
@@ -892,7 +994,7 @@ async function actionBooking(
     else if (action === "remind") {
       if (
         !r.policy.remindersEnabled ||
-        (!p.approve && old.owner_id !== user.id)
+        (!p.approve && (old.owner_id !== user.id || !p.book))
       )
         throw new BookingError(
           403,
@@ -942,14 +1044,8 @@ async function actionBooking(
         throw new BookingError(403, "Approved bookings cannot be changed");
       if (action === "confirm" && !r.policy.confirmationEnabled)
         throw new BookingError(400, "Confirmation is disabled");
-      if (action === "cancel" && !p.manage) {
-        const ahead = (Number(row.start_utc_ms) - Date.now()) / 60000;
-        if (
-          ahead < r.policy.minCancelMinutes ||
-          ahead > r.policy.maxCancelDays * 1440
-        )
-          throw new BookingError(400, "Outside cancellation window");
-      }
+      if (action === "cancel" && !p.manage && !withinChangeWindow(row, r))
+        throw new BookingError(400, "Outside cancellation window");
       if (action === "approve") {
         if (!r.active || !r.area_active)
           throw new BookingError(409, "Cannot approve an inactive room");
@@ -1043,6 +1139,8 @@ module.exports = {
   fromLocal,
   expand,
   policyCheck,
+  operatingWindow,
+  withinChangeWindow,
   redacted,
   canRemind,
   conflicts,

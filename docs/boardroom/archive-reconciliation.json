@@ -31,5 +31,16 @@
   "privateBookings": 0,
   "pendingBookings": 1,
   "bookingWrites": 0,
-  "accountTablesReadOrImported": 0
+  "accountTablesParsedOrImported": 0,
+  "mappedClockAndLimits": {
+    "open": "07:00",
+    "close": "17:30",
+    "slotMinutes": 30,
+    "minAdvanceMinutes": null,
+    "maxAdvanceDays": null,
+    "minCancelMinutes": 0,
+    "maxCancelDays": 0,
+    "maxDurationMinutes": null,
+    "measureMaxToStart": false
+  }
 }

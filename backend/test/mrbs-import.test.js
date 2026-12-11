@@ -44,7 +44,7 @@ test("MRBS area settings and relative monthly exceptions map to native policy/ru
     [{ key: "Department", label: "Department", hidden: true, required: false }],
   );
   assert.equal(p.open, "07:00");
-  assert.equal(p.close, "17:00");
+  assert.equal(p.close, "17:30");
   assert.equal(p.approvals, true);
   assert.equal(p.quotas.week.count, 5);
   assert.equal(p.customFields[0].key, "Department");

@@ -11,8 +11,20 @@ function areaPolicy(a, types, customFields) {
     String(Number(minute) || 0).padStart(2, "0");
   const policy = {
     open: hhmm(a.morningstarts ?? 7, a.morningstarts_minutes),
-    close: hhmm(a.eveningends ?? 19, a.eveningends_minutes),
-    slotMinutes: Math.max(1, Math.round(Number(a.resolution || 1800) / 60)),
+    close: (() => {
+      const end =
+        (Number(a.eveningends ?? 18) * 60 +
+          Number(a.eveningends_minutes ?? (a.eveningends == null ? 30 : 0))) *
+          60 +
+        Number(a.resolution || 1800);
+      if (end === 86400) return "24:00";
+      const seconds = end % 86400;
+      return (
+        hhmm(Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60)) +
+        (seconds % 60 ? ":" + String(seconds % 60).padStart(2, "0") : "")
+      );
+    })(),
+    slotMinutes: Number(a.resolution || 1800) / 60,
     types: types.length ? types : ["I", "E"],
     approvals: !!a.approval_enabled,
     privateDefault: !!a.private_default,
@@ -26,24 +38,38 @@ function areaPolicy(a, types, customFields) {
     remindersEnabled: !!a.reminders_enabled,
     customFields,
     quotas: {},
+    measureMaxToStart: false,
   };
-  if (a.max_duration_enabled)
-    policy.maxDurationMinutes = Math.max(
-      1,
-      Math.floor(Number(a.max_duration_secs) / 60),
-    );
-  if (a.min_create_ahead_enabled)
-    policy.minAdvanceMinutes = Math.ceil(Number(a.min_create_ahead_secs) / 60);
-  if (a.max_create_ahead_enabled)
-    policy.maxAdvanceDays = Math.max(
-      0,
-      Math.floor(Number(a.max_create_ahead_secs) / 86400),
-    );
-  if (a.min_delete_ahead_enabled)
-    policy.minCancelMinutes = Math.ceil(Number(a.min_delete_ahead_secs) / 60);
-  // A disabled source maximum must not accidentally become a seven-day limit.
-  if (a.max_delete_ahead_enabled && Number(a.max_delete_ahead_secs) > 0)
-    policy.maxCancelDays = Math.floor(Number(a.max_delete_ahead_secs) / 86400);
+  for (const [flag, field, value, divisor] of [
+    ["max_duration_enabled", "maxDurationMinutes", "max_duration_secs", 60],
+    [
+      "min_create_ahead_enabled",
+      "minAdvanceMinutes",
+      "min_create_ahead_secs",
+      60,
+    ],
+    [
+      "max_create_ahead_enabled",
+      "maxAdvanceDays",
+      "max_create_ahead_secs",
+      86400,
+    ],
+    [
+      "min_delete_ahead_enabled",
+      "minCancelMinutes",
+      "min_delete_ahead_secs",
+      60,
+    ],
+    [
+      "max_delete_ahead_enabled",
+      "maxCancelDays",
+      "max_delete_ahead_secs",
+      86400,
+    ],
+  ]) {
+    if (a[flag] !== undefined && a[flag] !== null)
+      policy[field] = Number(a[flag]) ? Number(a[value]) / divisor : null;
+  }
   for (const interval of ["day", "week", "month", "year", "future"]) {
     const limit = {};
     if (a["max_per_" + interval + "_enabled"])

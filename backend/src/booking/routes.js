@@ -38,24 +38,22 @@ async function status(conn, r) {
   const current = rows.find(
     (x) => Number(x.start_utc_ms) <= now && Number(x.end_utc_ms) > now,
   );
-  const local = DateTime.fromMillis(now, { zone: r.timezone });
+  const window = s.operatingWindow(now, r);
   const closed =
     !r.active ||
     !r.area_active ||
-    !r.policy.weekdays.includes(local.weekday % 7) ||
-    r.policy.holidays.includes(local.toISODate()) ||
-    local.toFormat("HH:mm") < r.policy.open ||
-    local.toFormat("HH:mm") >= r.policy.close;
-  const close = DateTime.fromISO(local.toISODate() + "T" + r.policy.close, {
-    zone: r.timezone,
-  }).toMillis();
+    !r.policy.weekdays.includes(window.start.weekday % 7) ||
+    r.policy.holidays.includes(window.start.toISODate()) ||
+    now < window.start.toMillis() ||
+    now >= window.end.toMillis() ||
+    current?.kind === "maintenance";
   const transitions = rows
     .flatMap((x) => [Number(x.start_utc_ms), Number(x.end_utc_ms)])
     .filter((t) => t > now);
   const validUntil = Math.min(
     now + 45000,
     ...transitions,
-    ...(close > now ? [close] : []),
+    ...[window.start.toMillis(), window.end.toMillis()].filter((t) => t > now),
   );
   return {
     room: r.name,
@@ -150,6 +148,7 @@ router.get(
         { id: token.user_id, role: token.role },
         {
           room: token.room_id || undefined,
+          include_history:'true',
           start: new Date(Date.now() - 7 * 86400000).toISOString(),
           end: new Date(Date.now() + 358 * 86400000).toISOString(),
         },
@@ -808,15 +807,13 @@ router.use(require("./calendar-import").router);
 router.use(require("./importer").router);
 router.use((err, req, res, next) => {
   if (err instanceof s.BookingError)
-    return res
-      .status(err.status)
-      .json({
-        success: false,
-        message: err.message,
-        ...(err.conflicts ? { conflicts: err.conflicts } : {}),
-        ...(err.issues ? { issues: err.issues } : {}),
-        ...(err.future ? { future: err.future } : {}),
-      });
+    return res.status(err.status).json({
+      success: false,
+      message: err.message,
+      ...(err.conflicts ? { conflicts: err.conflicts } : {}),
+      ...(err.issues ? { issues: err.issues } : {}),
+      ...(err.future ? { future: err.future } : {}),
+    });
   next(err);
 });
 module.exports = { router, status };

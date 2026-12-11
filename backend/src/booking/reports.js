@@ -77,7 +77,7 @@ const csvCell = (value) =>
 router.get("/reports", async (req, res, next) => {
   try {
     const rows = await s.transaction((conn) =>
-      s.listBookings(conn, req.user, req.query),
+      s.listBookings(conn, req.user, { include_history: "true", ...req.query }),
     );
     const locale = String(req.query.locale || "en-ZA");
     try {

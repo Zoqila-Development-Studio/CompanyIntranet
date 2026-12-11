@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/dialog";
 const select = "h-10 rounded-md border bg-card px-3 text-sm text-foreground";
 const local = (iso: string, zone: string) =>
-  DateTime.fromISO(iso, { zone }).toFormat("yyyy-MM-dd'T'HH:mm");
+  DateTime.fromISO(iso, { zone }).toFormat("yyyy-MM-dd'T'HH:mm:ss");
 const blank = (room?: BookingRoom) => ({
   room_id: room?.id || "",
   title: "",
@@ -114,7 +114,11 @@ export default function Boardrooms() {
       ...(roomId ? { room: roomId } : {}),
       ...(area ? { area } : {}),
       ...(tab === "mine" ? { mine: "true" } : {}),
-      ...(status ? { status } : {}),
+      ...(["mine", "reports"].includes(tab)
+        ? { include_history: "true", ...(status ? { status } : {}) }
+        : tab === "approvals"
+          ? { status: "pending" }
+          : {}),
       ...(search ? { search } : {}),
     });
   const load = async () => {
@@ -329,10 +333,14 @@ export default function Boardrooms() {
         rooms.find((x) => x.id === r.room_id)?.permissions.approve
       : true,
   );
-  const time = (iso: string, timeZone = zone) =>
-    DateTime.fromISO(iso, { zone: timeZone }).toLocaleString(
-      DateTime.TIME_SIMPLE,
+  const time = (iso: string, timeZone = zone) => {
+    const value = DateTime.fromISO(iso, { zone: timeZone });
+    return value.toLocaleString(
+      value.second
+        ? { hour: "numeric", minute: "2-digit", second: "2-digit" }
+        : DateTime.TIME_SIMPLE,
     );
+  };
   const onDay = (row: Reservation, day: DateTime) => {
     const localDay = DateTime.fromISO(day.toISODate(), {
       zone: row.timezone || zone,
@@ -516,6 +524,24 @@ export default function Boardrooms() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
+              {tab === "mine" && (
+                <label className="flex items-center gap-2 text-sm">
+                  Status
+                  <select
+                    aria-label="Status"
+                    className={select}
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                  >
+                    <option value="">All history</option>
+                    {["approved", "pending", "cancelled", "rejected"].map(
+                      (value) => (
+                        <option key={value}>{value}</option>
+                      ),
+                    )}
+                  </select>
+                </label>
+              )}
             </div>
             {selected && roomId && (
               <div className="mb-5 flex flex-wrap gap-3 text-sm text-muted-foreground">
@@ -851,6 +877,7 @@ export default function Boardrooms() {
                     {key}
                     <Input
                       type="datetime-local"
+                      step="1"
                       required
                       value={form[key]}
                       disabled={!!editing && !editing.can_edit}

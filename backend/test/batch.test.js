@@ -56,7 +56,18 @@ after(async () => {
 });
 test("multiroom preview rolls back all reservations, audit records and mail", async () => {
   const count = async (table) =>
-    Number((await query("SELECT COUNT(*) n FROM " + table))[0].n);
+    Number(
+      (
+        await query(
+          "SELECT COUNT(*) n FROM " +
+            table +
+            (table === "booking_mail_outbox"
+              ? " WHERE recipient_id=?"
+              : " WHERE room_id IN (?,?)"),
+          table === "booking_mail_outbox" ? [user.id] : rooms,
+        )
+      )[0].n,
+    );
   const before = await Promise.all(
     ["booking_reservations", "booking_audit", "booking_mail_outbox"].map(count),
   );

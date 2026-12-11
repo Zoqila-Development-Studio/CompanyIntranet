@@ -148,7 +148,10 @@ export default function BookingAdmin({
     }
   };
   const changePolicy = (key: string, value: any) => {
-    setEdit({ ...edit, policy: { ...edit.policy, [key]: value } });
+    setEdit((current) => ({
+      ...current,
+      policy: { ...current.policy, [key]: value },
+    }));
     setPolicyChanges((current) => ({ ...current, [key]: value }));
   };
   const loadTab = async (value: string) => {
@@ -530,13 +533,32 @@ export default function BookingAdmin({
                         "number",
                         0,
                       ],
+                      [
+                        "maxCancelDays",
+                        "Maximum cancellation advance (days)",
+                        "number",
+                        3650,
+                      ],
                     ].map(([key, label, type, fallback]) => (
-                      <label key={key} className="text-sm">
-                        {label}
+                      <div key={key} className="text-sm">
+                        <label htmlFor={"booking-policy-" + key}>{label}</label>
                         <Input
+                          id={"booking-policy-" + key}
                           type={String(type)}
-                          min="0"
-                          value={edit.policy[key] ?? fallback}
+                          step={type === "time" ? 1 : "any"}
+                          min={
+                            ["slotMinutes", "maxDurationMinutes"].includes(
+                              String(key),
+                            )
+                              ? 1 / 60
+                              : undefined
+                          }
+                          disabled={edit.policy[key] === null}
+                          value={
+                            edit.policy[key] === "24:00"
+                              ? "00:00"
+                              : (edit.policy[key] ?? fallback)
+                          }
                           onChange={(e) =>
                             changePolicy(
                               String(key),
@@ -546,9 +568,53 @@ export default function BookingAdmin({
                             )
                           }
                         />
-                      </label>
+                        {[
+                          "maxDurationMinutes",
+                          "minAdvanceMinutes",
+                          "maxAdvanceDays",
+                          "minCancelMinutes",
+                          "maxCancelDays",
+                        ].includes(String(key)) && (
+                          <label className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                            <input
+                              type="checkbox"
+                              aria-label={"Disable " + label}
+                              checked={edit.policy[key] === null}
+                              onChange={(e) =>
+                                changePolicy(
+                                  String(key),
+                                  e.target.checked ? null : fallback,
+                                )
+                              }
+                            />
+                            No limit
+                          </label>
+                        )}
+                        {key === "close" && edit.policy.close === "24:00" && (
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            Midnight at the end of the day
+                          </p>
+                        )}
+                      </div>
                     ))}
                   </fieldset>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={
+                        edit.policy.open === "00:00" &&
+                        edit.policy.close === "24:00"
+                      }
+                      onChange={(e) => {
+                        changePolicy("open", "00:00");
+                        changePolicy(
+                          "close",
+                          e.target.checked ? "24:00" : "19:00",
+                        );
+                      }}
+                    />
+                    Open 24 hours
+                  </label>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {[
                       ["approvals", "Require room approval"],
@@ -565,6 +631,10 @@ export default function BookingAdmin({
                         "Allow reservations across multiple days",
                       ],
                       ["allowMultiRoom", "Allow bookings with other rooms"],
+                      [
+                        "measureMaxToStart",
+                        "Measure maximum advance to booking start",
+                      ],
                     ].map(([key, label]) => (
                       <label
                         key={key}
@@ -574,7 +644,11 @@ export default function BookingAdmin({
                           type="checkbox"
                           checked={
                             edit.policy[key] ??
-                            ["allowOwnChanges", "allowMultiRoom"].includes(key)
+                            [
+                              "allowOwnChanges",
+                              "allowMultiRoom",
+                              "measureMaxToStart",
+                            ].includes(key)
                           }
                           onChange={(e) => changePolicy(key, e.target.checked)}
                         />
