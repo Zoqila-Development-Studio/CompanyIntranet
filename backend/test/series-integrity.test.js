@@ -318,12 +318,185 @@ test("monthly absolute and all supported forward/backward weekday ordinals retai
   const absolute = s.expand(
     s.parse(s.bookingSchema, {
       ...base,
-      recurrence: { frequency: "monthly", count: 3, monthDay: 31 },
+      recurrence: {
+        frequency: "monthly",
+        count: 3,
+        monthDay: 31,
+        overflow: "skip",
+      },
     }),
     "Africa/Johannesburg",
   );
   assert.deepEqual(
     absolute.map((x) => new Date(x.start).toISOString().slice(0, 10)),
     ["2030-01-31", "2030-03-31", "2030-05-31"],
+  );
+});
+test("MRBS monthly absolute dates use the final day of short months and recover the chosen day afterwards", () => {
+  const input = s.parse(s.bookingSchema, {
+    room_id: randomUUID(),
+    title: "Short months",
+    start: "2030-01-31T09:00",
+    end: "2030-01-31T10:00",
+    recurrence: { frequency: "monthly", count: 5 },
+  });
+  const dates = s.expand(input, "Africa/Johannesburg");
+  assert.deepEqual(
+    dates.map((x) => new Date(x.start).toISOString().slice(0, 10)),
+    ["2030-01-31", "2030-02-28", "2030-03-31", "2030-04-30", "2030-05-31"],
+  );
+});
+test("MRBS yearly leap-day repeats use February 28 in other years and recover leap day", () => {
+  const input = s.parse(s.bookingSchema, {
+    room_id: randomUUID(),
+    title: "Leap year",
+    start: "2028-02-29T09:00",
+    end: "2028-02-29T10:00",
+    recurrence: { frequency: "yearly", count: 5 },
+  });
+  const dates = s.expand(input, "Africa/Johannesburg");
+  assert.deepEqual(
+    dates.map((x) => new Date(x.start).toISOString().slice(0, 10)),
+    ["2028-02-29", "2029-02-28", "2030-02-28", "2031-02-28", "2032-02-29"],
+  );
+});
+test("recurrence rejects impossible dates and constraints from a different pattern", () => {
+  const base = {
+    room_id: randomUUID(),
+    title: "Validation",
+    start: "2027-01-01T09:00",
+    end: "2027-01-01T10:00",
+  };
+  for (const recurrence of [
+    { frequency: "daily", count: 2, until: "2030-02-30" },
+    { frequency: "daily", count: 2, until: "bad" },
+    { frequency: "daily", count: 2, exceptions: ["2030-02-30"] },
+    { frequency: "daily", count: 2, weekdays: [1] },
+    { frequency: "yearly", count: 2, monthDay: 20 },
+    {
+      frequency: "monthly",
+      count: 2,
+      monthDay: 20,
+      nthWeekday: { day: 1, nth: 2 },
+    },
+  ])
+    assert.throws(
+      () => s.parse(s.bookingSchema, { ...base, recurrence }),
+      (e) => e.status === 400,
+    );
+  const gap = s.parse(s.bookingSchema, {
+    ...base,
+    start: "2030-01-31T01:30",
+    end: "2030-01-31T02:30",
+    recurrence: { frequency: "monthly", count: 3 },
+  });
+  assert.throws(
+    () => s.expand(gap, "Europe/London"),
+    (e) => e.status === 400 && /does not exist/.test(e.message),
+  );
+  const precise = s.expand(
+    {
+      ...gap,
+      start: "2030-01-31T09:00:00.125",
+      end: "2030-01-31T10:00:00.375",
+    },
+    "Africa/Johannesburg",
+  );
+  assert.ok(
+    precise.every(
+      (value) => value.start % 1000 === 125 && value.end % 1000 === 375,
+    ),
+  );
+});
+test("a clamped February reservation participates in atomic series conflict checks", async () => {
+  const r = await room();
+  await s.writeBooking(user, {
+    room_id: r,
+    title: "February reserved",
+    start: "2027-02-28T09:00",
+    end: "2027-02-28T10:00",
+  });
+  await assert.rejects(
+    s.writeBooking(user, {
+      room_id: r,
+      title: "Conflicting month end",
+      start: "2027-01-31T09:00",
+      end: "2027-01-31T10:00",
+      recurrence: { frequency: "monthly", count: 3 },
+    }),
+    (e) => e.status === 409 && e.conflicts.some((c) => c.date === "2027-02-28"),
+  );
+  assert.equal(
+    Number(
+      (
+        await query(
+          "SELECT COUNT(*) n FROM booking_reservations WHERE room_id=?",
+          [r],
+        )
+      )[0].n,
+    ),
+    1,
+  );
+});
+test("existing native RFC-style series reopen and edit in skip mode without adding short-month reservations", async () => {
+  const r = await room(),
+    series = randomUUID(),
+    days = ["2027-01-31", "2027-03-31", "2027-05-31"],
+    ids = days.map(() => randomUUID());
+  const rule = {
+    frequency: "monthly",
+    interval: 1,
+    count: 3,
+    monthDay: 31,
+    exceptions: [],
+    anchor: {
+      start: "2027-01-31T07:00:00.000Z",
+      end: "2027-01-31T08:00:00.000Z",
+    },
+  };
+  await query("INSERT INTO booking_series (id,owner_id,rule) VALUES (?,?,?)", [
+    series,
+    user.id,
+    JSON.stringify(rule),
+  ]);
+  for (let i = 0; i < days.length; i++)
+    await query(
+      "INSERT INTO booking_reservations (id,room_id,owner_id,series_id,start_utc_ms,end_utc_ms,title,notes,fields) VALUES (?,?,?,?,?,?,?,?,?)",
+      [
+        ids[i],
+        r,
+        user.id,
+        series,
+        Date.parse(days[i] + "T07:00Z"),
+        Date.parse(days[i] + "T08:00Z"),
+        "Legacy RFC series",
+        "",
+        "{}",
+      ],
+    );
+  const value = await detail(ids[0]);
+  assert.equal(value.recurrence.overflow, "skip");
+  const changed = await s.writeBooking(
+    user,
+    {
+      room_id: r,
+      title: "Legacy title changed",
+      start: value.series_start,
+      end: value.series_end,
+      recurrence: value.recurrence,
+      scope: "series",
+      revision: 1,
+    },
+    ids[0],
+  );
+  const rows = await query(
+    "SELECT start_utc_ms FROM booking_reservations WHERE series_id=? AND status='approved' ORDER BY start_utc_ms",
+    [changed.series_id],
+  );
+  assert.deepEqual(
+    rows.map((x) =>
+      new Date(Number(x.start_utc_ms)).toISOString().slice(0, 10),
+    ),
+    days,
   );
 });

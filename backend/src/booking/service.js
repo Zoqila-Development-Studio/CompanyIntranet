@@ -51,6 +51,13 @@ const defaults = {
 };
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/);
 const closingTime = z.union([hhmm, z.literal("24:00")]);
+const calendarDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine(
+    (value) => DateTime.fromISO(value, { zone: "UTC" }).isValid,
+    "Use a valid calendar date",
+  );
 const policySchema = z
   .object({
     open: hhmm.optional(),
@@ -187,6 +194,7 @@ const bookingSchema = z
         frequency: z.enum(["daily", "weekly", "monthly", "yearly"]),
         interval: z.number().int().min(1).max(365).default(1),
         count: z.number().int().min(1).max(366).default(1),
+        overflow: z.enum(["clamp", "skip"]).default("clamp"),
         weekdays: z.array(z.number().int().min(0).max(6)).max(7).optional(),
         monthDay: z.number().int().min(1).max(31).optional(),
         nthWeekday: z
@@ -200,11 +208,26 @@ const bookingSchema = z
               .refine((n) => n !== 0),
           })
           .optional(),
-        until: z.string().optional(),
-        exceptions: z
-          .array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/))
-          .max(366)
-          .default([]),
+        until: calendarDate.optional(),
+        exceptions: z.array(calendarDate).max(366).default([]),
+      })
+      .superRefine((rule, context) => {
+        if (rule.frequency !== "weekly" && rule.weekdays?.length)
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Weekdays apply to weekly recurrence",
+            path: ["weekdays"],
+          });
+        if (rule.frequency !== "monthly" && (rule.monthDay || rule.nthWeekday))
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Monthly date/weekday options require monthly recurrence",
+          });
+        if (rule.monthDay && rule.nthWeekday)
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Choose a monthly date or weekday pattern, not both",
+          });
       })
       .optional(),
     revision: z.number().int().positive().optional(),
@@ -339,6 +362,16 @@ function expand(input, zone) {
   if (!input.recurrence)
     return [{ start: start.toMillis(), end: end.toMillis() }];
   const r = input.recurrence;
+  const interval = r.interval ?? 1,
+    count = r.count ?? 1;
+  if (
+    !Number.isInteger(interval) ||
+    interval < 1 ||
+    !Number.isInteger(count) ||
+    count < 1 ||
+    count > 366
+  )
+    throw new BookingError(400, "Invalid recurrence interval or count");
   // RRule works on floating local calendar fields. Resolve each result in the area
   // timezone separately, so weekly meetings retain wall time across DST changes.
   const options = {
@@ -350,16 +383,14 @@ function expand(input, zone) {
     }[r.frequency],
     interval: r.interval,
     count: r.count,
-    dtstart: new Date(
-      Date.UTC(
-        start.year,
-        start.month - 1,
-        start.day,
-        start.hour,
-        start.minute,
-        start.second,
-      ),
-    ),
+    dtstart: DateTime.utc(
+      start.year,
+      start.month,
+      start.day,
+      start.hour,
+      start.minute,
+      start.second,
+    ).toJSDate(),
   };
   if (r.weekdays?.length)
     options.byweekday = r.weekdays.map(
@@ -379,8 +410,53 @@ function expand(input, zone) {
       RRule.FR,
       RRule.SA,
     ][r.nthWeekday.day].nth(r.nthWeekday.nth);
-  if (r.until) options.until = new Date(r.until + "T23:59:59Z");
-  const dates = new RRule(options).all();
+  if (r.until) options.until = new Date(r.until + "T23:59:59.999Z");
+  let dates;
+  if (
+    (r.overflow ?? "clamp") === "clamp" &&
+    (r.frequency === "yearly" || (r.frequency === "monthly" && !r.nthWeekday))
+  ) {
+    // MRBS's native date recurrence clamps missing month/leap days, then
+    // restores the original selected day in later months/years. RFC calendar
+    // imports retain their own expansion; an explicit skip mode also remains
+    // available for existing RFC-style native series.
+    dates = [];
+    const day = r.frequency === "monthly" ? r.monthDay || start.day : start.day;
+    let cursor = DateTime.utc(
+      start.year,
+      start.month,
+      1,
+      start.hour,
+      start.minute,
+      start.second,
+    );
+    const floatingStart = DateTime.utc(
+      start.year,
+      start.month,
+      start.day,
+      start.hour,
+      start.minute,
+      start.second,
+    );
+    if (
+      r.frequency === "monthly" &&
+      cursor.set({ day: Math.min(day, cursor.daysInMonth) }) < floatingStart
+    )
+      cursor = cursor.plus({ months: 1 });
+    for (let index = 0; index < count; index++) {
+      const candidate = cursor.set({ day: Math.min(day, cursor.daysInMonth) });
+      if (!candidate.isValid)
+        throw new BookingError(
+          400,
+          "Recurrence exceeds the supported calendar range",
+        );
+      if (r.until && candidate.toISODate() > r.until) break;
+      dates.push(candidate.toJSDate());
+      cursor = cursor.plus(
+        r.frequency === "monthly" ? { months: interval } : { years: interval },
+      );
+    }
+  } else dates = new RRule(options).all();
   if (!dates.length)
     throw new BookingError(400, "Recurrence has no occurrences");
   return dates
@@ -393,6 +469,7 @@ function expand(input, zone) {
           hour: d.getUTCHours(),
           minute: d.getUTCMinutes(),
           second: d.getUTCSeconds(),
+          millisecond: start.millisecond,
         },
         { zone },
       );

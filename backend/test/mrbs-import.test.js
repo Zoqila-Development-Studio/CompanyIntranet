@@ -336,3 +336,24 @@ test("numeric flags in JSON string exports retain disabled values instead of tre
   assert.equal(result.plan.areas[0].active, true);
   assert.equal(result.plan.rooms[0].active, true);
 });
+test("MRBS month-31 materialized dates reconcile with the original rule including short months", () => {
+  const rep = {
+    id: 1,
+    rep_type: 3,
+    rep_interval: 1,
+    month_absolute: 31,
+    start_time: seconds("2030-01-31T07:00Z"),
+    end_time: seconds("2030-01-31T08:00Z"),
+    end_date: seconds("2030-05-31T07:00Z"),
+  };
+  const rule = recurrence(
+    rep,
+    "Africa/Johannesburg",
+    ["2030-01-31", "2030-02-28", "2030-03-31", "2030-04-30", "2030-05-31"].map(
+      (day) => ({ repeat_id: 1, start_time: seconds(day + "T07:00Z") }),
+    ),
+  );
+  assert.equal(rule.count, 5);
+  assert.deepEqual(rule.exceptions, []);
+  assert.equal(rule.overflow, "clamp");
+});

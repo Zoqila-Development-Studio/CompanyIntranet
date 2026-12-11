@@ -81,6 +81,7 @@ export default function Boardrooms() {
     [preview, setPreview] = useState<any>(null),
     [saving, setSaving] = useState(false);
   const [nth, setNth] = useState(""),
+    [overflow, setOverflow] = useState("clamp"),
     [monthDay, setMonthDay] = useState(""),
     [nthDay, setNthDay] = useState("1"),
     [additionalRooms, setAdditionalRooms] = useState<string[]>([]),
@@ -172,6 +173,7 @@ export default function Boardrooms() {
     setExceptions("");
     setNth("");
     setMonthDay("");
+    setOverflow("clamp");
     setUntil("");
     setAdditionalRooms([]);
     setDialog(true);
@@ -197,6 +199,7 @@ export default function Boardrooms() {
       setPreview(null);
       setNth("");
       setMonthDay("");
+      setOverflow("clamp");
       setUntil("");
       setAdditionalRooms([]);
       setDialog(true);
@@ -239,6 +242,9 @@ export default function Boardrooms() {
               frequency,
               interval,
               count,
+              ...(["monthly", "yearly"].includes(frequency)
+                ? { overflow }
+                : {}),
               ...(until ? { until } : {}),
               ...(frequency === "weekly" && weekdays.length
                 ? { weekdays }
@@ -286,8 +292,8 @@ export default function Boardrooms() {
       );
       if (previewOnly) setPreview(data);
       else {
-        setDialog(false);
         await load();
+        setDialog(false);
       }
     } catch (e) {
       setError(e.message);
@@ -323,8 +329,8 @@ export default function Boardrooms() {
         scope: form.scope || "occurrence",
         reason,
       });
-      setDialog(false);
       await load();
+      setDialog(false);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -1066,6 +1072,7 @@ export default function Boardrooms() {
                           ) {
                             setRecurring(true);
                             setFrequency(editing.recurrence.frequency);
+                            setOverflow(editing.recurrence.overflow || "clamp");
                             setCount(editing.recurrence.count);
                             setIntervalValue(editing.recurrence.interval);
                             setWeekdays(editing.recurrence.weekdays || []);
@@ -1248,8 +1255,7 @@ export default function Boardrooms() {
                                 onChange={(e) => setMonthDay(e.target.value)}
                               />
                               <span className="block text-xs text-muted-foreground">
-                                Blank uses the start date; months without this
-                                day are skipped.
+                                Blank uses the start date.
                               </span>
                             </label>
                           )}
@@ -1277,12 +1283,42 @@ export default function Boardrooms() {
                           )}
                         </div>
                       )}
+                      {(frequency === "yearly" ||
+                        (frequency === "monthly" && !nth)) && (
+                        <label className="block text-sm">
+                          Dates absent in a month or year
+                          <select
+                            aria-label="Missing calendar date"
+                            className={select + " mt-1 block w-full"}
+                            value={overflow}
+                            onChange={(e) => setOverflow(e.target.value)}
+                          >
+                            <option value="clamp">
+                              Use the last day of that month
+                            </option>
+                            <option value="skip">
+                              Skip that month or year
+                            </option>
+                          </select>
+                          <span className="block text-xs text-muted-foreground">
+                            The chosen date is restored when it exists again,
+                            including 29 February in a leap year.
+                          </span>
+                        </label>
+                      )}
                       <label className="block text-sm">
                         Skip dates (YYYY-MM-DD, separated by commas)
                         <Input
                           value={exceptions}
                           onChange={(e) => setExceptions(e.target.value)}
                         />
+                        {form.scope === "series" && (
+                          <span className="block text-xs text-muted-foreground">
+                            Remove a skipped date to restore that occurrence, or
+                            clear all dates to restore every skipped occurrence.
+                            Conflicts still prevent the whole change.
+                          </span>
+                        )}
                       </label>
                     </fieldset>
                   )}

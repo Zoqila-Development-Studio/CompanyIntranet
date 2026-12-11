@@ -87,6 +87,7 @@ function recurrence(rep, zone, entries) {
   if (!frequency) throw Error("Unsupported MRBS recurrence type");
   const rule = {
     frequency,
+    overflow: "clamp",
     interval: Number(rep.rep_interval) || 1,
     count: 366,
     until: DateTime.fromSeconds(Number(rep.end_date), { zone }).toISODate(),

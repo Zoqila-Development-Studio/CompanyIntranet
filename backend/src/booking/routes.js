@@ -550,6 +550,7 @@ router.get(
           pattern = Object.fromEntries(
             [
               "frequency",
+              "overflow",
               "interval",
               "count",
               "weekdays",
@@ -561,6 +562,8 @@ router.get(
               .filter((key) => stored[key] !== undefined)
               .map((key) => [key, stored[key]]),
           );
+        if (pattern.frequency && !pattern.overflow)
+          pattern.overflow = stored.source === "mrbs" ? "clamp" : "skip";
         value.recurrence = Object.keys(pattern).length ? pattern : null;
         const members = await conn.query(
           "SELECT room_id,owner_id,status,start_utc_ms,end_utc_ms FROM booking_reservations WHERE series_id=? AND status IN ('approved','pending')",
