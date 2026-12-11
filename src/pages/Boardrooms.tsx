@@ -72,6 +72,7 @@ export default function Boardrooms() {
     [dialog, setDialog] = useState(false),
     [editing, setEditing] = useState<Reservation | null>(null),
     [form, setForm] = useState<any>(blank()),
+    [preserveSchedule, setPreserveSchedule] = useState(true),
     [recurring, setRecurring] = useState(false),
     [frequency, setFrequency] = useState("weekly"),
     [count, setCount] = useState(4),
@@ -93,6 +94,8 @@ export default function Boardrooms() {
     selected = rooms.find((r) => r.id === roomId) || filteredRooms[0],
     formRoom = rooms.find((r) => r.id === form.room_id);
   const zone = selected?.timezone || "Africa/Johannesburg";
+  const keepingSchedule =
+    !!editing?.series_id && form.scope === "series" && preserveSchedule;
   const anchor = DateTime.fromISO(date, { zone });
   const start = anchor.startOf(
     view === "year"
@@ -165,6 +168,7 @@ export default function Boardrooms() {
       user?.role === "admin" || rooms.some((r) => r.permissions.manage),
     canApprove = rooms.some((r) => r.permissions.approve);
   const openNew = () => {
+    setPreserveSchedule(true);
     setEditing(null);
     setForm(blank(selected));
     setRecurring(false);
@@ -188,6 +192,7 @@ export default function Boardrooms() {
           .then(setRegistration)
           .catch((e) => setError(e.message));
       setEditing(detail);
+      setPreserveSchedule(true);
       setForm({
         ...blank(r),
         ...detail,
@@ -226,17 +231,30 @@ export default function Boardrooms() {
       room_id,
       title,
       notes,
-      start,
-      end,
+      start: keepingSchedule ? editing.start : start,
+      end: keepingSchedule ? editing.end : end,
       type,
       private: privacy,
       confirmed,
       fields,
       kind,
       scope,
-      ...(registration ? { registration } : {}),
-      ...(editing ? { revision: editing.revision } : {}),
-      ...(recurring
+      ...(registration &&
+      (!keepingSchedule ||
+        JSON.stringify(registration) !==
+          JSON.stringify((editing as any).registration))
+        ? { registration }
+        : {}),
+      ...(editing
+        ? {
+            revision: editing.revision,
+            ...(form.scope === "series"
+              ? { series_revision: editing.series_revision }
+              : {}),
+          }
+        : {}),
+      ...(keepingSchedule ? { preserve_schedule: true } : {}),
+      ...(recurring && !keepingSchedule
         ? {
             recurrence: {
               frequency,
@@ -912,7 +930,9 @@ export default function Boardrooms() {
                       step="1"
                       required
                       value={form[key]}
-                      disabled={!!editing && !editing.can_edit}
+                      disabled={
+                        (!!editing && !editing.can_edit) || keepingSchedule
+                      }
                       onChange={(e) =>
                         setForm({ ...form, [key]: e.target.value })
                       }
@@ -1031,40 +1051,15 @@ export default function Boardrooms() {
                         className={select}
                         value={form.scope}
                         onChange={(e) => {
+                          setPreserveSchedule(true);
                           setForm({
                             ...form,
                             scope: e.target.value,
-                            ...(e.target.value === "series" &&
-                            editing.series_start
-                              ? {
-                                  start: local(
-                                    editing.series_start,
-                                    formRoom?.timezone || zone,
-                                  ),
-                                  end: local(
-                                    editing.series_end ||
-                                      DateTime.fromISO(editing.series_start)
-                                        .plus({
-                                          milliseconds:
-                                            Date.parse(editing.end) -
-                                            Date.parse(editing.start),
-                                        })
-                                        .toISO(),
-                                    formRoom?.timezone || zone,
-                                  ),
-                                }
-                              : e.target.value === "occurrence"
-                                ? {
-                                    start: local(
-                                      editing.start,
-                                      formRoom?.timezone || zone,
-                                    ),
-                                    end: local(
-                                      editing.end,
-                                      formRoom?.timezone || zone,
-                                    ),
-                                  }
-                                : {}),
+                            start: local(
+                              editing.start,
+                              formRoom?.timezone || zone,
+                            ),
+                            end: local(editing.end, formRoom?.timezone || zone),
                           });
                           if (
                             e.target.value === "series" &&
@@ -1107,23 +1102,62 @@ export default function Boardrooms() {
                       </select>
                     </label>
                   )}
+                  {editing?.series_id && form.scope === "series" && (
+                    <div className="space-y-2 rounded-lg border p-3">
+                      <label className="flex items-center gap-2 text-sm font-medium">
+                        <input
+                          type="checkbox"
+                          checked={preserveSchedule}
+                          onChange={(e) => {
+                            const keep = e.target.checked;
+                            setPreserveSchedule(keep);
+                            setForm({
+                              ...form,
+                              start: local(
+                                keep
+                                  ? editing.start
+                                  : editing.series_start || editing.start,
+                                formRoom?.timezone || zone,
+                              ),
+                              end: local(
+                                keep
+                                  ? editing.end
+                                  : editing.series_end || editing.end,
+                                formRoom?.timezone || zone,
+                              ),
+                            });
+                            if (!keep) setRecurring(true);
+                          }}
+                        />
+                        Keep existing dates and times
+                      </label>
+                      <p className="text-sm text-muted-foreground">
+                        {preserveSchedule
+                          ? "Update details while preserving each occurrence, its time and any recurrence exceptions. Only details you change are applied across the series."
+                          : "Review the original start and recurrence below. Saving replaces the active schedule with this pattern and checks every date for conflicts."}
+                      </p>
+                    </div>
+                  )}
                   {editing?.series_anchor_inferred &&
-                    form.scope === "series" && (
+                    form.scope === "series" &&
+                    !keepingSchedule && (
                       <p role="alert" className="text-sm text-muted-foreground">
                         The original start of this older series is unavailable.
                         Review the inferred start, duration and recurrence dates
                         before saving.
                       </p>
                     )}
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={recurring}
-                      onChange={(e) => setRecurring(e.target.checked)}
-                    />
-                    Repeat booking
-                  </label>
-                  {recurring && (
+                  {!keepingSchedule && (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={recurring}
+                        onChange={(e) => setRecurring(e.target.checked)}
+                      />
+                      Repeat booking
+                    </label>
+                  )}
+                  {recurring && !keepingSchedule && (
                     <fieldset className="space-y-3 rounded-lg border p-3">
                       <legend className="px-1 text-sm font-medium">
                         Recurrence

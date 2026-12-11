@@ -1,4 +1,4 @@
-const { randomUUID } = require("crypto");
+const { randomUUID, createHash } = require("crypto");
 const { DateTime } = require("luxon");
 const { RRule } = require("rrule");
 const { z } = require("zod");
@@ -231,6 +231,11 @@ const bookingSchema = z
       })
       .optional(),
     revision: z.number().int().positive().optional(),
+    series_revision: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    preserve_schedule: z.boolean().default(false),
     scope: z.enum(["occurrence", "series"]).default("occurrence"),
   })
   .strict();
@@ -607,6 +612,7 @@ function redacted(row, p, user, r) {
       ["approved", "pending"].includes(row.status) &&
       (p.manage ||
         (own &&
+          row.kind !== "maintenance" &&
           p.book &&
           r.policy.allowOwnChanges &&
           !(r.policy.approvedImmutable && row.status === "approved") &&
@@ -844,8 +850,35 @@ async function listBookings(conn, user, query = {}) {
   }
   return result.sort((a, b) => a.start.localeCompare(b.start));
 }
+function seriesRevision(rows) {
+  return createHash("sha256")
+    .update(
+      JSON.stringify(
+        rows
+          .map((row) => [
+            row.id,
+            row.revision,
+            row.room_id,
+            row.owner_id,
+            row.status,
+            String(row.start_utc_ms),
+            String(row.end_utc_ms),
+          ])
+          .sort((a, b) => a[0].localeCompare(b[0])),
+      ),
+    )
+    .digest("hex");
+}
 async function writeBooking(user, raw, id, preview = false, connection = null) {
   const input = parse(bookingSchema, raw);
+  if (
+    input.preserve_schedule &&
+    (!id || input.scope !== "series" || input.recurrence)
+  )
+    throw new BookingError(
+      400,
+      "Keeping existing dates requires an existing series and no replacement recurrence",
+    );
   const work = async (conn) => {
     const globals = await conn.query(
       "SELECT policy FROM booking_global_policy WHERE id=1 FOR UPDATE",
@@ -883,6 +916,7 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
       );
       if (!rows.length) throw new BookingError(404, "Booking not found");
       const old = rows[0];
+      if (old.kind === "maintenance") requirePermission(p, "manage");
       if (!["approved", "pending"].includes(old.status))
         throw new BookingError(409, "Booking is no longer active");
       if (!p.manage && (old.owner_id !== user.id || !r.policy.allowOwnChanges))
@@ -891,7 +925,14 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
         throw new BookingError(409, "Booking changed. Reload before editing");
       if (!p.manage && r.policy.approvedImmutable && old.status === "approved")
         throw new BookingError(403, "Approved bookings cannot be changed");
-      if (old.series_id && input.scope === "series" && !input.recurrence)
+      if (input.preserve_schedule && !old.series_id)
+        throw new BookingError(400, "Booking is not part of a series");
+      if (
+        old.series_id &&
+        input.scope === "series" &&
+        !input.recurrence &&
+        !input.preserve_schedule
+      )
         throw new BookingError(
           400,
           "Whole-series editing requires an explicit recurrence pattern",
@@ -899,12 +940,21 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
       previous =
         old.series_id && input.scope === "series"
           ? await conn.query(
-              "SELECT * FROM booking_reservations WHERE series_id=? AND status IN ('approved','pending') FOR UPDATE",
+              "SELECT * FROM booking_reservations WHERE series_id=? AND status IN ('approved','pending') ORDER BY start_utc_ms,id FOR UPDATE",
               [old.series_id],
             )
           : rows;
       if (previous.some((x) => x.room_id !== r.id))
         throw new BookingError(400, "Series cannot span rooms");
+      if (previous.some((x) => x.kind === "maintenance"))
+        requirePermission(p, "manage");
+      if (
+        input.scope === "series" &&
+        ((input.preserve_schedule && !input.series_revision) ||
+          (input.series_revision &&
+            input.series_revision !== seriesRevision(previous)))
+      )
+        throw new BookingError(409, "Series changed. Reload before editing");
       if (!p.manage && previous.some((row) => row.owner_id !== user.id))
         throw new BookingError(
           403,
@@ -923,6 +973,132 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
         throw new BookingError(403, "Approved bookings cannot be changed");
       if (!p.manage && previous.some((row) => !withinChangeWindow(row, r)))
         throw new BookingError(400, "Outside cancellation/edit window");
+    }
+    if (input.preserve_schedule) {
+      const selected = previous.find((row) => row.id === id);
+      if (
+        fromLocal(input.start, r.timezone).toMillis() !==
+          Number(selected.start_utc_ms) ||
+        fromLocal(input.end, r.timezone).toMillis() !==
+          Number(selected.end_utc_ms)
+      )
+        throw new BookingError(
+          400,
+          "Keeping existing dates cannot change the selected booking time",
+        );
+      const selectedFields = json(selected.fields);
+      const changes = Object.fromEntries(
+        ["title", "notes", "type", "kind", "private", "confirmed"]
+          .filter(
+            (key) =>
+              Object.hasOwn(raw, key) &&
+              input[key] !==
+                (["private", "confirmed"].includes(key)
+                  ? !!selected[key]
+                  : selected[key]),
+          )
+          .map((key) => [key, input[key]]),
+      );
+      const fieldChanges = Object.fromEntries(
+        Object.entries(input.fields).filter(
+          ([key, value]) => value !== selectedFields[key],
+        ),
+      );
+      const registrationChanged =
+        Object.hasOwn(raw, "registration") &&
+        JSON.stringify(input.registration) !==
+          JSON.stringify(selectedFields.__registration);
+      const occurrences = previous.map((row) => ({
+        start: Number(row.start_utc_ms),
+        end: Number(row.end_utc_ms),
+      }));
+      const overlap = await conflicts(
+        conn,
+        r,
+        occurrences,
+        previous.map((row) => row.id),
+      );
+      if (overlap.length)
+        throw new BookingError(
+          409,
+          "Conflicting dates; no bookings were changed",
+          { conflicts: overlap },
+        );
+      const planned = previous.map((row, i) => {
+        const fields = {
+          ...json(row.fields),
+          ...fieldChanges,
+          ...(registrationChanged
+            ? { __registration: input.registration }
+            : {}),
+        };
+        const next = {
+          ...row,
+          private: !!row.private,
+          confirmed: !!row.confirmed,
+          ...changes,
+          fields,
+        };
+        // Reuse current policy validation without expanding or replacing the source recurrence.
+        policyCheck(next, [occurrences[i]], r, p.manage);
+        if (r.policy.privateOverride === "private" || r.policy.privateMandatory)
+          next.private = true;
+        if (r.policy.privateOverride === "public") next.private = false;
+        if (!r.policy.confirmationEnabled) next.confirmed = true;
+        return { row, next };
+      });
+      if (preview)
+        return {
+          occurrences: occurrences.map((o) => ({
+            start: new Date(o.start).toISOString(),
+            end: new Date(o.end).toISOString(),
+          })),
+          conflicts: [],
+        };
+      for (const { row, next } of planned) {
+        const changed =
+          ["title", "notes", "type", "kind"].some(
+            (key) => row[key] !== next[key],
+          ) ||
+          !!row.private !== next.private ||
+          !!row.confirmed !== next.confirmed ||
+          JSON.stringify(json(row.fields)) !== JSON.stringify(next.fields);
+        if (!changed) continue;
+        const status =
+          next.kind === "maintenance" || !r.policy.approvals || p.approve
+            ? "approved"
+            : "pending";
+        await conn.query(
+          "UPDATE booking_reservations SET title=?,notes=?,type=?,kind=?,private=?,confirmed=?,fields=?,status=?,revision=revision+1 WHERE id=?",
+          [
+            next.title,
+            next.notes,
+            next.type,
+            next.kind,
+            next.private,
+            next.confirmed,
+            JSON.stringify(next.fields),
+            status,
+            row.id,
+          ],
+        );
+        await audit(conn, user, r.id, row.id, "edited", {
+          series_id: row.series_id,
+          preserved_schedule: true,
+        });
+        await queueMail(
+          conn,
+          r,
+          row.owner_id,
+          row.id,
+          status === "pending" ? "pending" : "changed",
+        );
+      }
+      return {
+        ids: previous.map((row) => row.id),
+        series_id: selected.series_id,
+        preserved_schedule: true,
+      };
     }
     const occurrences = expand(input, r.timezone);
     if (!occurrences.length)
@@ -1144,6 +1320,14 @@ async function actionBooking(
     if (rows.some((row) => row.room_id !== r.id))
       throw new BookingError(400, "Series cannot span rooms");
     if (
+      rows.some(
+        (row) =>
+          row.kind === "maintenance" &&
+          ["approved", "pending"].includes(row.status),
+      )
+    )
+      requirePermission(p, "manage");
+    if (
       ((["cancel", "confirm"].includes(action) && !p.manage) ||
         (action === "remind" && !p.approve) ||
         action === "respond") &&
@@ -1289,5 +1473,6 @@ module.exports = {
   listRooms,
   listBookings,
   writeBooking,
+  seriesRevision,
   actionBooking,
 };

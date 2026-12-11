@@ -83,6 +83,7 @@ export interface Reservation {
   series_start?: string;
   series_end?: string;
   series_anchor_inferred?: boolean;
+  series_revision?: string;
   notes?: string;
   owner_id?: string;
   owner_name?: string;

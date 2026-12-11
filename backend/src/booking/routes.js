@@ -566,9 +566,10 @@ router.get(
           pattern.overflow = stored.source === "mrbs" ? "clamp" : "skip";
         value.recurrence = Object.keys(pattern).length ? pattern : null;
         const members = await conn.query(
-          "SELECT room_id,owner_id,status,start_utc_ms,end_utc_ms FROM booking_reservations WHERE series_id=? AND status IN ('approved','pending')",
+          "SELECT id,revision,room_id,owner_id,status,start_utc_ms,end_utc_ms FROM booking_reservations WHERE series_id=? AND status IN ('approved','pending')",
           [row.series_id],
         );
+        value.series_revision = s.seriesRevision(members);
         value.can_edit_series =
           members.every((item) => item.room_id === r.id) &&
           new Set(members.map((item) => item.owner_id)).size <= 1 &&

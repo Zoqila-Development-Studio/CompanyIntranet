@@ -203,6 +203,369 @@ async function detail(id, actor = user) {
   assert.equal(response.status, 200);
   return (await response.json()).data;
 }
+
+test("title-only edits preserve imported recurrence exceptions, UTC instants, per-date notes, custom metadata and registration references", async () => {
+  const r = await room(),
+    uid = randomUUID();
+  const calendar = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Series Test//EN\r\nBEGIN:VEVENT\r\nUID:${uid}\r\nDTSTART;TZID=Africa/Johannesburg:20270301T090000\r\nDTEND;TZID=Africa/Johannesburg:20270301T100000\r\nRRULE:FREQ=MONTHLY;COUNT=3;BYDAY=MO,TU;BYSETPOS=1\r\nRDATE;TZID=Africa/Johannesburg:20270315T090000\r\nEXDATE;TZID=Africa/Johannesburg:20270405T090000\r\nORGANIZER:mailto:${user.email}\r\nSUMMARY:Complex imported series\r\nDESCRIPTION:Master notes\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:${uid}\r\nRECURRENCE-ID;TZID=Africa/Johannesburg:20270503T090000\r\nDTSTART;TZID=Africa/Johannesburg:20270504T110000\r\nDTEND;TZID=Africa/Johannesburg:20270504T123000\r\nORGANIZER:mailto:${user.email}\r\nSUMMARY:Complex imported series\r\nDESCRIPTION:Exception notes\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+  await importCalendar(admin, { room_id: r, calendar }, true);
+  const before = await query(
+    "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY start_utc_ms",
+    [r],
+  );
+  assert.equal(before.length, 3);
+  const registrationId = randomUUID();
+  await query("UPDATE booking_reservations SET fields=? WHERE id=?", [
+    JSON.stringify({
+      retained: "Image/source metadata",
+      __registration: { enabled: true, limit: 10 },
+    }),
+    before[0].id,
+  ]);
+  await query(
+    "INSERT INTO booking_registrations (id,reservation_id,user_id,registered_by) VALUES (?,?,?,?)",
+    [registrationId, before[0].id, other.id, user.id],
+  );
+  const originalRule = (
+    await query("SELECT rule FROM booking_series WHERE id=?", [
+      before[0].series_id,
+    ])
+  )[0].rule;
+  const value = await detail(before[0].id);
+  assert.equal(value.recurrence, null);
+  const payload = {
+    room_id: r,
+    title: "Renamed without rescheduling",
+    start: value.start,
+    end: value.end,
+    scope: "series",
+    preserve_schedule: true,
+    series_revision: value.series_revision,
+    revision: value.revision,
+  };
+  const preview = await s.writeBooking(user, payload, value.id, true);
+  assert.equal(preview.occurrences.length, 3);
+  assert.equal((await detail(value.id)).title, value.title);
+  const result = await s.writeBooking(user, payload, value.id);
+  assert.equal(result.preserved_schedule, true);
+  const after = await query(
+    "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY start_utc_ms",
+    [r],
+  );
+  assert.deepEqual(
+    after.map((row) => [
+      row.id,
+      String(row.start_utc_ms),
+      String(row.end_utc_ms),
+      row.notes,
+    ]),
+    before.map((row) => [
+      row.id,
+      String(row.start_utc_ms),
+      String(row.end_utc_ms),
+      row.notes,
+    ]),
+  );
+  assert.ok(
+    after.every((row) => row.title === payload.title && row.revision === 2),
+  );
+  assert.equal(s.json(after[0].fields).retained, "Image/source metadata");
+  assert.equal(s.json(after[0].fields).__registration.limit, 10);
+  assert.equal(
+    (
+      await query(
+        "SELECT id FROM booking_registrations WHERE reservation_id=?",
+        [before[0].id],
+      )
+    )[0].id,
+    registrationId,
+  );
+  assert.deepEqual(
+    (
+      await query("SELECT rule FROM booking_series WHERE id=?", [
+        before[0].series_id,
+      ])
+    )[0].rule,
+    originalRule,
+  );
+  const latest = await detail(value.id);
+  await s.writeBooking(
+    user,
+    {
+      ...payload,
+      revision: latest.revision,
+      series_revision: latest.series_revision,
+    },
+    value.id,
+  );
+  assert.equal(
+    (await detail(value.id)).revision,
+    latest.revision,
+    "no-op preserves approval/revision",
+  );
+});
+
+test("series cohort revisions reject a stale tab after a different occurrence changes", async () => {
+  const r = await room(),
+    made = await s.writeBooking(user, {
+      room_id: r,
+      title: "Cohort",
+      start: "2027-06-01T09:00",
+      end: "2027-06-01T10:00",
+      recurrence: { frequency: "daily", count: 3 },
+    });
+  const first = await detail(made.ids[0]);
+  await s.writeBooking(
+    user,
+    {
+      room_id: r,
+      title: "Different occurrence",
+      start: "2027-06-02T11:00",
+      end: "2027-06-02T12:00",
+      revision: 1,
+    },
+    made.ids[1],
+  );
+  const payload = {
+    room_id: r,
+    title: "Stale series edit",
+    start: first.start,
+    end: first.end,
+    revision: first.revision,
+    scope: "series",
+    preserve_schedule: true,
+    series_revision: first.series_revision,
+  };
+  await assert.rejects(
+    s.writeBooking(user, payload, first.id),
+    (e) => e.status === 409 && /Series changed/.test(e.message),
+  );
+  assert.equal((await detail(first.id)).title, "Cohort");
+  const fresh = await detail(first.id);
+  await assert.rejects(
+    s.writeBooking(
+      user,
+      {
+        ...payload,
+        series_revision: fresh.series_revision,
+        start: "2027-06-01T12:00",
+      },
+      first.id,
+    ),
+    (e) => e.status === 400,
+  );
+  await assert.rejects(
+    s.writeBooking(user, { ...payload, series_revision: undefined }, first.id),
+    (e) => e.status === 409,
+  );
+});
+
+test("series metadata changes still recheck room policies, approvals and current group membership", async () => {
+  const r = await room(),
+    made = await s.writeBooking(user, {
+      room_id: r,
+      title: "Policy series",
+      start: "2027-06-10T09:00",
+      end: "2027-06-10T10:00",
+      recurrence: { frequency: "daily", count: 2 },
+    });
+  await query(
+    "UPDATE booking_rooms SET policy=JSON_SET(policy,'$.approvals',true) WHERE id=?",
+    [r],
+  );
+  const first = await detail(made.ids[0]);
+  const payload = {
+    room_id: r,
+    title: "Needs renewed approval",
+    start: first.start,
+    end: first.end,
+    revision: first.revision,
+    scope: "series",
+    preserve_schedule: true,
+    series_revision: first.series_revision,
+  };
+  await s.writeBooking(user, payload, first.id);
+  assert.ok(
+    (
+      await query("SELECT status FROM booking_reservations WHERE series_id=?", [
+        made.series_id,
+      ])
+    ).every((row) => row.status === "pending"),
+  );
+  const fresh = await detail(first.id);
+  const group = randomUUID();
+  await query("INSERT INTO `groups` (id,name) VALUES (?,?)", [
+    group,
+    "Series access " + group,
+  ]);
+  for (const permission of ["availability", "book"])
+    await query(
+      "INSERT INTO booking_grants (id,scope_type,scope_id,subject_type,subject_id,permission) VALUES (?,'room',?,'group',?,?)",
+      [randomUUID(), r, group, permission],
+    );
+  await query("INSERT INTO user_groups (user_id,group_id) VALUES (?,?)", [
+    user.id,
+    group,
+  ]);
+  await query("UPDATE booking_rooms SET restricted=1 WHERE id=?", [r]);
+  assert.equal((await detail(first.id)).can_edit, true);
+  await query("DELETE FROM user_groups WHERE user_id=? AND group_id=?", [
+    user.id,
+    group,
+  ]);
+  await assert.rejects(
+    s.writeBooking(
+      user,
+      {
+        ...payload,
+        title: "After grant removal",
+        revision: fresh.revision,
+        series_revision: fresh.series_revision,
+      },
+      first.id,
+    ),
+    (e) => e.status === 403,
+  );
+});
+
+test("two simultaneous series detail writes cannot overwrite each other through different occurrences", async () => {
+  const r = await room(),
+    made = await s.writeBooking(user, {
+      room_id: r,
+      title: "Concurrent series",
+      start: "2027-06-25T09:00",
+      end: "2027-06-25T10:00",
+      recurrence: { frequency: "daily", count: 2 },
+    });
+  const details = await Promise.all(made.ids.map((id) => detail(id)));
+  const results = await Promise.allSettled(
+    details.map((value, index) =>
+      s.writeBooking(
+        user,
+        {
+          room_id: r,
+          title: "Writer " + index,
+          start: value.start,
+          end: value.end,
+          revision: value.revision,
+          series_revision: value.series_revision,
+          scope: "series",
+          preserve_schedule: true,
+        },
+        value.id,
+      ),
+    ),
+  );
+  assert.equal(
+    results.filter((value) => value.status === "fulfilled").length,
+    1,
+  );
+  assert.equal(
+    results.find((value) => value.status === "rejected").reason.status,
+    409,
+  );
+  const rows = await query(
+    "SELECT title,revision FROM booking_reservations WHERE series_id=?",
+    [made.series_id],
+  );
+  assert.equal(new Set(rows.map((value) => value.title)).size, 1);
+  assert.ok(rows.every((value) => value.revision === 2));
+});
+
+test("a details-only series edit preserves UTC reservations after the area's timezone changes", async () => {
+  const r = await room(),
+    made = await s.writeBooking(user, {
+      room_id: r,
+      title: "Timezone move review",
+      start: "2027-07-01T09:00",
+      end: "2027-07-01T10:00",
+      recurrence: { frequency: "weekly", count: 3 },
+    });
+  const destination = randomUUID();
+  await query(
+    "INSERT INTO booking_areas (id,name,site,timezone,policy) VALUES (?,?,?,?,?)",
+    [
+      destination,
+      "Timezone destination",
+      "Local review",
+      "Pacific/Auckland",
+      "{}",
+    ],
+  );
+  // Exercise the data state produced by an administrative move without claiming
+  // the room-management move workflow is already implemented.
+  await query("UPDATE booking_rooms SET area_id=? WHERE id=?", [
+    destination,
+    r,
+  ]);
+  try {
+    const before = await query(
+      "SELECT id,start_utc_ms,end_utc_ms FROM booking_reservations WHERE series_id=? ORDER BY start_utc_ms",
+      [made.series_id],
+    );
+    const value = await detail(made.ids[1]);
+    await s.writeBooking(
+      user,
+      {
+        room_id: r,
+        title: "Renamed in destination zone",
+        start: value.start,
+        end: value.end,
+        revision: value.revision,
+        series_revision: value.series_revision,
+        scope: "series",
+        preserve_schedule: true,
+      },
+      value.id,
+    );
+    assert.deepEqual(
+      await query(
+        "SELECT id,start_utc_ms,end_utc_ms FROM booking_reservations WHERE series_id=? ORDER BY start_utc_ms",
+        [made.series_id],
+      ),
+      before,
+    );
+  } finally {
+    await query("UPDATE booking_rooms SET area_id=? WHERE id=?", [area, r]);
+  }
+});
+
+test("owning a maintenance closure does not bypass a removed management grant", async () => {
+  const r = await room(),
+    made = await s.writeBooking(admin, {
+      room_id: r,
+      title: "Maintenance",
+      kind: "maintenance",
+      start: "2027-06-20T09:00",
+      end: "2027-06-20T10:00",
+    });
+  await query("UPDATE booking_reservations SET owner_id=? WHERE id=?", [
+    user.id,
+    made.ids[0],
+  ]);
+  const value = await detail(made.ids[0]);
+  assert.equal(value.can_edit, false);
+  await assert.rejects(
+    s.writeBooking(
+      user,
+      {
+        room_id: r,
+        title: "Changed to normal booking",
+        kind: "booking",
+        start: value.start,
+        end: value.end,
+        revision: value.revision,
+      },
+      value.id,
+    ),
+    (e) => e.status === 403,
+  );
+  await assert.rejects(
+    s.actionBooking(user, value.id, "cancel", { revision: value.revision }),
+    (e) => e.status === 403,
+  );
+  assert.equal((await detail(value.id)).status, "approved");
+});
 test("a native series retains its original start and duration when the first date is excluded", async () => {
   const r = await room(),
     made = await s.writeBooking(user, {
