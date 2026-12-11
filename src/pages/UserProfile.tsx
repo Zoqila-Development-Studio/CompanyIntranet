@@ -42,7 +42,7 @@ export default function UserProfile() {
   // Site settings state
   const [portalName, setPortalName] = useState("Company Portal");
   const [copyrightText, setCopyrightText] = useState("");
-  const companyLogo = "/logo.png";
+  const [companyLogo, setCompanyLogo] = useState("/logo.png");
 
   // Profile picture state
   const [avatar, setAvatar] = useState(resolveUploadUrl(user?.avatar));
@@ -85,6 +85,7 @@ export default function UserProfile() {
         const result = await settingsAPI.getAll();
         if (result.success && result.data) {
           if (result.data.site_name) setPortalName(result.data.site_name);
+          if (result.data.logo_url) setCompanyLogo(result.data.logo_url);
           if (result.data.copyright_text !== undefined) setCopyrightText(result.data.copyright_text);
         }
       } catch { /* use defaults */ }
@@ -390,11 +391,11 @@ export default function UserProfile() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-10 border-b bg-primary text-primary-foreground shadow-sm">
+      <header className="sticky top-0 z-10 border-b" style={{ backgroundColor: "var(--header-bg, hsl(var(--card)))", color: "var(--header-text, inherit)" }}>
         <div className="h-[71px] w-full px-4 flex items-center justify-between">
           <Link to="/dashboard" aria-label="Back to Dashboard" className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground">
             <img
-              src="/logo-accent.png"
+              src={companyLogo || "/logo.png"}
               alt="Company Logo"
               className="header-logo"
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}

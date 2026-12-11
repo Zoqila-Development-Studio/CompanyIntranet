@@ -185,3 +185,15 @@
   .dark .carousel-next:hover {
     background-color: hsl(var(--card) / 0.8);
   }
+
+/* Workspace surfaces inherit the saved administrator and personal palettes. */
+.login-workspace {
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--login-bg-1, hsl(var(--primary))) 8%, hsl(var(--background))), hsl(var(--muted)));
+}
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

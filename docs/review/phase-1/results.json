@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "checks": [
+    "compact sign-in desktop/mobile",
+    "password reset request dialog",
+    "admin sign-in redirect",
+    "resource search",
+    "quick access links",
+    "news loaded",
+    "profile navigation",
+    "admin route",
+    "reset password URL",
+    "no mobile overflow"
+  ]
+}

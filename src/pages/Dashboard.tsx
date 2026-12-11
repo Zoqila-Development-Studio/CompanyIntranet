@@ -2,6 +2,7 @@ import ToolbarUserMenu from "@/components/ToolbarUserMenu";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bell, User, Settings, LogOut, X, Menu, ChevronLeft, ChevronRight } from "lucide-react";
+import QuickAccess from "@/components/QuickAccess";
 import ResourceSearch from "@/components/ResourceSearch";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -182,30 +183,16 @@ export default function Dashboard() {
       <div className="min-w-0 flex-1 flex flex-col overflow-hidden">
         {/* Header */}
         <header className="shrink-0 z-10 border-b border-header-foreground/10" style={{ backgroundColor: 'var(--header-bg, hsl(var(--background)))', color: 'var(--header-text, inherit)' }}>
-          <div className="relative min-h-[71px] px-4 py-3 md:px-7 flex items-center justify-between gap-4">
-            {showWelcome && (
-              <div className="min-w-0 flex-1">
-                <h2 className="text-base font-medium leading-[1.25] md:text-xl md:leading-[1.25]">
-                  <span className="md:hidden">Company Portal</span>
-                  <span className="hidden md:inline">
-                    {welcomeMessage}{user?.name ? `, ${user.name.split(" ")[0]}!` : '!'}
-                  </span>
-                </h2>
-                <p className="mb-1 hidden text-[13.5px] leading-[1.25] opacity-70 md:block">
-                  {welcomeSubtext}
-                </p>
-              </div>
-            )}
-            <div className="hidden w-1/3 max-w-[340px] shrink-0 md:block">
+          <div className="relative min-h-[60px] px-4 py-3 md:px-7 flex items-center justify-between gap-4">
+            <div className="hidden w-full max-w-[480px] md:block">
               <ResourceSearch canAccessAdmin={canAccessAdmin} key={resourceOwner} categories={resourceCategories} loading={resourcesLoading} error={resourcesError} />
             </div>
-
             <div className="ml-auto flex shrink-0 items-center gap-3 md:gap-5">
               {/* Notifications */}
               <Popover open={notifOpen} onOpenChange={setNotifOpen}>
                 <PopoverTrigger asChild>
                   <Button variant="ghost" size="icon" className="relative h-9 w-9 rounded-full text-header-foreground/75 hover:bg-header-foreground/10 hover:text-current">
-                    <Bell className="h-[18px] w-[18px]" />
+                    <Bell aria-label="Notifications" className="h-[18px] w-[18px]" />
                     {unreadCount > 0 && (
                       <span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-accent text-[9px] font-bold text-primary">
                         {unreadCount > 9 ? '9+' : unreadCount}
@@ -272,6 +259,7 @@ export default function Dashboard() {
                 variant="ghost"
                 size="icon"
                 className="md:hidden hover:bg-header-foreground/10 hover:text-current"
+                aria-label="Open resources menu"
                 onClick={toggleMobileMenu}
               >
                 <svg
@@ -313,6 +301,8 @@ export default function Dashboard() {
         {/* Main Content Area */}
         <main className="flex-1 overflow-y-auto px-5 py-6 md:px-10 md:py-8">
           <div className="mx-auto max-w-[1100px]">
+            {showWelcome && <div className="mb-6"><h1 className="text-xl font-semibold">{welcomeMessage}{user?.name ? `, ${user.name.split(" ")[0]}` : ""}</h1><p className="mt-1 text-sm text-muted-foreground">{welcomeSubtext}</p></div>}
+            <QuickAccess categories={resourceCategories} loading={resourcesLoading} />
             <div>
               <NewsFeed useApi={true} />
             </div>

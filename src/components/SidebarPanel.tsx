@@ -32,7 +32,7 @@ export default function SidebarPanel({ title, logoUrl, collapsed = false, onTogg
   return (
     <div
       ref={sidebarRef}
-      className={`resource-sidebar relative h-full min-h-0 flex select-none flex-col overflow-hidden border-border transition-all duration-300 ${onClose ? "w-full" : collapsed ? "w-16 border-r" : "w-[340px] border-r"}`}
+      className={`resource-sidebar relative h-full min-h-0 flex select-none flex-col overflow-hidden border-border transition-all duration-300 ${onClose ? "w-full" : collapsed ? "w-16 border-r" : "w-[260px] border-r"}`}
       style={{ backgroundColor: 'var(--sidebar-bg, hsl(var(--background)))', color: 'var(--sidebar-text, inherit)' }}
     >
       <div ref={headerRef} className="resource-sidebar-glass relative z-10 shrink-0" style={onClose ? { paddingTop: 'env(safe-area-inset-top)', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' } : undefined}>
