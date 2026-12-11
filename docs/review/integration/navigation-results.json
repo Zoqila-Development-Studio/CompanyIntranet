@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "Phase 1 sign-in reaches the shared dashboard",
+    "Whiteboard is available without a room grant",
+    "Restricted user sees no booking rooms, sidebar link or search option",
+    "Resource search opens the native personal whiteboard library",
+    "Profile and user-menu routes retain the personal library",
+    "Standard user has no Admin Panel menu or direct-page access",
+    "Shared session creates an owner-only board and denies administrator reads",
+    "Current group grant enables room availability and booking without re-login",
+    "Employee calendar preserves private Busy entries alongside owned bookings",
+    "Booking search and sidebar both appear with the current grant",
+    "Combined employee desktop and mobile layouts fit the viewport",
+    "Group removal denies direct booking reads using the same JWT",
+    "Resume refresh removes revoked booking navigation and search options",
+    "Whiteboard ownership remains valid independently of booking group removal",
+    "Editor role alone cannot manage the room or read another board"
+  ],
+  "errors": []
+}

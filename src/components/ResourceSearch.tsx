@@ -6,6 +6,7 @@ import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover"
 import { type URLCategory } from "@/lib/api";
 import { resourceHref } from "@/lib/resources";
 import ResourceIcon from "@/components/ResourceIcon";
+import {useBookingAccess} from '@/hooks/useBookingAccess';
 
 interface ResourceSearchProps {
   categories: URLCategory[];
@@ -15,6 +16,7 @@ interface ResourceSearchProps {
 }
 
 export default function ResourceSearch({ categories, loading, error, canAccessAdmin }: ResourceSearchProps) {
+  const canAccessBooking=useBookingAccess();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -28,7 +30,7 @@ export default function ResourceSearch({ categories, loading, error, canAccessAd
       .map(link => ({ ...link, categoryName: category.name }))
   ) : [];
   const pageMatches = [
-    { id: 'page-boardrooms', title: 'Boardroom Booking', to: '/boardrooms', icon: CalendarDays },
+    ...(canAccessBooking?[{ id: 'page-boardrooms', title: 'Boardroom Booking', to: '/boardrooms', icon: CalendarDays }]:[]),
     { id: 'page-profile', title: 'Profile', to: '/profile', icon: User },
     ...(canAccessAdmin ? [{ id: 'page-admin', title: 'Admin Panel', to: '/admin', icon: Settings }] : []),
   ].filter(page => term && (showAll || page.title.toLowerCase().includes(term)));

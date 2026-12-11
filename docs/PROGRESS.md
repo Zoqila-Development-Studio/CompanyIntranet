@@ -1,7 +1,8 @@
 # CompanyIntranet delivery checklist
 
 Last reviewed: 2026-12-11. The goal remains **active**. No production deploy,
-MRBS import/cutover or feature-branch merge has been performed. Existing
+MRBS import/cutover or feature-PR merge has been performed. A temporary local
+review branch combines the features solely for integration verification. Existing
 untracked local files remain preserved. This checklist tracks completion
 conditions; the detailed [MRBS matrix](boardroom/PARITY.md) remains the Phase 2
 implementation backlog, including independent unfinished work.
@@ -20,7 +21,7 @@ implementation backlog, including independent unfinished work.
 | Phase 2 runtime qualification | Current maintained sanitizer requires Node 22.12+; engine/setup instructions are explicit, and installer rejects an older existing runtime. Node 24 checks and all 87 current tests on checksum-verified Node 22.12 pass (review/phase-2/short-month-tests.txt). | Local minimum-runtime verification passes; production Node version remains unknown. No production upgrade performed. |
 | Phase 3 editor/library/navigation and owner-only persistence | [Draft PR #16](https://github.com/Zoqila-Development-Studio/CompanyIntranet/pull/16) contains Excalidraw 0.18.0, self-hosted assets, library/editor screenshots and docs/review/phase-3 evidence on its branch. | Local implementation and available checks pass. |
 | Phase 3 cross-browser reopen, files/ownership, autosave/retry/revisions, duplication/deletion, import/export | Seven API test groups, sixteen browser checks, fresh Edge reopen after sign-out, slow/failing writes, concurrent editing, separate-copy recovery, private file denial including admins, .excalidraw round trip and PNG. Separate TypeScript/build pass. | Verified in available Chromium/Edge environments; physical tablet/stylus and Safari unavailable; Firefox attempt was inconclusive. |
-| Temporary integration of all three feature branches | Not yet performed against final Phase 2 state. | Pending: create a temporary integration worktree, combine branches without merging feature PRs, resolve coexistence issues, then run separate TypeScript/build, tests and authentication/navigation/permissions smoke checks. |
+| Temporary integration of all three feature branches | [Integration checkpoint](review/integration/README.md), local review commit 80f0fb6: separate TypeScript/build pass, 94 backend tests, 15 navigation/permission checks, 13 workspace checks, 16 Whiteboard browser checks and theme/account-switch observations. | Current checkpoint passes. Repeat against the final Phase 2 state; this does not close outstanding MRBS parity rows. |
 | Final review artifacts and zero unresolved gate | Three draft PRs and phase screenshots/results exist. Full MRBS matrix still contains unfinished rows. | Not complete. Refresh PR descriptions/results, audit every completion condition against current evidence, and leave PR #15 draft until all parity rows are verified. |
 
 External evidence needed: current MRBS source/configuration and extension
