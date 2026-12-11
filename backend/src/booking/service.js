@@ -264,6 +264,21 @@ async function transaction(fn) {
   }
 }
 async function room(conn, id, lock = false) {
+  if (lock) {
+    // All writers, including approvals, grants and device provisioning, use
+    // the same lock order as imports and area/room lifecycle changes.
+    await conn.query(
+      "SELECT id FROM booking_global_policy WHERE id=1 FOR UPDATE",
+    );
+    const meta = await conn.query(
+      "SELECT area_id FROM booking_rooms WHERE id=?",
+      [id],
+    );
+    if (!meta.length) throw new BookingError(404, "Room not found");
+    await conn.query("SELECT id FROM booking_areas WHERE id=? FOR UPDATE", [
+      meta[0].area_id,
+    ]);
+  }
   const rows = await conn.query(
     `SELECT r.*, a.name area_name, a.site, a.timezone, a.active area_active, a.restricted area_restricted, a.policy area_policy FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id WHERE r.id=?${lock ? " FOR UPDATE" : ""}`,
     [id],

@@ -1,6 +1,6 @@
 import BookingCalendarImport from "./BookingCalendarImport";
 import { BookingNoticeEditor } from "./BookingNotice";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import { useAuth } from "@/contexts/AuthContext";
 import {
@@ -35,6 +35,7 @@ export default function BookingAdmin({
     [kind, setKind] = useState("rooms"),
     [tab, setTab] = useState("settings");
   const [future, setFuture] = useState<any[]>([]),
+    [futureLoading, setFutureLoading] = useState(false),
     [ack, setAck] = useState(false),
     [devices, setDevices] = useState<any[]>([]),
     [code, setCode] = useState(""),
@@ -51,6 +52,13 @@ export default function BookingAdmin({
   const [advanced, setAdvanced] = useState("{}"),
     [globalPolicy, setGlobalPolicy] = useState("{}"),
     [policyChanges, setPolicyChanges] = useState<Record<string, unknown>>({});
+  const openRequest = useRef(0);
+  const originalRoom = rooms.find((room) => room.id === edit?.id);
+  const targetArea = areas.find((area) => area.id === edit?.area_id);
+  const movedRoom =
+    kind === "rooms" &&
+    !!originalRoom &&
+    edit?.area_id !== originalRoom.area_id;
   useEffect(() => {
     if (admin)
       api("/global-policy")
@@ -65,6 +73,7 @@ export default function BookingAdmin({
     refresh();
   }, [rooms]);
   const open = async (type: string, item?: any) => {
+    const request = ++openRequest.current;
     setKind(type);
     setEdit(
       item
@@ -99,12 +108,41 @@ export default function BookingAdmin({
     setCode("");
     setPreview(null);
     setError("");
-    if (item && type === "rooms") {
+    setFutureLoading(!!item);
+    if (item) {
       try {
-        setFuture(await api("/rooms/" + item.id + "/future"));
+        const reservations = await api("/" + type + "/" + item.id + "/future");
+        if (request === openRequest.current) setFuture(reservations);
       } catch (e) {
-        setError(e.message);
+        if (request === openRequest.current) setError(e.message);
+      } finally {
+        if (request === openRequest.current) setFutureLoading(false);
       }
+    }
+  };
+  const remove = async () => {
+    const currentName =
+      (kind === "areas" ? areas : rooms).find((item) => item.id === edit.id)
+        ?.name || edit.name;
+    if (
+      !window.confirm(
+        `Delete ${currentName}? Only an empty ${kind === "areas" ? "area" : "room"} can be removed. Booking history is retained; deactivate rooms that have reservations.`,
+      )
+    )
+      return;
+    setSaving(true);
+    setError("");
+    try {
+      await api("/" + kind + "/" + edit.id, "DELETE", {
+        confirm_name: currentName,
+      });
+      setEdit(null);
+      await refresh();
+      onChange();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
     }
   };
   const save = async () => {
@@ -357,7 +395,11 @@ export default function BookingAdmin({
       <Dialog
         open={!!edit}
         onOpenChange={(o) => {
-          if (!o && !saving) setEdit(null);
+          if (!o && !saving) {
+            openRequest.current++;
+            setEdit(null);
+            setFutureLoading(false);
+          }
         }}
       >
         <DialogContent className="max-h-[95dvh] overflow-y-auto sm:max-w-3xl">
@@ -437,9 +479,10 @@ export default function BookingAdmin({
                           <Input
                             required
                             value={edit.timezone}
-                            onChange={(e) =>
-                              setEdit({ ...edit, timezone: e.target.value })
-                            }
+                            onChange={(e) => {
+                              setEdit({ ...edit, timezone: e.target.value });
+                              setAck(false);
+                            }}
                           />
                         </label>
                       </>
@@ -448,13 +491,15 @@ export default function BookingAdmin({
                         <label className="text-sm">
                           Area
                           <select
+                            aria-label="Room area"
                             required
-                            disabled={!!edit.id}
+                            disabled={!!edit.id && !admin}
                             className={select + " w-full"}
                             value={edit.area_id}
-                            onChange={(e) =>
-                              setEdit({ ...edit, area_id: e.target.value })
-                            }
+                            onChange={(e) => {
+                              setEdit({ ...edit, area_id: e.target.value });
+                              setAck(false);
+                            }}
                           >
                             {areas.map((a) => (
                               <option key={a.id} value={a.id}>
@@ -681,22 +726,104 @@ export default function BookingAdmin({
                       onChange={(e) => setAdvanced(e.target.value)}
                     />
                   </details>
+                  {movedRoom && (
+                    <p role="status" className="rounded-lg border p-3 text-sm">
+                      Moving to {targetArea?.site} · {targetArea?.name}.
+                      Bookings retain their reserved instants; local times
+                      follow the destination timezone. Its inherited policies
+                      and access restrictions apply immediately. Review the
+                      current and proposed times below.
+                    </p>
+                  )}
+                  {futureLoading && (
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading all future reservations…
+                    </p>
+                  )}
                   {future.length > 0 && (
                     <div className="rounded border border-amber-500 p-3">
                       <h3 className="text-sm font-medium">
                         Future reservations affected ({future.length})
                       </h3>
-                      <ul className="my-2 max-h-40 overflow-y-auto text-sm">
+                      <ul
+                        tabIndex={0}
+                        aria-label="Future reservation review"
+                        className="my-2 max-h-40 overflow-y-auto text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
                         {future.map((b) => (
                           <li key={b.id}>
-                            {b.start
-                              ? DateTime.fromISO(b.start).toLocaleString(
-                                  DateTime.DATETIME_MED,
-                                )
-                              : new Date(
-                                  Number(b.start_utc_ms),
-                                ).toLocaleString()}{" "}
-                            · {b.title || "Reserved"}
+                            {b.room_name && (
+                              <span className="font-medium">
+                                {b.room_name} ·{" "}
+                              </span>
+                            )}
+                            {b.title || "Reserved"}
+                            <span className="block text-muted-foreground">
+                              {DateTime.fromISO(
+                                b.start ||
+                                  new Date(
+                                    Number(b.start_utc_ms),
+                                  ).toISOString(),
+                                {
+                                  zone:
+                                    b.timezone ||
+                                    originalRoom?.timezone ||
+                                    edit.timezone,
+                                },
+                              ).toLocaleString(DateTime.DATETIME_MED)}
+                              {" – "}
+                              {DateTime.fromISO(
+                                b.end ||
+                                  new Date(Number(b.end_utc_ms)).toISOString(),
+                                {
+                                  zone:
+                                    b.timezone ||
+                                    originalRoom?.timezone ||
+                                    edit.timezone,
+                                },
+                              ).toLocaleString(DateTime.DATETIME_MED)}
+                              {" · "}
+                              {b.timezone ||
+                                originalRoom?.timezone ||
+                                edit.timezone}
+                            </span>
+                            {(kind === "areas"
+                              ? edit.timezone
+                              : targetArea?.timezone) !==
+                              (b.timezone || originalRoom?.timezone) && (
+                              <span className="block text-sm">
+                                After change:{" "}
+                                {DateTime.fromISO(
+                                  b.start ||
+                                    new Date(
+                                      Number(b.start_utc_ms),
+                                    ).toISOString(),
+                                  {
+                                    zone:
+                                      kind === "areas"
+                                        ? edit.timezone
+                                        : targetArea?.timezone,
+                                  },
+                                ).toLocaleString(DateTime.DATETIME_MED)}
+                                {" · "}
+                                {kind === "areas"
+                                  ? edit.timezone
+                                  : targetArea?.timezone}
+                                {" · ends "}
+                                {DateTime.fromISO(
+                                  b.end ||
+                                    new Date(
+                                      Number(b.end_utc_ms),
+                                    ).toISOString(),
+                                  {
+                                    zone:
+                                      kind === "areas"
+                                        ? edit.timezone
+                                        : targetArea?.timezone,
+                                  },
+                                ).toLocaleString(DateTime.DATETIME_MED)}
+                              </span>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -710,9 +837,32 @@ export default function BookingAdmin({
                       </label>
                     </div>
                   )}
-                  <Button disabled={saving || (future.length > 0 && !ack)}>
+                  <Button
+                    disabled={
+                      saving || futureLoading || (future.length > 0 && !ack)
+                    }
+                  >
                     {saving ? "Saving…" : "Save settings"}
                   </Button>
+                  {edit.id && (
+                    <div className="space-y-2 rounded-lg border p-3">
+                      <p className="text-sm text-muted-foreground">
+                        Delete only an empty{" "}
+                        {kind === "areas"
+                          ? "area with no rooms"
+                          : "room with no booking history"}
+                        . Deactivation retains reservations and history.
+                      </p>
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        disabled={saving || futureLoading || future.length > 0}
+                        onClick={remove}
+                      >
+                        Delete {kind === "areas" ? "area" : "room"}
+                      </Button>
+                    </div>
+                  )}
                 </form>
               )}
               {tab === "grants" && (

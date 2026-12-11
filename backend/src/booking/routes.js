@@ -300,6 +300,9 @@ for (const type of ["areas", "rooms"])
         const data = s.parse(s.metadataSchema, raw);
         const id = req.params.id || randomUUID();
         await s.transaction(async (conn) => {
+          await conn.query(
+            "SELECT id FROM booking_global_policy WHERE id=1 FOR UPDATE",
+          );
           if (type === "areas") {
             if (req.user.role !== "admin")
               throw new s.BookingError(403, "Administrator required");
@@ -317,9 +320,10 @@ for (const type of ["areas", "rooms"])
                 "SELECT id FROM booking_rooms WHERE area_id=? ORDER BY id FOR UPDATE",
                 [id],
               );
-              const future = await conn.query(
-                `SELECT b.id,b.start_utc_ms,b.end_utc_ms FROM booking_reservations b JOIN booking_rooms r ON r.id=b.room_id WHERE r.area_id=? AND b.end_utc_ms>? AND b.status IN ('approved','pending')`,
-                [id, Date.now()],
+              const future = await require("./lifecycle").futureReservations(
+                conn,
+                id,
+                true,
               );
               if (
                 future.length &&
@@ -357,20 +361,56 @@ for (const type of ["areas", "rooms"])
                 ],
               );
           } else {
+            if (method === "post" && req.user.role !== "admin")
+              throw new s.BookingError(403, "Administrator required");
+            const old =
+              method === "put"
+                ? await conn.query(
+                    "SELECT area_id FROM booking_rooms WHERE id=?",
+                    [id],
+                  )
+                : [];
+            if (method === "put" && !old.length)
+              throw new s.BookingError(404, "Room not found");
+            const destination = data.area_id || old[0]?.area_id;
+            if (!destination) throw new s.BookingError(400, "Area required");
+            const areaIds = [
+              ...new Set([destination, ...old.map((r) => r.area_id)]),
+            ].sort();
+            const lockedAreas = await conn.query(
+              `SELECT id FROM booking_areas WHERE id IN (${areaIds.map(() => "?").join(",")}) ORDER BY id FOR UPDATE`,
+              areaIds,
+            );
+            if (lockedAreas.length !== areaIds.length)
+              throw new s.BookingError(404, "Area not found");
+            // The area/global locks serialize case-insensitive duplicate checks,
+            // including two concurrent creations and moves into the same area.
+            const ensureName = async () => {
+              const duplicate = await conn.query(
+                "SELECT id FROM booking_rooms WHERE area_id=? AND name=? AND id<>?",
+                [destination, data.name, id],
+              );
+              if (duplicate.length)
+                throw new s.BookingError(
+                  409,
+                  "A room with this name already exists in the destination area",
+                );
+            };
             if (method === "put") {
               const r = await s.room(conn, id, true);
               s.requirePermission(
                 await s.permissions(conn, req.user, r),
                 "manage",
               );
-              if (data.area_id !== r.area_id)
+              if (destination !== r.area_id && req.user.role !== "admin")
                 throw new s.BookingError(
-                  400,
-                  "Moving rooms between areas requires a separate migration",
+                  403,
+                  "Administrator required to move rooms between areas",
                 );
-              const future = await conn.query(
-                `SELECT id,start_utc_ms,end_utc_ms FROM booking_reservations WHERE room_id=? AND end_utc_ms>? AND status IN ('approved','pending')`,
-                [id, Date.now()],
+              await ensureName();
+              const future = await require("./lifecycle").futureReservations(
+                conn,
+                id,
               );
               if (
                 future.length &&
@@ -383,8 +423,9 @@ for (const type of ["areas", "rooms"])
                   { future },
                 );
               await conn.query(
-                "UPDATE booking_rooms SET name=?,capacity=?,equipment=?,active=?,restricted=?,policy=? WHERE id=?",
+                "UPDATE booking_rooms SET area_id=?,name=?,capacity=?,equipment=?,active=?,restricted=?,policy=? WHERE id=?",
                 [
+                  destination,
                   data.name,
                   data.capacity,
                   JSON.stringify(data.equipment),
@@ -394,15 +435,23 @@ for (const type of ["areas", "rooms"])
                   id,
                 ],
               );
+              if (destination !== r.area_id)
+                await s.audit(conn, req.user, id, null, "room-moved", {
+                  from_area: r.area_id,
+                  to_area: destination,
+                  previous_timezone: r.timezone,
+                  preserved_utc: true,
+                });
             } else {
               if (req.user.role !== "admin")
                 throw new s.BookingError(403, "Administrator required");
               if (!data.area_id) throw new s.BookingError(400, "Area required");
+              await ensureName();
               await conn.query(
                 "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,restricted,policy) VALUES (?,?,?,?,?,?,?,?)",
                 [
                   id,
-                  data.area_id,
+                  destination,
                   data.name,
                   data.capacity,
                   JSON.stringify(data.equipment),
@@ -430,14 +479,7 @@ router.get(
     s.transaction(async (conn) => {
       const r = await s.room(conn, req.params.id);
       s.requirePermission(await s.permissions(conn, req.user, r), "manage");
-      ok(
-        res,
-        await s.listBookings(conn, req.user, {
-          room: r.id,
-          start: new Date().toISOString(),
-          end: new Date(Date.now() + 366 * 86400000).toISOString(),
-        }),
-      );
+      ok(res, await require("./lifecycle").futureReservations(conn, r.id));
     }),
   ),
 );
@@ -669,13 +711,15 @@ router.get(
   "/rooms/:id/audit",
   wrap(async (req, res) =>
     s.transaction(async (conn) => {
-      const r = await s.room(conn, req.params.id);
-      s.requirePermission(await s.permissions(conn, req.user, r), "manage");
+      if (req.user.role !== "admin") {
+        const r = await s.room(conn, req.params.id);
+        s.requirePermission(await s.permissions(conn, req.user, r), "manage");
+      }
       ok(
         res,
         await conn.query(
           "SELECT a.*,u.name actor FROM booking_audit a LEFT JOIN users u ON u.id=a.actor_id WHERE a.room_id=? ORDER BY a.created_at DESC LIMIT 1000",
-          [r.id],
+          [req.params.id],
         ),
       );
     }),
@@ -877,6 +921,7 @@ router.get(
   ),
 );
 router.use(require("./reports"));
+router.use(require("./lifecycle").router);
 router.use(require("./notice").router);
 router.use(require("./calendar-import").router);
 router.use(require("./importer").router);
