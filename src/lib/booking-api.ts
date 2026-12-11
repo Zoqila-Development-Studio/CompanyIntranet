@@ -11,6 +11,7 @@ export async function bookingRequest<T = any>(path: string, method = "GET", data
 }
 export async function downloadBookingReport(query: URLSearchParams, format: string) {
   query.set("format", format);
+  query.set("locale", navigator.language);
   const response = await fetch(bookingBase + "/reports?" + query, {headers:{Authorization:`Bearer ${getAuthToken()}`}});
   if(!response.ok) throw new Error("Report export failed");
   const url=URL.createObjectURL(await response.blob()),a=document.createElement("a");a.href=url;a.download="boardroom-report."+(format==="ical"?"ics":format);a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS booking_audit (
  action VARCHAR(40) NOT NULL, details JSON NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  INDEX room_history (room_id, created_at)
 ) ENGINE=InnoDB;
+ALTER TABLE booking_reservations ADD COLUMN IF NOT EXISTS calendar_source_id VARCHAR(36) NULL;
 CREATE TABLE IF NOT EXISTS booking_devices (
  id VARCHAR(36) PRIMARY KEY, room_id VARCHAR(36) NOT NULL, name VARCHAR(100) NOT NULL,
  credential_hash CHAR(64), pairing_hash CHAR(64), pairing_expires BIGINT,
@@ -66,4 +67,15 @@ CREATE TABLE IF NOT EXISTS booking_registrations (
  UNIQUE KEY single_registration (reservation_id,user_id),
  FOREIGN KEY (reservation_id) REFERENCES booking_reservations(id) ON DELETE RESTRICT,
  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS booking_ical_sources (
+ id VARCHAR(36) PRIMARY KEY, room_id VARCHAR(36) NOT NULL, uid VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+ sequence INT NOT NULL, digest CHAR(64) NOT NULL, series_id VARCHAR(36), calendar LONGTEXT NOT NULL,
+ UNIQUE KEY room_uid (room_id,uid), FOREIGN KEY (room_id) REFERENCES booking_rooms(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS booking_ical_occurrences (
+ source_id VARCHAR(36) NOT NULL, recurrence_key VARCHAR(80) NOT NULL, reservation_id VARCHAR(36) NOT NULL,
+ native_revision INT NOT NULL DEFAULT 1,
+ PRIMARY KEY (source_id,recurrence_key), FOREIGN KEY (source_id) REFERENCES booking_ical_sources(id) ON DELETE RESTRICT,
+ FOREIGN KEY (reservation_id) REFERENCES booking_reservations(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;

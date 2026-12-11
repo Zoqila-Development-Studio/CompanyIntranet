@@ -27,6 +27,7 @@ const policySchema = z.object({
   allowOwnChanges: z.boolean().optional(), approvals: z.boolean().optional(), privateDefault: z.boolean().optional(), privateMandatory: z.boolean().optional(),
   approvedImmutable: z.boolean().optional(), confirmedDefault: z.boolean().optional(),
   privateOverride: z.enum(['none','private','public']).optional(), preventSimultaneous:z.boolean().optional(),
+  importHosts:z.array(z.string().min(1).max(300).regex(/^[a-z0-9.\-]+(?::\d+)?$/)).max(50).optional(),
   registrationEnabled:z.boolean().optional(), userRegistrationBookings:z.boolean().optional(), showRegistrantNames:z.boolean().optional(), remindersEnabled:z.boolean().optional(), confirmationEnabled:z.boolean().optional(),
   periods: z.array(z.object({ name: z.string().min(1).max(80), start: hhmm, end: hhmm })).max(48).optional(),
   types: z.array(z.string().min(1).max(40)).min(1).max(30).optional(), invalidTypes: z.array(z.string()).optional(),
@@ -134,9 +135,9 @@ function policyCheck(input,occurrences,r,manager) {
   for(const f of p.customFields)if(f.required&&!input.fields[f.key]?.trim())throw new BookingError(400,`${f.label} is required`);
 }
 function redacted(row,p,user,r) {
-  const own=row.owner_id===user.id,canSee=own||p.details||p.manage||(!row.private&&p.availability);
+  const own=row.owner_id===user.id,canSee=own||p.details||p.manage;
   const value={id:row.id,room_id:row.room_id,start:new Date(Number(row.start_utc_ms)).toISOString(),end:new Date(Number(row.end_utc_ms)).toISOString(),status:row.status,kind:row.kind,
-    title:canSee?row.title:'Busy',can_edit:p.manage||(own&&r.policy.allowOwnChanges),revision:row.revision,series_id:row.series_id};
+    title:canSee?row.title:'Busy',can_edit:p.manage||(own&&p.book&&r.policy.allowOwnChanges),revision:row.revision,series_id:row.series_id};
   if(canSee)Object.assign(value,{notes:row.notes,owner_id:row.owner_id,type:row.type,private:!!row.private,confirmed:!!row.confirmed,
     fields:Object.fromEntries(Object.entries(json(row.fields)).filter(([key])=>!key.startsWith('__')&&(own||p.manage||!r.policy.customFields.find(f=>f.key===key)?.hidden))),registration:json(row.fields).__registration});
   return value;
@@ -215,8 +216,8 @@ async function writeBooking(user,raw,id,preview=false) {
       await audit(conn,user,r.id,old.id,'superseded');}
     const ids=[];
     for(const o of occurrences){const nextId=randomUUID();ids.push(nextId);const status=input.kind==='maintenance'||!r.policy.approvals||p.approve?'approved':'pending';
-      await conn.query(`INSERT INTO booking_reservations (id,room_id,owner_id,series_id,start_utc_ms,end_utc_ms,title,notes,type,private,confirmed,kind,status,fields) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-        [nextId,r.id,owner,series,o.start,o.end,input.title,input.notes,input.type,r.policy.privateOverride==='private'||(r.policy.privateOverride!=='public'&&(r.policy.privateMandatory||(input.private??r.policy.privateDefault))),r.policy.confirmationEnabled?(input.confirmed??r.policy.confirmedDefault):true,input.kind,status,JSON.stringify({...input.fields,...(input.registration?{__registration:input.registration}:{})})]);
+      await conn.query(`INSERT INTO booking_reservations (id,room_id,owner_id,series_id,start_utc_ms,end_utc_ms,title,notes,type,private,confirmed,kind,status,fields,calendar_source_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        [nextId,r.id,owner,series,o.start,o.end,input.title,input.notes,input.type,r.policy.privateOverride==='private'||(r.policy.privateOverride!=='public'&&(r.policy.privateMandatory||(input.private??r.policy.privateDefault))),r.policy.confirmationEnabled?(input.confirmed??r.policy.confirmedDefault):true,input.kind,status,JSON.stringify({...input.fields,...(input.registration?{__registration:input.registration}:{})}),previous[0]?.calendar_source_id||null]);
       await audit(conn,user,r.id,nextId,id?'edited':'created',{series_id:series,start:o.start,end:o.end});
       await queueMail(conn,r,owner,nextId,status==='pending'?'pending':id?'changed':'created');
     }
@@ -249,4 +250,4 @@ async function actionBooking(user,id,action,{scope='occurrence',revision,reason=
     return {success:true};
   });
 }
-module.exports={BookingError,json,defaults,parse,metadataSchema,policySchema,bookingSchema,transaction,room,permissions,requirePermission,audit,fromLocal,expand,redacted,conflicts,listRooms,listBookings,writeBooking,actionBooking};
+module.exports={BookingError,json,defaults,parse,metadataSchema,policySchema,bookingSchema,transaction,room,permissions,requirePermission,audit,fromLocal,expand,policyCheck,redacted,conflicts,listRooms,listBookings,writeBooking,actionBooking};

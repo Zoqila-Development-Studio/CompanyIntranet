@@ -18,7 +18,10 @@ async function status(conn,r) {
   const current=rows.find(x=>Number(x.start_utc_ms)<=now&&Number(x.end_utc_ms)>now);
   const local=DateTime.fromMillis(now,{zone:r.timezone});
   const closed=!r.active||!r.area_active||!r.policy.weekdays.includes(local.weekday%7)||r.policy.holidays.includes(local.toISODate())||local.toFormat('HH:mm')<r.policy.open||local.toFormat('HH:mm')>=r.policy.close;
-  return {room:r.name,timezone:r.timezone,verified_at:new Date(now).toISOString(),status:closed?'Closed':current?'Busy':'Available',next:blocks.find(x=>Date.parse(x.start)>now)||null,blocks};
+  const close=DateTime.fromISO(local.toISODate()+'T'+r.policy.close,{zone:r.timezone}).toMillis();
+  const transitions=rows.flatMap(x=>[Number(x.start_utc_ms),Number(x.end_utc_ms)]).filter(t=>t>now);
+  const validUntil=Math.min(now+45000,...transitions,...(close>now?[close]:[]));
+  return {room:r.name,timezone:r.timezone,verified_at:new Date(now).toISOString(),valid_until:new Date(validUntil).toISOString(),status:closed?'Closed':current?'Busy':'Available',next:blocks.find(x=>Date.parse(x.start)>now)||null,blocks};
 }
 
 // Device credentials are intentionally separate from employee authentication.
@@ -197,6 +200,7 @@ router.get('/rooms/:id/display-preview',wrap(async(req,res)=>s.transaction(async
   const r=await s.room(conn,req.params.id);s.requirePermission(await s.permissions(conn,req.user,r),'manage');ok(res,await status(conn,r));
 })));
 router.use(require('./reports'));
+router.use(require('./calendar-import').router);
 router.use(require('./importer').router);
-router.use((err,req,res,next)=>{if(err instanceof s.BookingError)return res.status(err.status).json({success:false,message:err.message,...(err.conflicts?{conflicts:err.conflicts}:{}),...(err.future?{future:err.future}:{})});next(err);});
+router.use((err,req,res,next)=>{if(err instanceof s.BookingError)return res.status(err.status).json({success:false,message:err.message,...(err.conflicts?{conflicts:err.conflicts}:{}),...(err.issues?{issues:err.issues}:{}),...(err.future?{future:err.future}:{})});next(err);});
 module.exports={router,status};

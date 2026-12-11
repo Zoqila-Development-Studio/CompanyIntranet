@@ -1,0 +1,35 @@
+{
+  "mode": "dry-run only; no archive records imported",
+  "sourceVersion": "1.11.6 archived 2026-08-03",
+  "sourceCounts": {
+    "areas": 1,
+    "rooms": 6,
+    "entries": 1256,
+    "repeats": 16
+  },
+  "nativePlan": {
+    "areas": 1,
+    "rooms": 6,
+    "series": 16,
+    "bookings": 1256,
+    "skipped": 0
+  },
+  "sourceOwnerKeys": 3,
+  "ownerMapping": "Synthetic local administrator surrogate used only to inspect mapping/conflicts. Real owner assignment is unresolved.",
+  "errors": [],
+  "conflictPairs": 0,
+  "recurrencePatterns": [
+    "monthly",
+    "weekly"
+  ],
+  "customFieldKeys": [
+    "Person",
+    "Email",
+    "Department"
+  ],
+  "timezone": "Africa/Johannesburg",
+  "privateBookings": 0,
+  "pendingBookings": 1,
+  "bookingWrites": 0,
+  "accountTablesReadOrImported": 0
+}

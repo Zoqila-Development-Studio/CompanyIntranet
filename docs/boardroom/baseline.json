@@ -2,7 +2,7 @@
   "repository": "https://github.com/meeting-room-booking-system/mrbs-code",
   "commit": "87e8b90a77554915cf0386fae1abd343e01969b3",
   "version": "1.13.2",
-  "productionVersion": null,
+  "productionVersion": "1.12.2",
   "productionSettings": null,
   "sources": [
     {
@@ -57,5 +57,29 @@
       "path": "web/js/kiosk.js.php",
       "sha256": "bc04db58385abf51829c3116fda15705fade1c69c1f50e11ab774a2368b5b633"
     }
-  ]
+  ],
+  "productionVersionEvidence": {
+    "source": "http://boardroom.darlingromery.com/help.php",
+    "observed": "2026-12-11",
+    "method": "Read-only unauthenticated HTTP Help page",
+    "sha256": "5ac09747d33eb643313ea3014164a91c48bf5296901ca8dba4829500463629aa",
+    "upstreamTag": "v1.12.2",
+    "upstreamCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+    "caveat": "Reported version only; current source checksum and settings are not established."
+  },
+  "archivedDeployment": {
+    "version": "1.11.6",
+    "exportDate": "2026-08-03",
+    "applicationSha256": "ca40f3d9cffd48499a3180adcff44eef4b51a8be77abf17875943a89ce0e365b",
+    "sqlSha256": "532b931ef3b171bd6f930323a59c352aab934d9179d184e1fe743d37eb947bb8",
+    "checksumFileMatches": true,
+    "source": "Google Drive boardroom-migration folder",
+    "counts": {
+      "areas": 1,
+      "rooms": 6,
+      "bookings": 1256,
+      "series": 16
+    },
+    "settingsAreCurrent": false
+  }
 }
