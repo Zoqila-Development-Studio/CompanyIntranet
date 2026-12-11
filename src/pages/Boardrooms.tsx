@@ -1,88 +1,1381 @@
 import { useEffect, useMemo, useState } from "react";
 import { DateTime } from "luxon";
-import { CalendarDays, Plus, RefreshCw, Settings, Download, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  CalendarDays,
+  Plus,
+  RefreshCw,
+  Settings,
+  Download,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import WorkspaceShell from "@/components/WorkspaceShell";
 import BookingAdmin from "@/components/BookingAdmin";
 import { useAuth } from "@/contexts/AuthContext";
-import { bookingRequest as api, downloadBookingReport, type BookingRoom, type Reservation } from "@/lib/booking-api";
+import {
+  bookingRequest as api,
+  downloadBookingReport,
+  type BookingRoom,
+  type Reservation,
+} from "@/lib/booking-api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-const select="h-10 rounded-md border bg-card px-3 text-sm text-foreground";
-const local=(iso:string,zone:string)=>DateTime.fromISO(iso,{zone}).toFormat("yyyy-MM-dd'T'HH:mm");
-const blank=(room?:BookingRoom)=>({room_id:room?.id||'',title:'',notes:'',start:DateTime.now().setZone(room?.timezone||'Africa/Johannesburg').plus({hours:1}).startOf('hour').toFormat("yyyy-MM-dd'T'HH:mm"),end:DateTime.now().setZone(room?.timezone||'Africa/Johannesburg').plus({hours:2}).startOf('hour').toFormat("yyyy-MM-dd'T'HH:mm"),type:room?.policy.types?.[0]||'Internal',private:!!room?.policy.privateDefault,confirmed:room?.policy.confirmedDefault!==false,fields:{},kind:'booking',scope:'occurrence'});
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+const select = "h-10 rounded-md border bg-card px-3 text-sm text-foreground";
+const local = (iso: string, zone: string) =>
+  DateTime.fromISO(iso, { zone }).toFormat("yyyy-MM-dd'T'HH:mm");
+const blank = (room?: BookingRoom) => ({
+  room_id: room?.id || "",
+  title: "",
+  notes: "",
+  start: DateTime.now()
+    .setZone(room?.timezone || "Africa/Johannesburg")
+    .plus({ hours: 1 })
+    .startOf("hour")
+    .toFormat("yyyy-MM-dd'T'HH:mm"),
+  end: DateTime.now()
+    .setZone(room?.timezone || "Africa/Johannesburg")
+    .plus({ hours: 2 })
+    .startOf("hour")
+    .toFormat("yyyy-MM-dd'T'HH:mm"),
+  type: room?.policy.types?.[0] || "Internal",
+  private: !!room?.policy.privateDefault,
+  confirmed: room?.policy.confirmedDefault !== false,
+  fields: {},
+  kind: "booking",
+  scope: "occurrence",
+});
 export default function Boardrooms() {
-  const {user}=useAuth();const [rooms,setRooms]=useState<BookingRoom[]>([]),[rows,setRows]=useState<Reservation[]>([]),[area,setArea]=useState(''),[roomId,setRoomId]=useState('');
-  const [date,setDate]=useState(DateTime.now().toISODate()),[view,setView]=useState('week'),[tab,setTab]=useState('calendar'),[search,setSearch]=useState(''),[status,setStatus]=useState('');
-  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[dialog,setDialog]=useState(false),[editing,setEditing]=useState<Reservation|null>(null),[form,setForm]=useState<any>(blank()),[recurring,setRecurring]=useState(false),[frequency,setFrequency]=useState('weekly'),[count,setCount]=useState(4),[interval,setIntervalValue]=useState(1),[weekdays,setWeekdays]=useState<number[]>([]),[exceptions,setExceptions]=useState(''),[preview,setPreview]=useState<any>(null),[saving,setSaving]=useState(false);
-  const [nth,setNth]=useState(''),[nthDay,setNthDay]=useState('1');
-  const [subscription,setSubscription]=useState(''),[subscriptions,setSubscriptions]=useState<any[]>([]),[registration,setRegistration]=useState<any>(null);
-  const filteredRooms=rooms.filter(r=>!area||r.area_id===area),selected=rooms.find(r=>r.id===roomId)||filteredRooms[0],formRoom=rooms.find(r=>r.id===form.room_id);
-  const zone=selected?.timezone||'Africa/Johannesburg';const anchor=DateTime.fromISO(date,{zone});
-  const start=anchor.startOf(view==='year'?'year':view==='month'?'month':view==='week'?'week':'day');
-  const end=start.plus(view==='year'?{years:1}:view==='month'?{months:1}:view==='week'?{weeks:1}:{days:1});
-  const query=()=>new URLSearchParams({start:start.toUTC().toISO(),end:end.toUTC().toISO(),...(roomId?{room:roomId}:{}),...(area?{area}:{}),...(tab==='mine'?{mine:'true'}:{}),...(status?{status}:{}),...(search?{search}: {})});
-  const load=async()=>{setBusy(true);setError('');try{setRooms(await api('/rooms'));setRows(await api('/reservations?'+query()));}catch(e){setError(e.message);}finally{setBusy(false);}};
-  useEffect(()=>{let current=true;setBusy(true);const timer=setTimeout(async()=>{try{const r=await api<BookingRoom[]>('/rooms');const b=await api<Reservation[]>('/reservations?'+query());if(current){setRooms(r);setRows(b);setError('');}}catch(e){if(current)setError(e.message);}finally{if(current)setBusy(false);}},150);return()=>{current=false;clearTimeout(timer);};},[date,view,tab,area,roomId,search,status,zone]);
-  const canManage=user?.role==='admin'||rooms.some(r=>r.permissions.manage),canApprove=rooms.some(r=>r.permissions.approve);
-  const openNew=()=>{setEditing(null);setForm(blank(selected));setRecurring(false);setPreview(null);setWeekdays([]);setExceptions('');setDialog(true);};
-  const openBooking=async(row:Reservation)=>{try{const detail=await api<Reservation>('/reservations/'+row.id);const r=rooms.find(r=>r.id===row.room_id);setRegistration(null);if((detail as any).registration?.enabled)api('/reservations/'+detail.id+'/registrations').then(setRegistration).catch(e=>setError(e.message));setEditing(detail);setForm({...blank(r),...detail,start:local(detail.start,r.timezone),end:local(detail.end,r.timezone),scope:'occurrence'});setRecurring(false);setPreview(null);setDialog(true);}catch(e){setError(e.message);}};
-  const payload=()=>{const {room_id,title,notes,start,end,type,private:privacy,confirmed,fields,kind,scope,registration}=form;return {room_id,title,notes,start,end,type,private:privacy,confirmed,fields,kind,scope,...(registration?{registration}:{}),...(editing?{revision:editing.revision}:{}),...(recurring?{recurrence:{frequency,interval,count,...(weekdays.length?{weekdays}:{}),...(nth?{nthWeekday:{day:Number(nthDay),nth:Number(nth)}}:{}),exceptions:exceptions.split(',').map(x=>x.trim()).filter(Boolean)}}:{})};};
-  const save=async(previewOnly=false)=>{setSaving(true);setError('');setPreview(null);try{const data=await api(previewOnly?'/preview'+(editing?'?id='+editing.id:''):editing?'/reservations/'+editing.id:'/reservations',previewOnly||!editing?'POST':'PUT',payload());if(previewOnly)setPreview(data);else{setDialog(false);await load();}}catch(e){setError(e.message);if(e.body?.conflicts)setPreview({conflicts:e.body.conflicts});}finally{setSaving(false);}};
-  const action=async(row:Reservation,action:string)=>{if(action==='cancel'&&!window.confirm('Cancel '+(form.scope==='series'?'this entire series':'this booking')+'?'))return;setSaving(true);try{await api('/reservations/'+row.id+'/'+action,'POST',{revision:row.revision,scope:form.scope||'occurrence',...(['reject','approve'].includes(action)?{reason:window.prompt('Decision note (optional)')||''}:{})});setDialog(false);await load();}catch(e){setError(e.message);}finally{setSaving(false);}};
-  const days=useMemo(()=>Array.from({length:Math.ceil(end.diff(start,'days').days)},(_,i)=>start.plus({days:i})),[date,view,zone]);
-  const activeRows=rows.filter(r=>tab==='approvals'?r.status==='pending'&&rooms.find(x=>x.id===r.room_id)?.permissions.approve:true);
-  const time=(iso:string)=>DateTime.fromISO(iso,{zone}).toLocaleString(DateTime.TIME_SIMPLE);
-  return <WorkspaceShell title="Boardroom Booking"><main className="mx-auto w-full max-w-[1500px] flex-1 p-4 sm:p-6">
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-2xl font-semibold">Boardroom Booking</h1><p className="mt-1 text-sm text-muted-foreground">Find a room and make time for your team.</p></div><Button onClick={openNew} disabled={!rooms.some(r=>r.active&&r.permissions.book)}><Plus className="mr-2 h-4 w-4"/>New booking</Button></div>
-    <nav aria-label="Booking views" className="mb-5 flex flex-wrap gap-2">{[['calendar','Availability'],['mine','My Bookings'],...(canApprove?[['approvals','Approvals']]:[]),...(canManage?[['admin','Manage rooms']]:[]),['reports','Reports']].map(([key,label])=><Button key={key} variant={tab===key?'default':'outline'} onClick={()=>setTab(key)}>{label}</Button>)}</nav>
-    {error&&<div role="alert" className="mb-4 rounded-lg border border-destructive bg-card p-3 text-destructive">{error}<Button variant="link" onClick={load}>Retry</Button></div>}
-    {tab==='admin'?<BookingAdmin rooms={rooms} onChange={load}/>:<>
-      <div className="mb-5 flex flex-wrap items-end gap-3 rounded-lg border bg-card p-4">
-        <label className="flex min-w-40 flex-1 flex-col gap-1 text-xs font-medium">Site / area<select aria-label="Site / area" className={select} value={area} onChange={e=>{setArea(e.target.value);setRoomId('');}}><option value="">All areas</option>{Array.from(new Map(rooms.map(r=>[r.area_id,r])).values()).map(r=><option key={r.area_id} value={r.area_id}>{r.site} · {r.area_name}</option>)}</select></label>
-        <label className="flex min-w-40 flex-1 flex-col gap-1 text-xs font-medium">Room<select aria-label="Room" className={select} value={roomId} onChange={e=>setRoomId(e.target.value)}><option value="">All rooms</option>{filteredRooms.map(r=><option key={r.id} value={r.id}>{r.name}{!r.active?' (inactive)':''}</option>)}</select></label>
-        <label className="flex flex-col gap-1 text-xs font-medium">Date<Input aria-label="Calendar date" type="date" value={date} onChange={e=>setDate(e.target.value)}/></label>
-        <label className="flex flex-col gap-1 text-xs font-medium">View<select className={select} value={view} onChange={e=>setView(e.target.value)}>{['day','week','month','year'].map(x=><option key={x} value={x}>{x[0].toUpperCase()+x.slice(1)}</option>)}</select></label>
-        <Button variant="outline" size="icon" aria-label="Refresh availability" onClick={load}><RefreshCw className={busy?'animate-spin':''} size={16}/></Button>
-      </div>
-      <div className="mb-4 flex flex-wrap items-center gap-3"><div className="flex items-center gap-2"><Button variant="outline" size="icon" aria-label="Previous dates" onClick={()=>setDate(start.minus(view==='year'?{years:1}:view==='month'?{months:1}:view==='week'?{weeks:1}:{days:1}).toISODate())}><ChevronLeft size={16}/></Button><Button variant="outline" onClick={()=>setDate(DateTime.now().setZone(zone).toISODate())}>Today</Button><Button variant="outline" size="icon" aria-label="Next dates" onClick={()=>setDate(end.toISODate())}><ChevronRight size={16}/></Button></div><p className="text-sm text-muted-foreground">{start.toLocaleString(DateTime.DATE_MED)} – {end.minus({days:1}).toLocaleString(DateTime.DATE_MED)} · {zone}</p><Input aria-label="Search bookings" placeholder="Search bookings…" className="w-full md:ml-auto md:w-64" value={search} onChange={e=>setSearch(e.target.value)}/></div>
-      {selected&&<div className="mb-5 flex flex-wrap gap-3 text-sm text-muted-foreground"><span className="font-medium text-foreground">{selected.name}</span><span>Capacity {selected.capacity}</span><span>{selected.equipment.join(' · ')||'No equipment listed'}</span><span>{selected.active?'Active':'Inactive'}</span></div>}
-      {tab==='reports'&&<div className="mb-5 flex flex-wrap gap-2 rounded-lg border bg-card p-4"><label className="text-sm">Status <select className={select} value={status} onChange={e=>setStatus(e.target.value)}><option value="">All</option>{['approved','pending','cancelled','rejected'].map(x=><option key={x}>{x}</option>)}</select></label>{['csv','xlsx','pdf','html','ical'].map(format=><Button key={format} variant="outline" onClick={()=>downloadBookingReport(query(),format).catch(e=>setError(e.message))}><Download size={15} className="mr-2"/>{format.toUpperCase()}</Button>)}<Button variant="outline" onClick={()=>window.print()}>Print</Button></div>}
-      {busy&&<p role="status" className="mb-3 text-sm">Loading availability…</p>}
-      {!busy&&!rooms.length&&<div className="rounded-lg border bg-card p-8 text-center"><CalendarDays className="mx-auto mb-3 text-muted-foreground"/><h2 className="font-semibold">No rooms available</h2><p className="mt-2 text-sm text-muted-foreground">{user?.role==='admin'?'Add an area and room in Manage rooms to begin.':'Contact your administrator for room access.'}</p></div>}
-      {tab==='reports'&&<><div className="mb-4 flex flex-wrap gap-2"><Button variant="outline" onClick={async()=>{try{const r=await api('/subscriptions','POST',{room_id:roomId||undefined});setSubscription((import.meta.env.VITE_API_URL||'').replace(/\/api\/?$/,'')+r.path);setSubscriptions(await api('/subscriptions'));}catch(e){setError(e.message);}}}>Create calendar subscription</Button><Button variant="outline" onClick={()=>api<any[]>('/subscriptions').then(setSubscriptions).catch(e=>setError(e.message))}>Manage subscriptions</Button></div>{subscription&&<label className="mb-4 block text-sm">Private subscription URL ? treat it like a password<Input readOnly value={subscription}/></label>}{subscriptions.map(x=><div key={x.id} className="mb-2 flex items-center justify-between rounded border p-2 text-sm"><span>{x.room_id?rooms.find(r=>r.id===x.room_id)?.name:'All permitted rooms'} ? {x.revoked?'Revoked':'Active'}</span>{!x.revoked&&<Button variant="outline" onClick={()=>api('/subscriptions/'+x.id,'DELETE').then(()=>api<any[]>('/subscriptions')).then(setSubscriptions).catch(e=>setError(e.message))}>Revoke</Button>}</div>)}<p className="mb-4 text-sm">{activeRows.filter(x=>!['cancelled','rejected'].includes(x.status)).length} active reservations ? {Math.round(activeRows.filter(x=>!['cancelled','rejected'].includes(x.status)).reduce((sum,x)=>sum+(Date.parse(x.end)-Date.parse(x.start))/60000,0))} reserved minutes</p></>}
-      <div className={`grid gap-3 ${view==='week'?'lg:grid-cols-7':view==='month'||view==='year'?'lg:grid-cols-4':'grid-cols-1'}`}>
-        {days.filter(day=>view!=='year'||activeRows.some(r=>DateTime.fromISO(r.start,{zone}).toISODate()===day.toISODate())).map(day=>{
-          const bookings=activeRows.filter(r=>DateTime.fromISO(r.start,{zone}).toISODate()===day.toISODate());
-          return <section key={day.toISODate()} className="min-w-0 rounded-lg border bg-card p-3"><h2 className="mb-3 border-b pb-2 text-sm font-semibold">{day.toLocaleString({weekday:'short',day:'numeric',month:'short'})}</h2>{bookings.length?bookings.map(row=><button key={row.id} onClick={()=>openBooking(row)} className={`mb-2 block w-full rounded-md border-l-4 p-2.5 text-left hover:bg-muted ${row.status==='pending'?'border-amber-500 bg-amber-500/10':row.kind==='maintenance'?'border-destructive bg-destructive/5':row.status==='cancelled'||row.status==='rejected'?'border-muted bg-muted/50 opacity-70':'border-primary bg-primary/5'}`}><span className="block text-xs font-medium">{time(row.start)} – {time(row.end)}</span><span className="my-1 block break-words text-sm font-semibold">{row.title}</span><span className="block text-xs text-muted-foreground">{row.room_name} · {row.status}{row.confirmed===false?' · tentative':''}</span></button>):<p className="py-3 text-xs text-muted-foreground">No reservations</p>}</section>;
-        })}
-      </div>
-    </>}
-    <Dialog open={dialog} onOpenChange={open=>{if(!saving)setDialog(open);}}><DialogContent className="max-h-[95dvh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>{editing?'Booking details':'New booking'}</DialogTitle><DialogDescription>Times use {formRoom?.timezone||zone}. Conflicting changes are rejected together.</DialogDescription></DialogHeader>
-      {error&&<p role="alert" className="text-sm text-destructive">{error}</p>}
-      <form onSubmit={e=>{e.preventDefault();save();}} className="space-y-4"><label className="block text-sm font-medium">Room<select disabled={!!editing} className={select+' mt-1 w-full'} value={form.room_id} onChange={e=>setForm({...form,room_id:e.target.value})}>{rooms.filter(r=>r.permissions.book||r.id===form.room_id).map(r=><option key={r.id} value={r.id}>{r.name} · {r.area_name}</option>)}</select></label>
-        <label className="block text-sm font-medium">Title<Input required maxLength={200} disabled={!!editing&&!editing.can_edit} value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label>
-        <div className="grid gap-3 sm:grid-cols-2">{['start','end'].map(key=><label key={key} className="block text-sm font-medium capitalize">{key}<Input type="datetime-local" required value={form[key]} disabled={!!editing&&!editing.can_edit} onChange={e=>setForm({...form,[key]:e.target.value})}/></label>)}</div>
-        {(editing?.notes!==undefined||!editing)&&<label className="block text-sm font-medium">Notes<Textarea maxLength={20000} value={form.notes} disabled={!!editing&&!editing.can_edit} onChange={e=>setForm({...form,notes:e.target.value})}/></label>}
-        {(!editing||editing.can_edit)&&<>
-          <div className="flex flex-wrap items-center gap-4"><label className="text-sm">Type <select className={select} value={form.type} onChange={e=>setForm({...form,type:e.target.value})}>{(formRoom?.policy.types||['Internal','External']).map(x=><option key={x}>{x}</option>)}</select></label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.private} onChange={e=>setForm({...form,private:e.target.checked})}/>Private booking</label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.confirmed} onChange={e=>setForm({...form,confirmed:e.target.checked})}/>Confirmed</label></div>
-          {formRoom?.permissions.manage&&<label className="block text-sm">Reservation kind <select className={select} value={form.kind} onChange={e=>setForm({...form,kind:e.target.value})}><option value="booking">Booking</option><option value="maintenance">Maintenance closure</option></select></label>}
-          {formRoom?.permissions.manage&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!form.registration?.enabled} onChange={e=>setForm({...form,registration:{enabled:e.target.checked,limit:formRoom.capacity||1,opensMinutes:20160,closesMinutes:0}})}/>Allow employee registration (room capacity limit)</label>}
-          {(formRoom?.policy.customFields||[]).map(f=><label key={f.key} className="block text-sm">{f.label}<Input required={f.required} value={form.fields[f.key]||''} onChange={e=>setForm({...form,fields:{...form.fields,[f.key]:e.target.value}})}/></label>)}
-          {editing?.series_id&&<label className="block text-sm">Change <select className={select} value={form.scope} onChange={e=>{setForm({...form,scope:e.target.value,...(e.target.value==='series'&&(editing as any).series_start?{start:local((editing as any).series_start,formRoom?.timezone||zone),end:local(DateTime.fromISO((editing as any).series_start).plus({milliseconds:Date.parse(editing.end)-Date.parse(editing.start)}).toISO(),formRoom?.timezone||zone)}:{})});if(e.target.value==='series'&&editing.recurrence?.frequency){setRecurring(true);setFrequency(editing.recurrence.frequency);setCount(editing.recurrence.count);setIntervalValue(editing.recurrence.interval);setWeekdays(editing.recurrence.weekdays||[]);setExceptions((editing.recurrence.exceptions||[]).join(','));}}}><option value="occurrence">This occurrence</option><option value="series">Whole series</option></select></label>}
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={recurring} onChange={e=>setRecurring(e.target.checked)}/>Repeat booking</label>
-          {recurring&&<fieldset className="space-y-3 rounded-lg border p-3"><legend className="px-1 text-sm font-medium">Recurrence</legend><div className="flex flex-wrap gap-3"><label className="text-sm">Frequency <select className={select} value={frequency} onChange={e=>setFrequency(e.target.value)}>{['daily','weekly','monthly','yearly'].map(x=><option key={x}>{x}</option>)}</select></label><label className="text-sm">Every<Input aria-label="Recurrence interval" type="number" min="1" max="365" className="w-24" value={interval} onChange={e=>setIntervalValue(+e.target.value)}/></label><label className="text-sm">Occurrences<Input aria-label="Occurrences" type="number" min="1" max="366" className="w-24" value={count} onChange={e=>setCount(+e.target.value)}/></label></div>
-            {frequency==='weekly'&&<div className="flex flex-wrap gap-3">{['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((name,i)=><label key={name} className="flex items-center gap-1 text-sm"><input type="checkbox" checked={weekdays.includes(i)} onChange={e=>setWeekdays(e.target.checked?[...weekdays,i]:weekdays.filter(x=>x!==i))}/>{name}</label>)}</div>}
-            {frequency==='monthly'&&<div className="flex gap-2"><label className="text-sm">Monthly pattern<select className={select} value={nth} onChange={e=>setNth(e.target.value)}><option value="">Same date</option>{[['1','First'],['2','Second'],['3','Third'],['4','Fourth'],['-1','Last']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>{nth&&<select aria-label="Monthly weekday" className={select} value={nthDay} onChange={e=>setNthDay(e.target.value)}>{['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((n,i)=><option key={n} value={i}>{n}</option>)}</select>}</div>}
-            <label className="block text-sm">Skip dates (YYYY-MM-DD, separated by commas)<Input value={exceptions} onChange={e=>setExceptions(e.target.value)}/></label>
-          </fieldset>}
-        </>}
-        {preview&&<div role="status" className="max-h-40 overflow-y-auto rounded border p-3 text-sm">{preview.conflicts?.length?<><p className="font-medium text-destructive">Conflicts — nothing was changed</p>{preview.conflicts.map((c,i)=><p key={i}>{c.date}: {time(c.start)} – {time(c.end)}</p>)}</>:<><p className="font-medium">{preview.occurrences?.length} occurrence(s), no conflicts</p>{preview.occurrences?.map((x,i)=><p key={i}>{local(x.start,formRoom?.timezone||zone)}</p>)}</>}</div>}
-        {registration&&editing&&<section className="space-y-2 rounded border p-3"><h3 className="font-medium">Registration ? {registration.count} / {registration.config.limit}</h3><Button type="button" variant="outline" onClick={async()=>{try{await api('/reservations/'+editing.id+'/registrations',registration.registered?'DELETE':'POST',{});setRegistration(await api('/reservations/'+editing.id+'/registrations'));}catch(e){setError(e.message);}}}>{registration.registered?'Cancel my registration':'Register for this booking'}</Button>{registration.registrants?.map(x=><p key={x.user_id} className="text-sm">{x.name}</p>)}</section>}
-        <div className="flex flex-wrap justify-end gap-2">{editing&&editing.notes!==undefined&&formRoom?.permissions.book&&<Button type="button" variant="outline" onClick={()=>{setEditing(null);setForm({...form,title:form.title+' (copy)',scope:'occurrence'});setRecurring(false);}}>Copy booking</Button>}{editing?.can_edit&&editing.confirmed===false&&<Button type="button" variant="outline" onClick={()=>action(editing,'confirm')}>Confirm booking</Button>}{editing?.owner_id===user?.id&&editing.status==='pending'&&<Button type="button" variant="outline" onClick={()=>action(editing,'remind')}>Remind approvers</Button>}{editing&&formRoom?.permissions.approve&&editing.status==='pending'&&<><Button type="button" variant="outline" disabled={saving} onClick={()=>action(editing,'reject')}>Reject</Button><Button type="button" disabled={saving} onClick={()=>action(editing,'approve')}>Approve</Button></>}{editing?.can_edit&&<Button type="button" variant="destructive" disabled={saving} onClick={()=>action(editing,'cancel')}>Cancel booking</Button>}{(!editing||editing.can_edit)&&<><Button type="button" variant="outline" disabled={saving} onClick={()=>save(true)}>Preview conflicts</Button><Button disabled={saving}>{saving?'Saving…':'Save booking'}</Button></>}</div>
-      </form>
-    </DialogContent></Dialog>
-  </main></WorkspaceShell>;
+  const { user } = useAuth();
+  const [rooms, setRooms] = useState<BookingRoom[]>([]),
+    [rows, setRows] = useState<Reservation[]>([]),
+    [area, setArea] = useState(""),
+    [roomId, setRoomId] = useState("");
+  const [date, setDate] = useState(DateTime.now().toISODate()),
+    [view, setView] = useState("week"),
+    [tab, setTab] = useState("calendar"),
+    [search, setSearch] = useState(""),
+    [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false),
+    [error, setError] = useState(""),
+    [dialog, setDialog] = useState(false),
+    [editing, setEditing] = useState<Reservation | null>(null),
+    [form, setForm] = useState<any>(blank()),
+    [recurring, setRecurring] = useState(false),
+    [frequency, setFrequency] = useState("weekly"),
+    [count, setCount] = useState(4),
+    [interval, setIntervalValue] = useState(1),
+    [weekdays, setWeekdays] = useState<number[]>([]),
+    [exceptions, setExceptions] = useState(""),
+    [preview, setPreview] = useState<any>(null),
+    [saving, setSaving] = useState(false);
+  const [nth, setNth] = useState(""),
+    [nthDay, setNthDay] = useState("1"),
+    [additionalRooms, setAdditionalRooms] = useState<string[]>([]),
+    [until, setUntil] = useState("");
+  const [subscription, setSubscription] = useState(""),
+    [subscriptions, setSubscriptions] = useState<any[]>([]),
+    [registration, setRegistration] = useState<any>(null);
+  const filteredRooms = rooms.filter((r) => !area || r.area_id === area),
+    selected = rooms.find((r) => r.id === roomId) || filteredRooms[0],
+    formRoom = rooms.find((r) => r.id === form.room_id);
+  const zone = selected?.timezone || "Africa/Johannesburg";
+  const anchor = DateTime.fromISO(date, { zone });
+  const start = anchor.startOf(
+    view === "year"
+      ? "year"
+      : view === "month"
+        ? "month"
+        : view === "week"
+          ? "week"
+          : "day",
+  );
+  const end = start.plus(
+    view === "year"
+      ? { years: 1 }
+      : view === "month"
+        ? { months: 1 }
+        : view === "week"
+          ? { weeks: 1 }
+          : { days: 1 },
+  );
+  const query = () =>
+    new URLSearchParams({
+      start_date: start.toISODate(),
+      end_date: end.toISODate(),
+      ...(roomId ? { room: roomId } : {}),
+      ...(area ? { area } : {}),
+      ...(tab === "mine" ? { mine: "true" } : {}),
+      ...(status ? { status } : {}),
+      ...(search ? { search } : {}),
+    });
+  const load = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      setRooms(await api("/rooms"));
+      setRows(await api("/reservations?" + query()));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  useEffect(() => {
+    let current = true;
+    setBusy(true);
+    const timer = setTimeout(async () => {
+      try {
+        const r = await api<BookingRoom[]>("/rooms");
+        const b = await api<Reservation[]>("/reservations?" + query());
+        if (current) {
+          setRooms(r);
+          setRows(b);
+          setError("");
+        }
+      } catch (e) {
+        if (current) setError(e.message);
+      } finally {
+        if (current) setBusy(false);
+      }
+    }, 150);
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
+  }, [date, view, tab, area, roomId, search, status, zone]);
+  const canManage =
+      user?.role === "admin" || rooms.some((r) => r.permissions.manage),
+    canApprove = rooms.some((r) => r.permissions.approve);
+  const openNew = () => {
+    setEditing(null);
+    setForm(blank(selected));
+    setRecurring(false);
+    setPreview(null);
+    setWeekdays([]);
+    setExceptions("");
+    setNth("");
+    setUntil("");
+    setAdditionalRooms([]);
+    setDialog(true);
+  };
+  const openBooking = async (row: Reservation) => {
+    try {
+      const detail = await api<Reservation>("/reservations/" + row.id);
+      const r = rooms.find((r) => r.id === row.room_id);
+      setRegistration(null);
+      if ((detail as any).registration?.enabled)
+        api("/reservations/" + detail.id + "/registrations")
+          .then(setRegistration)
+          .catch((e) => setError(e.message));
+      setEditing(detail);
+      setForm({
+        ...blank(r),
+        ...detail,
+        start: local(detail.start, r.timezone),
+        end: local(detail.end, r.timezone),
+        scope: "occurrence",
+      });
+      setRecurring(false);
+      setPreview(null);
+      setNth("");
+      setUntil("");
+      setAdditionalRooms([]);
+      setDialog(true);
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+  const payload = () => {
+    const {
+      room_id,
+      title,
+      notes,
+      start,
+      end,
+      type,
+      private: privacy,
+      confirmed,
+      fields,
+      kind,
+      scope,
+      registration,
+    } = form;
+    return {
+      room_id,
+      title,
+      notes,
+      start,
+      end,
+      type,
+      private: privacy,
+      confirmed,
+      fields,
+      kind,
+      scope,
+      ...(registration ? { registration } : {}),
+      ...(editing ? { revision: editing.revision } : {}),
+      ...(recurring
+        ? {
+            recurrence: {
+              frequency,
+              interval,
+              count,
+              ...(until ? { until } : {}),
+              ...(weekdays.length ? { weekdays } : {}),
+              ...(nth
+                ? { nthWeekday: { day: Number(nthDay), nth: Number(nth) } }
+                : {}),
+              exceptions: exceptions
+                .split(",")
+                .map((x) => x.trim())
+                .filter(Boolean),
+            },
+          }
+        : {}),
+    };
+  };
+  const save = async (previewOnly = false) => {
+    setSaving(true);
+    setError("");
+    setPreview(null);
+    try {
+      const batch = !editing && additionalRooms.length > 0;
+      const data = await api(
+        batch
+          ? previewOnly
+            ? "/batch/preview"
+            : "/batch"
+          : previewOnly
+            ? "/preview" + (editing ? "?id=" + editing.id : "")
+            : editing
+              ? "/reservations/" + editing.id
+              : "/reservations",
+        previewOnly || !editing ? "POST" : "PUT",
+        batch
+          ? {
+              bookings: [form.room_id, ...additionalRooms].map((room_id) => ({
+                ...payload(),
+                room_id,
+              })),
+            }
+          : payload(),
+      );
+      if (previewOnly) setPreview(data);
+      else {
+        setDialog(false);
+        await load();
+      }
+    } catch (e) {
+      setError(e.message);
+      if (e.body?.conflicts) setPreview({ conflicts: e.body.conflicts });
+    } finally {
+      setSaving(false);
+    }
+  };
+  const action = async (row: Reservation, action: string) => {
+    let reason = "";
+    if (["reject", "approve", "more_info", "respond"].includes(action)) {
+      const note = window.prompt(
+        ["more_info", "respond"].includes(action)
+          ? "Approval message (required)"
+          : "Decision note (optional)",
+      );
+      if (note === null) return;
+      reason = note;
+    }
+    if (
+      action === "cancel" &&
+      !window.confirm(
+        "Cancel " +
+          (form.scope === "series" ? "this entire series" : "this booking") +
+          "?",
+      )
+    )
+      return;
+    setSaving(true);
+    try {
+      await api("/reservations/" + row.id + "/" + action, "POST", {
+        revision: row.revision,
+        scope: form.scope || "occurrence",
+        reason,
+      });
+      setDialog(false);
+      await load();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+  const days = useMemo(
+    () =>
+      Array.from({ length: Math.ceil(end.diff(start, "days").days) }, (_, i) =>
+        start.plus({ days: i }),
+      ),
+    [date, view, zone],
+  );
+  const activeRows = rows.filter((r) =>
+    tab === "approvals"
+      ? r.status === "pending" &&
+        rooms.find((x) => x.id === r.room_id)?.permissions.approve
+      : true,
+  );
+  const time = (iso: string, timeZone = zone) =>
+    DateTime.fromISO(iso, { zone: timeZone }).toLocaleString(
+      DateTime.TIME_SIMPLE,
+    );
+  const onDay = (row: Reservation, day: DateTime) => {
+    const localDay = DateTime.fromISO(day.toISODate(), {
+      zone: row.timezone || zone,
+    });
+    return (
+      Date.parse(row.start) < localDay.plus({ days: 1 }).toMillis() &&
+      Date.parse(row.end) > localDay.toMillis()
+    );
+  };
+  return (
+    <WorkspaceShell title="Boardroom Booking">
+      <main className="mx-auto w-full max-w-[1500px] flex-1 p-4 sm:p-6">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold">Boardroom Booking</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Find a room and make time for your team.
+            </p>
+          </div>
+          <Button
+            onClick={openNew}
+            disabled={!rooms.some((r) => r.active && r.permissions.book)}
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            New booking
+          </Button>
+        </div>
+        <nav aria-label="Booking views" className="mb-5 flex flex-wrap gap-2">
+          {[
+            ["calendar", "Availability"],
+            ["mine", "My Bookings"],
+            ...(canApprove ? [["approvals", "Approvals"]] : []),
+            ...(canManage ? [["admin", "Manage rooms"]] : []),
+            ["reports", "Reports"],
+          ].map(([key, label]) => (
+            <Button
+              key={key}
+              variant={tab === key ? "default" : "outline"}
+              onClick={() => setTab(key)}
+            >
+              {label}
+            </Button>
+          ))}
+        </nav>
+        {error && (
+          <div
+            role="alert"
+            className="mb-4 rounded-lg border border-destructive bg-card p-3 text-destructive"
+          >
+            {error}
+            <Button variant="link" onClick={load}>
+              Retry
+            </Button>
+          </div>
+        )}
+        {tab === "admin" ? (
+          <BookingAdmin rooms={rooms} onChange={load} />
+        ) : (
+          <>
+            <div className="mb-5 flex flex-wrap items-end gap-3 rounded-lg border bg-card p-4">
+              <label className="flex min-w-40 flex-1 flex-col gap-1 text-xs font-medium">
+                Site / area
+                <select
+                  aria-label="Site / area"
+                  className={select}
+                  value={area}
+                  onChange={(e) => {
+                    setArea(e.target.value);
+                    setRoomId("");
+                  }}
+                >
+                  <option value="">All areas</option>
+                  {Array.from(
+                    new Map(rooms.map((r) => [r.area_id, r])).values(),
+                  ).map((r) => (
+                    <option key={r.area_id} value={r.area_id}>
+                      {r.site} · {r.area_name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex min-w-40 flex-1 flex-col gap-1 text-xs font-medium">
+                Room
+                <select
+                  aria-label="Room"
+                  className={select}
+                  value={roomId}
+                  onChange={(e) => setRoomId(e.target.value)}
+                >
+                  <option value="">All rooms</option>
+                  {filteredRooms.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                      {!r.active ? " (inactive)" : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 text-xs font-medium">
+                Date
+                <Input
+                  aria-label="Calendar date"
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-xs font-medium">
+                View
+                <select
+                  className={select}
+                  value={view}
+                  onChange={(e) => setView(e.target.value)}
+                >
+                  {["day", "week", "month", "year"].map((x) => (
+                    <option key={x} value={x}>
+                      {x[0].toUpperCase() + x.slice(1)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Refresh availability"
+                onClick={load}
+              >
+                <RefreshCw className={busy ? "animate-spin" : ""} size={16} />
+              </Button>
+            </div>
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Previous dates"
+                  onClick={() =>
+                    setDate(
+                      start
+                        .minus(
+                          view === "year"
+                            ? { years: 1 }
+                            : view === "month"
+                              ? { months: 1 }
+                              : view === "week"
+                                ? { weeks: 1 }
+                                : { days: 1 },
+                        )
+                        .toISODate(),
+                    )
+                  }
+                >
+                  <ChevronLeft size={16} />
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    setDate(DateTime.now().setZone(zone).toISODate())
+                  }
+                >
+                  Today
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Next dates"
+                  onClick={() => setDate(end.toISODate())}
+                >
+                  <ChevronRight size={16} />
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                {start.toLocaleString(DateTime.DATE_MED)} –{" "}
+                {end.minus({ days: 1 }).toLocaleString(DateTime.DATE_MED)} ·{" "}
+                {zone}
+              </p>
+              <Input
+                aria-label="Search bookings"
+                placeholder="Search bookings…"
+                className="w-full md:ml-auto md:w-64"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+            {selected && roomId && (
+              <div className="mb-5 flex flex-wrap gap-3 text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">
+                  {selected.name}
+                </span>
+                <span>Capacity {selected.capacity}</span>
+                <span>
+                  {selected.equipment.join(" · ") || "No equipment listed"}
+                </span>
+                <span>{selected.active ? "Active" : "Inactive"}</span>
+              </div>
+            )}
+            {tab === "reports" && (
+              <div className="mb-5 flex flex-wrap gap-2 rounded-lg border bg-card p-4">
+                <label className="text-sm">
+                  Status{" "}
+                  <select
+                    className={select}
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                  >
+                    <option value="">All</option>
+                    {["approved", "pending", "cancelled", "rejected"].map(
+                      (x) => (
+                        <option key={x}>{x}</option>
+                      ),
+                    )}
+                  </select>
+                </label>
+                {["csv", "xlsx", "pdf", "html", "ical"].map((format) => (
+                  <Button
+                    key={format}
+                    variant="outline"
+                    onClick={() =>
+                      downloadBookingReport(query(), format).catch((e) =>
+                        setError(e.message),
+                      )
+                    }
+                  >
+                    <Download size={15} className="mr-2" />
+                    {format.toUpperCase()}
+                  </Button>
+                ))}
+                <Button variant="outline" onClick={() => window.print()}>
+                  Print
+                </Button>
+              </div>
+            )}
+            {busy && (
+              <p role="status" className="mb-3 text-sm">
+                Loading availability…
+              </p>
+            )}
+            {!busy && !rooms.length && (
+              <div className="rounded-lg border bg-card p-8 text-center">
+                <CalendarDays className="mx-auto mb-3 text-muted-foreground" />
+                <h2 className="font-semibold">No rooms available</h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {user?.role === "admin"
+                    ? "Add an area and room in Manage rooms to begin."
+                    : "Contact your administrator for room access."}
+                </p>
+              </div>
+            )}
+            {tab === "reports" && (
+              <>
+                <div className="mb-4 flex flex-wrap gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={async () => {
+                      try {
+                        const r = await api("/subscriptions", "POST", {
+                          room_id: roomId || undefined,
+                        });
+                        setSubscription(
+                          (import.meta.env.VITE_API_URL || "").replace(
+                            /\/api\/?$/,
+                            "",
+                          ) + r.path,
+                        );
+                        setSubscriptions(await api("/subscriptions"));
+                      } catch (e) {
+                        setError(e.message);
+                      }
+                    }}
+                  >
+                    Create calendar subscription
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      api<any[]>("/subscriptions")
+                        .then(setSubscriptions)
+                        .catch((e) => setError(e.message))
+                    }
+                  >
+                    Manage subscriptions
+                  </Button>
+                </div>
+                {subscription && (
+                  <label className="mb-4 block text-sm">
+                    Private subscription URL ? treat it like a password
+                    <Input readOnly value={subscription} />
+                  </label>
+                )}
+                {subscriptions.map((x) => (
+                  <div
+                    key={x.id}
+                    className="mb-2 flex items-center justify-between rounded border p-2 text-sm"
+                  >
+                    <span>
+                      {x.room_id
+                        ? rooms.find((r) => r.id === x.room_id)?.name
+                        : "All permitted rooms"}{" "}
+                      ? {x.revoked ? "Revoked" : "Active"}
+                    </span>
+                    {!x.revoked && (
+                      <Button
+                        variant="outline"
+                        onClick={() =>
+                          api("/subscriptions/" + x.id, "DELETE")
+                            .then(() => api<any[]>("/subscriptions"))
+                            .then(setSubscriptions)
+                            .catch((e) => setError(e.message))
+                        }
+                      >
+                        Revoke
+                      </Button>
+                    )}
+                  </div>
+                ))}
+                <p className="mb-4 text-sm">
+                  {
+                    activeRows.filter(
+                      (x) => !["cancelled", "rejected"].includes(x.status),
+                    ).length
+                  }{" "}
+                  active reservations ?{" "}
+                  {Math.round(
+                    activeRows
+                      .filter(
+                        (x) => !["cancelled", "rejected"].includes(x.status),
+                      )
+                      .reduce(
+                        (sum, x) =>
+                          sum +
+                          (Date.parse(x.end) - Date.parse(x.start)) / 60000,
+                        0,
+                      ),
+                  )}{" "}
+                  reserved minutes
+                </p>
+              </>
+            )}
+            <div
+              className={`grid gap-3 ${view === "week" ? "lg:grid-cols-7" : view === "month" || view === "year" ? "lg:grid-cols-4" : "grid-cols-1"}`}
+            >
+              {days
+                .filter(
+                  (day) =>
+                    view !== "year" || activeRows.some((r) => onDay(r, day)),
+                )
+                .map((day) => {
+                  const bookings = activeRows.filter((r) => onDay(r, day));
+                  return (
+                    <section
+                      key={day.toISODate()}
+                      className="min-w-0 rounded-lg border bg-card p-3"
+                    >
+                      <h2 className="mb-3 border-b pb-2 text-sm font-semibold">
+                        {day.toLocaleString({
+                          weekday: "short",
+                          day: "numeric",
+                          month: "short",
+                        })}
+                      </h2>
+                      {bookings.length ? (
+                        bookings.map((row) => (
+                          <button
+                            key={row.id}
+                            onClick={() => openBooking(row)}
+                            className={`mb-2 block w-full rounded-md border-l-4 p-2.5 text-left hover:bg-muted ${row.status === "pending" ? "border-amber-500 bg-amber-500/10" : row.kind === "maintenance" ? "border-destructive bg-destructive/5" : row.status === "cancelled" || row.status === "rejected" ? "border-muted bg-muted/50 opacity-70" : "border-primary bg-primary/5"}`}
+                          >
+                            <span className="block text-xs font-medium">
+                              {DateTime.fromISO(row.start, {
+                                zone: row.timezone || zone,
+                              }).toISODate() !==
+                              DateTime.fromISO(row.end, {
+                                zone: row.timezone || zone,
+                              }).toISODate()
+                                ? DateTime.fromISO(row.start, {
+                                    zone: row.timezone || zone,
+                                  }).toLocaleString(DateTime.DATETIME_SHORT) +
+                                  " – " +
+                                  DateTime.fromISO(row.end, {
+                                    zone: row.timezone || zone,
+                                  }).toLocaleString(DateTime.DATETIME_SHORT)
+                                : time(row.start, row.timezone) +
+                                  " – " +
+                                  time(row.end, row.timezone)}
+                            </span>
+                            <span className="my-1 block break-words text-sm font-semibold">
+                              {row.title}
+                            </span>
+                            <span className="block text-xs text-muted-foreground">
+                              {row.room_name} ·{" "}
+                              {!area ? row.timezone + " · " : ""}
+                              {row.status}
+                              {row.confirmed === false ? " · tentative" : ""}
+                            </span>
+                          </button>
+                        ))
+                      ) : (
+                        <p className="py-3 text-xs text-muted-foreground">
+                          No reservations
+                        </p>
+                      )}
+                    </section>
+                  );
+                })}
+            </div>
+          </>
+        )}
+        <Dialog
+          open={dialog}
+          onOpenChange={(open) => {
+            if (!saving) setDialog(open);
+          }}
+        >
+          <DialogContent className="max-h-[95dvh] overflow-y-auto sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>
+                {editing ? "Booking details" : "New booking"}
+              </DialogTitle>
+              <DialogDescription>
+                Times use {formRoom?.timezone || zone}. Conflicting changes are
+                rejected together.
+              </DialogDescription>
+            </DialogHeader>
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                save();
+              }}
+              className="space-y-4"
+            >
+              <label className="block text-sm font-medium">
+                Room
+                <select
+                  disabled={!!editing}
+                  className={select + " mt-1 w-full"}
+                  value={form.room_id}
+                  onChange={(e) => {
+                    setForm({ ...form, room_id: e.target.value });
+                    setAdditionalRooms([]);
+                    setPreview(null);
+                  }}
+                >
+                  {rooms
+                    .filter((r) => r.permissions.book || r.id === form.room_id)
+                    .map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name} · {r.area_name}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              {!editing && formRoom?.policy.allowMultiRoom !== false && (
+                <details className="rounded border p-3">
+                  <summary className="cursor-pointer text-sm font-medium">
+                    Include other rooms
+                  </summary>
+                  <p className="my-2 text-xs text-muted-foreground">
+                    Reserve the same dates and times in other rooms in this
+                    area. Every room and date must be available; the entire
+                    request is saved together.
+                  </p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {rooms
+                      .filter(
+                        (r) =>
+                          r.id !== form.room_id &&
+                          r.area_id === formRoom?.area_id &&
+                          r.active &&
+                          r.permissions.book &&
+                          r.policy.allowMultiRoom !== false,
+                      )
+                      .map((r) => (
+                        <label
+                          key={r.id}
+                          className="flex items-center gap-2 text-sm"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={additionalRooms.includes(r.id)}
+                            onChange={(e) => {
+                              setAdditionalRooms(
+                                e.target.checked
+                                  ? [...additionalRooms, r.id]
+                                  : additionalRooms.filter((id) => id !== r.id),
+                              );
+                              setPreview(null);
+                            }}
+                          />
+                          {r.name}
+                        </label>
+                      ))}
+                  </div>
+                </details>
+              )}
+              <label className="block text-sm font-medium">
+                Title
+                <Input
+                  required
+                  maxLength={200}
+                  disabled={!!editing && !editing.can_edit}
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                />
+              </label>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {["start", "end"].map((key) => (
+                  <label
+                    key={key}
+                    className="block text-sm font-medium capitalize"
+                  >
+                    {key}
+                    <Input
+                      type="datetime-local"
+                      required
+                      value={form[key]}
+                      disabled={!!editing && !editing.can_edit}
+                      onChange={(e) =>
+                        setForm({ ...form, [key]: e.target.value })
+                      }
+                    />
+                  </label>
+                ))}
+              </div>
+              {(editing?.notes !== undefined || !editing) && (
+                <label className="block text-sm font-medium">
+                  Notes
+                  <Textarea
+                    maxLength={20000}
+                    value={form.notes}
+                    disabled={!!editing && !editing.can_edit}
+                    onChange={(e) =>
+                      setForm({ ...form, notes: e.target.value })
+                    }
+                  />
+                </label>
+              )}
+              {(!editing || editing.can_edit) && (
+                <>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <label className="text-sm">
+                      Type{" "}
+                      <select
+                        className={select}
+                        value={form.type}
+                        onChange={(e) =>
+                          setForm({ ...form, type: e.target.value })
+                        }
+                      >
+                        {(
+                          formRoom?.policy.types || ["Internal", "External"]
+                        ).map((x) => (
+                          <option key={x}>{x}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={form.private}
+                        onChange={(e) =>
+                          setForm({ ...form, private: e.target.checked })
+                        }
+                      />
+                      Private booking
+                    </label>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={form.confirmed}
+                        onChange={(e) =>
+                          setForm({ ...form, confirmed: e.target.checked })
+                        }
+                      />
+                      Confirmed
+                    </label>
+                  </div>
+                  {formRoom?.permissions.manage && (
+                    <label className="block text-sm">
+                      Reservation kind{" "}
+                      <select
+                        className={select}
+                        value={form.kind}
+                        onChange={(e) =>
+                          setForm({ ...form, kind: e.target.value })
+                        }
+                      >
+                        <option value="booking">Booking</option>
+                        <option value="maintenance">Maintenance closure</option>
+                      </select>
+                    </label>
+                  )}
+                  {formRoom?.permissions.manage && (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={!!form.registration?.enabled}
+                        onChange={(e) =>
+                          setForm({
+                            ...form,
+                            registration: {
+                              enabled: e.target.checked,
+                              limit: formRoom.capacity || 1,
+                              opensMinutes: 20160,
+                              closesMinutes: 0,
+                            },
+                          })
+                        }
+                      />
+                      Allow employee registration (room capacity limit)
+                    </label>
+                  )}
+                  {(formRoom?.policy.customFields || []).map((f) => (
+                    <label key={f.key} className="block text-sm">
+                      {f.label}
+                      <Input
+                        required={f.required}
+                        value={form.fields[f.key] || ""}
+                        onChange={(e) =>
+                          setForm({
+                            ...form,
+                            fields: { ...form.fields, [f.key]: e.target.value },
+                          })
+                        }
+                      />
+                    </label>
+                  ))}
+                  {editing?.series_id && (
+                    <label className="block text-sm">
+                      Change{" "}
+                      <select
+                        className={select}
+                        value={form.scope}
+                        onChange={(e) => {
+                          setForm({
+                            ...form,
+                            scope: e.target.value,
+                            ...(e.target.value === "series" &&
+                            (editing as any).series_start
+                              ? {
+                                  start: local(
+                                    (editing as any).series_start,
+                                    formRoom?.timezone || zone,
+                                  ),
+                                  end: local(
+                                    DateTime.fromISO(
+                                      (editing as any).series_start,
+                                    )
+                                      .plus({
+                                        milliseconds:
+                                          Date.parse(editing.end) -
+                                          Date.parse(editing.start),
+                                      })
+                                      .toISO(),
+                                    formRoom?.timezone || zone,
+                                  ),
+                                }
+                              : {}),
+                          });
+                          if (
+                            e.target.value === "series" &&
+                            editing.recurrence?.frequency
+                          ) {
+                            setRecurring(true);
+                            setFrequency(editing.recurrence.frequency);
+                            setCount(editing.recurrence.count);
+                            setIntervalValue(editing.recurrence.interval);
+                            setWeekdays(editing.recurrence.weekdays || []);
+                            setNth(
+                              editing.recurrence.nthWeekday
+                                ? String(editing.recurrence.nthWeekday.nth)
+                                : "",
+                            );
+                            setNthDay(
+                              String(editing.recurrence.nthWeekday?.day ?? 1),
+                            );
+                            setUntil(editing.recurrence.until || "");
+                            setExceptions(
+                              (editing.recurrence.exceptions || []).join(","),
+                            );
+                          }
+                        }}
+                      >
+                        <option value="occurrence">This occurrence</option>
+                        <option value="series">Whole series</option>
+                      </select>
+                    </label>
+                  )}
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={recurring}
+                      onChange={(e) => setRecurring(e.target.checked)}
+                    />
+                    Repeat booking
+                  </label>
+                  {recurring && (
+                    <fieldset className="space-y-3 rounded-lg border p-3">
+                      <legend className="px-1 text-sm font-medium">
+                        Recurrence
+                      </legend>
+                      <div className="flex flex-wrap gap-3">
+                        <label className="text-sm">
+                          Frequency{" "}
+                          <select
+                            className={select}
+                            value={frequency}
+                            onChange={(e) => setFrequency(e.target.value)}
+                          >
+                            {["daily", "weekly", "monthly", "yearly"].map(
+                              (x) => (
+                                <option key={x}>{x}</option>
+                              ),
+                            )}
+                          </select>
+                        </label>
+                        <label className="text-sm">
+                          Every
+                          <Input
+                            aria-label="Recurrence interval"
+                            type="number"
+                            min="1"
+                            max="365"
+                            className="w-24"
+                            value={interval}
+                            onChange={(e) => setIntervalValue(+e.target.value)}
+                          />
+                        </label>
+                        <label className="text-sm">
+                          Maximum occurrences
+                          <Input
+                            aria-label="Occurrences"
+                            type="number"
+                            min="1"
+                            max="366"
+                            className="w-24"
+                            value={count}
+                            onChange={(e) => setCount(+e.target.value)}
+                          />
+                        </label>
+                      </div>
+                      <label className="block text-sm">
+                        Stop by date (optional)
+                        <Input
+                          type="date"
+                          value={until}
+                          onChange={(e) => setUntil(e.target.value)}
+                        />
+                        <span className="text-xs text-muted-foreground">
+                          Repeats stop at the first limit: maximum occurrences
+                          or this date.
+                        </span>
+                      </label>
+                      {frequency === "weekly" && (
+                        <div className="flex flex-wrap gap-3">
+                          {[
+                            "Sun",
+                            "Mon",
+                            "Tue",
+                            "Wed",
+                            "Thu",
+                            "Fri",
+                            "Sat",
+                          ].map((name, i) => (
+                            <label
+                              key={name}
+                              className="flex items-center gap-1 text-sm"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={weekdays.includes(i)}
+                                onChange={(e) =>
+                                  setWeekdays(
+                                    e.target.checked
+                                      ? [...weekdays, i]
+                                      : weekdays.filter((x) => x !== i),
+                                  )
+                                }
+                              />
+                              {name}
+                            </label>
+                          ))}
+                        </div>
+                      )}
+                      {frequency === "monthly" && (
+                        <div className="flex gap-2">
+                          <label className="text-sm">
+                            Monthly pattern
+                            <select
+                              className={select}
+                              value={nth}
+                              onChange={(e) => setNth(e.target.value)}
+                            >
+                              <option value="">Same date</option>
+                              {[
+                                ["1", "First"],
+                                ["2", "Second"],
+                                ["3", "Third"],
+                                ["4", "Fourth"],
+                                ["-1", "Last"],
+                              ].map(([v, l]) => (
+                                <option key={v} value={v}>
+                                  {l}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          {nth && (
+                            <select
+                              aria-label="Monthly weekday"
+                              className={select}
+                              value={nthDay}
+                              onChange={(e) => setNthDay(e.target.value)}
+                            >
+                              {[
+                                "Sun",
+                                "Mon",
+                                "Tue",
+                                "Wed",
+                                "Thu",
+                                "Fri",
+                                "Sat",
+                              ].map((n, i) => (
+                                <option key={n} value={i}>
+                                  {n}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        </div>
+                      )}
+                      <label className="block text-sm">
+                        Skip dates (YYYY-MM-DD, separated by commas)
+                        <Input
+                          value={exceptions}
+                          onChange={(e) => setExceptions(e.target.value)}
+                        />
+                      </label>
+                    </fieldset>
+                  )}
+                </>
+              )}
+              {preview && (
+                <div
+                  role="status"
+                  className="max-h-40 overflow-y-auto rounded border p-3 text-sm"
+                >
+                  {preview.conflicts?.length ? (
+                    <>
+                      <p className="font-medium text-destructive">
+                        Conflicts — nothing was changed
+                      </p>
+                      {preview.conflicts.map((c, i) => (
+                        <p key={i}>
+                          {c.date}: {time(c.start)} – {time(c.end)}
+                        </p>
+                      ))}
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-medium">
+                        {preview.occurrences?.length} occurrence(s), no
+                        conflicts
+                      </p>
+                      {preview.occurrences?.map((x, i) => (
+                        <p key={i}>
+                          {local(x.start, formRoom?.timezone || zone)}
+                        </p>
+                      ))}
+                    </>
+                  )}
+                </div>
+              )}
+              {(editing as any)?.approval_messages?.length > 0 && (
+                <section className="space-y-3 rounded border p-3">
+                  <h3 className="font-medium">Approval conversation</h3>
+                  {(editing as any).approval_messages.map((message) => (
+                    <div key={message.id} className="border-t pt-2 text-sm">
+                      <p className="font-medium">
+                        {message.kind === "request"
+                          ? "Information requested"
+                          : "Booker response"}{" "}
+                        ? {message.author}
+                      </p>
+                      <time className="text-xs text-muted-foreground">
+                        {DateTime.fromMillis(Number(message.created_ms), {
+                          zone: formRoom?.timezone || zone,
+                        }).toLocaleString(DateTime.DATETIME_MED)}
+                      </time>
+                      <p className="mt-1 whitespace-pre-wrap">{message.body}</p>
+                    </div>
+                  ))}
+                </section>
+              )}
+              {editing?.owner_id === user?.id &&
+                editing.status === "pending" && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={saving}
+                    onClick={() => action(editing, "respond")}
+                  >
+                    Respond to approver
+                  </Button>
+                )}
+              {registration && editing && (
+                <section className="space-y-2 rounded border p-3">
+                  <h3 className="font-medium">
+                    Registration ? {registration.count} /{" "}
+                    {registration.config.limit}
+                  </h3>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      try {
+                        await api(
+                          "/reservations/" + editing.id + "/registrations",
+                          registration.registered ? "DELETE" : "POST",
+                          {},
+                        );
+                        setRegistration(
+                          await api(
+                            "/reservations/" + editing.id + "/registrations",
+                          ),
+                        );
+                      } catch (e) {
+                        setError(e.message);
+                      }
+                    }}
+                  >
+                    {registration.registered
+                      ? "Cancel my registration"
+                      : "Register for this booking"}
+                  </Button>
+                  {registration.registrants?.map((x) => (
+                    <p key={x.user_id} className="text-sm">
+                      {x.name}
+                    </p>
+                  ))}
+                </section>
+              )}
+              <div className="flex flex-wrap justify-end gap-2">
+                {editing &&
+                  editing.notes !== undefined &&
+                  formRoom?.permissions.book && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setEditing(null);
+                        setForm({
+                          ...form,
+                          title: form.title + " (copy)",
+                          scope: "occurrence",
+                        });
+                        setRecurring(false);
+                      }}
+                    >
+                      Copy booking
+                    </Button>
+                  )}
+                {editing?.can_edit && editing.confirmed === false && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => action(editing, "confirm")}
+                  >
+                    Confirm booking
+                  </Button>
+                )}
+                {(editing as any)?.can_remind && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => action(editing, "remind")}
+                  >
+                    Remind approvers
+                  </Button>
+                )}
+                {editing &&
+                  formRoom?.permissions.approve &&
+                  editing.status === "pending" && (
+                    <>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={saving}
+                        onClick={() => action(editing, "more_info")}
+                      >
+                        Request more information
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={saving}
+                        onClick={() => action(editing, "reject")}
+                      >
+                        Reject
+                      </Button>
+                      <Button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => action(editing, "approve")}
+                      >
+                        Approve
+                      </Button>
+                    </>
+                  )}
+                {editing?.can_edit && (
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    disabled={saving}
+                    onClick={() => action(editing, "cancel")}
+                  >
+                    Cancel booking
+                  </Button>
+                )}
+                {(!editing || editing.can_edit) && (
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={saving}
+                      onClick={() => save(true)}
+                    >
+                      Preview conflicts
+                    </Button>
+                    <Button disabled={saving}>
+                      {saving ? "Saving…" : "Save booking"}
+                    </Button>
+                  </>
+                )}
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+      </main>
+    </WorkspaceShell>
+  );
 }

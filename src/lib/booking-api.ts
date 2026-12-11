@@ -1,20 +1,87 @@
 import { getAuthToken } from "./api";
-export const bookingBase = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "") + "/booking";
+export const bookingBase =
+  (import.meta.env.VITE_API_URL || "").replace(/\/$/, "") + "/booking";
 export class BookingApiError extends Error {
-  constructor(public status: number, public body: any) { super(body.message || "Booking request failed"); }
+  constructor(
+    public status: number,
+    public body: any,
+  ) {
+    super(body.message || "Booking request failed");
+  }
 }
-export async function bookingRequest<T = any>(path: string, method = "GET", data?: unknown): Promise<T> {
-  const response = await fetch(bookingBase + path, { method, headers: { Authorization: `Bearer ${getAuthToken()}`, "Content-Type": "application/json" }, ...(data === undefined ? {} : {body:JSON.stringify(data)}) });
+export async function bookingRequest<T = any>(
+  path: string,
+  method = "GET",
+  data?: unknown,
+): Promise<T> {
+  const response = await fetch(bookingBase + path, {
+    method,
+    headers: {
+      Authorization: `Bearer ${getAuthToken()}`,
+      "Content-Type": "application/json",
+    },
+    ...(data === undefined ? {} : { body: JSON.stringify(data) }),
+  });
   const result = await response.json();
-  if (!response.ok || !result.success) throw new BookingApiError(response.status, result);
+  if (!response.ok || !result.success)
+    throw new BookingApiError(response.status, result);
   return result.data;
 }
-export async function downloadBookingReport(query: URLSearchParams, format: string) {
+export async function downloadBookingReport(
+  query: URLSearchParams,
+  format: string,
+) {
   query.set("format", format);
   query.set("locale", navigator.language);
-  const response = await fetch(bookingBase + "/reports?" + query, {headers:{Authorization:`Bearer ${getAuthToken()}`}});
-  if(!response.ok) throw new Error("Report export failed");
-  const url=URL.createObjectURL(await response.blob()),a=document.createElement("a");a.href=url;a.download="boardroom-report."+(format==="ical"?"ics":format);a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const response = await fetch(bookingBase + "/reports?" + query, {
+    headers: { Authorization: `Bearer ${getAuthToken()}` },
+  });
+  if (!response.ok) throw new Error("Report export failed");
+  const url = URL.createObjectURL(await response.blob()),
+    a = document.createElement("a");
+  a.href = url;
+  a.download = "boardroom-report." + (format === "ical" ? "ics" : format);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export interface BookingRoom { id:string; area_id:string; name:string; area_name:string; site:string; timezone:string; active:boolean; capacity:number; equipment:string[]; restricted:boolean; policy:any; permissions:{availability:boolean;details:boolean;book:boolean;approve:boolean;manage:boolean} }
-export interface Reservation { id:string; room_id:string; room_name:string; start:string; end:string; title:string; status:string; kind:string; revision:number; can_edit:boolean; series_id?:string; notes?:string; owner_id?:string; type?:string; private?:boolean; confirmed?:boolean; fields?:Record<string,string>; recurrence?:any }
+export interface BookingRoom {
+  id: string;
+  area_id: string;
+  name: string;
+  area_name: string;
+  site: string;
+  timezone: string;
+  active: boolean;
+  capacity: number;
+  equipment: string[];
+  restricted: boolean;
+  policy: any;
+  permissions: {
+    availability: boolean;
+    details: boolean;
+    book: boolean;
+    approve: boolean;
+    manage: boolean;
+  };
+}
+export interface Reservation {
+  id: string;
+  room_id: string;
+  room_name: string;
+  timezone?: string;
+  start: string;
+  end: string;
+  title: string;
+  status: string;
+  kind: string;
+  revision: number;
+  can_edit: boolean;
+  series_id?: string;
+  notes?: string;
+  owner_id?: string;
+  type?: string;
+  private?: boolean;
+  confirmed?: boolean;
+  fields?: Record<string, string>;
+  recurrence?: any;
+}

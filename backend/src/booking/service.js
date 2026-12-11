@@ -1,253 +1,1053 @@
-const { randomUUID } = require('crypto');
-const { DateTime } = require('luxon');
-const { RRule } = require('rrule');
-const { z } = require('zod');
-const { pool } = require('../database/connection');
+const { randomUUID } = require("crypto");
+const { DateTime } = require("luxon");
+const { RRule } = require("rrule");
+const { z } = require("zod");
+const { pool } = require("../database/connection");
 
 class BookingError extends Error {
-  constructor(status, message, extra = {}) { super(message); this.status = status; Object.assign(this, extra); }
+  constructor(status, message, extra = {}) {
+    super(message);
+    this.status = status;
+    Object.assign(this, extra);
+  }
 }
-const json = value => typeof value === 'string' ? JSON.parse(value) : value;
+const json = (value) => (typeof value === "string" ? JSON.parse(value) : value);
 const defaults = {
-  open: '07:00', close: '19:00', slotMinutes: 30, forceSlots: false,
-  maxDurationMinutes: 480, minAdvanceMinutes: 0, maxAdvanceDays: 365,
-  minCancelMinutes: 0, maxCancelDays: 3650, allowOwnChanges: true,
-  approvals: false, privateDefault: false, privateMandatory: false,
-  approvedImmutable: false, confirmedDefault: true, periods: [],
-  types: ['Internal', 'External'], invalidTypes: [], holidays: [], weekdays: [0,1,2,3,4,5,6],
-  quotas: {}, customFields: [], exemptTypes: [], privateOverride:'none', preventSimultaneous:false,
-  registrationEnabled:true, userRegistrationBookings:false, showRegistrantNames:false, remindersEnabled:true, confirmationEnabled:true,
+  open: "07:00",
+  close: "19:00",
+  slotMinutes: 30,
+  forceSlots: false,
+  maxDurationMinutes: 480,
+  minAdvanceMinutes: 0,
+  maxAdvanceDays: 365,
+  minCancelMinutes: 0,
+  maxCancelDays: 3650,
+  allowOwnChanges: true,
+  approvals: false,
+  privateDefault: false,
+  privateMandatory: false,
+  approvedImmutable: false,
+  confirmedDefault: true,
+  periods: [],
+  types: ["Internal", "External"],
+  invalidTypes: [],
+  holidays: [],
+  weekdays: [0, 1, 2, 3, 4, 5, 6],
+  quotas: {},
+  customFields: [],
+  exemptTypes: [],
+  privateOverride: "none",
+  preventSimultaneous: false,
+  registrationEnabled: true,
+  userRegistrationBookings: false,
+  showRegistrantNames: false,
+  remindersEnabled: true,
+  confirmationEnabled: true,
+  reminderIntervalMinutes: 2880,
+  workingDays: [1, 2, 3, 4, 5],
+  allowMultiDay: false,
+  allowMultiRoom: true,
 };
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-const policySchema = z.object({
-  open: hhmm.optional(), close: hhmm.optional(), slotMinutes: z.number().int().min(1).max(1440).optional(),
-  forceSlots: z.boolean().optional(), maxDurationMinutes: z.number().int().min(1).max(527040).optional(),
-  minAdvanceMinutes: z.number().int().min(0).max(527040).optional(), maxAdvanceDays: z.number().int().min(0).max(3660).optional(),
-  minCancelMinutes: z.number().int().min(0).optional(), maxCancelDays: z.number().int().min(0).max(3660).optional(),
-  allowOwnChanges: z.boolean().optional(), approvals: z.boolean().optional(), privateDefault: z.boolean().optional(), privateMandatory: z.boolean().optional(),
-  approvedImmutable: z.boolean().optional(), confirmedDefault: z.boolean().optional(),
-  privateOverride: z.enum(['none','private','public']).optional(), preventSimultaneous:z.boolean().optional(),
-  importHosts:z.array(z.string().min(1).max(300).regex(/^[a-z0-9.\-]+(?::\d+)?$/)).max(50).optional(),
-  registrationEnabled:z.boolean().optional(), userRegistrationBookings:z.boolean().optional(), showRegistrantNames:z.boolean().optional(), remindersEnabled:z.boolean().optional(), confirmationEnabled:z.boolean().optional(),
-  periods: z.array(z.object({ name: z.string().min(1).max(80), start: hhmm, end: hhmm })).max(48).optional(),
-  types: z.array(z.string().min(1).max(40)).min(1).max(30).optional(), invalidTypes: z.array(z.string()).optional(),
-  exemptTypes: z.array(z.string()).optional(), holidays: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).optional(),
-  weekdays: z.array(z.number().int().min(0).max(6)).min(1).optional(),
-  quotas: z.record(z.enum(['day','week','month','year','future']), z.object({ count: z.number().int().min(1).optional(), minutes: z.number().int().min(1).optional() })).optional(),
-  customFields: z.array(z.object({ key: z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/), label: z.string().min(1).max(80), required: z.boolean(), hidden: z.boolean().optional() })).max(20).optional(),
-}).strict();
-const metadataSchema = z.object({
-  name: z.string().trim().min(1).max(120), active: z.boolean().default(true), restricted: z.boolean().default(false),
-  policy: policySchema.default({}), site: z.string().trim().min(1).max(120).optional(), timezone: z.string().max(80).optional(),
-  area_id: z.string().uuid().optional(), capacity: z.number().int().min(0).max(100000).default(0), equipment: z.array(z.string().max(120)).max(50).default([]),
-}).strict();
-const bookingSchema = z.object({
-  room_id: z.string().uuid(), title: z.string().trim().min(1).max(200), notes: z.string().max(20000).default(''),
-  start: z.string().min(10).max(40), end: z.string().min(10).max(40),
-  type: z.string().max(40).default('Internal'), private: z.boolean().optional(), confirmed: z.boolean().optional(),
-  fields: z.record(z.string().max(2000)).default({}), kind: z.enum(['booking','maintenance']).default('booking'),
-  registration:z.object({enabled:z.boolean(),limit:z.number().int().min(1).max(100000),opensMinutes:z.number().int().min(0).max(527040).default(20160),closesMinutes:z.number().int().min(0).max(527040).default(0)}).optional(),
-  recurrence: z.object({ frequency: z.enum(['daily','weekly','monthly','yearly']), interval: z.number().int().min(1).max(365).default(1),
-    count: z.number().int().min(1).max(366).default(1), weekdays: z.array(z.number().int().min(0).max(6)).max(7).optional(),
-    monthDay: z.number().int().min(1).max(31).optional(), nthWeekday: z.object({ day: z.number().int().min(0).max(6), nth: z.number().int().min(-1).max(5).refine(n=>n!==0) }).optional(),
-    until: z.string().optional(), exceptions: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).max(366).default([]),
-  }).optional(), revision: z.number().int().positive().optional(), scope: z.enum(['occurrence','series']).default('occurrence'),
-}).strict();
-const parse = (schema, input) => { const r = schema.safeParse(input); if (!r.success) throw new BookingError(400, r.error.issues.map(i=>`${i.path.join('.')}: ${i.message}`).join('; ')); return r.data; };
+const policySchema = z
+  .object({
+    open: hhmm.optional(),
+    close: hhmm.optional(),
+    slotMinutes: z.number().int().min(1).max(1440).optional(),
+    forceSlots: z.boolean().optional(),
+    maxDurationMinutes: z.number().int().min(1).max(527040).optional(),
+    minAdvanceMinutes: z.number().int().min(0).max(527040).optional(),
+    maxAdvanceDays: z.number().int().min(0).max(3660).optional(),
+    minCancelMinutes: z.number().int().min(0).optional(),
+    maxCancelDays: z.number().int().min(0).max(3660).optional(),
+    allowOwnChanges: z.boolean().optional(),
+    approvals: z.boolean().optional(),
+    privateDefault: z.boolean().optional(),
+    privateMandatory: z.boolean().optional(),
+    approvedImmutable: z.boolean().optional(),
+    confirmedDefault: z.boolean().optional(),
+    privateOverride: z.enum(["none", "private", "public"]).optional(),
+    preventSimultaneous: z.boolean().optional(),
+    importHosts: z
+      .array(
+        z
+          .string()
+          .min(1)
+          .max(300)
+          .regex(/^[a-z0-9.\-]+(?::\d+)?$/),
+      )
+      .max(50)
+      .optional(),
+    registrationEnabled: z.boolean().optional(),
+    userRegistrationBookings: z.boolean().optional(),
+    showRegistrantNames: z.boolean().optional(),
+    remindersEnabled: z.boolean().optional(),
+    confirmationEnabled: z.boolean().optional(),
+    reminderIntervalMinutes: z.number().int().min(0).max(527040).optional(),
+    workingDays: z
+      .array(z.number().int().min(0).max(6))
+      .min(1)
+      .max(7)
+      .optional(),
+    allowMultiDay: z.boolean().optional(),
+    allowMultiRoom: z.boolean().optional(),
+    periods: z
+      .array(
+        z.object({ name: z.string().min(1).max(80), start: hhmm, end: hhmm }),
+      )
+      .max(60)
+      .optional(),
+    types: z.array(z.string().min(1).max(40)).min(1).max(30).optional(),
+    invalidTypes: z.array(z.string()).optional(),
+    exemptTypes: z.array(z.string()).optional(),
+    holidays: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).optional(),
+    weekdays: z.array(z.number().int().min(0).max(6)).min(1).optional(),
+    quotas: z
+      .record(
+        z.enum(["day", "week", "month", "year", "future"]),
+        z.object({
+          count: z.number().int().min(1).optional(),
+          minutes: z.number().int().min(1).optional(),
+        }),
+      )
+      .optional(),
+    customFields: z
+      .array(
+        z.object({
+          key: z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/),
+          label: z.string().min(1).max(80),
+          required: z.boolean(),
+          hidden: z.boolean().optional(),
+        }),
+      )
+      .max(20)
+      .optional(),
+  })
+  .strict();
+const metadataSchema = z
+  .object({
+    name: z.string().trim().min(1).max(120),
+    active: z.boolean().default(true),
+    restricted: z.boolean().default(false),
+    policy: policySchema.default({}),
+    site: z.string().trim().min(1).max(120).optional(),
+    timezone: z.string().max(80).optional(),
+    area_id: z.string().uuid().optional(),
+    capacity: z.number().int().min(0).max(100000).default(0),
+    equipment: z.array(z.string().max(120)).max(50).default([]),
+  })
+  .strict();
+const bookingSchema = z
+  .object({
+    room_id: z.string().uuid(),
+    title: z.string().trim().min(1).max(200),
+    notes: z.string().max(20000).default(""),
+    start: z.string().min(10).max(40),
+    end: z.string().min(10).max(40),
+    type: z.string().max(40).default("Internal"),
+    private: z.boolean().optional(),
+    confirmed: z.boolean().optional(),
+    fields: z.record(z.string().max(2000)).default({}),
+    kind: z.enum(["booking", "maintenance"]).default("booking"),
+    registration: z
+      .object({
+        enabled: z.boolean(),
+        limit: z.number().int().min(1).max(100000),
+        opensMinutes: z.number().int().min(0).max(527040).default(20160),
+        closesMinutes: z.number().int().min(0).max(527040).default(0),
+      })
+      .optional(),
+    recurrence: z
+      .object({
+        frequency: z.enum(["daily", "weekly", "monthly", "yearly"]),
+        interval: z.number().int().min(1).max(365).default(1),
+        count: z.number().int().min(1).max(366).default(1),
+        weekdays: z.array(z.number().int().min(0).max(6)).max(7).optional(),
+        monthDay: z.number().int().min(1).max(31).optional(),
+        nthWeekday: z
+          .object({
+            day: z.number().int().min(0).max(6),
+            nth: z
+              .number()
+              .int()
+              .min(-1)
+              .max(5)
+              .refine((n) => n !== 0),
+          })
+          .optional(),
+        until: z.string().optional(),
+        exceptions: z
+          .array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/))
+          .max(366)
+          .default([]),
+      })
+      .optional(),
+    revision: z.number().int().positive().optional(),
+    scope: z.enum(["occurrence", "series"]).default("occurrence"),
+  })
+  .strict();
+const parse = (schema, input) => {
+  const r = schema.safeParse(input);
+  if (!r.success)
+    throw new BookingError(
+      400,
+      r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
+    );
+  return r.data;
+};
 async function transaction(fn) {
   const conn = await pool.getConnection();
-  try { await conn.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED'); await conn.beginTransaction(); const result = await fn(conn); await conn.commit(); return result; }
-  catch (e) { await conn.rollback(); throw e; } finally { conn.release(); }
+  try {
+    await conn.query("SET TRANSACTION ISOLATION LEVEL READ COMMITTED");
+    await conn.beginTransaction();
+    const result = await fn(conn);
+    await conn.commit();
+    return result;
+  } catch (e) {
+    await conn.rollback();
+    throw e;
+  } finally {
+    conn.release();
+  }
 }
 async function room(conn, id, lock = false) {
-  const rows = await conn.query(`SELECT r.*, a.name area_name, a.site, a.timezone, a.active area_active, a.restricted area_restricted, a.policy area_policy FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id WHERE r.id=?${lock ? ' FOR UPDATE' : ''}`, [id]);
-  if (!rows.length) throw new BookingError(404, 'Room not found');
-  const r=rows[0]; return {...r, policy: {...defaults, ...json(r.area_policy), ...json(r.policy)}, equipment:json(r.equipment)};
+  const rows = await conn.query(
+    `SELECT r.*, a.name area_name, a.site, a.timezone, a.active area_active, a.restricted area_restricted, a.policy area_policy FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id WHERE r.id=?${lock ? " FOR UPDATE" : ""}`,
+    [id],
+  );
+  if (!rows.length) throw new BookingError(404, "Room not found");
+  const r = rows[0];
+  return {
+    ...r,
+    room_policy: json(r.policy),
+    policy: { ...defaults, ...json(r.area_policy), ...json(r.policy) },
+    equipment: json(r.equipment),
+  };
 }
 async function permissions(conn, user, r) {
-  if (user.role === 'admin') return {availability:true, details:true, book:true, approve:true, manage:true};
+  if (user.role === "admin")
+    return {
+      availability: true,
+      details: true,
+      book: true,
+      approve: true,
+      manage: true,
+    };
   // Membership is resolved on every request, never trusted from the JWT/browser.
-  const grants = await conn.query(`SELECT scope_type, scope_id, permission FROM booking_grants g WHERE
+  const grants = await conn.query(
+    `SELECT scope_type, scope_id, permission FROM booking_grants g WHERE
     ((scope_type='room' AND scope_id=?) OR (scope_type='area' AND scope_id=?)) AND
-    ((subject_type='user' AND subject_id=?) OR (subject_type='group' AND subject_id IN (SELECT group_id FROM user_groups WHERE user_id=?)))`, [r.id,r.area_id,user.id,user.id]);
-  const has = (scope,permission)=>grants.some(g=>g.scope_type===scope&&(g.permission===permission||g.permission==='manage'));
-  const areaAllowed = permission=>!r.area_restricted||has('area',permission);
-  const roomAllowed = permission=>!r.restricted||has('room',permission)||has('area',permission);
-  const result={};
-  for(const permission of ['availability','details','book','approve','manage']) {
-    const explicit=has('room',permission)||has('area',permission);
-    result[permission]=areaAllowed(permission)&&roomAllowed(permission)&&(explicit||['availability','book'].includes(permission));
+    ((subject_type='user' AND subject_id=?) OR (subject_type='group' AND subject_id IN (SELECT group_id FROM user_groups WHERE user_id=?)))`,
+    [r.id, r.area_id, user.id, user.id],
+  );
+  const has = (scope, permission) =>
+    grants.some(
+      (g) =>
+        g.scope_type === scope &&
+        (g.permission === permission || g.permission === "manage"),
+    );
+  const areaAllowed = (permission) =>
+    !r.area_restricted || has("area", permission);
+  const roomAllowed = (permission) =>
+    !r.restricted || has("room", permission) || has("area", permission);
+  const result = {};
+  for (const permission of [
+    "availability",
+    "details",
+    "book",
+    "approve",
+    "manage",
+  ]) {
+    const explicit = has("room", permission) || has("area", permission);
+    result[permission] =
+      areaAllowed(permission) &&
+      roomAllowed(permission) &&
+      (explicit || ["availability", "book"].includes(permission));
   }
   return result;
 }
-const requirePermission=(p,key)=>{if(!p[key])throw new BookingError(403,`Room ${key} permission required`);};
-async function audit(conn,user,roomId,id,action,details={}) {
-  await conn.query('INSERT INTO booking_audit (id,room_id,reservation_id,actor_id,action,details) VALUES (?,?,?,?,?,?)',[randomUUID(),roomId,id,user.id,action,JSON.stringify(details)]);
+const requirePermission = (p, key) => {
+  if (!p[key]) throw new BookingError(403, `Room ${key} permission required`);
+};
+async function audit(conn, user, roomId, id, action, details = {}) {
+  await conn.query(
+    "INSERT INTO booking_audit (id,room_id,reservation_id,actor_id,action,details) VALUES (?,?,?,?,?,?)",
+    [randomUUID(), roomId, id, user.id, action, JSON.stringify(details)],
+  );
 }
-async function queueMail(conn,r,owner,id,event) {
-  const recipients=new Set([owner]);
-  if(['pending','remind'].includes(event)){
-    const users=await conn.query("SELECT id,role FROM users WHERE status='active'");
-    for(const u of users)if((await permissions(conn,u,r)).approve)recipients.add(u.id);
+async function queueMail(conn, r, owner, id, event) {
+  const recipients = new Set([owner]);
+  if (["pending", "remind", "respond"].includes(event)) {
+    const users = await conn.query(
+      "SELECT id,role FROM users WHERE status='active'",
+    );
+    for (const u of users)
+      if ((await permissions(conn, u, r)).approve) recipients.add(u.id);
   }
-  for(const recipient of recipients)await conn.query('INSERT INTO booking_mail_outbox (id,recipient_id,event,reservation_id) VALUES (?,?,?,?)',[randomUUID(),recipient,event,id]);
+  for (const recipient of recipients)
+    await conn.query(
+      "INSERT INTO booking_mail_outbox (id,recipient_id,event,reservation_id) VALUES (?,?,?,?)",
+      [randomUUID(), recipient, event, id],
+    );
 }
-function fromLocal(value,zone) {
-  const t=DateTime.fromISO(value,{zone,setZone:true});
-  if(!t.isValid)throw new BookingError(400,'Invalid booking date/time');
+function fromLocal(value, zone) {
+  const t = DateTime.fromISO(value, { zone, setZone: true });
+  if (!t.isValid) throw new BookingError(400, "Invalid booking date/time");
   // Reject DST gaps instead of silently moving the requested local time.
-  if(!/[zZ]|[+-]\d\d:\d\d$/.test(value) && t.toFormat("yyyy-MM-dd'T'HH:mm")!==value.slice(0,16)) throw new BookingError(400,'This local time does not exist in the area timezone');
+  if (
+    !/[zZ]|[+-]\d\d:\d\d$/.test(value) &&
+    t.toFormat("yyyy-MM-dd'T'HH:mm") !== value.slice(0, 16)
+  )
+    throw new BookingError(
+      400,
+      "This local time does not exist in the area timezone",
+    );
   return t.setZone(zone);
 }
-function expand(input,zone) {
-  const start=fromLocal(input.start,zone),end=fromLocal(input.end,zone),duration=end.toMillis()-start.toMillis();
-  if(duration<=0)throw new BookingError(400,'End must be after start');
-  if(!input.recurrence)return [{start:start.toMillis(),end:end.toMillis()}];
-  const r=input.recurrence;
+function expand(input, zone) {
+  const start = fromLocal(input.start, zone),
+    end = fromLocal(input.end, zone),
+    duration = end.toMillis() - start.toMillis();
+  if (duration <= 0) throw new BookingError(400, "End must be after start");
+  if (duration > 366 * 86400000)
+    throw new BookingError(400, "A reservation may span at most 366 days");
+  if (!input.recurrence)
+    return [{ start: start.toMillis(), end: end.toMillis() }];
+  const r = input.recurrence;
   // RRule works on floating local calendar fields. Resolve each result in the area
   // timezone separately, so weekly meetings retain wall time across DST changes.
-  const options={freq:{daily:RRule.DAILY,weekly:RRule.WEEKLY,monthly:RRule.MONTHLY,yearly:RRule.YEARLY}[r.frequency],interval:r.interval,count:r.count,
-    dtstart:new Date(Date.UTC(start.year,start.month-1,start.day,start.hour,start.minute))};
-  if(r.weekdays?.length) options.byweekday=r.weekdays.map(d=>[RRule.SU,RRule.MO,RRule.TU,RRule.WE,RRule.TH,RRule.FR,RRule.SA][d]);
-  if(r.monthDay)options.bymonthday=r.monthDay;
-  if(r.nthWeekday)options.byweekday=[RRule.SU,RRule.MO,RRule.TU,RRule.WE,RRule.TH,RRule.FR,RRule.SA][r.nthWeekday.day].nth(r.nthWeekday.nth);
-  if(r.until)options.until=new Date(r.until+'T23:59:59Z');
-  const dates=new RRule(options).all();
-  if(!dates.length)throw new BookingError(400,'Recurrence has no occurrences');
-  return dates.map(d=>DateTime.fromObject({year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate(),hour:d.getUTCHours(),minute:d.getUTCMinutes()},{zone}))
-    .filter(t=>!r.exceptions.includes(t.toISODate())).map(t=>({start:t.toMillis(),end:t.toMillis()+duration}));
+  const options = {
+    freq: {
+      daily: RRule.DAILY,
+      weekly: RRule.WEEKLY,
+      monthly: RRule.MONTHLY,
+      yearly: RRule.YEARLY,
+    }[r.frequency],
+    interval: r.interval,
+    count: r.count,
+    dtstart: new Date(
+      Date.UTC(
+        start.year,
+        start.month - 1,
+        start.day,
+        start.hour,
+        start.minute,
+      ),
+    ),
+  };
+  if (r.weekdays?.length)
+    options.byweekday = r.weekdays.map(
+      (d) =>
+        [RRule.SU, RRule.MO, RRule.TU, RRule.WE, RRule.TH, RRule.FR, RRule.SA][
+          d
+        ],
+    );
+  if (r.monthDay) options.bymonthday = r.monthDay;
+  if (r.nthWeekday)
+    options.byweekday = [
+      RRule.SU,
+      RRule.MO,
+      RRule.TU,
+      RRule.WE,
+      RRule.TH,
+      RRule.FR,
+      RRule.SA,
+    ][r.nthWeekday.day].nth(r.nthWeekday.nth);
+  if (r.until) options.until = new Date(r.until + "T23:59:59Z");
+  const dates = new RRule(options).all();
+  if (!dates.length)
+    throw new BookingError(400, "Recurrence has no occurrences");
+  return dates
+    .map((d) => {
+      const value = DateTime.fromObject(
+        {
+          year: d.getUTCFullYear(),
+          month: d.getUTCMonth() + 1,
+          day: d.getUTCDate(),
+          hour: d.getUTCHours(),
+          minute: d.getUTCMinutes(),
+        },
+        { zone },
+      );
+      if (value.hour !== d.getUTCHours() || value.minute !== d.getUTCMinutes())
+        throw new BookingError(
+          400,
+          "Recurring local time does not exist on " + value.toISODate(),
+        );
+      return value;
+    })
+    .filter((t) => !r.exceptions.includes(t.toISODate()))
+    .map((t) => ({ start: t.toMillis(), end: t.toMillis() + duration }));
 }
-function policyCheck(input,occurrences,r,manager) {
-  const p=r.policy,now=Date.now();
-  if(!r.active||!r.area_active)throw new BookingError(409,'Room or area is inactive');
-  for(const o of occurrences) {
-    const a=DateTime.fromMillis(o.start,{zone:r.timezone}),b=DateTime.fromMillis(o.end,{zone:r.timezone});
-    if(!manager && ((o.start-now)<p.minAdvanceMinutes*60000||(o.start-now)>p.maxAdvanceDays*86400000))throw new BookingError(400,'Booking is outside the advance booking window');
-    if(!manager&&p.holidays.includes(a.toISODate()))throw new BookingError(400,'Bookings are not allowed on this holiday');
-    if(!manager&&!p.weekdays.includes(a.weekday%7))throw new BookingError(400,'Bookings are not allowed on this weekday');
-    if(input.kind==='maintenance'&&manager)continue;
-    if(!p.types.includes(input.type)||p.invalidTypes.includes(input.type))throw new BookingError(400,'Booking type is not allowed');
-    if(!p.exemptTypes.includes(input.type)&&(o.end-o.start)>p.maxDurationMinutes*60000)throw new BookingError(400,'Booking exceeds maximum duration');
-    if(a.toISODate()!==b.minus({milliseconds:1}).toISODate()||a.toFormat('HH:mm')<p.open||b.toFormat('HH:mm')>p.close)throw new BookingError(400,'Booking is outside operating hours');
-    if(p.forceSlots&&((a.hour*60+a.minute)%p.slotMinutes||(b.hour*60+b.minute)%p.slotMinutes||a.second||b.second))throw new BookingError(400,'Use the configured slot length');
-    if(p.periods.length&&(!p.periods.some(x=>x.start===a.toFormat('HH:mm'))||!p.periods.some(x=>x.end===b.toFormat('HH:mm'))))throw new BookingError(400,'Select complete periods');
+function policyCheck(input, occurrences, r, manager) {
+  const p = r.policy,
+    now = Date.now();
+  if (!r.active || !r.area_active)
+    throw new BookingError(409, "Room or area is inactive");
+  for (const o of occurrences) {
+    const a = DateTime.fromMillis(o.start, { zone: r.timezone }),
+      b = DateTime.fromMillis(o.end, { zone: r.timezone });
+    if (
+      !manager &&
+      (o.start - now < p.minAdvanceMinutes * 60000 ||
+        o.start - now > p.maxAdvanceDays * 86400000)
+    )
+      throw new BookingError(
+        400,
+        "Booking is outside the advance booking window",
+      );
+    if (!manager && p.holidays.includes(a.toISODate()))
+      throw new BookingError(400, "Bookings are not allowed on this holiday");
+    if (!manager && !p.weekdays.includes(a.weekday % 7))
+      throw new BookingError(400, "Bookings are not allowed on this weekday");
+    if (input.kind === "maintenance" && manager) continue;
+    if (!p.types.includes(input.type) || p.invalidTypes.includes(input.type))
+      throw new BookingError(400, "Booking type is not allowed");
+    if (
+      !p.exemptTypes.includes(input.type) &&
+      o.end - o.start > p.maxDurationMinutes * 60000
+    )
+      throw new BookingError(400, "Booking exceeds maximum duration");
+    const multiDay = a.toISODate() !== b.minus({ milliseconds: 1 }).toISODate();
+    if (
+      (multiDay && !p.allowMultiDay) ||
+      a.toFormat("HH:mm") < p.open ||
+      a.toFormat("HH:mm") >= p.close ||
+      b.toFormat("HH:mm") < p.open ||
+      b.toFormat("HH:mm") > p.close
+    )
+      throw new BookingError(400, "Booking is outside operating hours");
+    if (multiDay && !manager) {
+      for (let day = a.startOf("day"); day < b; day = day.plus({ days: 1 })) {
+        if (
+          p.holidays.includes(day.toISODate()) ||
+          !p.weekdays.includes(day.weekday % 7)
+        )
+          throw new BookingError(400, "Booking crosses a closed date");
+      }
+    }
+    const origin = Number(p.open.slice(0, 2)) * 60 + Number(p.open.slice(3));
+    if (
+      p.forceSlots &&
+      ((a.hour * 60 + a.minute - origin) % p.slotMinutes ||
+        (b.hour * 60 + b.minute - origin) % p.slotMinutes ||
+        a.second ||
+        b.second)
+    )
+      throw new BookingError(400, "Use the configured slot length");
+    if (
+      p.periods.length &&
+      (!p.periods.some((x) => x.start === a.toFormat("HH:mm")) ||
+        !p.periods.some((x) => x.end === b.toFormat("HH:mm")))
+    )
+      throw new BookingError(400, "Select complete periods");
   }
-  for(const f of p.customFields)if(f.required&&!input.fields[f.key]?.trim())throw new BookingError(400,`${f.label} is required`);
+  for (const f of p.customFields)
+    if (f.required && !input.fields[f.key]?.trim())
+      throw new BookingError(400, `${f.label} is required`);
 }
-function redacted(row,p,user,r) {
-  const own=row.owner_id===user.id,canSee=own||p.details||p.manage;
-  const value={id:row.id,room_id:row.room_id,start:new Date(Number(row.start_utc_ms)).toISOString(),end:new Date(Number(row.end_utc_ms)).toISOString(),status:row.status,kind:row.kind,
-    title:canSee?row.title:'Busy',can_edit:p.manage||(own&&p.book&&r.policy.allowOwnChanges),revision:row.revision,series_id:row.series_id};
-  if(canSee)Object.assign(value,{notes:row.notes,owner_id:row.owner_id,type:row.type,private:!!row.private,confirmed:!!row.confirmed,
-    fields:Object.fromEntries(Object.entries(json(row.fields)).filter(([key])=>!key.startsWith('__')&&(own||p.manage||!r.policy.customFields.find(f=>f.key===key)?.hidden))),registration:json(row.fields).__registration});
+function redacted(row, p, user, r) {
+  const own = row.owner_id === user.id,
+    canSee = own || p.details || p.manage;
+  const value = {
+    id: row.id,
+    room_id: row.room_id,
+    start: new Date(Number(row.start_utc_ms)).toISOString(),
+    end: new Date(Number(row.end_utc_ms)).toISOString(),
+    status: row.status,
+    kind: row.kind,
+    title: canSee ? row.title : "Busy",
+    can_edit: p.manage || (own && p.book && r.policy.allowOwnChanges),
+    can_remind: (own || p.approve) && canRemind(row, r),
+    revision: row.revision,
+    series_id: row.series_id,
+  };
+  if (canSee)
+    Object.assign(value, {
+      notes: row.notes,
+      owner_id: row.owner_id,
+      type: row.type,
+      private: !!row.private,
+      confirmed: !!row.confirmed,
+      fields: Object.fromEntries(
+        Object.entries(json(row.fields)).filter(
+          ([key]) =>
+            !key.startsWith("__") &&
+            (own ||
+              p.manage ||
+              !r.policy.customFields.find((f) => f.key === key)?.hidden),
+        ),
+      ),
+      registration: json(row.fields).__registration,
+    });
   return value;
 }
-async function conflicts(conn,r,occurrences,exclude=[]) {
-  const all=[];
-  for(const o of occurrences) {
-    const rows=await conn.query(`SELECT id FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms<? AND end_utc_ms>?${exclude.length?' AND id NOT IN ('+exclude.map(()=>'?').join(',')+')':''} FOR UPDATE`,[r.id,o.end,o.start,...exclude]);
-    if(rows.length)all.push({date:DateTime.fromMillis(o.start,{zone:r.timezone}).toISODate(),start:new Date(o.start).toISOString(),end:new Date(o.end).toISOString()});
+function canRemind(row, r, now = Date.now()) {
+  if (!r.policy.remindersEnabled || row.status !== "pending") return false;
+  let cursor = DateTime.fromMillis(
+      Number(row.last_reminded_ms) || Number(row.created_utc_ms) || now,
+      { zone: r.timezone },
+    ),
+    minutes = 0;
+  const required = r.policy.reminderIntervalMinutes;
+  while (cursor.toMillis() < now && minutes < required) {
+    const end = Math.min(
+      cursor.plus({ days: 1 }).startOf("day").toMillis(),
+      now,
+    );
+    if (r.policy.workingDays.includes(cursor.weekday % 7))
+      minutes += (end - cursor.toMillis()) / 60000;
+    cursor = DateTime.fromMillis(end, { zone: r.timezone });
+  }
+  return minutes >= required;
+}
+async function conflicts(conn, r, occurrences, exclude = []) {
+  const all = [];
+  for (const o of occurrences) {
+    const rows = await conn.query(
+      `SELECT id FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms<? AND end_utc_ms>?${exclude.length ? " AND id NOT IN (" + exclude.map(() => "?").join(",") + ")" : ""} FOR UPDATE`,
+      [r.id, o.end, o.start, ...exclude],
+    );
+    if (rows.length)
+      all.push({
+        date: DateTime.fromMillis(o.start, { zone: r.timezone }).toISODate(),
+        start: new Date(o.start).toISOString(),
+        end: new Date(o.end).toISOString(),
+      });
   }
   return all;
 }
-async function quotas(conn,user,r,input,occurrences,exclude,global=false) {
-  if(input.kind==='maintenance'||r.policy.exemptTypes.includes(input.type))return;
-  for(const [interval,limit] of Object.entries(r.policy.quotas))for(const o of occurrences) {
-    const date=DateTime.fromMillis(o.start,{zone:r.timezone});
-    const start=interval==='future'?Date.now():date.startOf(interval).toMillis();
-    const end=interval==='future'?8640000000000000:date.endOf(interval).toMillis();
-    const existing=await conn.query(`SELECT b.* FROM booking_reservations b JOIN booking_rooms r ON r.id=b.room_id WHERE ${global?'':'r.area_id=? AND '}b.owner_id=? AND b.status IN ('approved','pending') AND b.start_utc_ms>=? AND b.start_utc_ms<=?`,[...(global?[]:[r.area_id]),user.id,start,end]);
-    const filtered=existing.filter(b=>!exclude.includes(b.id));const proposed=occurrences.filter(x=>x.start>=start&&x.start<=end);
-    const count=filtered.length+proposed.length,minutes=filtered.reduce((s,b)=>s+(Number(b.end_utc_ms)-Number(b.start_utc_ms))/60000,0)+proposed.reduce((s,b)=>s+(b.end-b.start)/60000,0);
-    if((limit.count&&count>limit.count)||(limit.minutes&&minutes>limit.minutes))throw new BookingError(409,`${interval} ${global?'global':'area'} booking quota exceeded`);
-  }
+async function quotas(
+  conn,
+  user,
+  r,
+  input,
+  occurrences,
+  exclude,
+  global = false,
+) {
+  if (input.kind === "maintenance" || r.policy.exemptTypes.includes(input.type))
+    return;
+  for (const [interval, limit] of Object.entries(r.policy.quotas))
+    for (const o of occurrences) {
+      const date = DateTime.fromMillis(o.start, { zone: r.timezone });
+      const start =
+        interval === "future" ? Date.now() : date.startOf(interval).toMillis();
+      const end =
+        interval === "future"
+          ? 8640000000000000
+          : date.endOf(interval).toMillis();
+      const existing = await conn.query(
+        `SELECT b.* FROM booking_reservations b JOIN booking_rooms r ON r.id=b.room_id WHERE ${global ? "" : "r.area_id=? AND "}b.owner_id=? AND b.status IN ('approved','pending') AND b.start_utc_ms>=? AND b.start_utc_ms<=?`,
+        [...(global ? [] : [r.area_id]), user.id, start, end],
+      );
+      const filtered = existing.filter((b) => !exclude.includes(b.id));
+      const proposed = occurrences.filter(
+        (x) => x.start >= start && x.start <= end,
+      );
+      const count = filtered.length + proposed.length,
+        minutes =
+          filtered.reduce(
+            (s, b) =>
+              s + (Number(b.end_utc_ms) - Number(b.start_utc_ms)) / 60000,
+            0,
+          ) + proposed.reduce((s, b) => s + (b.end - b.start) / 60000, 0);
+      if (
+        (limit.count && count > limit.count) ||
+        (limit.minutes && minutes > limit.minutes)
+      )
+        throw new BookingError(
+          409,
+          `${interval} ${global ? "global" : "area"} booking quota exceeded`,
+        );
+    }
 }
-async function listRooms(conn,user) {
-  const ids=await conn.query('SELECT id FROM booking_rooms ORDER BY name');const result=[];
-  for(const id of ids){const r=await room(conn,id.id);const p=await permissions(conn,user,r);if(p.availability||p.manage)result.push({...r,permissions:p});}
+async function listRooms(conn, user) {
+  const ids = await conn.query("SELECT id FROM booking_rooms ORDER BY name");
+  const result = [];
+  for (const id of ids) {
+    const r = await room(conn, id.id);
+    const p = await permissions(conn, user, r);
+    if (p.availability || p.manage) result.push({ ...r, permissions: p });
+  }
   return result;
 }
-async function listBookings(conn,user,query={}) {
-  const start=query.start?Date.parse(query.start):Date.now()-86400000,end=query.end?Date.parse(query.end):Date.now()+31*86400000;
-  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>367*86400000)throw new BookingError(400,'Choose a valid date range of at most one year');
-  const rooms=await listRooms(conn,user);const result=[];
-  for(const r of rooms.filter(r=>(!query.room||r.id===query.room)&&(!query.area||r.area_id===query.area))) {
-    const rows=await conn.query(`SELECT * FROM booking_reservations WHERE room_id=? AND start_utc_ms<? AND end_utc_ms>?${query.mine==='true'?' AND owner_id=?':''} ORDER BY start_utc_ms`,[r.id,end,start,...(query.mine==='true'?[user.id]:[])]);
-    for(const row of rows){if(['cancelled','rejected'].includes(row.status)&&!r.permissions.manage&&row.owner_id!==user.id)continue;
-      if(query.status&&row.status!==query.status)continue;const item=redacted(row,r.permissions,user,r);
-      if(query.search&&!JSON.stringify([item.title,item.notes,item.type,item.owner_id]).toLowerCase().includes(String(query.search).toLowerCase()))continue;
-      result.push({...item,room_name:r.name,area_name:r.area_name,timezone:r.timezone});}
+async function listBookings(conn, user, query = {}) {
+  const localDates =
+    query.start_date !== undefined || query.end_date !== undefined;
+  if (
+    localDates &&
+    ![query.start_date, query.end_date].every(
+      (value) =>
+        typeof value === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+        DateTime.fromISO(value, { zone: "UTC" }).toISODate() === value,
+    )
+  )
+    throw new BookingError(400, "Choose valid area-local calendar dates");
+  const start = localDates
+      ? DateTime.fromISO(query.start_date, { zone: "UTC" }).toMillis()
+      : query.start
+        ? Date.parse(query.start)
+        : Date.now() - 86400000,
+    end = localDates
+      ? DateTime.fromISO(query.end_date, { zone: "UTC" }).toMillis()
+      : query.end
+        ? Date.parse(query.end)
+        : Date.now() + 31 * 86400000;
+  if (
+    !Number.isFinite(start) ||
+    !Number.isFinite(end) ||
+    end <= start ||
+    end - start > 367 * 86400000
+  )
+    throw new BookingError(
+      400,
+      "Choose a valid date range of at most one year",
+    );
+  const rooms = await listRooms(conn, user);
+  const result = [];
+  for (const r of rooms.filter(
+    (r) =>
+      (!query.room || r.id === query.room) &&
+      (!query.area || r.area_id === query.area),
+  )) {
+    const areaStart = localDates
+        ? DateTime.fromISO(query.start_date, { zone: r.timezone })
+            .startOf("day")
+            .toMillis()
+        : start,
+      areaEnd = localDates
+        ? DateTime.fromISO(query.end_date, { zone: r.timezone })
+            .startOf("day")
+            .toMillis()
+        : end;
+    const rows = await conn.query(
+      `SELECT *,UNIX_TIMESTAMP(created_at)*1000 created_utc_ms FROM booking_reservations WHERE room_id=? AND start_utc_ms<? AND end_utc_ms>?${query.mine === "true" ? " AND owner_id=?" : ""} ORDER BY start_utc_ms`,
+      [r.id, areaEnd, areaStart, ...(query.mine === "true" ? [user.id] : [])],
+    );
+    for (const row of rows) {
+      if (
+        ["cancelled", "rejected"].includes(row.status) &&
+        !r.permissions.manage &&
+        row.owner_id !== user.id
+      )
+        continue;
+      if (query.status && row.status !== query.status) continue;
+      const item = redacted(row, r.permissions, user, r);
+      if (
+        query.search &&
+        !JSON.stringify([item.title, item.notes, item.type, item.owner_id])
+          .toLowerCase()
+          .includes(String(query.search).toLowerCase())
+      )
+        continue;
+      result.push({
+        ...item,
+        room_name: r.name,
+        area_name: r.area_name,
+        timezone: r.timezone,
+      });
+    }
   }
-  return result.sort((a,b)=>a.start.localeCompare(b.start));
+  return result.sort((a, b) => a.start.localeCompare(b.start));
 }
-async function writeBooking(user,raw,id,preview=false) {
-  const input=parse(bookingSchema,raw);
-  return transaction(async conn=>{
-    const globals=await conn.query('SELECT policy FROM booking_global_policy WHERE id=1 FOR UPDATE');
-    const globalPolicy=globals.length?json(globals[0].policy):{};
+async function writeBooking(user, raw, id, preview = false, connection = null) {
+  const input = parse(bookingSchema, raw);
+  const work = async (conn) => {
+    const globals = await conn.query(
+      "SELECT policy FROM booking_global_policy WHERE id=1 FOR UPDATE",
+    );
+    const globalPolicy = globals.length ? json(globals[0].policy) : {};
     // Serialize area quota decisions as well as room overlaps, in a stable lock order.
-    const meta=await conn.query('SELECT area_id FROM booking_rooms WHERE id=?',[input.room_id]);if(!meta.length)throw new BookingError(404,'Room not found');
-    await conn.query('SELECT id FROM booking_areas WHERE id=? FOR UPDATE',[meta[0].area_id]);
-    const r=await room(conn,input.room_id,true),p=await permissions(conn,user,r);requirePermission(p,'book');
-    if(Object.keys(input.fields).some(k=>k.startsWith('__')))throw new BookingError(400,'Reserved field name');
-    if(input.registration?.enabled&&(!r.policy.registrationEnabled||(!p.manage&&!r.policy.userRegistrationBookings)))throw new BookingError(403,'Registration bookings are not enabled for this user');
-    if(input.kind==='maintenance')requirePermission(p,'manage');
-    let previous=[];
-    if(id){const rows=await conn.query('SELECT * FROM booking_reservations WHERE id=? AND room_id=? FOR UPDATE',[id,r.id]);if(!rows.length)throw new BookingError(404,'Booking not found');
-      const old=rows[0];if(!p.manage&&(old.owner_id!==user.id||!r.policy.allowOwnChanges))throw new BookingError(403,'You cannot change this booking');
-      if(!input.revision||old.revision!==input.revision)throw new BookingError(409,'Booking changed. Reload before editing');
-      if(!p.manage&&r.policy.approvedImmutable&&old.status==='approved')throw new BookingError(403,'Approved bookings cannot be changed');
-      if(old.series_id&&input.scope==='series'&&!input.recurrence)throw new BookingError(400,'Whole-series editing requires an explicit recurrence pattern');
-      previous=old.series_id&&input.scope==='series'?await conn.query('SELECT * FROM booking_reservations WHERE series_id=? AND status IN (\'approved\',\'pending\') FOR UPDATE',[old.series_id]):rows;
-      if(previous.some(x=>x.room_id!==r.id))throw new BookingError(400,'Series cannot span rooms');
+    const meta = await conn.query(
+      "SELECT area_id FROM booking_rooms WHERE id=?",
+      [input.room_id],
+    );
+    if (!meta.length) throw new BookingError(404, "Room not found");
+    await conn.query("SELECT id FROM booking_areas WHERE id=? FOR UPDATE", [
+      meta[0].area_id,
+    ]);
+    const r = await room(conn, input.room_id, true),
+      p = await permissions(conn, user, r);
+    requirePermission(p, "book");
+    if (Object.keys(input.fields).some((k) => k.startsWith("__")))
+      throw new BookingError(400, "Reserved field name");
+    if (
+      input.registration?.enabled &&
+      (!r.policy.registrationEnabled ||
+        (!p.manage && !r.policy.userRegistrationBookings))
+    )
+      throw new BookingError(
+        403,
+        "Registration bookings are not enabled for this user",
+      );
+    if (input.kind === "maintenance") requirePermission(p, "manage");
+    let previous = [];
+    if (id) {
+      const rows = await conn.query(
+        "SELECT * FROM booking_reservations WHERE id=? AND room_id=? FOR UPDATE",
+        [id, r.id],
+      );
+      if (!rows.length) throw new BookingError(404, "Booking not found");
+      const old = rows[0];
+      if (!p.manage && (old.owner_id !== user.id || !r.policy.allowOwnChanges))
+        throw new BookingError(403, "You cannot change this booking");
+      if (!input.revision || old.revision !== input.revision)
+        throw new BookingError(409, "Booking changed. Reload before editing");
+      if (!p.manage && r.policy.approvedImmutable && old.status === "approved")
+        throw new BookingError(403, "Approved bookings cannot be changed");
+      if (old.series_id && input.scope === "series" && !input.recurrence)
+        throw new BookingError(
+          400,
+          "Whole-series editing requires an explicit recurrence pattern",
+        );
+      previous =
+        old.series_id && input.scope === "series"
+          ? await conn.query(
+              "SELECT * FROM booking_reservations WHERE series_id=? AND status IN ('approved','pending') FOR UPDATE",
+              [old.series_id],
+            )
+          : rows;
+      if (previous.some((x) => x.room_id !== r.id))
+        throw new BookingError(400, "Series cannot span rooms");
     }
-    const occurrences=expand(input,r.timezone);if(!occurrences.length)throw new BookingError(400,'No occurrences remain after exceptions');
-    policyCheck(input,occurrences,r,p.manage);
-    const exclude=previous.map(x=>x.id),overlaps=await conflicts(conn,r,occurrences,exclude);
-    if(overlaps.length)throw new BookingError(409,'Conflicting dates; no bookings were changed',{conflicts:overlaps});
-    if(!p.manage){await quotas(conn,user,r,input,occurrences,exclude);await quotas(conn,user,{...r,policy:{...r.policy,quotas:globalPolicy.quotas||{}}},input,occurrences,exclude,true);}
-    if(globalPolicy.preventSimultaneous&&!p.manage)for(const o of occurrences){const other=await conn.query(`SELECT id FROM booking_reservations WHERE owner_id=? AND status IN ('approved','pending') AND start_utc_ms<? AND end_utc_ms>?${exclude.length?' AND id NOT IN ('+exclude.map(()=>'?').join(',')+')':''} FOR UPDATE`,[user.id,o.end,o.start,...exclude]);if(other.length)throw new BookingError(409,'You already have a simultaneous reservation');}
-    if(preview)return {occurrences:occurrences.map(o=>({start:new Date(o.start).toISOString(),end:new Date(o.end).toISOString()})),conflicts:[]};
-    const series=input.recurrence?randomUUID():null;
-    const owner=previous[0]?.owner_id||user.id;
-    if(series)await conn.query('INSERT INTO booking_series (id,owner_id,rule) VALUES (?,?,?)',[series,owner,JSON.stringify(input.recurrence)]);
-    if(previous.length)for(const old of previous){await conn.query('UPDATE booking_reservations SET status=\'cancelled\',revision=revision+1 WHERE id=?',[old.id]);
-      if(old.series_id&&input.scope==='occurrence'){const rules=await conn.query('SELECT rule FROM booking_series WHERE id=? FOR UPDATE',[old.series_id]);const rule=json(rules[0].rule);rule.exceptions=[...new Set([...(rule.exceptions||[]),DateTime.fromMillis(Number(old.start_utc_ms),{zone:r.timezone}).toISODate()])];await conn.query('UPDATE booking_series SET rule=? WHERE id=?',[JSON.stringify(rule),old.series_id]);}
-      await audit(conn,user,r.id,old.id,'superseded');}
-    const ids=[];
-    for(const o of occurrences){const nextId=randomUUID();ids.push(nextId);const status=input.kind==='maintenance'||!r.policy.approvals||p.approve?'approved':'pending';
-      await conn.query(`INSERT INTO booking_reservations (id,room_id,owner_id,series_id,start_utc_ms,end_utc_ms,title,notes,type,private,confirmed,kind,status,fields,calendar_source_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-        [nextId,r.id,owner,series,o.start,o.end,input.title,input.notes,input.type,r.policy.privateOverride==='private'||(r.policy.privateOverride!=='public'&&(r.policy.privateMandatory||(input.private??r.policy.privateDefault))),r.policy.confirmationEnabled?(input.confirmed??r.policy.confirmedDefault):true,input.kind,status,JSON.stringify({...input.fields,...(input.registration?{__registration:input.registration}:{})}),previous[0]?.calendar_source_id||null]);
-      await audit(conn,user,r.id,nextId,id?'edited':'created',{series_id:series,start:o.start,end:o.end});
-      await queueMail(conn,r,owner,nextId,status==='pending'?'pending':id?'changed':'created');
+    const occurrences = expand(input, r.timezone);
+    if (!occurrences.length)
+      throw new BookingError(400, "No occurrences remain after exceptions");
+    policyCheck(input, occurrences, r, p.manage);
+    const exclude = previous.map((x) => x.id),
+      overlaps = await conflicts(conn, r, occurrences, exclude);
+    if (overlaps.length)
+      throw new BookingError(
+        409,
+        "Conflicting dates; no bookings were changed",
+        { conflicts: overlaps },
+      );
+    if (!p.manage) {
+      await quotas(conn, user, r, input, occurrences, exclude);
+      await quotas(
+        conn,
+        user,
+        { ...r, policy: { ...r.policy, quotas: globalPolicy.quotas || {} } },
+        input,
+        occurrences,
+        exclude,
+        true,
+      );
     }
-    return {ids,series_id:series};
-  });
-}
-async function actionBooking(user,id,action,{scope='occurrence',revision,reason=''}={}) {
-  if(!['cancel','approve','reject','confirm','remind'].includes(action)||!['occurrence','series'].includes(scope))throw new BookingError(400,'Invalid action or scope');
-  return transaction(async conn=>{
-    const meta=await conn.query('SELECT room_id FROM booking_reservations WHERE id=?',[id]);if(!meta.length)throw new BookingError(404,'Booking not found');
-    const r=await room(conn,meta[0].room_id,true),p=await permissions(conn,user,r);
-    const current=await conn.query('SELECT * FROM booking_reservations WHERE id=? FOR UPDATE',[id]);const old=current[0];
-    if(old.revision!==Number(revision))throw new BookingError(409,'Booking changed. Reload before acting');
-    if(['approve','reject'].includes(action))requirePermission(p,'approve');
-    else if(action==='remind'){if(!r.policy.remindersEnabled||(!p.approve&&old.owner_id!==user.id))throw new BookingError(403,'You cannot send a reminder for this booking');}
-    else if(!p.manage&&(old.owner_id!==user.id||!r.policy.allowOwnChanges||!p.book))throw new BookingError(403,'You cannot change this booking');
-    const rows=scope==='series'&&old.series_id?await conn.query('SELECT * FROM booking_reservations WHERE series_id=? FOR UPDATE',[old.series_id]):current;
-    for(const row of rows){if(!['approved','pending'].includes(row.status))continue;
-      if(action==='cancel'&&!p.manage){const ahead=(Number(row.start_utc_ms)-Date.now())/60000;if(ahead<r.policy.minCancelMinutes||ahead>r.policy.maxCancelDays*1440)throw new BookingError(400,'Outside cancellation window');}
-      if(action==='approve'){
-        if(!r.active||!r.area_active)throw new BookingError(409,'Cannot approve an inactive room');
-        const overlap=await conflicts(conn,r,[{start:Number(row.start_utc_ms),end:Number(row.end_utc_ms)}],rows.map(x=>x.id));if(overlap.length)throw new BookingError(409,'Approval conflicts',{conflicts:overlap});
+    if (globalPolicy.preventSimultaneous && !p.manage)
+      for (const o of occurrences) {
+        const other = await conn.query(
+          `SELECT id FROM booking_reservations WHERE owner_id=? AND status IN ('approved','pending') AND start_utc_ms<? AND end_utc_ms>?${exclude.length ? " AND id NOT IN (" + exclude.map(() => "?").join(",") + ")" : ""} FOR UPDATE`,
+          [user.id, o.end, o.start, ...exclude],
+        );
+        if (other.length)
+          throw new BookingError(
+            409,
+            "You already have a simultaneous reservation",
+          );
       }
-      if(action==='confirm')await conn.query('UPDATE booking_reservations SET confirmed=TRUE,revision=revision+1 WHERE id=?',[row.id]);
-      else if(action!=='remind')await conn.query('UPDATE booking_reservations SET status=?,revision=revision+1 WHERE id=?',[{cancel:'cancelled',approve:'approved',reject:'rejected'}[action],row.id]);
-      if(action==='cancel'&&scope==='occurrence'&&row.series_id){const rules=await conn.query('SELECT rule FROM booking_series WHERE id=? FOR UPDATE',[row.series_id]);const rule=json(rules[0].rule);rule.exceptions=[...new Set([...(rule.exceptions||[]),DateTime.fromMillis(Number(row.start_utc_ms),{zone:r.timezone}).toISODate()])];await conn.query('UPDATE booking_series SET rule=? WHERE id=?',[JSON.stringify(rule),row.series_id]);}
-      await audit(conn,user,r.id,row.id,action,{reason:String(reason).slice(0,2000)});
-      await queueMail(conn,r,row.owner_id,row.id,action);
+    if (preview)
+      return {
+        occurrences: occurrences.map((o) => ({
+          start: new Date(o.start).toISOString(),
+          end: new Date(o.end).toISOString(),
+        })),
+        conflicts: [],
+      };
+    const series = input.recurrence ? randomUUID() : null;
+    const owner = previous[0]?.owner_id || user.id;
+    if (series)
+      await conn.query(
+        "INSERT INTO booking_series (id,owner_id,rule) VALUES (?,?,?)",
+        [series, owner, JSON.stringify(input.recurrence)],
+      );
+    if (previous.length)
+      for (const old of previous) {
+        await conn.query(
+          "UPDATE booking_reservations SET status='cancelled',revision=revision+1 WHERE id=?",
+          [old.id],
+        );
+        if (old.series_id && input.scope === "occurrence") {
+          const rules = await conn.query(
+            "SELECT rule FROM booking_series WHERE id=? FOR UPDATE",
+            [old.series_id],
+          );
+          const rule = json(rules[0].rule);
+          rule.exceptions = [
+            ...new Set([
+              ...(rule.exceptions || []),
+              DateTime.fromMillis(Number(old.start_utc_ms), {
+                zone: r.timezone,
+              }).toISODate(),
+            ]),
+          ];
+          await conn.query("UPDATE booking_series SET rule=? WHERE id=?", [
+            JSON.stringify(rule),
+            old.series_id,
+          ]);
+        }
+        await audit(conn, user, r.id, old.id, "superseded");
+      }
+    const ids = [];
+    for (const o of occurrences) {
+      const nextId = randomUUID();
+      ids.push(nextId);
+      const status =
+        input.kind === "maintenance" || !r.policy.approvals || p.approve
+          ? "approved"
+          : "pending";
+      await conn.query(
+        `INSERT INTO booking_reservations (id,room_id,owner_id,series_id,start_utc_ms,end_utc_ms,title,notes,type,private,confirmed,kind,status,fields,calendar_source_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        [
+          nextId,
+          r.id,
+          owner,
+          series,
+          o.start,
+          o.end,
+          input.title,
+          input.notes,
+          input.type,
+          r.policy.privateOverride === "private" ||
+            (r.policy.privateOverride !== "public" &&
+              (r.policy.privateMandatory ||
+                (input.private ?? r.policy.privateDefault))),
+          r.policy.confirmationEnabled
+            ? (input.confirmed ?? r.policy.confirmedDefault)
+            : true,
+          input.kind,
+          status,
+          JSON.stringify({
+            ...input.fields,
+            ...(input.registration
+              ? { __registration: input.registration }
+              : {}),
+          }),
+          previous[0]?.calendar_source_id || null,
+        ],
+      );
+      await audit(conn, user, r.id, nextId, id ? "edited" : "created", {
+        series_id: series,
+        start: o.start,
+        end: o.end,
+      });
+      await queueMail(
+        conn,
+        r,
+        owner,
+        nextId,
+        status === "pending" ? "pending" : id ? "changed" : "created",
+      );
     }
-    return {success:true};
+    return { ids, series_id: series };
+  };
+  return connection ? work(connection) : transaction(work);
+}
+async function actionBooking(
+  user,
+  id,
+  action,
+  { scope = "occurrence", revision, reason = "" } = {},
+) {
+  if (
+    ![
+      "cancel",
+      "approve",
+      "reject",
+      "confirm",
+      "remind",
+      "more_info",
+      "respond",
+    ].includes(action) ||
+    !["occurrence", "series"].includes(scope)
+  )
+    throw new BookingError(400, "Invalid action or scope");
+  if (
+    ["more_info", "respond"].includes(action) &&
+    (!String(reason).trim() || String(reason).length > 2000)
+  )
+    throw new BookingError(
+      400,
+      "A message of 1 to 2000 characters is required",
+    );
+  return transaction(async (conn) => {
+    const meta = await conn.query(
+      "SELECT room_id FROM booking_reservations WHERE id=?",
+      [id],
+    );
+    if (!meta.length) throw new BookingError(404, "Booking not found");
+    const r = await room(conn, meta[0].room_id, true),
+      p = await permissions(conn, user, r);
+    const current = await conn.query(
+      "SELECT *,UNIX_TIMESTAMP(created_at)*1000 created_utc_ms FROM booking_reservations WHERE id=? FOR UPDATE",
+      [id],
+    );
+    const old = current[0];
+    if (old.revision !== Number(revision))
+      throw new BookingError(409, "Booking changed. Reload before acting");
+    if (["approve", "reject", "more_info"].includes(action))
+      requirePermission(p, "approve");
+    else if (action === "remind") {
+      if (
+        !r.policy.remindersEnabled ||
+        (!p.approve && old.owner_id !== user.id)
+      )
+        throw new BookingError(
+          403,
+          "You cannot send a reminder for this booking",
+        );
+      if (!canRemind(old, r))
+        throw new BookingError(
+          409,
+          "Reminder interval has not elapsed in working days",
+        );
+    } else if (action === "respond") {
+      if (old.owner_id !== user.id || !p.book)
+        throw new BookingError(403, "Only the booker may respond");
+    } else if (
+      !p.manage &&
+      (old.owner_id !== user.id || !r.policy.allowOwnChanges || !p.book)
+    )
+      throw new BookingError(403, "You cannot change this booking");
+    const rows =
+      scope === "series" && old.series_id
+        ? await conn.query(
+            "SELECT * FROM booking_reservations WHERE series_id=? FOR UPDATE",
+            [old.series_id],
+          )
+        : current;
+    if (rows.some((row) => row.room_id !== r.id))
+      throw new BookingError(400, "Series cannot span rooms");
+    if (!["approved", "pending"].includes(old.status))
+      throw new BookingError(409, "Booking is no longer active");
+    if (
+      ["approve", "reject", "more_info", "respond", "remind"].includes(
+        action,
+      ) &&
+      old.status !== "pending"
+    )
+      throw new BookingError(409, "This action requires a pending booking");
+    for (const row of rows) {
+      if (!["approved", "pending"].includes(row.status)) continue;
+      if (
+        ["approve", "reject", "more_info", "respond", "remind"].includes(
+          action,
+        ) &&
+        row.status !== "pending"
+      )
+        continue;
+      if (!p.manage && r.policy.approvedImmutable && row.status === "approved")
+        throw new BookingError(403, "Approved bookings cannot be changed");
+      if (action === "confirm" && !r.policy.confirmationEnabled)
+        throw new BookingError(400, "Confirmation is disabled");
+      if (action === "cancel" && !p.manage) {
+        const ahead = (Number(row.start_utc_ms) - Date.now()) / 60000;
+        if (
+          ahead < r.policy.minCancelMinutes ||
+          ahead > r.policy.maxCancelDays * 1440
+        )
+          throw new BookingError(400, "Outside cancellation window");
+      }
+      if (action === "approve") {
+        if (!r.active || !r.area_active)
+          throw new BookingError(409, "Cannot approve an inactive room");
+        const overlap = await conflicts(
+          conn,
+          r,
+          [{ start: Number(row.start_utc_ms), end: Number(row.end_utc_ms) }],
+          rows.map((x) => x.id),
+        );
+        if (overlap.length)
+          throw new BookingError(409, "Approval conflicts", {
+            conflicts: overlap,
+          });
+      }
+      if (["more_info", "respond"].includes(action)) {
+        await conn.query(
+          "INSERT INTO booking_approval_messages (id,reservation_id,author_id,kind,body,created_ms) VALUES (?,?,?,?,?,?)",
+          [
+            randomUUID(),
+            row.id,
+            user.id,
+            action === "more_info" ? "request" : "response",
+            String(reason).trim(),
+            Date.now(),
+          ],
+        );
+        await conn.query(
+          "UPDATE booking_reservations SET revision=revision+1,last_reminded_ms=? WHERE id=?",
+          [Date.now(), row.id],
+        );
+      } else if (action === "remind")
+        await conn.query(
+          "UPDATE booking_reservations SET last_reminded_ms=? WHERE id=?",
+          [Date.now(), row.id],
+        );
+      else if (action === "confirm")
+        await conn.query(
+          "UPDATE booking_reservations SET confirmed=TRUE,revision=revision+1 WHERE id=?",
+          [row.id],
+        );
+      else
+        await conn.query(
+          "UPDATE booking_reservations SET status=?,revision=revision+1 WHERE id=?",
+          [
+            { cancel: "cancelled", approve: "approved", reject: "rejected" }[
+              action
+            ],
+            row.id,
+          ],
+        );
+      if (action === "cancel" && scope === "occurrence" && row.series_id) {
+        const rules = await conn.query(
+          "SELECT rule FROM booking_series WHERE id=? FOR UPDATE",
+          [row.series_id],
+        );
+        const rule = json(rules[0].rule);
+        rule.exceptions = [
+          ...new Set([
+            ...(rule.exceptions || []),
+            DateTime.fromMillis(Number(row.start_utc_ms), {
+              zone: r.timezone,
+            }).toISODate(),
+          ]),
+        ];
+        await conn.query("UPDATE booking_series SET rule=? WHERE id=?", [
+          JSON.stringify(rule),
+          row.series_id,
+        ]);
+      }
+      await audit(conn, user, r.id, row.id, action, {
+        reason: String(reason).slice(0, 2000),
+      });
+      await queueMail(conn, r, row.owner_id, row.id, action);
+    }
+    return { success: true };
   });
 }
-module.exports={BookingError,json,defaults,parse,metadataSchema,policySchema,bookingSchema,transaction,room,permissions,requirePermission,audit,fromLocal,expand,policyCheck,redacted,conflicts,listRooms,listBookings,writeBooking,actionBooking};
+module.exports = {
+  BookingError,
+  json,
+  defaults,
+  parse,
+  metadataSchema,
+  policySchema,
+  bookingSchema,
+  transaction,
+  room,
+  permissions,
+  requirePermission,
+  audit,
+  fromLocal,
+  expand,
+  policyCheck,
+  redacted,
+  canRemind,
+  conflicts,
+  listRooms,
+  listBookings,
+  writeBooking,
+  actionBooking,
+};

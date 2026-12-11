@@ -40,6 +40,14 @@ CREATE TABLE IF NOT EXISTS booking_audit (
  INDEX room_history (room_id, created_at)
 ) ENGINE=InnoDB;
 ALTER TABLE booking_reservations ADD COLUMN IF NOT EXISTS calendar_source_id VARCHAR(36) NULL;
+ALTER TABLE booking_reservations ADD COLUMN IF NOT EXISTS last_reminded_ms BIGINT NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS booking_approval_messages (
+ id VARCHAR(36) PRIMARY KEY, reservation_id VARCHAR(36) NOT NULL, author_id VARCHAR(36) NOT NULL,
+ kind ENUM('request','response') NOT NULL, body VARCHAR(2000) NOT NULL, created_ms BIGINT NOT NULL,
+ FOREIGN KEY (reservation_id) REFERENCES booking_reservations(id) ON DELETE RESTRICT,
+ FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE RESTRICT,
+ INDEX reservation_messages (reservation_id,created_ms)
+) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS booking_devices (
  id VARCHAR(36) PRIMARY KEY, room_id VARCHAR(36) NOT NULL, name VARCHAR(100) NOT NULL,
  credential_hash CHAR(64), pairing_hash CHAR(64), pairing_expires BIGINT,

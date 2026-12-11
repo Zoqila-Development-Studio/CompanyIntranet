@@ -9,7 +9,7 @@
     "migrate": "node src/database/migrate.js",
     "seed": "node src/database/seed.js",
     "migrate:booking": "node src/booking/migrate.js",
-    "test:booking": "node --test --test-concurrency=1 test/booking.test.js test/booking-http.test.js test/calendar.test.js test/mrbs-import.test.js test/display.test.js test/reports.test.js"
+    "test:booking": "node --test --test-concurrency=1 test/booking.test.js test/booking-http.test.js test/calendar.test.js test/mrbs-import.test.js test/display.test.js test/reports.test.js test/approvals.test.js test/batch.test.js"
   },
   "dependencies": {
     "adm-zip": "^0.5.16",
