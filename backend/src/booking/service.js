@@ -195,7 +195,7 @@ const bookingSchema = z
             nth: z
               .number()
               .int()
-              .min(-1)
+              .min(-5)
               .max(5)
               .refine((n) => n !== 0),
           })
@@ -896,7 +896,17 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
     if (series)
       await conn.query(
         "INSERT INTO booking_series (id,owner_id,rule) VALUES (?,?,?)",
-        [series, owner, JSON.stringify(input.recurrence)],
+        [
+          series,
+          owner,
+          JSON.stringify({
+            ...input.recurrence,
+            anchor: {
+              start: fromLocal(input.start, r.timezone).toUTC().toISO(),
+              end: fromLocal(input.end, r.timezone).toUTC().toISO(),
+            },
+          }),
+        ],
       );
     if (previous.length)
       for (const old of previous) {

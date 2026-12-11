@@ -68,6 +68,10 @@ test("MRBS area settings and relative monthly exceptions map to native policy/ru
   assert.deepEqual(rule.nthWeekday, { nth: -1, day: 5 });
   assert.equal(rule.count, 3);
   assert.deepEqual(rule.exceptions, ["2030-02-22"]);
+  assert.deepEqual(rule.anchor, {
+    start: "2030-01-25T08:00:00.000Z",
+    end: "2030-01-25T09:00:00.000Z",
+  });
 });
 test("data-only source import preserves custom fields/UTC/source IDs and reruns do not duplicate", async () => {
   process.env.BOOKING_IMPORT_APPLY_ENABLED = "true";
@@ -211,7 +215,7 @@ test("export envelopes reject unsupported tables, ambiguous aliases, malformed r
     { data: { areas: [null] } },
     { source: "x".repeat(61) },
     { owners: [] },
-    { owners: { source: '' } },
+    { owners: { source: "" } },
     { passwords: [] },
   ])
     await assert.rejects(importExport(admin, input), (e) => e.status === 400);

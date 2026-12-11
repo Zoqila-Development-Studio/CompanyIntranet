@@ -80,6 +80,9 @@ export interface Reservation {
   can_edit: boolean;
   can_edit_series?: boolean;
   series_id?: string;
+  series_start?: string;
+  series_end?: string;
+  series_anchor_inferred?: boolean;
   notes?: string;
   owner_id?: string;
   owner_name?: string;

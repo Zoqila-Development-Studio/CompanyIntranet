@@ -193,3 +193,137 @@ test("owning one imported occurrence does not grant editing or cancellation of o
     ).every((row) => row.status === "approved"),
   );
 });
+async function detail(id, actor = user) {
+  const response = await fetch(base + "/reservations/" + id, {
+    headers: {
+      Authorization:
+        "Bearer " + jwt.sign({ userId: actor.id }, process.env.JWT_SECRET),
+    },
+  });
+  assert.equal(response.status, 200);
+  return (await response.json()).data;
+}
+test("a native series retains its original start and duration when the first date is excluded", async () => {
+  const r = await room(),
+    made = await s.writeBooking(user, {
+      room_id: r,
+      title: "Excluded first date",
+      start: "2027-09-01T09:00",
+      end: "2027-09-01T10:30",
+      recurrence: { frequency: "daily", count: 3, exceptions: ["2027-09-01"] },
+    });
+  assert.equal(made.ids.length, 2);
+  const value = await detail(made.ids[0]);
+  assert.equal(value.start, "2027-09-02T07:00:00.000Z");
+  assert.equal(value.series_start, "2027-09-01T07:00:00.000Z");
+  assert.equal(value.series_end, "2027-09-01T08:30:00.000Z");
+  const updated = await s.writeBooking(
+    user,
+    {
+      room_id: r,
+      title: "Updated series title",
+      start: value.series_start,
+      end: value.series_end,
+      scope: "series",
+      revision: value.revision,
+      recurrence: value.recurrence,
+    },
+    value.id,
+  );
+  const rows = await query(
+    "SELECT start_utc_ms FROM booking_reservations WHERE series_id=? AND status='approved' ORDER BY start_utc_ms",
+    [updated.series_id],
+  );
+  assert.deepEqual(
+    rows.map((x) => Number(x.start_utc_ms)),
+    [Date.parse("2027-09-02T07:00Z"), Date.parse("2027-09-03T07:00Z")],
+  );
+});
+test("calendar UID updates replace the canonical series anchor rather than keeping cancelled source dates", async () => {
+  const r = await room(),
+    uid = randomUUID();
+  const calendar = (day, sequence) =>
+    `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Anchor Test//EN\r\nBEGIN:VEVENT\r\nUID:${uid}\r\nSEQUENCE:${sequence}\r\nDTSTART;TZID=Africa/Johannesburg:202709${day}T090000\r\nDTEND;TZID=Africa/Johannesburg:202709${day}T103000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nEXDATE;TZID=Africa/Johannesburg:202709${day}T090000\r\nORGANIZER:mailto:${user.email}\r\nSUMMARY:Source series\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+  for (const [day, sequence] of [
+    ["10", 0],
+    ["20", 1],
+  ]) {
+    await importCalendar(
+      admin,
+      { room_id: r, calendar: calendar(day, sequence) },
+      true,
+    );
+    const rows = await query(
+      "SELECT id FROM booking_reservations WHERE room_id=? AND status='approved' ORDER BY start_utc_ms",
+      [r],
+    );
+    const value = await detail(rows[0].id);
+    assert.equal(value.series_start, `2027-09-${day}T07:00:00.000Z`);
+    assert.equal(value.series_end, `2027-09-${day}T08:30:00.000Z`);
+  }
+});
+test("monthly absolute and all supported forward/backward weekday ordinals retain their calendar meaning", () => {
+  const base = {
+    room_id: randomUUID(),
+    title: "Pattern validation",
+    start: "2030-01-01T09:00",
+    end: "2030-01-01T10:00",
+  };
+  for (const nth of [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]) {
+    const input = s.parse(s.bookingSchema, {
+      ...base,
+      recurrence: {
+        frequency: "monthly",
+        count: 3,
+        nthWeekday: { day: 1, nth },
+      },
+    });
+    const dates = s.expand(input, "Africa/Johannesburg");
+    assert.equal(dates.length, 3);
+    for (const date of dates) {
+      const local = new Date(date.start + 2 * 3600000);
+      assert.equal(local.getUTCDay(), 1);
+      const mondays = [];
+      for (let day = 1; day <= 31; day++) {
+        const candidate = new Date(
+          Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), day),
+        );
+        if (
+          candidate.getUTCMonth() === local.getUTCMonth() &&
+          candidate.getUTCDay() === 1
+        )
+          mondays.push(day);
+      }
+      assert.equal(
+        local.getUTCDate(),
+        nth > 0 ? mondays[nth - 1] : mondays[mondays.length + nth],
+      );
+    }
+  }
+  const secondLast = s.expand(
+    s.parse(s.bookingSchema, {
+      ...base,
+      recurrence: {
+        frequency: "monthly",
+        count: 3,
+        nthWeekday: { day: 1, nth: -2 },
+      },
+    }),
+    "Africa/Johannesburg",
+  );
+  assert.deepEqual(
+    secondLast.map((x) => new Date(x.start).toISOString().slice(0, 10)),
+    ["2030-01-21", "2030-02-18", "2030-03-18"],
+  );
+  const absolute = s.expand(
+    s.parse(s.bookingSchema, {
+      ...base,
+      recurrence: { frequency: "monthly", count: 3, monthDay: 31 },
+    }),
+    "Africa/Johannesburg",
+  );
+  assert.deepEqual(
+    absolute.map((x) => new Date(x.start).toISOString().slice(0, 10)),
+    ["2030-01-31", "2030-03-31", "2030-05-31"],
+  );
+});

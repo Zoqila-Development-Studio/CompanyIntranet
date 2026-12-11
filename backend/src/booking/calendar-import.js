@@ -260,6 +260,13 @@ function calendarEvents(calendars, room) {
       sequence,
       cancelled,
       recurring: event.isRecurring(),
+      anchor:
+        root.hasProperty("dtstart") && event.endDate
+          ? {
+              start: event.startDate.toJSDate().toISOString(),
+              end: event.endDate.toJSDate().toISOString(),
+            }
+          : null,
       occurrences,
       calendar: entries.map((e) => e.toJSON()),
       digest: digest(
@@ -452,6 +459,27 @@ async function importCalendar(user, input, apply = false) {
         { conflicts, issues },
       );
     for (const plan of plans.filter((p) => p.action !== "skip")) {
+      if (plan.series_id) {
+        const previous = await conn.query(
+          "SELECT owner_id,rule FROM booking_series WHERE id=?",
+          [plan.series_id],
+        );
+        const rule = {
+          ...(previous.length ? s.json(previous[0].rule) : {}),
+          source: "ical",
+          uid: plan.uid,
+          calendar: plan.calendar,
+          ...(plan.anchor ? { anchor: plan.anchor } : {}),
+        };
+        await conn.query(
+          "INSERT INTO booking_series (id,owner_id,rule) VALUES (?,?,?) ON DUPLICATE KEY UPDATE rule=VALUES(rule)",
+          [
+            plan.series_id,
+            plan.occurrences[0]?.owner_id || previous[0]?.owner_id || user.id,
+            JSON.stringify(rule),
+          ],
+        );
+      }
       if (plan.action === "metadata") {
         await conn.query(
           "UPDATE booking_ical_sources SET sequence=?,calendar=? WHERE id=?",
@@ -459,19 +487,6 @@ async function importCalendar(user, input, apply = false) {
         );
         continue;
       }
-      if (plan.series_id)
-        await conn.query(
-          "INSERT IGNORE INTO booking_series (id,owner_id,rule) VALUES (?,?,?)",
-          [
-            plan.series_id,
-            plan.occurrences[0]?.owner_id || user.id,
-            JSON.stringify({
-              source: "ical",
-              uid: plan.uid,
-              calendar: plan.calendar,
-            }),
-          ],
-        );
       for (const old of plan.existing)
         await conn.query(
           "UPDATE booking_reservations SET status='cancelled',revision=revision+1 WHERE id=?",

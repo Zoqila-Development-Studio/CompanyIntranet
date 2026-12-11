@@ -581,9 +581,33 @@ router.get(
           "SELECT MIN(start_utc_ms) first_start FROM booking_reservations WHERE series_id=? AND room_id=?",
           [row.series_id, r.id],
         );
-        value.series_start = new Date(
-          Number(starts[0].first_start),
-        ).toISOString();
+        if (stored.anchor?.start && stored.anchor?.end) {
+          value.series_start = stored.anchor.start;
+          value.series_end = stored.anchor.end;
+          value.series_anchor_inferred = false;
+        } else if (
+          stored.source === "mrbs" &&
+          Number.isFinite(Number(stored.source_rule?.start_time)) &&
+          Number.isFinite(Number(stored.source_rule?.end_time))
+        ) {
+          value.series_start = new Date(
+            Number(stored.source_rule.start_time) * 1000,
+          ).toISOString();
+          value.series_end = new Date(
+            Number(stored.source_rule.end_time) * 1000,
+          ).toISOString();
+          value.series_anchor_inferred = false;
+        } else {
+          value.series_start = new Date(
+            Number(starts[0].first_start),
+          ).toISOString();
+          value.series_end = new Date(
+            Number(starts[0].first_start) +
+              Number(row.end_utc_ms) -
+              Number(row.start_utc_ms),
+          ).toISOString();
+          value.series_anchor_inferred = true;
+        }
       }
       ok(res, value);
     }),

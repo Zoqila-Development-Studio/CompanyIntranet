@@ -134,7 +134,12 @@ function recurrence(rep, zone, entries) {
       (o) => !actual.has(DateTime.fromMillis(o.start, { zone }).toISODate()),
     )
     .map((o) => DateTime.fromMillis(o.start, { zone }).toISODate());
-  return { ...rule, source: "mrbs", source_rule: rep };
+  return {
+    ...rule,
+    source: "mrbs",
+    source_rule: rep,
+    anchor: { start: input.start, end: input.end },
+  };
 }
 
 // Accept data-only exports, never SQL or MRBS user/password tables.

@@ -81,6 +81,7 @@ export default function Boardrooms() {
     [preview, setPreview] = useState<any>(null),
     [saving, setSaving] = useState(false);
   const [nth, setNth] = useState(""),
+    [monthDay, setMonthDay] = useState(""),
     [nthDay, setNthDay] = useState("1"),
     [additionalRooms, setAdditionalRooms] = useState<string[]>([]),
     [until, setUntil] = useState("");
@@ -170,6 +171,7 @@ export default function Boardrooms() {
     setWeekdays([]);
     setExceptions("");
     setNth("");
+    setMonthDay("");
     setUntil("");
     setAdditionalRooms([]);
     setDialog(true);
@@ -194,6 +196,7 @@ export default function Boardrooms() {
       setRecurring(false);
       setPreview(null);
       setNth("");
+      setMonthDay("");
       setUntil("");
       setAdditionalRooms([]);
       setDialog(true);
@@ -237,8 +240,13 @@ export default function Boardrooms() {
               interval,
               count,
               ...(until ? { until } : {}),
-              ...(weekdays.length ? { weekdays } : {}),
-              ...(nth
+              ...(frequency === "weekly" && weekdays.length
+                ? { weekdays }
+                : {}),
+              ...(frequency === "monthly" && !nth && monthDay
+                ? { monthDay: Number(monthDay) }
+                : {}),
+              ...(frequency === "monthly" && nth
                 ? { nthWeekday: { day: Number(nthDay), nth: Number(nth) } }
                 : {}),
               exceptions: exceptions
@@ -457,6 +465,7 @@ export default function Boardrooms() {
               <label className="flex flex-col gap-1 text-xs font-medium">
                 View
                 <select
+                  aria-label="View"
                   className={select}
                   value={view}
                   onChange={(e) => setView(e.target.value)}
@@ -1012,6 +1021,7 @@ export default function Boardrooms() {
                     <label className="block text-sm">
                       Change{" "}
                       <select
+                        aria-label="Change scope"
                         className={select}
                         value={form.scope}
                         onChange={(e) => {
@@ -1019,26 +1029,36 @@ export default function Boardrooms() {
                             ...form,
                             scope: e.target.value,
                             ...(e.target.value === "series" &&
-                            (editing as any).series_start
+                            editing.series_start
                               ? {
                                   start: local(
-                                    (editing as any).series_start,
+                                    editing.series_start,
                                     formRoom?.timezone || zone,
                                   ),
                                   end: local(
-                                    DateTime.fromISO(
-                                      (editing as any).series_start,
-                                    )
-                                      .plus({
-                                        milliseconds:
-                                          Date.parse(editing.end) -
-                                          Date.parse(editing.start),
-                                      })
-                                      .toISO(),
+                                    editing.series_end ||
+                                      DateTime.fromISO(editing.series_start)
+                                        .plus({
+                                          milliseconds:
+                                            Date.parse(editing.end) -
+                                            Date.parse(editing.start),
+                                        })
+                                        .toISO(),
                                     formRoom?.timezone || zone,
                                   ),
                                 }
-                              : {}),
+                              : e.target.value === "occurrence"
+                                ? {
+                                    start: local(
+                                      editing.start,
+                                      formRoom?.timezone || zone,
+                                    ),
+                                    end: local(
+                                      editing.end,
+                                      formRoom?.timezone || zone,
+                                    ),
+                                  }
+                                : {}),
                           });
                           if (
                             e.target.value === "series" &&
@@ -1057,26 +1077,37 @@ export default function Boardrooms() {
                             setNthDay(
                               String(editing.recurrence.nthWeekday?.day ?? 1),
                             );
+                            setMonthDay(
+                              editing.recurrence.monthDay
+                                ? String(editing.recurrence.monthDay)
+                                : "",
+                            );
                             setUntil(editing.recurrence.until || "");
                             setExceptions(
                               (editing.recurrence.exceptions || []).join(","),
                             );
-                          }
+                          } else if (e.target.value === "occurrence")
+                            setRecurring(false);
                         }}
                       >
                         <option value="occurrence">This occurrence</option>
                         <option
                           value="series"
-                          disabled={
-                            editing.can_edit_series === false &&
-                            !formRoom?.permissions.manage
-                          }
+                          disabled={editing.can_edit_series === false}
                         >
                           Whole series
                         </option>
                       </select>
                     </label>
                   )}
+                  {editing?.series_anchor_inferred &&
+                    form.scope === "series" && (
+                      <p role="alert" className="text-sm text-muted-foreground">
+                        The original start of this older series is unavailable.
+                        Review the inferred start, duration and recurrence dates
+                        before saving.
+                      </p>
+                    )}
                   <label className="flex items-center gap-2 text-sm">
                     <input
                       type="checkbox"
@@ -1094,6 +1125,7 @@ export default function Boardrooms() {
                         <label className="text-sm">
                           Frequency{" "}
                           <select
+                            aria-label="Frequency"
                             className={select}
                             value={frequency}
                             onChange={(e) => setFrequency(e.target.value)}
@@ -1174,21 +1206,27 @@ export default function Boardrooms() {
                         </div>
                       )}
                       {frequency === "monthly" && (
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap items-end gap-2">
                           <label className="text-sm">
                             Monthly pattern
                             <select
+                              aria-label="Monthly pattern"
                               className={select}
                               value={nth}
                               onChange={(e) => setNth(e.target.value)}
                             >
-                              <option value="">Same date</option>
+                              <option value="">Day of month</option>
                               {[
                                 ["1", "First"],
                                 ["2", "Second"],
                                 ["3", "Third"],
                                 ["4", "Fourth"],
+                                ["5", "Fifth"],
                                 ["-1", "Last"],
+                                ["-2", "Second last"],
+                                ["-3", "Third last"],
+                                ["-4", "Fourth last"],
+                                ["-5", "Fifth last"],
                               ].map(([v, l]) => (
                                 <option key={v} value={v}>
                                   {l}
@@ -1196,6 +1234,25 @@ export default function Boardrooms() {
                               ))}
                             </select>
                           </label>
+                          {!nth && (
+                            <label className="text-sm">
+                              Day of month
+                              <Input
+                                aria-label="Monthly day of month"
+                                type="number"
+                                min={1}
+                                max={31}
+                                className="w-24"
+                                placeholder={form.start?.slice(8, 10)}
+                                value={monthDay}
+                                onChange={(e) => setMonthDay(e.target.value)}
+                              />
+                              <span className="block text-xs text-muted-foreground">
+                                Blank uses the start date; months without this
+                                day are skipped.
+                              </span>
+                            </label>
+                          )}
                           {nth && (
                             <select
                               aria-label="Monthly weekday"
