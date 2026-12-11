@@ -11,6 +11,7 @@ import { Loader2 } from "lucide-react";
 import { type URLCategory } from "@/lib/api";
 import { resourceIconMap as iconMap, resourceHref } from "@/lib/resources";
 
+import BookingNavigation from "./BookingNavigation";
 import ResourceIcon from "@/components/ResourceIcon";
 
 interface SideNavigationProps {
@@ -41,6 +42,7 @@ const SideNavigation = ({
 
   return (
     <SidebarPanel title="Resources" logoUrl={logoUrl} collapsed={collapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} footer={footer}>
+        <BookingNavigation collapsed={collapsed} />
         {loading ? (
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Search, User, Settings } from "lucide-react";
+import { Search, User, Settings, CalendarDays } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
@@ -28,6 +28,7 @@ export default function ResourceSearch({ categories, loading, error, canAccessAd
       .map(link => ({ ...link, categoryName: category.name }))
   ) : [];
   const pageMatches = [
+    { id: 'page-boardrooms', title: 'Boardroom Booking', to: '/boardrooms', icon: CalendarDays },
     { id: 'page-profile', title: 'Profile', to: '/profile', icon: User },
     ...(canAccessAdmin ? [{ id: 'page-admin', title: 'Admin Panel', to: '/admin', icon: Settings }] : []),
   ].filter(page => term && (showAll || page.title.toLowerCase().includes(term)));

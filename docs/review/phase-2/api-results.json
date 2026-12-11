@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "unauthenticated API denied",
+    "editor device provisioning denied",
+    "single-use pairing",
+    "minimal private-safe kiosk DTO",
+    "rotation invalidates cookie",
+    "revocation",
+    "future reservation acknowledgement required",
+    "restricted rooms hidden"
+  ]
+}
