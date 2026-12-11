@@ -1,0 +1,15 @@
+✔ authenticated creation derives ownership and persists scene, settings and image bytes (325.0665ms)
+✔ second users and administrators cannot list, read, mutate, duplicate, delete or download an owner board (265.0581ms)
+✔ concurrent saves use compare-and-swap and return an explicit conflict (227.1053ms)
+✔ revision-checked renaming retains the drawing and duplication embeds independent images (171.1115ms)
+✔ imports reject external files, SVG, mismatched image MIME, missing files and invalid geometry (126.4716ms)
+✔ import and save enforce size, title, depth, unsafe keys and revision validation (200.7752ms)
+✔ deactivating an owner revokes whiteboard and file access on existing tokens (360.2264ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3046.5381

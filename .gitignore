@@ -33,3 +33,6 @@ core
 .github/
 
 **/tempobook/**
+
+# Regenerated from the pinned Excalidraw package on install/build
+/public/excalidraw-assets/
