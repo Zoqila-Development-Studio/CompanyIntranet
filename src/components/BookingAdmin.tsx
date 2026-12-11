@@ -1,4 +1,5 @@
 import BookingCalendarImport from "./BookingCalendarImport";
+import { BookingNoticeEditor } from "./BookingNotice";
 import { useEffect, useState } from "react";
 import { DateTime } from "luxon";
 import { useAuth } from "@/contexts/AuthContext";
@@ -244,6 +245,7 @@ export default function BookingAdmin({
             ))}
         </div>
       </section>
+      {admin && <BookingNoticeEditor />}
       {admin && (
         <details className="rounded-lg border bg-card p-4">
           <summary className="cursor-pointer font-semibold">

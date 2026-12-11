@@ -12,6 +12,7 @@ import {
 import WorkspaceShell from "@/components/WorkspaceShell";
 import BookingAdmin from "@/components/BookingAdmin";
 import BookingRegister from "@/components/BookingRegister";
+import BookingNotice from "@/components/BookingNotice";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   bookingRequest as api,
@@ -370,6 +371,9 @@ export default function Boardrooms() {
             New booking
           </Button>
         </div>
+        {tab !== "admin" && (
+          <BookingNotice area={area || selected?.area_id || ""} />
+        )}
         <nav aria-label="Booking views" className="mb-5 flex flex-wrap gap-2">
           {[
             ["calendar", "Availability"],

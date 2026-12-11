@@ -849,6 +849,7 @@ router.get(
   ),
 );
 router.use(require("./reports"));
+router.use(require("./notice").router);
 router.use(require("./calendar-import").router);
 router.use(require("./importer").router);
 router.use((err, req, res, next) => {

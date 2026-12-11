@@ -495,7 +495,10 @@ function policyCheck(input, occurrences, r, manager) {
       throw new BookingError(400, "Select complete periods");
   }
   for (const f of p.customFields)
-    if (f.required && !input.fields[f.key]?.trim())
+    if (
+      f.required &&
+      (!Object.hasOwn(input.fields, f.key) || !input.fields[f.key]?.trim())
+    )
       throw new BookingError(400, `${f.label} is required`);
 }
 function operatingWindow(instant, r) {

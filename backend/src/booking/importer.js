@@ -26,16 +26,16 @@ function areaPolicy(a, types, customFields) {
     })(),
     slotMinutes: Number(a.resolution || 1800) / 60,
     types: types.length ? types : ["I", "E"],
-    approvals: !!a.approval_enabled,
-    privateDefault: !!a.private_default,
-    privateMandatory: !!a.private_mandatory,
+    approvals: !!Number(a.approval_enabled),
+    privateDefault: !!Number(a.private_default),
+    privateMandatory: !!Number(a.private_mandatory),
     privateOverride: ["none", "private", "public"].includes(a.private_override)
       ? a.private_override
       : "none",
     confirmedDefault:
-      a.confirmed_default == null ? true : !!a.confirmed_default,
-    confirmationEnabled: !!a.confirmation_enabled,
-    remindersEnabled: !!a.reminders_enabled,
+      a.confirmed_default == null ? true : !!Number(a.confirmed_default),
+    confirmationEnabled: !!Number(a.confirmation_enabled),
+    remindersEnabled: !!Number(a.reminders_enabled),
     customFields,
     quotas: {},
     measureMaxToStart: false,
@@ -72,9 +72,9 @@ function areaPolicy(a, types, customFields) {
   }
   for (const interval of ["day", "week", "month", "year", "future"]) {
     const limit = {};
-    if (a["max_per_" + interval + "_enabled"])
+    if (Number(a["max_per_" + interval + "_enabled"]))
       limit.count = Number(a["max_per_" + interval]);
-    if (a["max_secs_per_" + interval + "_enabled"])
+    if (Number(a["max_secs_per_" + interval + "_enabled"]))
       limit.minutes = Number(a["max_secs_per_" + interval]) / 60;
     if (Object.keys(limit).length) policy.quotas[interval] = limit;
   }
@@ -141,22 +141,73 @@ function recurrence(rep, zone, entries) {
 async function dryRun(conn, user, input) {
   if (user.role !== "admin")
     throw new s.BookingError(403, "Administrator required");
-  const source = String(input.source || "mrbs").slice(0, 60);
-  const data = input.data || {};
+  if (!input || typeof input !== "object" || Array.isArray(input))
+    throw new s.BookingError(400, "Expected a data-only export object");
+  const source = input.source ?? "mrbs";
+  if (typeof source !== "string" || !/^[a-zA-Z0-9._-]{1,60}$/.test(source))
+    throw new s.BookingError(
+      400,
+      "Source must be 1–60 letters, digits, dots, underscores or hyphens",
+    );
+  const data = input.data === undefined ? {} : input.data;
+  if (!data || typeof data !== "object" || Array.isArray(data))
+    throw new s.BookingError(400, "Expected export data tables");
+  if (
+    Object.keys(data).some(
+      (k) =>
+        ![
+          "areas",
+          "rooms",
+          "entries",
+          "repeats",
+          "mrbs_area",
+          "mrbs_room",
+          "mrbs_entry",
+          "mrbs_repeat",
+        ].includes(k),
+    ) ||
+    input.passwords !== undefined
+  )
+    throw new s.BookingError(
+      400,
+      "Export only areas, rooms, entries and repeats; remove accounts, passwords and unsupported tables",
+    );
+  if (
+    input.owners !== undefined &&
+    (!input.owners ||
+      typeof input.owners !== "object" ||
+      Array.isArray(input.owners) ||
+      Object.values(input.owners).some(
+        (v) => typeof v !== "string" || !v.trim() || v.length > 255,
+      ))
+  )
+    throw new s.BookingError(
+      400,
+      "Owner mappings must map source names to native IDs or emails",
+    );
+  for (const [name, alias] of [
+    ["areas", "mrbs_area"],
+    ["rooms", "mrbs_room"],
+    ["entries", "mrbs_entry"],
+    ["repeats", "mrbs_repeat"],
+  ])
+    if (Object.hasOwn(data, name) && Object.hasOwn(data, alias))
+      throw new s.BookingError(400, "Use one table name for " + name);
   const areas = data.areas || data.mrbs_area || [],
     rooms = data.rooms || data.mrbs_room || [],
     entries = data.entries || data.mrbs_entry || [],
     repeats = data.repeats || data.mrbs_repeat || [];
   if (
     ![areas, rooms, entries, repeats].every(Array.isArray) ||
-    entries.length > 50000
+    entries.length > 50000 ||
+    repeats.length > 50000 ||
+    rooms.length > 10000 ||
+    areas.length > 1000 ||
+    [areas, rooms, entries, repeats].some((rows) =>
+      rows.some((row) => !row || typeof row !== "object" || Array.isArray(row)),
+    )
   )
     throw new s.BookingError(400, "Invalid or oversized export");
-  if (data.users || data.mrbs_users || input.passwords)
-    throw new s.BookingError(
-      400,
-      "Remove accounts and passwords from the export",
-    );
   const users = await conn.query(
     "SELECT id,email,name FROM users WHERE status='active'",
   );
@@ -164,7 +215,62 @@ async function dryRun(conn, user, input) {
     errors = [],
     conflicts = [],
     plan = { areas: [], rooms: [], series: [], bookings: [] },
-    mapping = { areas: {}, rooms: {}, series: {} };
+    mapping = {
+      areas: Object.create(null),
+      rooms: Object.create(null),
+      series: Object.create(null),
+    };
+  // Source identities are positive MRBS integers. Validate before assigning any
+  // mapping or querying native source keys, including numeric/string aliases.
+  for (const [kind, rows] of [
+    ["area", areas],
+    ["room", rooms],
+    ["entry", entries],
+    ["series", repeats],
+  ]) {
+    const ids = new Set();
+    for (const row of rows) {
+      const id = row.id;
+      if (
+        !(
+          (typeof id === "number" && Number.isSafeInteger(id) && id > 0) ||
+          (typeof id === "string" && /^[1-9]\d{0,14}$/.test(id))
+        )
+      )
+        errors.push({
+          kind,
+          error: "Source IDs must be positive safe integers",
+        });
+      else if (ids.has(String(id)))
+        errors.push({ kind, id, error: "Duplicate source ID" });
+      else ids.add(String(id));
+    }
+  }
+  if (errors.length)
+    return {
+      source,
+      counts: { areas: 0, rooms: 0, series: 0, bookings: 0, skipped: 0 },
+      unmatched,
+      errors,
+      conflicts,
+      plan,
+    };
+  const sourceRooms = new Map(rooms.map((r) => [String(r.id), r]));
+  const sourceSeries = new Map(repeats.map((r) => [String(r.id), r]));
+  const validEpoch = (value) => {
+    if (
+      !["number", "string"].includes(typeof value) ||
+      value === "" ||
+      !Number.isSafeInteger(Number(value))
+    )
+      return false;
+    const date = new Date(Number(value) * 1000);
+    return (
+      Number.isFinite(date.getTime()) &&
+      date.getUTCFullYear() >= 1 &&
+      date.getUTCFullYear() <= 9999
+    );
+  };
   const customKeys = [
     ...new Set(entries.flatMap((e) => Object.keys(e))),
   ].filter(
@@ -207,6 +313,17 @@ async function dryRun(conn, user, input) {
   const types = [...new Set(entries.map((e) => String(e.type || "I")))];
   const key = (kind, id) => `${source}:${kind}:${id}`;
   for (const a of areas) {
+    if (
+      typeof (a.area_name ?? a.name) !== "string" ||
+      !(a.area_name ?? a.name).trim() ||
+      (a.area_name ?? a.name).length > 120
+    ) {
+      errors.push({
+        area: a.id,
+        error: "Area name must contain 1–120 characters",
+      });
+      continue;
+    }
     const zone = a.timezone || input.timezone || "Africa/Johannesburg";
     if (!DateTime.now().setZone(zone).isValid) {
       errors.push({ area: a.id, error: "Invalid timezone" });
@@ -217,8 +334,7 @@ async function dryRun(conn, user, input) {
       [key("area", a.id)],
     );
     const id = existing[0]?.id || randomUUID();
-    mapping.areas[a.id] = id;
-    if (a.enable_periods) {
+    if (Number(a.enable_periods)) {
       errors.push({
         area: a.id,
         error:
@@ -242,6 +358,7 @@ async function dryRun(conn, user, input) {
       errors.push({ area: a.id, error: e.message });
       continue;
     }
+    mapping.areas[a.id] = id;
     plan.areas.push({
       id,
       source_id: key("area", a.id),
@@ -249,11 +366,29 @@ async function dryRun(conn, user, input) {
       name: a.area_name || a.name,
       site: a.site || input.site || "MRBS import",
       timezone: zone,
-      active: !a.disabled,
+      active: !Number(a.disabled),
       policy,
     });
   }
   for (const r of rooms) {
+    if (
+      typeof (r.room_name ?? r.name) !== "string" ||
+      !(r.room_name ?? r.name).trim() ||
+      (r.room_name ?? r.name).length > 120 ||
+      !Number.isInteger(Number(r.capacity ?? 0)) ||
+      Number(r.capacity ?? 0) < 0 ||
+      Number(r.capacity ?? 0) > 100000 ||
+      (r.equipment !== undefined &&
+        (!Array.isArray(r.equipment) ||
+          r.equipment.length > 50 ||
+          r.equipment.some((v) => typeof v !== "string" || v.length > 120)))
+    ) {
+      errors.push({
+        room: r.id,
+        error: "Invalid room name, capacity or equipment",
+      });
+      continue;
+    }
     if (!mapping.areas[r.area_id]) {
       errors.push({ room: r.id, error: "Unmapped area" });
       continue;
@@ -272,11 +407,14 @@ async function dryRun(conn, user, input) {
       name: r.room_name || r.name,
       capacity: Number(r.capacity) || 0,
       equipment: r.equipment || [],
-      active: !r.disabled,
+      active: !Number(r.disabled),
     });
   }
   const ownerFor = (e) => {
-    const mapped = input.owners?.[e.create_by];
+    const mapped =
+      input.owners && Object.hasOwn(input.owners, e.create_by)
+        ? input.owners[e.create_by]
+        : undefined;
     return users.find(
       (u) =>
         u.id === mapped ||
@@ -295,8 +433,7 @@ async function dryRun(conn, user, input) {
       [key("series", rep.id)],
     );
     const id = existing[0]?.id || randomUUID();
-    mapping.series[rep.id] = id;
-    const sourceRoom = rooms.find((r) => Number(r.id) === Number(rep.room_id)),
+    const sourceRoom = sourceRooms.get(String(rep.room_id)),
       area = plan.areas.find(
         (a) => a.id === mapping.areas[sourceRoom?.area_id],
       );
@@ -306,11 +443,20 @@ async function dryRun(conn, user, input) {
     }
     let rule;
     try {
+      if (
+        !validEpoch(rep.start_time) ||
+        !validEpoch(rep.end_time) ||
+        !validEpoch(rep.end_date) ||
+        Number(rep.end_time) <= Number(rep.start_time) ||
+        Number(rep.end_date) < Number(rep.start_time)
+      )
+        throw Error("Invalid source recurrence time range");
       rule = recurrence(rep, area.timezone, entries);
     } catch (e) {
       errors.push({ series: rep.id, error: e.message });
       continue;
     }
+    mapping.series[rep.id] = id;
     plan.series.push({
       id,
       source_id: key("series", rep.id),
@@ -334,10 +480,46 @@ async function dryRun(conn, user, input) {
       errors.push({ entry: entry.id, error: "Unmapped recurring series" });
       continue;
     }
+    if (
+      entry.repeat_id &&
+      String(sourceSeries.get(String(entry.repeat_id))?.room_id) !==
+        String(entry.room_id)
+    ) {
+      errors.push({
+        entry: entry.id,
+        error: "Recurring entry room differs from its source series",
+      });
+      continue;
+    }
     const start = Number(entry.start_time) * 1000,
       end = Number(entry.end_time) * 1000;
-    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+    if (
+      !validEpoch(entry.start_time) ||
+      !validEpoch(entry.end_time) ||
+      end <= start
+    ) {
       errors.push({ entry: entry.id, error: "Invalid time range" });
+      continue;
+    }
+    if (
+      (entry.name != null &&
+        (typeof entry.name !== "string" || entry.name.length > 200)) ||
+      (entry.description != null &&
+        (typeof entry.description !== "string" ||
+          entry.description.length > 20000)) ||
+      (entry.type != null &&
+        (typeof entry.type !== "string" || entry.type.length > 40)) ||
+      customKeys.some(
+        (k) =>
+          entry[k] != null &&
+          (!["string", "number", "boolean"].includes(typeof entry[k]) ||
+            String(entry[k]).length > 2000),
+      )
+    ) {
+      errors.push({
+        entry: entry.id,
+        error: "Invalid or oversized booking text/custom fields",
+      });
       continue;
     }
     const existing = await conn.query(
@@ -376,17 +558,32 @@ async function dryRun(conn, user, input) {
         if (overlap.length)
           conflicts.push({ source_id: item.source_id, dates: overlap });
       }
-      for (const prior of plan.bookings.filter(
-        (b) => !b.exists && b.room_id === item.room_id,
-      ))
-        if (prior.start < end && prior.end > start)
-          conflicts.push({
-            source_id: item.source_id,
-            other: prior.source_id,
-            date: new Date(start).toISOString(),
-          });
     }
     plan.bookings.push(item);
+  }
+  // A sweep detects every overlapping record without building O(n²) pairs for
+  // a malformed 50k-row export. One witnessed overlap per record is sufficient
+  // to reject the complete transaction; adjacency remains legal.
+  const ordered = plan.bookings
+    .filter((b) => !b.exists)
+    .sort(
+      (a, b) =>
+        a.room_id.localeCompare(b.room_id) ||
+        a.start - b.start ||
+        a.end - b.end,
+    );
+  let previous;
+  for (const item of ordered) {
+    if (!previous || previous.room_id !== item.room_id) previous = item;
+    else {
+      if (previous.end > item.start)
+        conflicts.push({
+          source_id: item.source_id,
+          other: previous.source_id,
+          date: new Date(item.start).toISOString(),
+        });
+      if (item.end > previous.end) previous = item;
+    }
   }
   return {
     source,

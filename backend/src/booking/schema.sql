@@ -63,6 +63,14 @@ CREATE TABLE IF NOT EXISTS booking_global_policy (
  id INT PRIMARY KEY, policy JSON NOT NULL
 ) ENGINE=InnoDB;
 INSERT IGNORE INTO booking_global_policy (id, policy) VALUES (1, '{}');
+CREATE TABLE IF NOT EXISTS booking_notice (
+ id INT PRIMARY KEY, payload JSON NOT NULL, revision INT NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+INSERT IGNORE INTO booking_notice (id,payload) VALUES (1, '{"text":"","from":"","until":"","allowedTags":[]}');
+CREATE TABLE IF NOT EXISTS booking_notice_audit (
+ id VARCHAR(36) PRIMARY KEY, actor_id VARCHAR(36) NOT NULL, revision INT NOT NULL, payload JSON NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS booking_calendar_tokens (
  id VARCHAR(36) PRIMARY KEY, owner_id VARCHAR(36) NOT NULL, credential_hash CHAR(64) NOT NULL UNIQUE,
  room_id VARCHAR(36), revoked BOOLEAN NOT NULL DEFAULT FALSE,

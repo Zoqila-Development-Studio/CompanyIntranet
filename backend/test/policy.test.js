@@ -232,3 +232,19 @@ test("a booker loses reminder authority when current room booking access is remo
     (e) => e.status === 403,
   );
 });
+test("required custom fields never accept inherited object properties", async () => {
+  await query("UPDATE booking_rooms SET restricted=FALSE WHERE id=?", [room]);
+  await policy({
+    maxAdvanceDays: 3660,
+    customFields: [{ key: "toString", label: "Required code", required: true }],
+  });
+  await assert.rejects(
+    s.writeBooking(user, input("2030-01-01")),
+    (e) => e.status === 400 && /Required code is required/.test(e.message),
+  );
+  const result = await s.writeBooking(user, {
+    ...input("2030-01-01"),
+    fields: { toString: "Entered code" },
+  });
+  assert.equal(result.ids.length, 1);
+});

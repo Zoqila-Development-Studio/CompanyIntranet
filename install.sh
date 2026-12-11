@@ -830,7 +830,7 @@ EOF
     echo -e "${NC}"
     echo ""
     echo "This wizard will install and configure:"
-    echo "  - Node.js 20.x        - PM2 (Process manager)"
+    echo "  - Node.js 22.12+      - PM2 (Process manager)"
     echo "  - MariaDB Server      - Nginx (reverse proxy)"
     echo "  - Certbot (SSL)       - Adminer (DB management)"
     echo ""
@@ -930,11 +930,15 @@ install_dependencies() {
 }
 
 install_nodejs() {
-    print_header "Installing Node.js 20.x"
+    print_header "Installing Node.js 22.x (22.12 or newer)"
     if command -v node &>/dev/null; then
         print_info "Node.js $(node -v) already installed"
+        if ! node -e 'const [major,minor]=process.versions.node.split(".").map(Number);process.exit(major>22||(major===22&&minor>=12)?0:1)'; then
+            print_error "Phase 2 requires Node.js 22.12 or newer. Upgrade the existing runtime separately, then rerun the installer."
+            exit 1
+        fi
     else
-        curl -fsSL https://deb.nodesource.com/setup_20.x | bash - 2>>"$LOG_FILE"
+        curl -fsSL https://deb.nodesource.com/setup_22.x | bash - 2>>"$LOG_FILE"
         apt-get install -y nodejs 2>>"$LOG_FILE"
         print_success "Node.js $(node -v) installed"
     fi
