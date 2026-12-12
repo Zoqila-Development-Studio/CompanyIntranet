@@ -85,7 +85,7 @@ const SideNavigation = ({
               const CategoryIcon = category.icon ? iconMap[category.icon] : null;
               return (
                 <AccordionItem key={category.id} value={category.id} className="border-0">
-                  <AccordionTrigger className={`rounded px-3 py-2.5 text-left hover:no-underline hover:bg-secondary hover:text-secondary-foreground [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-current ${openCategoryIds.includes(category.id) ? "bg-primary text-primary-foreground" : ""}`}>
+                  <AccordionTrigger className={`rounded-md px-3 py-2.5 text-left hover:no-underline hover:bg-secondary hover:text-secondary-foreground [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-current ${openCategoryIds.includes(category.id) ? "bg-primary/10 font-semibold" : ""}`}>
                     <div className="flex items-center gap-2.5">
                       {CategoryIcon && <CategoryIcon size={16} />}
                       <span className="min-w-0 text-[13.5px] font-medium">{category.name}</span>

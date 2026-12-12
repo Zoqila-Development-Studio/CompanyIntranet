@@ -6,6 +6,12 @@ import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import Youtube from "@tiptap/extension-youtube";
 import { Node } from "@tiptap/core";
+
+declare module "@tiptap/core" {
+  interface Commands<ReturnType> {
+    imageCarousel: { setImageCarousel: (images: string[]) => ReturnType; };
+  }
+}
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {

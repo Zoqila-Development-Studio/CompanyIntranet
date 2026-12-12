@@ -123,76 +123,20 @@ function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
-      <div className="flex min-h-screen flex-col lg:flex-row">
-        <section
-          className="relative flex min-h-[260px] flex-none flex-col justify-between overflow-hidden px-8 py-9 lg:min-h-screen lg:basis-[46%] lg:px-16 lg:py-14"
-          style={{
-            background: "linear-gradient(45deg, var(--login-bg-1, hsl(var(--primary))), var(--login-bg-2, hsl(var(--background))))",
-            color: "var(--login-title-color-1, hsl(var(--primary)))",
-          }}
-        >
-          <div className="relative z-10 mx-auto flex w-full max-w-[380px] flex-1 flex-col items-center justify-center text-center">
-            <img
-              src="/login-logo.png"
-              alt="Company Logo"
-              className="mb-6 h-[130px] w-auto object-contain lg:mb-7"
-              onError={(e) => {
-                e.currentTarget.src = logoUrl;
-              }}
-            />
-            <div className="mb-[7px] flex items-center justify-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] opacity-75 before:block before:h-px before:w-6 before:bg-current">
-              {portalName}
-            </div>
-            <h1
-              className="mb-0 max-w-[380px] text-[26px] font-medium leading-[1.18] lg:mb-4 lg:text-[38px]"
-              style={{
-                color: "var(--login-title-color-1, hsl(var(--primary)))",
-              }}
-            >
-              {loginHeroTitle}
-            </h1>
-            <p className="hidden max-w-[320px] text-[14.5px] leading-[1.65] opacity-70 lg:block">
-              {loginHeroSubtitle}
-            </p>
+      <main className="login-workspace flex min-h-[100dvh] items-center justify-center px-4 py-8">
+        <section aria-labelledby="sign-in-title" className="w-full max-w-[400px] rounded-xl border bg-card p-6 shadow-sm sm:p-8" style={{ borderColor: "var(--login-card-border, hsl(var(--border)))" }}>
+          <div className="mb-7 flex items-center gap-3">
+            <img src={logoUrl} alt="" className="h-12 max-w-[140px] object-contain" />
+            <span className="text-lg font-semibold leading-tight">{portalName}</span>
           </div>
-
-          <div className="relative z-10 hidden w-full items-end justify-between self-end font-mono text-[11px] uppercase tracking-[0.08em] opacity-45 lg:flex">
-            <span>Est. 1991 - Darling, Western Cape</span>
-            <span>V.2026</span>
-          </div>
-
-          <svg
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[120px] w-full opacity-90 lg:h-[220px]"
-            viewBox="0 0 600 220"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M0,140 C120,120 180,160 300,150 C420,140 480,170 600,150" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" fill="none" />
-            <path d="M0,170 C120,155 180,185 300,178 C420,170 480,190 600,178" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" fill="none" />
-            <path d="M0,110 C130,85 170,130 300,118 C430,106 470,140 600,120" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" fill="none" />
-          </svg>
-        </section>
-
-        <section className="flex flex-1 items-center justify-center bg-card px-6 py-8 lg:basis-[54%] lg:p-10">
-          <div className="w-full max-w-[380px]">
-            <div className="mb-9">
-              <div className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                Sign in
-              </div>
-              <h2 className="mb-2 text-[28px] font-medium text-foreground">
-                Welcome back
-              </h2>
-              <p className="text-[13.5px] leading-normal text-muted-foreground">
-                Enter your company credentials to continue.
-              </p>
-            </div>
-
+          <h1 id="sign-in-title" className="mb-2 text-xl font-semibold">Sign in to your account</h1>
+          <p className="mb-6 text-sm text-muted-foreground">{loginHeroSubtitle}</p>
             {!backendAvailable && (
               <Alert variant="destructive" className="mb-5">
                 <WifiOff className="h-4 w-4" />
                 <AlertDescription>
                   <strong>Backend server is not reachable.</strong> Login requires a running backend.
-                  Check that the server is running at {import.meta.env.VITE_API_URL || "http://localhost:3001/api"}.
+                  Please try again shortly or contact IT support.
                 </AlertDescription>
               </Alert>
             )}
@@ -218,7 +162,7 @@ function Home() {
                   required
                   disabled={isSubmitting}
                   autoComplete="username"
-                  className="h-auto rounded bg-card px-3.5 py-3 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-primary/20"
+                  className="h-auto rounded bg-card px-3.5 py-3 text-base sm:text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-primary"
                   style={{ borderColor: "var(--login-card-border, hsl(var(--border)))" }}
                 />
               </div>
@@ -236,7 +180,7 @@ function Home() {
                   required
                   disabled={isSubmitting}
                   autoComplete="current-password"
-                  className="h-auto rounded bg-card px-3.5 py-3 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-primary/20"
+                  className="h-auto rounded bg-card px-3.5 py-3 text-base sm:text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-primary"
                   style={{ borderColor: "var(--login-card-border, hsl(var(--border)))" }}
                 />
               </div>
@@ -271,7 +215,7 @@ function Home() {
                 type="submit"
                 className="h-auto w-full rounded p-[13px] text-sm font-semibold tracking-[0.01em] text-primary-foreground hover:opacity-95"
                 style={{
-                  background: "linear-gradient(135deg, var(--login-button-bg-1, hsl(var(--primary))), var(--login-button-bg-2, hsl(var(--secondary))))",
+                  background: "var(--login-button-bg-1, hsl(var(--primary)))",
                 }}
                 disabled={isSubmitting}
               >
@@ -282,7 +226,7 @@ function Home() {
                   </>
                 ) : (
                   <>
-                    Enter portal <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                    Sign in
                   </>
                 )}
               </Button>
@@ -294,9 +238,8 @@ function Home() {
                 Contact IT support
               </a>
             </p>
-          </div>
         </section>
-      </div>
+      </main>
 
       <Dialog open={isForgotPasswordOpen} onOpenChange={closeForgotPasswordDialog}>
         <DialogContent className="sm:max-w-md">
@@ -365,7 +308,7 @@ function Home() {
                   disabled={forgotPasswordSubmitting || !forgotPasswordEmail}
                   className="w-full text-primary-foreground hover:opacity-95 sm:w-auto"
                   style={{
-                    background: "linear-gradient(135deg, var(--login-button-bg-1, hsl(var(--primary))), var(--login-button-bg-2, hsl(var(--secondary))))",
+                    background: "var(--login-button-bg-1, hsl(var(--primary)))",
                   }}
                 >
                   {forgotPasswordSubmitting ? (

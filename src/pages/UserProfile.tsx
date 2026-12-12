@@ -1,5 +1,6 @@
 import ToolbarUserMenu from "@/components/ToolbarUserMenu";
-import { profileDefaultColors as defaultColors, userColorPresets as colorPresets } from "@/lib/theme-presets";
+import { applyThemeSemantics } from "@/lib/theme-colors";
+import { profileDefaultColors as defaultColors, userColorPresets as colorPresets, defaultColors as sharedDefaultColors } from "@/lib/theme-presets";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Camera, Loader2, Eye, EyeOff, Settings, LogOut, Copy } from "lucide-react";
@@ -42,7 +43,7 @@ export default function UserProfile() {
   // Site settings state
   const [portalName, setPortalName] = useState("Company Portal");
   const [copyrightText, setCopyrightText] = useState("");
-  const companyLogo = "/logo.png";
+  const [companyLogo, setCompanyLogo] = useState("/logo.png");
 
   // Profile picture state
   const [avatar, setAvatar] = useState(resolveUploadUrl(user?.avatar));
@@ -85,6 +86,7 @@ export default function UserProfile() {
         const result = await settingsAPI.getAll();
         if (result.success && result.data) {
           if (result.data.site_name) setPortalName(result.data.site_name);
+          if (result.data.logo_url) setCompanyLogo(result.data.logo_url);
           if (result.data.copyright_text !== undefined) setCopyrightText(result.data.copyright_text);
         }
       } catch { /* use defaults */ }
@@ -126,6 +128,19 @@ export default function UserProfile() {
           if (adminTheme.data.theme_header_text) adminPalette.headerText = adminTheme.data.theme_header_text;
           if (adminTheme.data.theme_sidebar_bg) adminPalette.sidebarBg = adminTheme.data.theme_sidebar_bg;
           if (adminTheme.data.theme_sidebar_text) adminPalette.sidebarText = adminTheme.data.theme_sidebar_text;
+          // The current theme editor stores one palette; retain legacy keys as
+          // a fallback, with the same saved-palette precedence as SettingsLoader.
+          try {
+            const configured = typeof adminTheme.data.theme_palette === "string"
+              ? JSON.parse(adminTheme.data.theme_palette)
+              : adminTheme.data.theme_palette;
+            if (configured && typeof configured === "object" && !Array.isArray(configured)) {
+              for (const [key, value] of Object.entries(configured)) {
+                if (Object.prototype.hasOwnProperty.call(sharedDefaultColors, key) && typeof value === "string")
+                  (adminPalette as Record<string, string>)[key] = value;
+              }
+            }
+          } catch { /* keep the legacy/default palette when old settings are malformed */ }
           
           setAdminColors({ ...defaultColors, ...adminPalette });
 
@@ -309,6 +324,7 @@ export default function UserProfile() {
         // Apply colors immediately
         const activeColors = useAdminColors ? adminColors : colors;
         const root = document.documentElement;
+        applyThemeSemantics(activeColors);
         root.style.setProperty("--primary", hexToHSL(activeColors.primary));
         root.style.setProperty("--secondary", hexToHSL(activeColors.secondary));
         root.style.setProperty("--accent", hexToHSL(activeColors.accent));
@@ -390,11 +406,11 @@ export default function UserProfile() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-10 border-b bg-primary text-primary-foreground shadow-sm">
+      <header className="sticky top-0 z-10 border-b" style={{ backgroundColor: "var(--header-bg, hsl(var(--card)))", color: "var(--header-text, inherit)" }}>
         <div className="h-[71px] w-full px-4 flex items-center justify-between">
           <Link to="/dashboard" aria-label="Back to Dashboard" className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground">
             <img
-              src="/logo-accent.png"
+              src={companyLogo || "/logo.png"}
               alt="Company Logo"
               className="header-logo"
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}

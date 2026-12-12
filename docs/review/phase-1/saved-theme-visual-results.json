@@ -1,0 +1,19 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "engines": {
+    "playwright": 2,
+    "puppeteer": 2
+  },
+  "blankPages": 0,
+  "pageOrConsoleErrors": [],
+  "inspection": "All repeated dark-profile captures and independent desktop/mobile captures inspected. Native controls fit the viewport; long personal preferences scroll vertically.",
+  "environmentNotes": "The personal-preset expansion reached the unchanged local API request window. Restarted only the owned isolated review API, waited for health, restored original fixture preferences, then all thirteen passed. The limit was not raised.",
+  "harnessCorrections": [
+    "Wait for CSS colour transitions to finish before contrast measurements",
+    "Profile bulk preferences use POST /preferences/bulk",
+    "Admin Theme & Logo navigation is a button, not a tab"
+  ]
+}

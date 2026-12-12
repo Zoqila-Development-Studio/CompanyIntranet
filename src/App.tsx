@@ -7,12 +7,15 @@ import UserProfile from "@/pages/UserProfile";
 import ResetPassword from "@/pages/ResetPassword";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { settingsAPI, preferencesAPI } from "@/lib/api";
+import { applyThemeSemantics } from "@/lib/theme-colors";
 // @ts-ignore - tempo-routes is generated at build time
 import routes from "tempo-routes";
 
 // Load settings & theme on startup
 function SettingsLoader({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
   useEffect(() => {
+    let active = true;
     const hexToHSL = (hex: string) => {
       const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
       if (!result) return "0 0% 0%";
@@ -38,6 +41,8 @@ function SettingsLoader({ children }: { children: React.ReactNode }) {
     };
 
     const applyPalette = (palette: any) => {
+      if (!active) return;
+      applyThemeSemantics(palette);
       const root = document.documentElement;
       if (palette.primary) root.style.setProperty("--primary", hexToHSL(palette.primary));
       if (palette.secondary) root.style.setProperty("--secondary", hexToHSL(palette.secondary));
@@ -76,6 +81,7 @@ function SettingsLoader({ children }: { children: React.ReactNode }) {
 
       try {
         const result = await settingsAPI.getAll();
+        if (!active) return;
         if (result.success && result.data) {
           if (result.data.site_name) {
             document.title = result.data.site_name;
@@ -115,6 +121,7 @@ function SettingsLoader({ children }: { children: React.ReactNode }) {
       if (token) {
         try {
           const prefResult = await preferencesAPI.getAll();
+          if (!active) return;
           if (prefResult.success && prefResult.data) {
             const useAdminTheme = prefResult.data.use_admin_theme !== false;
             if (!useAdminTheme && prefResult.data.theme_colors && typeof prefResult.data.theme_colors === 'object') {
@@ -128,7 +135,8 @@ function SettingsLoader({ children }: { children: React.ReactNode }) {
       }
     };
     loadFromApi();
-  }, []);
+    return () => { active = false; };
+  }, [user?.id]);
 
   return <>{children}</>;
 }
@@ -191,11 +199,11 @@ function AppRoutes() {
 function App() {
   return (
     <Suspense fallback={<p>Loading...</p>}>
-      <SettingsLoader>
-        <AuthProvider>
+      <AuthProvider>
+        <SettingsLoader>
           <AppRoutes />
-        </AuthProvider>
-      </SettingsLoader>
+        </SettingsLoader>
+      </AuthProvider>
     </Suspense>
   );
 }

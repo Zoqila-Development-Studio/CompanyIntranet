@@ -68,7 +68,8 @@
       --accent: 142 71% 45%;
       --accent-foreground: 210 40% 98%;
 
-      --destructive: 0 84.2% 60.2%;
+      --destructive: 0 73.7% 41.8%;
+      --destructive-text: var(--destructive);
       --destructive-foreground: 210 40% 98%;
 
       --border: 210 40% 90%;
@@ -100,7 +101,8 @@
       --accent: 142 71% 55%;
       --accent-foreground: 210 100% 12%;
 
-      --destructive: 0 62.8% 30.6%;
+      --destructive: 0 73.7% 41.8%;
+      --destructive-text: 0 93.5% 81.8%;
       --destructive-foreground: 210 40% 98%;
 
       --border: 210 50% 25%;
@@ -185,3 +187,15 @@
   .dark .carousel-next:hover {
     background-color: hsl(var(--card) / 0.8);
   }
+
+/* Workspace surfaces inherit the saved administrator and personal palettes. */
+.login-workspace {
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--login-bg-1, hsl(var(--primary))) 8%, hsl(var(--background))), hsl(var(--muted)));
+}
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

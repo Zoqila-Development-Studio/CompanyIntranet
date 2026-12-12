@@ -334,7 +334,7 @@ const NewsFeed = ({ articles = [], useApi = false }: NewsFeedProps) => {
             <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
           )}
         </div>
-        <h1 className="mb-1.5 text-2xl font-medium leading-tight text-primary">Company News</h1>
+        <h2 className="mb-1.5 text-xl font-semibold leading-tight text-foreground">Company News</h2>
       </div>
 
       <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-center">
@@ -363,7 +363,7 @@ const NewsFeed = ({ articles = [], useApi = false }: NewsFeedProps) => {
               className={`h-8 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-semibold shadow-none ${
                 selectedCategory === category
                   ? "border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
-                  : "border-border bg-card text-foreground hover:border-secondary hover:bg-card hover:text-foreground"
+                  : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-card hover:text-foreground"
               }`}
             >
               {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -386,7 +386,7 @@ const NewsFeed = ({ articles = [], useApi = false }: NewsFeedProps) => {
             return (
               <Card
                 key={article.id}
-                className="w-full cursor-pointer rounded border shadow-none transition-colors hover:border-secondary"
+                className="w-full cursor-pointer rounded border shadow-none transition-colors hover:border-primary/50"
                 onClick={(event) => {
                   if (event.defaultPrevented) return;
                   const target = event.target as Element;
@@ -401,10 +401,10 @@ const NewsFeed = ({ articles = [], useApi = false }: NewsFeedProps) => {
                 }}
               >
                 <CardHeader className="px-6 py-5 pb-3">
-                  <div className="flex justify-between gap-5">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <CardTitle className="text-base font-semibold leading-tight text-foreground">{article.title}</CardTitle>
-                      <CardDescription className="mt-1 font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
+                      <CardTitle className="text-lg font-semibold leading-snug text-foreground">{article.title}</CardTitle>
+                      <CardDescription className="mt-2 text-xs text-muted-foreground">
                         {new Date(article.date).toLocaleDateString("en-US", {
                           year: "numeric",
                           month: "long",
@@ -412,7 +412,7 @@ const NewsFeed = ({ articles = [], useApi = false }: NewsFeedProps) => {
                         })}
                       </CardDescription>
                     </div>
-                    <Badge className="h-6 shrink-0 rounded-full bg-secondary/15 px-3 py-0 text-[11.5px] font-bold text-primary shadow-none hover:bg-secondary/15">{article.category}</Badge>
+                    <Badge className="h-6 shrink-0 rounded-full bg-muted px-3 py-0 text-[11.5px] font-medium text-foreground shadow-none hover:bg-muted">{article.category}</Badge>
                   </div>
                 </CardHeader>
 

@@ -1,0 +1,5 @@
+{
+  "actual": "#ffffff",
+  "expected": "#4a5242",
+  "issue": "Profile administrator-theme save used legacy colour keys instead of the configured theme_palette"
+}
