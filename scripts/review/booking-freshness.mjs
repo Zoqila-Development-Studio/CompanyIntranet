@@ -252,4 +252,13 @@ try {
   for (const value of allHolds) value.release();
   await p.waitForTimeout(100).catch(() => {});
   await browser.close();
+  // Retain fixture history without leaving new public rooms visible to later
+  // permission/navigation review runs in the same isolated database.
+  const currentArea = (await api("/areas")).find((item) => item.id === area.id);
+  const future = await api("/areas/" + area.id + "/future");
+  await api("/areas/" + area.id, admin, "PUT", {
+    name: currentArea.name,
+    restricted: true,
+    ack_future: future.map((item) => item.id),
+  });
 }
