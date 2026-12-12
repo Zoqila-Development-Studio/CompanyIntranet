@@ -179,12 +179,16 @@ The calendar/new-booking selectors offer active resources only, and include othe
 TypeScript and Vite build pass separately. `inactive-visual-results.json` records two Playwright and two Puppeteer captures at 390 by 844 with no blank pages or page/console errors. Independent desktop/mobile detail, history and management screenshots were inspected. These are browser viewports, not a physical tablet qualification. CAL-02 basic filtering/mobile agenda is verified by these source and native runtime cases. Full grids/operating-day/period presentation remains CAL-01, now in progress. Newly explicit CAL-04 tracks default/saved view/room, week boundaries, hidden days and presentation settings; those options are not silently counted as completed by the basic filters. Matrix: 58 rows, 10 verified, 32 in progress, 13 pending and 3 blocked. The earlier 115-test combined checkpoint predates this batch and must be repeated against final Phase 2. Full parity is still open and PR #15 stays draft.
 
 
-## Inactive resources and explicit retained history
-
-`inactive-tests.txt` records **112 passing native tests on Node 22.12**. Default employee resource listings omit inactive rooms/areas; current managers retain their management resources. An explicit include_inactive=true list still applies current area/room/group grants. Default reservation calendars omit inactive resources for every role. My Bookings, reports/subscriptions and approval review explicitly retain authorised history; detail redaction and current membership still apply. Inactivity never deletes reservations. Single, recurring, preview and multiroom writes reject inactive rooms atomically, including administrators. Owners can cancel retained bookings when current policy permits.
-
-The calendar/new-booking selectors offer active resources only, and include other rooms checks both room and area activation. Deactivating a selection explains the change and removes its old schedule. Retained history labels inactive resources; details explain the state, disable preview/save/copy, and retain permitted cancellation. Reactivation restores the same reservation identity. Browser review found a stale management entry race: a room loaded before deactivation could be opened while the new Manage rooms request was pending. Management now waits for the confirmed current response, like the schedule. The final workflow verifies the inactive checkbox reflects the new server state.
-
-`inactive-browser-results.json` records eight employee/admin checks; `inactive-regression-results.json` repeats six delayed/failure request and ten register checks. `inactive-before-final-results.json` distinguishes fixture/harness corrections from reproduced application failures. `baseline-inactive-results.json` records six source comparisons for staff/admin calendar, booking-choice and management-list behaviour. Only isolated source fixtures were changed and cleaned up. `baseline-view-results.json` repeats all seven pinned view tests, including area/date exclusion, room/week/month filtering and details.
-
-TypeScript and Vite build pass separately. `inactive-visual-results.json` records two Playwright and two Puppeteer captures at 390 by 844 with no blank pages or page/console errors. Independent desktop/mobile detail, history and management screenshots were inspected. These are browser viewports, not a physical tablet qualification. CAL-02 basic filtering/mobile agenda is verified by these source and native runtime cases. Full grids/operating-day/period presentation remains CAL-01, now in progress. Newly explicit CAL-04 tracks default/saved view/room, week boundaries, hidden days and presentation settings; those options are not silently counted as completed by the basic filters. Matrix: 58 rows, 10 verified, 32 in progress, 13 pending and 3 blocked. The earlier 115-test combined checkpoint predates this batch and must be repeated against final Phase 2. Full parity is still open and PR #15 stays draft.
+Custom room-field audit: baseline-custom-room-fields-results.json records five
+further pinned runtime comparisons using temporary synthetic room-table columns
+in the isolated reference database, removed in finally. Source boolean, nullable
+and nonnullable integers, decimal scale, limited text and textarea values round
+trip; ordinary users see escaped values and disabled controls. Blank nullable
+integers become NULL, while nonnullable integers become zero. Source silently
+truncates long character values; the native implementation should disclose
+validation rather than lose text. The source generator uses schema types and
+optional translated labels, not the select/mandatory settings of custom booking
+fields. ADMIN-15 now records that distinction explicitly and remains pending
+until a structured native equivalent has runtime evidence. A helper identifier
+regex initially excluded digits in its own synthetic names; it was corrected
+before the five successful comparisons. Production schema/data was untouched.
