@@ -194,3 +194,41 @@ regex initially excluded digits in its own synthetic names; it was corrected
 before the five successful comparisons. Production schema/data was untouched.
 
 Backlog validation: scripts/check-parity.mjs now rejects duplicate IDs, malformed rows and unknown statuses. Its --gate mode exits unsuccessfully while any row remains unverified; this is a structural/completion check, not automatic evidence verification. It found the newly appended calendar-settings row duplicated the existing richer CAL-04. The entries are consolidated without dropping timeline/minicalendar/week-number/year-start options. The matrix has 57 unique capabilities, with 47 unresolved; the completion gate correctly fails. A repeated generated report section was removed too.
+
+
+## December 8 offline source and migration rehearsal
+
+The documented backup share was accessible. Its December 8 qcow2 was copied to
+private repository tmp storage and matched the share manifest SHA256
+23aee2f9611db963cc0382c24be05142ccf86652df62df78ad0c0c5640af3357.
+libguestfs 1.52 inspected it read-only in a network-disabled container. The
+original guest was never booted; only the tool's appliance kernel ran against
+an overlay. No source PHP/configuration was executed. Application files and an
+opaque database copy stayed private. A separate new offline MariaDB 11.8.6
+volume recovered that copy with networking, replication auto-start and scheduled
+events disabled, read_only=ON; existing native/production databases were untouched.
+Only area, room, entry and repeat tables were exported for the data-only converter.
+No MRBS account/password table was queried, converted or imported.
+
+dec8-source-review.json records source version 1.12.2, the application path,
+fifteen nonsecret overrides and comparison against pinned upstream 1.12.2.
+All upstream web files are present. Four changed files contain a custom Email
+receipt recipient, company names/mail subjects, removal of Help from the header,
+and a comment-only edit. The only additional file is the private configuration.
+SMTP credentials, actual addresses, booking details and raw source/config/export
+are not committed. The custom receipt handler is an explicit MAIL-03/AUTH-04
+native-equivalence requirement, not silently treated as standard upstream mail.
+
+dec8-reconciliation.json records 1 area, 6 rooms, 1,533 bookings and 17 recurring
+series, with zero native reservation writes. A synthetic local administrator
+surrogate permits complete structural/conflict rehearsal: zero errors/conflicts,
+weekly/monthly patterns and Person/Email/Department fields preserved in the plan.
+This does not resolve ownership. All 1,550 entry/series owner records are unmatched
+to seeded native accounts; 924 entries have blank account owners. 1,466 entries
+have 51 distinct custom Email values, which may support a reviewed account match.
+The requested owner rule is pending. No surrogate or archive records were applied.
+
+This snapshot is newer evidence than August, not proof that production has not
+changed since December 8. DEPLOY-01/02 and AUTH-04 remain blocked on the precise
+current-drift/suitability and identity decisions recorded in the matrix; all
+independent implementation continues. The full parity gate and draft PR remain open.

@@ -1,0 +1,151 @@
+{
+  "snapshotDate": "2026-12-08",
+  "mode": "Read-only filesystem extraction from checksum-verified offline backup; source application/config never executed",
+  "imageSha256": "23aee2f9611db963cc0382c24be05142ccf86652df62df78ad0c0c5640af3357",
+  "versionStrings": [
+    "1.12.2"
+  ],
+  "applicationDirectory": "/home/brdroom/public_html",
+  "databaseVersionFile": "11.8.6-MariaDB",
+  "os": "Debian GNU/Linux 13 (trixie), snapshot reports 13.8",
+  "applicationFiles": 2151,
+  "staticNonSecretSettings": [
+    {
+      "setting": "debug",
+      "expression": "true",
+      "line": 13
+    },
+    {
+      "setting": "timezone",
+      "expression": "\"Africa/Johannesburg\"",
+      "line": 17
+    },
+    {
+      "setting": "dbsys",
+      "expression": "\"mysql\"",
+      "line": 22
+    },
+    {
+      "setting": "db_persist",
+      "expression": "false",
+      "line": 28
+    },
+    {
+      "setting": "auth[allow_anonymous_booking]",
+      "expression": "true",
+      "line": 34
+    },
+    {
+      "setting": "approved_bookings_cannot_be_changed",
+      "expression": "false",
+      "line": 47
+    },
+    {
+      "setting": "default_room",
+      "expression": "1",
+      "line": 62
+    },
+    {
+      "setting": "mail_settings[use_from_for_all_mail]",
+      "expression": "true",
+      "line": 68
+    },
+    {
+      "setting": "mail_settings[admin_backend]",
+      "expression": "'smtp'",
+      "line": 82
+    },
+    {
+      "setting": "mail_settings[room_admin_on_bookings]",
+      "expression": "false",
+      "line": 89
+    },
+    {
+      "setting": "mail_settings[on_new]",
+      "expression": "true",
+      "line": 90
+    },
+    {
+      "setting": "mail_settings[on_change]",
+      "expression": "true",
+      "line": 91
+    },
+    {
+      "setting": "mail_settings[booker]",
+      "expression": "true",
+      "line": 92
+    },
+    {
+      "setting": "mail_settings[html]",
+      "expression": "true",
+      "line": 96
+    },
+    {
+      "setting": "kiosk_mode_enabled",
+      "expression": "true",
+      "line": 97
+    }
+  ],
+  "comparisonAgainstPinned1122": {
+    "changedFiles": [
+      "functions_mail.inc",
+      "grab_globals.inc.php",
+      "lang/lang.en",
+      "Themes/default/header.inc"
+    ],
+    "missingFiles": [],
+    "additionalFiles": [
+      "config.inc.php"
+    ]
+  },
+  "rawConfigurationCommitted": false,
+  "currentLiveDrift": "Not verified; December 8 snapshot is not proof of December 12 live settings",
+  "sqlExportSha256": "af9c82f8103cb9a8a70d9d371df903084de5bbf2ad26e9f07aa8a04aa8aae481",
+  "databaseInspection": {
+    "version": "11.8.6",
+    "network": "none; skip_networking=ON",
+    "readOnly": true,
+    "eventScheduler": "DISABLED",
+    "replicationAutoStart": false,
+    "restoredInto": "New private offline Docker volume only; existing native review/production databases untouched",
+    "queriedAccountOrPasswordTables": false
+  },
+  "localMechanisms": [
+    {
+      "source": "functions_mail.inc",
+      "behaviour": "Booker receipts use the custom booking Email field rather than the MRBS account mailbox.",
+      "nativeEquivalent": "Authenticated persisted account recipients currently replace free-form booker identity. MAIL-03 and AUTH-04 must explicitly reconcile anonymous/Email-based ownership and receipts; an ownership-rule question is pending. Do not silently relay messages to arbitrary historical addresses.",
+      "status": "pending"
+    },
+    {
+      "source": "lang/lang.en",
+      "behaviour": "Deployment-specific application name and booking/decision mail subjects.",
+      "nativeEquivalent": "Use the intranet configured company branding and native templates; MAIL-03 template/event comparisons remain.",
+      "status": "in progress"
+    },
+    {
+      "source": "Themes/default/header.inc",
+      "behaviour": "Help is removed from the source header menu; the source help endpoint remains.",
+      "nativeEquivalent": "Native intranet navigation and review documentation replace the standalone MRBS header. Help/accessible views remain part of the full audit.",
+      "status": "in progress"
+    },
+    {
+      "source": "grab_globals.inc.php",
+      "behaviour": "Comment-only heading edit; no executable behaviour changed.",
+      "nativeEquivalent": "No native runtime behaviour needed for a comment-only source change.",
+      "status": "verified"
+    }
+  ],
+  "configuredFieldOrder": [
+    "Person",
+    "Department",
+    "Email"
+  ],
+  "configuredChoiceFields": [
+    {
+      "field": "entry.Department",
+      "literalOptionCount": 6,
+      "valuesOmitted": true
+    }
+  ]
+}
