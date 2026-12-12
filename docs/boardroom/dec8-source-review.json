@@ -132,8 +132,8 @@
     {
       "source": "grab_globals.inc.php",
       "behaviour": "Comment-only heading edit; no executable behaviour changed.",
-      "nativeEquivalent": "No native runtime behaviour needed for a comment-only source change.",
-      "status": "verified"
+      "nativeEquivalent": "Comment-only provenance; no executable native capability or parity row is marked verified by this structural observation.",
+      "behaviourRelevant": false
     }
   ],
   "configuredFieldOrder": [
