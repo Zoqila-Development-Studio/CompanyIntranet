@@ -7,6 +7,7 @@ import UserProfile from "@/pages/UserProfile";
 import ResetPassword from "@/pages/ResetPassword";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { settingsAPI, preferencesAPI } from "@/lib/api";
+import { applyThemeSemantics } from "@/lib/theme-colors";
 // @ts-ignore - tempo-routes is generated at build time
 import routes from "tempo-routes";
 
@@ -41,6 +42,7 @@ function SettingsLoader({ children }: { children: React.ReactNode }) {
 
     const applyPalette = (palette: any) => {
       if (!active) return;
+      applyThemeSemantics(palette);
       const root = document.documentElement;
       if (palette.primary) root.style.setProperty("--primary", hexToHSL(palette.primary));
       if (palette.secondary) root.style.setProperty("--secondary", hexToHSL(palette.secondary));
