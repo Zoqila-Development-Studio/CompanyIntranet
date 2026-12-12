@@ -54,6 +54,7 @@ export interface BookingRoom {
   site: string;
   timezone: string;
   active: boolean;
+  area_active: boolean;
   capacity: number;
   equipment: string[];
   description?: string;

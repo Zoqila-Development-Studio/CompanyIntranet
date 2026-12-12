@@ -33,6 +33,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 const select = "h-10 rounded-md border bg-card px-3 text-sm text-foreground";
+const isActive = (room: BookingRoom) => room.active && room.area_active;
 const local = (iso: string, zone: string) =>
   DateTime.fromISO(iso, { zone }).toFormat("yyyy-MM-dd'T'HH:mm:ss");
 const blank = (room?: BookingRoom) => ({
@@ -92,9 +93,23 @@ export default function Boardrooms() {
   const [subscription, setSubscription] = useState(""),
     [subscriptions, setSubscriptions] = useState<any[]>([]),
     [registration, setRegistration] = useState<any>(null);
-  const filteredRooms = rooms.filter((r) => !area || r.area_id === area),
-    selected = rooms.find((r) => r.id === roomId) || filteredRooms[0],
+  const visibleRooms = tab === "calendar" ? rooms.filter(isActive) : rooms;
+  const activeArea = visibleRooms.some((r) => r.area_id === area) ? area : "";
+  const filteredRooms = visibleRooms.filter(
+      (r) => !activeArea || r.area_id === activeArea,
+    ),
+    activeRoomId = filteredRooms.some((r) => r.id === roomId) ? roomId : "",
+    selected =
+      filteredRooms.find((r) => r.id === activeRoomId) || filteredRooms[0],
     formRoom = rooms.find((r) => r.id === form.room_id);
+  const bookableRooms = rooms.filter((r) => isActive(r) && r.permissions.book);
+  const inactiveSelection =
+    tab === "calendar" &&
+    rooms.some(
+      (r) =>
+        (roomId ? r.id === roomId : !!area && r.area_id === area) &&
+        !isActive(r),
+    );
   const zone = selected?.timezone || "Africa/Johannesburg";
   const keepingSchedule =
     !!editing?.series_id && form.scope === "series" && preserveSchedule;
@@ -121,13 +136,13 @@ export default function Boardrooms() {
     new URLSearchParams({
       start_date: start.toISODate(),
       end_date: end.toISODate(),
-      ...(roomId ? { room: roomId } : {}),
-      ...(area ? { area } : {}),
+      ...(activeRoomId ? { room: activeRoomId } : {}),
+      ...(activeArea ? { area: activeArea } : {}),
       ...(tab === "mine" ? { mine: "true" } : {}),
       ...(["mine", "reports"].includes(tab)
         ? { include_history: "true", ...(status ? { status } : {}) }
         : tab === "approvals"
-          ? { status: "pending" }
+          ? { status: "pending", include_history: "true" }
           : {}),
       ...(search ? { search } : {}),
     });
@@ -152,7 +167,7 @@ export default function Boardrooms() {
     setDataError("");
     setError("");
     try {
-      const r = await api<BookingRoom[]>("/rooms");
+      const r = await api<BookingRoom[]>("/rooms?include_inactive=true");
       const b = await api<Reservation[]>("/reservations?" + target.query);
       if (
         version === requestVersion.current &&
@@ -182,7 +197,7 @@ export default function Boardrooms() {
     setDataError("");
     const timer = setTimeout(async () => {
       try {
-        const r = await api<BookingRoom[]>("/rooms");
+        const r = await api<BookingRoom[]>("/rooms?include_inactive=true");
         const b = await api<Reservation[]>("/reservations?" + target.query);
         if (
           current &&
@@ -218,7 +233,13 @@ export default function Boardrooms() {
   const openNew = () => {
     setPreserveSchedule(true);
     setEditing(null);
-    setForm(blank(selected));
+    setForm(
+      blank(
+        bookableRooms.find((r) => r.id === selected?.id) ||
+          bookableRooms.find((r) => r.area_id === activeArea) ||
+          bookableRooms[0],
+      ),
+    );
     setRecurring(false);
     setPreview(null);
     setWeekdays([]);
@@ -443,16 +464,13 @@ export default function Boardrooms() {
               Find a room and make time for your team.
             </p>
           </div>
-          <Button
-            onClick={openNew}
-            disabled={!rooms.some((r) => r.active && r.permissions.book)}
-          >
+          <Button onClick={openNew} disabled={!bookableRooms.length}>
             <Plus className="mr-2 h-4 w-4" />
             New booking
           </Button>
         </div>
         {tab !== "admin" && (
-          <BookingNotice area={area || selected?.area_id || ""} />
+          <BookingNotice area={activeArea || selected?.area_id || ""} />
         )}
         <nav aria-label="Booking views" className="mb-5 flex flex-wrap gap-2">
           {[
@@ -483,7 +501,15 @@ export default function Boardrooms() {
           </div>
         )}
         {tab === "admin" ? (
-          <BookingAdmin rooms={rooms} onChange={load} />
+          viewReady ? (
+            <BookingAdmin rooms={rooms} onChange={load} />
+          ) : (
+            <p role="status" className="text-sm">
+              {dataError
+                ? "Room settings could not be loaded. Retry the current selection."
+                : "Loading room settings…"}
+            </p>
+          )
         ) : (
           <>
             <div className="mb-5 flex flex-wrap items-end gap-3 rounded-lg border bg-card p-4">
@@ -492,7 +518,7 @@ export default function Boardrooms() {
                 <select
                   aria-label="Site / area"
                   className={select}
-                  value={area}
+                  value={activeArea}
                   onChange={(e) => {
                     setArea(e.target.value);
                     setRoomId("");
@@ -500,10 +526,11 @@ export default function Boardrooms() {
                 >
                   <option value="">All areas</option>
                   {Array.from(
-                    new Map(rooms.map((r) => [r.area_id, r])).values(),
+                    new Map(visibleRooms.map((r) => [r.area_id, r])).values(),
                   ).map((r) => (
                     <option key={r.area_id} value={r.area_id}>
                       {r.site} · {r.area_name}
+                      {!r.area_active ? " (inactive)" : ""}
                     </option>
                   ))}
                 </select>
@@ -513,14 +540,14 @@ export default function Boardrooms() {
                 <select
                   aria-label="Room"
                   className={select}
-                  value={roomId}
+                  value={activeRoomId}
                   onChange={(e) => setRoomId(e.target.value)}
                 >
                   <option value="">All rooms</option>
                   {filteredRooms.map((r) => (
                     <option key={r.id} value={r.id}>
                       {r.name}
-                      {!r.active ? " (inactive)" : ""}
+                      {!isActive(r) ? " (inactive)" : ""}
                     </option>
                   ))}
                 </select>
@@ -558,6 +585,15 @@ export default function Boardrooms() {
                 <RefreshCw className={busy ? "animate-spin" : ""} size={16} />
               </Button>
             </div>
+            {inactiveSelection && (
+              <p
+                role="status"
+                className="mb-4 rounded-lg border bg-card p-3 text-sm"
+              >
+                The selected room or area is inactive. Availability shows active
+                rooms. Use My Bookings or Reports for retained bookings.
+              </p>
+            )}
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <Button
@@ -630,7 +666,7 @@ export default function Boardrooms() {
                 </label>
               )}
             </div>
-            {selected && roomId && (
+            {selected && activeRoomId && (
               <div className="mb-5 flex flex-wrap gap-3 text-sm text-muted-foreground">
                 <span className="font-medium text-foreground">
                   {selected.name}
@@ -639,7 +675,7 @@ export default function Boardrooms() {
                 <span>
                   {selected.equipment.join(" · ") || "No equipment listed"}
                 </span>
-                <span>{selected.active ? "Active" : "Inactive"}</span>
+                <span>{isActive(selected) ? "Active" : "Inactive"}</span>
                 {selected.description && (
                   <p className="min-w-0 basis-full whitespace-pre-wrap break-words text-foreground">
                     {selected.description}
@@ -703,19 +739,21 @@ export default function Boardrooms() {
                 Availability could not be loaded. Retry the current selection.
               </p>
             )}
-            {viewReady && !rooms.length && (
+            {viewReady && !visibleRooms.length && (
               <div className="rounded-lg border bg-card p-8 text-center">
                 <CalendarDays className="mx-auto mb-3 text-muted-foreground" />
                 <h2 className="font-semibold">No rooms available</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {user?.role === "admin"
-                    ? "Add an area and room in Manage rooms to begin."
-                    : "Contact your administrator for room access."}
+                    ? "Add or activate an area and room in Manage rooms."
+                    : "No active rooms are available. You can still review authorised history in My Bookings and Reports."}
                 </p>
               </div>
             )}
             <div
-              className={!viewReady || !rooms.length ? "hidden" : undefined}
+              className={
+                !viewReady || !visibleRooms.length ? "hidden" : undefined
+              }
               aria-busy={!viewReady}
             >
               {tab === "reports" && (
@@ -726,7 +764,7 @@ export default function Boardrooms() {
                       onClick={async () => {
                         try {
                           const r = await api("/subscriptions", "POST", {
-                            room_id: roomId || undefined,
+                            room_id: activeRoomId || undefined,
                           });
                           setSubscription(
                             new URL(
@@ -916,6 +954,12 @@ export default function Boardrooms() {
                 {error}
               </p>
             )}
+            {formRoom && !isActive(formRoom) && (
+              <p role="status" className="text-sm text-muted-foreground">
+                This room or area is inactive. Its bookings are retained.
+                Cancellation follows the room's current policy.
+              </p>
+            )}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -927,6 +971,7 @@ export default function Boardrooms() {
                 Room
                 <select
                   disabled={!!editing}
+                  aria-label="Booking room"
                   className={select + " mt-1 w-full"}
                   value={form.room_id}
                   onChange={(e) => {
@@ -936,7 +981,11 @@ export default function Boardrooms() {
                   }}
                 >
                   {rooms
-                    .filter((r) => r.permissions.book || r.id === form.room_id)
+                    .filter((r) =>
+                      editing
+                        ? r.id === form.room_id
+                        : isActive(r) && r.permissions.book,
+                    )
                     .map((r) => (
                       <option key={r.id} value={r.id}>
                         {r.name} · {r.area_name}
@@ -960,7 +1009,7 @@ export default function Boardrooms() {
                         (r) =>
                           r.id !== form.room_id &&
                           r.area_id === formRoom?.area_id &&
-                          r.active &&
+                          isActive(r) &&
                           r.permissions.book &&
                           r.policy.allowMultiRoom !== false,
                       )
@@ -1565,7 +1614,8 @@ export default function Boardrooms() {
               <div className="flex flex-wrap justify-end gap-2">
                 {editing &&
                   editing.notes !== undefined &&
-                  formRoom?.permissions.book && (
+                  formRoom?.permissions.book &&
+                  isActive(formRoom) && (
                     <Button
                       type="button"
                       variant="outline"
@@ -1622,7 +1672,7 @@ export default function Boardrooms() {
                       </Button>
                       <Button
                         type="button"
-                        disabled={saving}
+                        disabled={saving || !isActive(formRoom)}
                         onClick={() => action(editing, "approve")}
                       >
                         Approve
@@ -1646,6 +1696,8 @@ export default function Boardrooms() {
                       variant="outline"
                       disabled={
                         saving ||
+                        !formRoom ||
+                        !isActive(formRoom) ||
                         (form.scope === "series" &&
                           editing?.can_edit_series === false)
                       }
@@ -1656,6 +1708,8 @@ export default function Boardrooms() {
                     <Button
                       disabled={
                         saving ||
+                        !formRoom ||
+                        !isActive(formRoom) ||
                         (form.scope === "series" &&
                           editing?.can_edit_series === false)
                       }

@@ -1,0 +1,13 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "engines": {
+    "playwright": 2,
+    "puppeteer": 2
+  },
+  "blankPages": 0,
+  "pageOrConsoleErrors": [],
+  "inspection": "Both repeated engines and independent desktop/mobile admin/history/detail workflow screenshots inspected. Register scroll stays within its table; page has no horizontal overflow."
+}

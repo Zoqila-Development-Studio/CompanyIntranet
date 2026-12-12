@@ -18,6 +18,20 @@ const safeRoom = (r) => ({
   area_active: bool(r.area_active),
   area_restricted: bool(r.area_restricted),
 });
+async function listedRooms(conn, req) {
+  const includeInactive = req.query.include_inactive;
+  if (
+    includeInactive !== undefined &&
+    !["true", "false"].includes(includeInactive)
+  )
+    throw new s.BookingError(400, "include_inactive must be true or false");
+  return (await s.listRooms(conn, req.user)).filter(
+    (r) =>
+      includeInactive === "true" ||
+      r.permissions.manage ||
+      (bool(r.active) && bool(r.area_active)),
+  );
+}
 async function status(conn, r) {
   const now = Date.now(),
     start = DateTime.fromMillis(now, { zone: r.timezone })
@@ -245,7 +259,7 @@ router.get(
   "/rooms",
   wrap(async (req, res) =>
     s.transaction(async (conn) =>
-      ok(res, (await s.listRooms(conn, req.user)).map(safeRoom)),
+      ok(res, (await listedRooms(conn, req)).map(safeRoom)),
     ),
   ),
 );
@@ -257,7 +271,7 @@ router.get(
         "SELECT * FROM booking_areas ORDER BY site,sort_key,name,id",
       );
       const visible = new Set(
-        (await s.listRooms(conn, req.user)).map((r) => r.area_id),
+        (await listedRooms(conn, req)).map((r) => r.area_id),
       );
       ok(
         res,

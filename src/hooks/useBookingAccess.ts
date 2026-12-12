@@ -15,7 +15,10 @@ export function useBookingAccess() {
     const refresh = async () => {
       const current = ++request;
       try {
-        const rooms = await bookingRequest<BookingRoom[]>("/rooms");
+        // Inactive rooms can still contain the employee's authorised history.
+        const rooms = await bookingRequest<BookingRoom[]>(
+          "/rooms?include_inactive=true",
+        );
         if (active && current === request)
           setAccess({
             owner,

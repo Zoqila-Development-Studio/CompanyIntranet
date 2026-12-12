@@ -824,6 +824,8 @@ async function listBookings(conn, user, query = {}) {
   const result = [];
   for (const r of rooms.filter(
     (r) =>
+      (query.include_history === "true" ||
+        (Number(r.active) && Number(r.area_active))) &&
       (!query.room || r.id === query.room) &&
       (!query.area || r.area_id === query.area),
   )) {
