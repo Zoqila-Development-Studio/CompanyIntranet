@@ -1,0 +1,10 @@
+{
+  "preset": "Dark Professional",
+  "observed": {
+    "text": "rgb(226, 232, 240)",
+    "card": "rgb(255, 255, 255)",
+    "darkClass": false,
+    "ratio": 1.2327814619127655
+  },
+  "issueReproduced": true
+}

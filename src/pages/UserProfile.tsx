@@ -1,5 +1,6 @@
 import ToolbarUserMenu from "@/components/ToolbarUserMenu";
-import { profileDefaultColors as defaultColors, userColorPresets as colorPresets } from "@/lib/theme-presets";
+import { applyThemeSemantics } from "@/lib/theme-colors";
+import { profileDefaultColors as defaultColors, userColorPresets as colorPresets, defaultColors as sharedDefaultColors } from "@/lib/theme-presets";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Camera, Loader2, Eye, EyeOff, Settings, LogOut, Copy } from "lucide-react";
@@ -127,6 +128,19 @@ export default function UserProfile() {
           if (adminTheme.data.theme_header_text) adminPalette.headerText = adminTheme.data.theme_header_text;
           if (adminTheme.data.theme_sidebar_bg) adminPalette.sidebarBg = adminTheme.data.theme_sidebar_bg;
           if (adminTheme.data.theme_sidebar_text) adminPalette.sidebarText = adminTheme.data.theme_sidebar_text;
+          // The current theme editor stores one palette; retain legacy keys as
+          // a fallback, with the same saved-palette precedence as SettingsLoader.
+          try {
+            const configured = typeof adminTheme.data.theme_palette === "string"
+              ? JSON.parse(adminTheme.data.theme_palette)
+              : adminTheme.data.theme_palette;
+            if (configured && typeof configured === "object" && !Array.isArray(configured)) {
+              for (const [key, value] of Object.entries(configured)) {
+                if (Object.prototype.hasOwnProperty.call(sharedDefaultColors, key) && typeof value === "string")
+                  (adminPalette as Record<string, string>)[key] = value;
+              }
+            }
+          } catch { /* keep the legacy/default palette when old settings are malformed */ }
           
           setAdminColors({ ...defaultColors, ...adminPalette });
 
@@ -310,6 +324,7 @@ export default function UserProfile() {
         // Apply colors immediately
         const activeColors = useAdminColors ? adminColors : colors;
         const root = document.documentElement;
+        applyThemeSemantics(activeColors);
         root.style.setProperty("--primary", hexToHSL(activeColors.primary));
         root.style.setProperty("--secondary", hexToHSL(activeColors.secondary));
         root.style.setProperty("--accent", hexToHSL(activeColors.accent));

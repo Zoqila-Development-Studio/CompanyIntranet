@@ -1,4 +1,4 @@
-import { getContrastColor } from "@/lib/theme-colors";
+import { getContrastColor, applyThemeSemantics } from "@/lib/theme-colors";
 import { defaultColors, adminColorPresets as presets, type ColorPalette } from "@/lib/theme-presets";
 import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,6 +41,7 @@ const ThemeCustomizer = () => {
 
   // Apply colors to CSS variables and sync localStorage for quick load
   const applyColors = (palette: ColorPalette) => {
+    applyThemeSemantics(palette);
     const root = document.documentElement;
     root.style.setProperty("--primary", hexToHSL(palette.primary));
     root.style.setProperty("--secondary", hexToHSL(palette.secondary));
