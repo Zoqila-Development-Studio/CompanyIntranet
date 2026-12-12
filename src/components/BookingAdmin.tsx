@@ -81,6 +81,9 @@ export default function BookingAdmin({
             ...item,
             policy: { ...item.policy },
             equipment: (item.equipment || []).join(", "),
+            admin_emails: (item.admin_emails || []).join(", "),
+            description: item.description || "",
+            sort_key: item.sort_key || "",
           }
         : {
             name: "",
@@ -91,6 +94,9 @@ export default function BookingAdmin({
             restricted: false,
             capacity: 0,
             equipment: "",
+            admin_emails: "",
+            description: "",
+            sort_key: "",
             policy: {},
           },
     );
@@ -155,6 +161,10 @@ export default function BookingAdmin({
         active: edit.active,
         restricted: edit.restricted,
         policy,
+        sort_key: edit.sort_key || "",
+        admin_emails: edit.admin_emails?.trim()
+          ? edit.admin_emails.split(",").map((value) => value.trim())
+          : [],
       };
       if (kind === "areas")
         Object.assign(data, { site: edit.site, timezone: edit.timezone });
@@ -162,6 +172,7 @@ export default function BookingAdmin({
         Object.assign(data, {
           area_id: edit.area_id,
           capacity: Number(edit.capacity),
+          description: edit.description || "",
           equipment: edit.equipment
             .split(",")
             .map((x) => x.trim())
@@ -531,6 +542,52 @@ export default function BookingAdmin({
                       </>
                     )}
                   </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="block text-sm">
+                      Sort key
+                      <Input
+                        aria-label="Sort key"
+                        maxLength={120}
+                        value={edit.sort_key}
+                        onChange={(e) =>
+                          setEdit({ ...edit, sort_key: e.target.value })
+                        }
+                      />
+                    </label>
+                    <p className="self-end text-sm text-muted-foreground">
+                      List order uses the sort key before the name, within the{" "}
+                      {kind === "areas" ? "site" : "area"}.
+                    </p>
+                  </div>
+                  {kind === "rooms" && (
+                    <label className="block text-sm">
+                      Room description
+                      <Textarea
+                        aria-label="Room description"
+                        maxLength={2000}
+                        value={edit.description}
+                        onChange={(e) =>
+                          setEdit({ ...edit, description: e.target.value })
+                        }
+                      />
+                    </label>
+                  )}
+                  <label className="block text-sm">
+                    Contact email addresses
+                    <Textarea
+                      aria-label="Contact email addresses"
+                      maxLength={65535}
+                      value={edit.admin_emails}
+                      onChange={(e) =>
+                        setEdit({ ...edit, admin_emails: e.target.value })
+                      }
+                    />
+                  </label>
+                  <p className="text-sm text-muted-foreground">
+                    Separate addresses with commas. People with availability
+                    access can read these contacts. Use Access policy to grant
+                    room permissions.
+                  </p>
                   <div className="flex flex-wrap gap-4">
                     {[
                       ["active", "Active"],

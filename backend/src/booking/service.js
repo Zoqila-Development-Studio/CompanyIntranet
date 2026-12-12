@@ -156,9 +156,20 @@ const policySchema = z
       .optional(),
   })
   .strict();
+const contactSchema = z
+  .array(z.string().trim().max(254).email())
+  .max(20000)
+  .transform((values) => [...new Set(values)])
+  .refine(
+    (values) => Buffer.byteLength(values.join(", "), "utf8") <= 65535,
+    "Contact list exceeds 65535 bytes",
+  );
 const metadataSchema = z
   .object({
     name: z.string().trim().min(1).max(120),
+    sort_key: z.string().max(120).optional(),
+    admin_emails: contactSchema.optional(),
+    description: z.string().max(2000).optional(),
     active: z.boolean().default(true),
     restricted: z.boolean().default(false),
     policy: policySchema.default({}),
@@ -280,7 +291,7 @@ async function room(conn, id, lock = false) {
     ]);
   }
   const rows = await conn.query(
-    `SELECT r.*, a.name area_name, a.site, a.timezone, a.active area_active, a.restricted area_restricted, a.policy area_policy FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id WHERE r.id=?${lock ? " FOR UPDATE" : ""}`,
+    `SELECT r.*, a.name area_name, a.site, a.timezone, a.active area_active, a.restricted area_restricted, a.policy area_policy, a.admin_emails area_admin_emails FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id WHERE r.id=?${lock ? " FOR UPDATE" : ""}`,
     [id],
   );
   if (!rows.length) throw new BookingError(404, "Room not found");
@@ -290,6 +301,8 @@ async function room(conn, id, lock = false) {
     room_policy: json(r.policy),
     policy: { ...defaults, ...json(r.area_policy), ...json(r.policy) },
     equipment: json(r.equipment),
+    admin_emails: json(r.admin_emails || "[]"),
+    area_admin_emails: json(r.area_admin_emails || "[]"),
   };
 }
 async function permissions(conn, user, r) {
@@ -763,7 +776,9 @@ async function quotas(
     }
 }
 async function listRooms(conn, user) {
-  const ids = await conn.query("SELECT id FROM booking_rooms ORDER BY name");
+  const ids = await conn.query(
+    "SELECT r.id FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id ORDER BY a.site,a.sort_key,a.name,a.id,r.sort_key,r.name,r.id",
+  );
   const result = [];
   for (const id of ids) {
     const r = await room(conn, id.id);
@@ -1470,6 +1485,7 @@ module.exports = {
   defaults,
   parse,
   metadataSchema,
+  contactSchema,
   policySchema,
   bookingSchema,
   transaction,

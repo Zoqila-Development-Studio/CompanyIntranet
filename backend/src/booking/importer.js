@@ -3,6 +3,23 @@ const { randomUUID } = require("crypto");
 const { DateTime } = require("luxon");
 const s = require("./service");
 const router = express.Router();
+function sourceMetadata(row, type) {
+  const value = row[type + "_admin_email"] ?? row.admin_emails ?? "";
+  const contacts =
+    typeof value === "string" ? (value.trim() ? value.split(",") : []) : value;
+  return s.parse(
+    s.metadataSchema.pick({
+      sort_key: true,
+      admin_emails: true,
+      description: true,
+    }),
+    {
+      sort_key: row.sort_key === undefined ? "" : row.sort_key,
+      admin_emails: contacts,
+      ...(type === "room" ? { description: row.description ?? "" } : {}),
+    },
+  );
+}
 
 function areaPolicy(a, types, customFields) {
   const hhmm = (hour, minute) =>
@@ -149,13 +166,23 @@ async function dryRun(conn, user, input) {
     throw new s.BookingError(403, "Administrator required");
   if (!input || typeof input !== "object" || Array.isArray(input))
     throw new s.BookingError(400, "Expected a data-only export object");
+  if (
+    !Object.hasOwn(input, "data") ||
+    Object.keys(input).some(
+      (key) => !["source", "data", "owners", "site", "timezone"].includes(key),
+    )
+  )
+    throw new s.BookingError(
+      400,
+      "Expected an export data object with source/data/owners/site/timezone headers only; remove unsupported fields, accounts and passwords",
+    );
   const source = input.source ?? "mrbs";
   if (typeof source !== "string" || !/^[a-zA-Z0-9._-]{1,60}$/.test(source))
     throw new s.BookingError(
       400,
       "Source must be 1–60 letters, digits, dots, underscores or hyphens",
     );
-  const data = input.data === undefined ? {} : input.data;
+  const data = input.data;
   if (!data || typeof data !== "object" || Array.isArray(data))
     throw new s.BookingError(400, "Expected export data tables");
   if (
@@ -199,10 +226,16 @@ async function dryRun(conn, user, input) {
   ])
     if (Object.hasOwn(data, name) && Object.hasOwn(data, alias))
       throw new s.BookingError(400, "Use one table name for " + name);
-  const areas = data.areas || data.mrbs_area || [],
-    rooms = data.rooms || data.mrbs_room || [],
-    entries = data.entries || data.mrbs_entry || [],
-    repeats = data.repeats || data.mrbs_repeat || [];
+  const table = (name, alias) =>
+    Object.hasOwn(data, name)
+      ? data[name]
+      : Object.hasOwn(data, alias)
+        ? data[alias]
+        : [];
+  const areas = table("areas", "mrbs_area"),
+    rooms = table("rooms", "mrbs_room"),
+    entries = table("entries", "mrbs_entry"),
+    repeats = table("repeats", "mrbs_repeat");
   if (
     ![areas, rooms, entries, repeats].every(Array.isArray) ||
     entries.length > 50000 ||
@@ -348,8 +381,12 @@ async function dryRun(conn, user, input) {
       });
       continue;
     }
-    let policy;
+    let policy, metadata, site;
     try {
+      site = s.parse(s.metadataSchema.pick({ site: true }), {
+        site: a.site ?? input.site ?? "MRBS import",
+      }).site;
+      metadata = sourceMetadata(a, "area");
       policy = areaPolicy(
         a,
         types,
@@ -366,11 +403,12 @@ async function dryRun(conn, user, input) {
     }
     mapping.areas[a.id] = id;
     plan.areas.push({
+      ...metadata,
       id,
       source_id: key("area", a.id),
       exists: !!existing.length,
       name: a.area_name || a.name,
-      site: a.site || input.site || "MRBS import",
+      site,
       timezone: zone,
       active: !Number(a.disabled),
       policy,
@@ -403,9 +441,17 @@ async function dryRun(conn, user, input) {
       "SELECT id FROM booking_rooms WHERE source_id=?",
       [key("room", r.id)],
     );
+    let metadata;
+    try {
+      metadata = sourceMetadata(r, "room");
+    } catch (e) {
+      errors.push({ room: r.id, error: e.message });
+      continue;
+    }
     const id = existing[0]?.id || randomUUID();
     mapping.rooms[r.id] = id;
     plan.rooms.push({
+      ...metadata,
       id,
       area_id: mapping.areas[r.area_id],
       source_id: key("room", r.id),
@@ -638,7 +684,7 @@ async function importExport(user, input, apply = false) {
     const p = result.plan;
     for (const a of p.areas.filter((x) => !x.exists))
       await conn.query(
-        "INSERT INTO booking_areas (id,name,site,timezone,active,policy,source_id) VALUES (?,?,?,?,?,?,?)",
+        "INSERT INTO booking_areas (id,name,site,timezone,active,policy,source_id,sort_key,admin_emails) VALUES (?,?,?,?,?,?,?,?,?)",
         [
           a.id,
           a.name,
@@ -647,11 +693,13 @@ async function importExport(user, input, apply = false) {
           a.active,
           JSON.stringify(a.policy),
           a.source_id,
+          a.sort_key,
+          JSON.stringify(a.admin_emails),
         ],
       );
     for (const r of p.rooms.filter((x) => !x.exists))
       await conn.query(
-        "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,policy,source_id) VALUES (?,?,?,?,?,?,?,?)",
+        "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,policy,source_id,sort_key,admin_emails,description) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         [
           r.id,
           r.area_id,
@@ -661,6 +709,9 @@ async function importExport(user, input, apply = false) {
           r.active,
           "{}",
           r.source_id,
+          r.sort_key,
+          JSON.stringify(r.admin_emails),
+          r.description,
         ],
       );
     for (const rep of p.series.filter((x) => !x.exists))

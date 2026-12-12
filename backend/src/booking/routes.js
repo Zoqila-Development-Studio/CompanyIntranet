@@ -254,7 +254,7 @@ router.get(
   wrap(async (req, res) =>
     s.transaction(async (conn) => {
       const areas = await conn.query(
-        "SELECT * FROM booking_areas ORDER BY site,name",
+        "SELECT * FROM booking_areas ORDER BY site,sort_key,name,id",
       );
       const visible = new Set(
         (await s.listRooms(conn, req.user)).map((r) => r.area_id),
@@ -268,6 +268,7 @@ router.get(
             active: bool(a.active),
             restricted: bool(a.restricted),
             policy: s.json(a.policy),
+            admin_emails: s.json(a.admin_emails || "[]"),
           })),
       );
     }),
@@ -298,7 +299,11 @@ for (const type of ["areas", "rooms"])
         const ack = raw.ack_future;
         delete raw.ack_future;
         const data = s.parse(s.metadataSchema, raw);
+        if (type === "areas" && data.description !== undefined)
+          throw new s.BookingError(400, "Descriptions apply to rooms");
         const id = req.params.id || randomUUID();
+        const supplied = (key, fallback) =>
+          Object.hasOwn(raw, key) ? data[key] : fallback;
         await s.transaction(async (conn) => {
           await conn.query(
             "SELECT id FROM booking_global_policy WHERE id=1 FOR UPDATE",
@@ -306,16 +311,22 @@ for (const type of ["areas", "rooms"])
           if (type === "areas") {
             if (req.user.role !== "admin")
               throw new s.BookingError(403, "Administrator required");
-            const zone = data.timezone || "Africa/Johannesburg";
+            const old =
+              method === "put"
+                ? await conn.query(
+                    "SELECT * FROM booking_areas WHERE id=? FOR UPDATE",
+                    [id],
+                  )
+                : [];
+            if (method === "put" && !old.length)
+              throw new s.BookingError(404, "Area not found");
+            const zone =
+              data.timezone ?? old[0]?.timezone ?? "Africa/Johannesburg";
+            const site = data.site ?? old[0]?.site;
             if (!DateTime.now().setZone(zone).isValid)
               throw new s.BookingError(400, "Invalid IANA timezone");
-            if (!data.site) throw new s.BookingError(400, "Site required");
+            if (!site) throw new s.BookingError(400, "Site required");
             if (method === "put") {
-              const old = await conn.query(
-                "SELECT id FROM booking_areas WHERE id=? FOR UPDATE",
-                [id],
-              );
-              if (!old.length) throw new s.BookingError(404, "Area not found");
               const rooms = await conn.query(
                 "SELECT id FROM booking_rooms WHERE area_id=? ORDER BY id FOR UPDATE",
                 [id],
@@ -336,28 +347,34 @@ for (const type of ["areas", "rooms"])
                   { future },
                 );
               await conn.query(
-                "UPDATE booking_areas SET name=?,site=?,timezone=?,active=?,restricted=?,policy=? WHERE id=?",
+                "UPDATE booking_areas SET name=?,site=?,timezone=?,active=?,restricted=?,policy=?,sort_key=?,admin_emails=? WHERE id=?",
                 [
                   data.name,
-                  data.site,
+                  site,
                   zone,
-                  data.active,
-                  data.restricted,
-                  JSON.stringify(data.policy),
+                  supplied("active", bool(old[0].active)),
+                  supplied("restricted", bool(old[0].restricted)),
+                  JSON.stringify(supplied("policy", s.json(old[0].policy))),
+                  data.sort_key ?? old[0].sort_key,
+                  JSON.stringify(
+                    data.admin_emails ?? s.json(old[0].admin_emails),
+                  ),
                   id,
                 ],
               );
             } else
               await conn.query(
-                "INSERT INTO booking_areas (id,name,site,timezone,active,restricted,policy) VALUES (?,?,?,?,?,?,?)",
+                "INSERT INTO booking_areas (id,name,site,timezone,active,restricted,policy,sort_key,admin_emails) VALUES (?,?,?,?,?,?,?,?,?)",
                 [
                   id,
                   data.name,
-                  data.site,
+                  site,
                   zone,
                   data.active,
                   data.restricted,
                   JSON.stringify(data.policy),
+                  data.sort_key ?? "",
+                  JSON.stringify(data.admin_emails ?? []),
                 ],
               );
           } else {
@@ -423,15 +440,18 @@ for (const type of ["areas", "rooms"])
                   { future },
                 );
               await conn.query(
-                "UPDATE booking_rooms SET area_id=?,name=?,capacity=?,equipment=?,active=?,restricted=?,policy=? WHERE id=?",
+                "UPDATE booking_rooms SET area_id=?,name=?,capacity=?,equipment=?,active=?,restricted=?,policy=?,sort_key=?,admin_emails=?,description=? WHERE id=?",
                 [
                   destination,
                   data.name,
-                  data.capacity,
-                  JSON.stringify(data.equipment),
-                  data.active,
-                  data.restricted,
-                  JSON.stringify(data.policy),
+                  supplied("capacity", r.capacity),
+                  JSON.stringify(supplied("equipment", r.equipment)),
+                  supplied("active", bool(r.active)),
+                  supplied("restricted", bool(r.restricted)),
+                  JSON.stringify(supplied("policy", r.room_policy)),
+                  data.sort_key ?? r.sort_key,
+                  JSON.stringify(data.admin_emails ?? r.admin_emails),
+                  data.description ?? r.description,
                   id,
                 ],
               );
@@ -448,7 +468,7 @@ for (const type of ["areas", "rooms"])
               if (!data.area_id) throw new s.BookingError(400, "Area required");
               await ensureName();
               await conn.query(
-                "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,restricted,policy) VALUES (?,?,?,?,?,?,?,?)",
+                "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,restricted,policy,sort_key,admin_emails,description) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 [
                   id,
                   destination,
@@ -458,6 +478,9 @@ for (const type of ["areas", "rooms"])
                   data.active,
                   data.restricted,
                   JSON.stringify(data.policy),
+                  data.sort_key ?? "",
+                  JSON.stringify(data.admin_emails ?? []),
+                  data.description ?? "",
                 ],
               );
             }

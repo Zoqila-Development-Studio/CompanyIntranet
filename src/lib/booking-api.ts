@@ -56,6 +56,10 @@ export interface BookingRoom {
   active: boolean;
   capacity: number;
   equipment: string[];
+  description?: string;
+  sort_key?: string;
+  admin_emails?: string[];
+  area_admin_emails?: string[];
   restricted: boolean;
   policy: any;
   permissions: {

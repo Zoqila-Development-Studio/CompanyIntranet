@@ -18,6 +18,11 @@ With a dedicated local environment, run the additive booking migration with
 database whose name contains `test` or `review`; do not run them on a live
 database. TypeScript checking and the frontend build must run separately.
 
+The additive migration also upgrades existing booking databases with area/room
+sort keys and contact lists, plus room descriptions. Run it before starting the
+updated API. The review migration has been repeated against the same isolated
+database to verify that existing bookings and metadata remain intact.
+
 ## First setup
 
 Copy `.env.example` to `.env` if you do not already have one:
