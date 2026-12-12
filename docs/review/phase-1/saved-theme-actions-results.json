@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Profile Custom Theme save applies derived dark surfaces immediately and persists through reload",
+    "Returning to administrator theme restores the configured company palette immediately through the real profile workflow",
+    "Administrator preset preview updates surfaces/dark state without changing saved company settings"
+  ],
+  "errors": [],
+  "companySettingsWrites": 0
+}

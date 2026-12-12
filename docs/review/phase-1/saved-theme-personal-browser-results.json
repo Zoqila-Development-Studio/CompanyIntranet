@@ -1,0 +1,136 @@
+{
+  "presets": [
+    {
+      "preset": "Original Darling",
+      "label": "rgb(28, 28, 26)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(255, 255, 255)",
+      "buttonBackground": "rgb(27, 67, 50)",
+      "darkClass": false,
+      "labelContrast": 17.067716194747426,
+      "buttonContrast": 11.078741764286303
+    },
+    {
+      "preset": "Blue & Green (Default)",
+      "label": "rgb(0, 26, 51)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(0, 128, 255)",
+      "darkClass": false,
+      "labelContrast": 17.564974721765733,
+      "buttonContrast": 5.531668593629214
+    },
+    {
+      "preset": "Purple & Pink",
+      "label": "rgb(30, 27, 75)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(255, 255, 255)",
+      "buttonBackground": "rgb(147, 51, 234)",
+      "darkClass": false,
+      "labelContrast": 15.986881422434319,
+      "buttonContrast": 5.381521681093853
+    },
+    {
+      "preset": "Orange & Yellow",
+      "label": "rgb(67, 20, 7)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(249, 115, 22)",
+      "darkClass": false,
+      "labelContrast": 15.650749934799228,
+      "buttonContrast": 7.491826389742756
+    },
+    {
+      "preset": "Teal & Cyan",
+      "label": "rgb(4, 47, 46)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(20, 184, 166)",
+      "darkClass": false,
+      "labelContrast": 14.47058513082961,
+      "buttonContrast": 8.43657514369905
+    },
+    {
+      "preset": "Dark Professional",
+      "label": "rgb(226, 232, 240)",
+      "card": "rgb(15, 23, 42)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(59, 130, 246)",
+      "darkClass": true,
+      "labelContrast": 14.481508292066573,
+      "buttonContrast": 5.709778246324693
+    },
+    {
+      "preset": "Rose & Coral",
+      "label": "rgb(76, 5, 25)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(244, 63, 94)",
+      "darkClass": false,
+      "labelContrast": 15.63610353246803,
+      "buttonContrast": 5.719252459144616
+    },
+    {
+      "preset": "Emerald & Lime",
+      "label": "rgb(6, 78, 59)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(16, 185, 129)",
+      "darkClass": false,
+      "labelContrast": 9.719285471002262,
+      "buttonContrast": 8.278612383989437
+    },
+    {
+      "preset": "Indigo & Purple",
+      "label": "rgb(49, 46, 129)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(99, 102, 241)",
+      "darkClass": false,
+      "labelContrast": 11.423054611243986,
+      "buttonContrast": 4.7012529808810015
+    },
+    {
+      "preset": "Amber & Red",
+      "label": "rgb(69, 26, 3)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(245, 158, 11)",
+      "darkClass": false,
+      "labelContrast": 14.977379319774187,
+      "buttonContrast": 9.778071798962173
+    },
+    {
+      "preset": "Sky & Blue",
+      "label": "rgb(12, 74, 110)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(0, 0, 0)",
+      "buttonBackground": "rgb(14, 165, 233)",
+      "darkClass": false,
+      "labelContrast": 9.458172533681237,
+      "buttonContrast": 7.577364269085043
+    },
+    {
+      "preset": "Slate & Gray",
+      "label": "rgb(226, 232, 240)",
+      "card": "rgb(30, 41, 59)",
+      "buttonText": "rgb(255, 255, 255)",
+      "buttonBackground": "rgb(71, 85, 105)",
+      "darkClass": true,
+      "labelContrast": 11.86643256027928,
+      "buttonContrast": 7.577663953533317
+    },
+    {
+      "preset": "Violet & Fuchsia",
+      "label": "rgb(59, 7, 100)",
+      "card": "rgb(255, 255, 255)",
+      "buttonText": "rgb(255, 255, 255)",
+      "buttonBackground": "rgb(124, 58, 237)",
+      "darkClass": false,
+      "labelContrast": 14.996005655808855,
+      "buttonContrast": 5.698586217871195
+    }
+  ],
+  "errors": [],
+  "scope": "Supplied personal presets through persisted user overrides; cards/labels and normal primary action text. User palette values are unchanged. Arbitrary custom palette combinations/hover states need separate qualification."
+}

@@ -34,3 +34,37 @@ screenshots accompany the report. This verifies the configured company palette
 and default light/dark semantic tokens; arbitrary custom colour combinations
 remain outside this narrow measurement. Both feature branches receive the same
 shared Phase 1 correction; no deployment or feature-PR merge occurred.
+
+
+2026-12-12 saved-palette surfaces: the supplied Dark Professional palette exposed
+a shared surface mismatch. A library title inherited light text on a default
+white card (1.23:1); saved-theme-before.json and its before capture preserve that
+observation. Palette application now derives shadcn card/popover surfaces and
+readable action labels from the existing colours, and chooses dark CSS variables
+from the configured background. The shared helper is used during startup,
+administrator preview and profile saves; stored palette values are not rewritten.
+The contrast helper uses relative luminance rather than weighted brightness.
+
+saved-theme-browser-results.json and saved-theme-personal-browser-results.json
+exercise all 15 administrator and 13 personal presets as persisted user overrides.
+Profile labels/card surfaces and normal primary action text exceed 4.5:1 in all
+28 cases, with exact saved-colour equality verified after each. These checks cover
+the supplied presets and normal states; arbitrary custom combinations and all
+hover states are not claimed certified. Initial measurements were taken during
+CSS colour transitions; the harness now waits for their completion before sampling.
+
+The real profile workflow also reproduced a separate mismatch: Use Admin Theme
+read legacy per-colour keys, restoring #ffffff instead of configured #4a5242.
+The loader now gives the saved theme_palette the same precedence as the app,
+retains legacy fallback and accepts only known colour keys. Three final browser
+workflows pass: custom save/reload, immediate exact company-theme restoration,
+and administrator dark/light preview without company-setting writes. Evidence is
+saved-theme-actions-before.json and saved-theme-actions-results.json.
+
+TypeScript and Vite build pass separately. Four repeated dark-profile mobile
+captures in Playwright/Puppeteer have no blank pages or page/console errors;
+desktop/mobile screenshots were inspected. The extended personal-preset run hit
+the existing local API request limit; only that owned review API was restarted,
+health was awaited and original fixture preferences restored before the passing
+rerun. No production policy was changed. Feature branches must receive this
+shared Phase 1 change and repeat relevant combined theme/library checks.
