@@ -200,11 +200,9 @@ try {
   await p.getByRole("button", { name: "Save title", exact: true }).click();
   await p.getByRole("dialog").waitFor({ state: "hidden" });
   log("revision-checked rename in library");
-  card = p
-    .locator("article")
-    .filter({
-      has: p.getByRole("heading", { name: title + " renamed", exact: true }),
-    });
+  card = p.locator("article").filter({
+    has: p.getByRole("heading", { name: title + " renamed", exact: true }),
+  });
   await card
     .getByRole("button", {
       name: "Duplicate " + title + " renamed",
@@ -341,6 +339,9 @@ try {
   await p
     .getByRole("heading", { name: "My Whiteboards", exact: true })
     .waitFor();
+  await p
+    .getByRole("heading", { name: "Recovered offline " + runId, exact: true })
+    .waitFor();
   await p.screenshot({ path: dir + "/library-desktop.png", fullPage: true });
   await p.getByRole("button", { name: /User menu/ }).click();
   await p.getByRole("menuitem", { name: "Log out", exact: true }).click();
@@ -384,6 +385,9 @@ try {
   await p.goto(base + "/whiteboards");
   await p
     .getByRole("heading", { name: "My Whiteboards", exact: true })
+    .waitFor();
+  await p
+    .getByRole("heading", { name: "Recovered offline " + runId, exact: true })
     .waitFor();
   await p.screenshot({ path: dir + "/library-tablet.png", fullPage: true });
   await p.goto(base + "/whiteboards/" + id);
