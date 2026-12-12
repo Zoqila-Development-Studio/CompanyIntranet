@@ -454,6 +454,7 @@ export default function UserProfile() {
           <h1 className="text-3xl font-bold mb-8">Profile Settings</h1>
 
         <div className="space-y-6">
+          <Card><CardHeader><CardTitle>My Whiteboards</CardTitle><CardDescription>Your private drawing library. Pick up your ideas on any device.</CardDescription></CardHeader><CardContent><Button asChild><Link to="/whiteboards">Open My Whiteboards</Link></Button></CardContent></Card>
           {/* Profile Picture Section */}
           <Card>
             <CardHeader>

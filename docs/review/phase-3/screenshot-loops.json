@@ -1,0 +1,27 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "loops": 2,
+  "playwright": [
+    {
+      "index": 1,
+      "blank": false
+    },
+    {
+      "index": 2,
+      "blank": false
+    }
+  ],
+  "puppeteer": [
+    {
+      "index": 1,
+      "blank": false
+    },
+    {
+      "index": 2,
+      "blank": false
+    }
+  ]
+}

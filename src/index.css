@@ -199,3 +199,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+.whiteboard-canvas { isolation: isolate; touch-action: none; }
+.whiteboard-canvas .excalidraw { --color-primary: hsl(var(--primary)); --color-primary-darker: hsl(var(--primary)); }
+.whiteboard-canvas .excalidraw :where(button, [role="button"]) { user-select: none; }
+.whiteboard-canvas .excalidraw :where(textarea, [contenteditable="true"]) { user-select: text; }

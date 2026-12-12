@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "unsaved work backed up before reload",
+    "recovery prompt",
+    "restore draft and confirm server save"
+  ],
+  "passed": true
+}
