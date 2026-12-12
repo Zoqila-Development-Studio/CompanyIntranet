@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
+  safelist: ["dark"],
   content: [
     './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
@@ -17,6 +18,14 @@ module.exports = {
       },
     },
     extend: {
+      // Error text needs a lighter colour on dark surfaces; filled actions keep
+      // a dark red background so their light labels remain readable.
+      textColor: {
+        destructive: {
+          DEFAULT: "hsl(var(--destructive-text))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+      },
       colors: {
         success: "hsl(var(--success))",
         overlay: "hsl(var(--overlay))",

@@ -1,0 +1,60 @@
+{
+  "checks": [
+    "Configured and default-light error text and filled-action labels exceed 4.5:1",
+    "Default-dark error text and filled-action labels exceed 4.5:1",
+    "Actual sign-in error contrast exceeds 4.5:1 on desktop/mobile",
+    "Sign-in keyboard focus remains visible",
+    "No mobile horizontal overflow or uncaught page errors"
+  ],
+  "measurements": {
+    "configured": [
+      {
+        "kind": "P",
+        "color": "rgb(185, 28, 28)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 6.4700447145121895
+      },
+      {
+        "kind": "BUTTON",
+        "color": "rgb(248, 250, 252)",
+        "background": "rgb(185, 28, 28)",
+        "ratio": 6.183880663671718
+      }
+    ],
+    "light": [
+      {
+        "kind": "P",
+        "color": "rgb(185, 28, 28)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 6.4700447145121895
+      },
+      {
+        "kind": "BUTTON",
+        "color": "rgb(248, 250, 252)",
+        "background": "rgb(185, 28, 28)",
+        "ratio": 6.183880663671718
+      }
+    ],
+    "dark": [
+      {
+        "kind": "P",
+        "color": "rgb(252, 165, 165)",
+        "background": "rgb(0, 31, 61)",
+        "ratio": 8.757835501240534
+      },
+      {
+        "kind": "BUTTON",
+        "color": "rgb(248, 250, 252)",
+        "background": "rgb(185, 28, 28)",
+        "ratio": 6.183880663671718
+      }
+    ]
+  },
+  "actualError": {
+    "color": "rgb(185, 28, 28)",
+    "background": "rgb(255, 255, 255)",
+    "ratio": 6.4700447145121895
+  },
+  "errors": [],
+  "scope": "Configured company palette and default light/dark semantic tokens; arbitrary custom colour combinations are not qualified by this probe."
+}

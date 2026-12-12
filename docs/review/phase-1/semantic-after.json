@@ -1,0 +1,44 @@
+{
+  "configured": [
+    {
+      "kind": "P",
+      "color": "rgb(185, 28, 28)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 6.4700447145121895
+    },
+    {
+      "kind": "BUTTON",
+      "color": "rgb(248, 250, 252)",
+      "background": "rgb(185, 28, 28)",
+      "ratio": 6.183880663671718
+    }
+  ],
+  "light": [
+    {
+      "kind": "P",
+      "color": "rgb(185, 28, 28)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 6.4700447145121895
+    },
+    {
+      "kind": "BUTTON",
+      "color": "rgb(248, 250, 252)",
+      "background": "rgb(185, 28, 28)",
+      "ratio": 6.183880663671718
+    }
+  ],
+  "dark": [
+    {
+      "kind": "P",
+      "color": "rgb(252, 165, 165)",
+      "background": "rgb(0, 31, 61)",
+      "ratio": 8.757835501240534
+    },
+    {
+      "kind": "BUTTON",
+      "color": "rgb(248, 250, 252)",
+      "background": "rgb(185, 28, 28)",
+      "ratio": 6.183880663671718
+    }
+  ]
+}
