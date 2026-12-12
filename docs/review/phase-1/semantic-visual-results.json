@@ -1,0 +1,15 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "engines": {
+    "playwright": 2,
+    "puppeteer": 2
+  },
+  "blankPages": 0,
+  "expectedUnauthorizedResponses": 4,
+  "unexpectedConsoleOrPageErrors": [],
+  "reason": "Each capture deliberately submits an invalid example.invalid account to verify visible sign-in error feedback. The four 401 responses are the tested result, not a successful-login failure.",
+  "inspection": "Both repeated engines and independent desktop/mobile screenshots inspected."
+}

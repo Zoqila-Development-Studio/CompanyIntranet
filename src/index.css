@@ -68,7 +68,8 @@
       --accent: 142 71% 45%;
       --accent-foreground: 210 40% 98%;
 
-      --destructive: 0 84.2% 60.2%;
+      --destructive: 0 73.7% 41.8%;
+      --destructive-text: var(--destructive);
       --destructive-foreground: 210 40% 98%;
 
       --border: 210 40% 90%;
@@ -100,7 +101,8 @@
       --accent: 142 71% 55%;
       --accent-foreground: 210 100% 12%;
 
-      --destructive: 0 62.8% 30.6%;
+      --destructive: 0 73.7% 41.8%;
+      --destructive-text: 0 93.5% 81.8%;
       --destructive-foreground: 210 40% 98%;
 
       --border: 210 50% 25%;
