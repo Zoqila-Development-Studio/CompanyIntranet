@@ -1,0 +1,4 @@
+{
+  "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Native Review//EN\r\nBEGIN:VEVENT\r\nUID:compression@example.invalid\r\nDTSTART:20300101T090000Z\r\nDTEND:20300101T100000Z\r\nSUMMARY:Compressed calendar fixture\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+  "bzip2": "QlpoOTFBWSZTWTXlusAAACdfgGASQAP4MH6n3zAvJ9/AMAC5mMAA0aaAMmgNBkBoDSmCZJtTyhoaDQDynqGhp6QSpoKHqaA9TIaAepjUADTYBoo20xr42X2svNd6ng23NAmIIFE9AwWPMgwJlIrZnauxGIiedwsdGkkYYvUiFTjkaHsKh6jmYpVkoB6FNcDETeJ2rEVGEFPVnGwIyvCTWCoHME9oSnjFrmXx4d2e/1Bw6m+pNMlz+zwKZOrlpNMlYrGQLCNddjElR+LuSKcKEga8t1gA"
+}

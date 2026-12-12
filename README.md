@@ -91,7 +91,7 @@ This portal solves the common challenge of scattered internal communications by 
 ## 📦 Prerequisites
 
 - **OS**: Debian 12 (Bookworm) or compatible
-- **Node.js**: 20.x or higher
+- **Node.js**: 22.12 or higher (Phase 2's maintained HTML sanitizer requires Node 22.12+)
 - **MariaDB**: 10.11 or higher
 - **Nginx**: 1.22 or higher
 - **Domain**: A registered domain name
@@ -117,7 +117,7 @@ sudo bash install.sh
 
 The installer will:
 1. Update system packages
-2. Install Node.js 20.x
+2. Install Node.js 22.x (at least 22.12)
 3. Install and secure MariaDB
 4. Create database and user
 5. Install Nginx as reverse proxy
@@ -136,8 +136,8 @@ If you prefer manual installation:
 # Update system
 sudo apt update && sudo apt upgrade -y
 
-# Install Node.js 20.x
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+# Install Node.js 22.x (at least 22.12)
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
 # Install MariaDB

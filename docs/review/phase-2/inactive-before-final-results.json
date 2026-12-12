@@ -1,0 +1,23 @@
+{
+  "correctedBeforeImplementation": {
+    "pass": 2,
+    "fail": 2,
+    "failures": [
+      "Inactive resources still appeared in default employee lists",
+      "Inactive reservations still appeared in default calendars"
+    ]
+  },
+  "initialFixtureCorrections": [
+    "The direct database room fixture needed an explicit equipment array",
+    "Multiroom creation uses the existing bookings batch envelope"
+  ],
+  "nativeFinal": {
+    "pass": 112,
+    "fail": 0
+  },
+  "browserFindings": [
+    "Booking room select now has an unambiguous accessible name",
+    "Entering management could open a stale room object before refreshed data arrived; management now waits for the current response"
+  ],
+  "sourceHarness": "Shortened synthetic area names to meet the source column limit before the six source comparisons passed"
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "Historical archive dry run only; no archive records applied",
+  "sourceVersion": "1.11.6 archived 2026-08-03",
+  "counts": {
+    "areas": 1,
+    "rooms": 6,
+    "series": 16,
+    "bookings": 1256,
+    "skipped": 0
+  },
+  "metadataChecks": {
+    "areaSortKeysMatch": true,
+    "areaContactsMatch": true,
+    "roomSortKeysMatch": true,
+    "roomContactsMatch": true,
+    "roomDescriptionsMatch": true
+  },
+  "errors": 0,
+  "conflicts": 0,
+  "ownerMapping": "Synthetic local admin surrogate for this dry run only; actual owner assignments remain unresolved",
+  "bookingWrites": 0,
+  "accountTablesParsedOrImported": 0,
+  "remainingParity": "Custom room fields, source custom markup, contact notification options and inactive-room presentation remain open; this check only reconciles the supported metadata."
+}

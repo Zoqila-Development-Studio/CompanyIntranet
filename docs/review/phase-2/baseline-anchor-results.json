@@ -1,0 +1,27 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated Docker MRBS fixture, not production",
+  "checks": [
+    "After cancelling the first occurrence, whole-series editing still starts at the original repeat date",
+    "Observed the reference dates after a title-only whole-series edit, including its exception handling",
+    "Six working source monthly choices (first through fifth and last) match calendar dates and skip months without that weekday occurrence",
+    "MRBS monthly day 31 clamps to the final day in February/April; the current native RFC-style skip behaviour is a remaining parity difference"
+  ],
+  "observations": {
+    "datesAfterTitleOnlySeriesEditWithCancelledFirst": [
+      "2030-08-05",
+      "2030-08-06",
+      "2030-08-07"
+    ],
+    "negativeOrdinalDefect": {
+      "runtimeProbe": "-5MO timed out at PHP max_execution_time=30 in MRBS/DateTime.php:120",
+      "source": "setRelativeDay constructs --6weeks for -5, crossing into another month; -2 through -4 share the signed-modifier defect but are not runtime-qualified here",
+      "native": "All ten ordinals are tested against independent calendar dates; the upstream hang is not reproduced."
+    }
+  },
+  "nativeEvidence": [
+    "series-integrity.test.js",
+    "recurrence-browser-results.json"
+  ],
+  "gate": "Only these cases compared; whole-series exception fidelity remains subject to the recorded observations and remaining matrix work."
+}

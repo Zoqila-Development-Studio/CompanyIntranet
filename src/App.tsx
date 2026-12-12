@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, lazy } from "react";
 import { useRoutes, Routes, Route, Navigate } from "react-router-dom";
 import Home from "@/components/home";
 import Dashboard from "@/pages/Dashboard";
@@ -10,6 +10,8 @@ import { settingsAPI, preferencesAPI } from "@/lib/api";
 import { applyThemeSemantics } from "@/lib/theme-colors";
 // @ts-ignore - tempo-routes is generated at build time
 import routes from "tempo-routes";
+
+const Boardrooms = lazy(() => import("@/pages/Boardrooms"));
 
 // Load settings & theme on startup
 function SettingsLoader({ children }: { children: React.ReactNode }) {
@@ -165,6 +167,7 @@ function AppRoutes() {
     <>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/boardrooms" element={<ProtectedRoute><Boardrooms /></ProtectedRoute>} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route
           path="/dashboard"

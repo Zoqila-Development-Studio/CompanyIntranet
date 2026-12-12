@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Changing room hides the prior schedule immediately while the new response is delayed",
+    "Only the selected room appears after its delayed response completes",
+    "A late manual-refresh response cannot overwrite a newer room selection",
+    "A failed selection shows an explicit unknown state with neither stale entries nor an empty-availability claim",
+    "Retry loads the current empty room and confirms its empty schedule",
+    "Desktop/mobile fit and no uncaught browser errors"
+  ],
+  "errors": []
+}

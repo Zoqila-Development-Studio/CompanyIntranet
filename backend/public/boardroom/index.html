@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Boardroom display</title>
+    <link rel="stylesheet" href="/boardroom-assets/display.css" />
+    <script src="/boardroom-assets/display.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <span>Company Portal · Boardroom</span
+      ><button id="fullscreen">Fullscreen</button>
+    </header>
+    <main>
+      <div>
+        <p id="date"></p>
+        <h1 id="room">Room display</h1>
+        <p id="clock" aria-label="Local time"></p>
+        <h2 id="status" role="status">Status unverified</h2>
+        <p id="freshness">Connecting to the intranet…</p>
+        <p id="next"></p>
+      </div>
+      <section>
+        <h2 id="reserved-heading">Reserved times (not verified)</h2>
+        <ol id="blocks"></ol>
+        <p id="empty"></p>
+      </section>
+      <form id="pair" hidden>
+        <h2>Pair this tablet</h2>
+        <p>Enter the pairing code from this room’s intranet settings.</p>
+        <label for="code">Pairing code</label
+        ><input id="code" autocomplete="off" required minlength="8" /><button>
+          Pair display
+        </button>
+        <p id="pair-error" role="alert"></p>
+      </form>
+    </main>
+  </body>
+</html>

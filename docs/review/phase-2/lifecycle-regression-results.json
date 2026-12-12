@@ -1,0 +1,23 @@
+{
+  "initialLifecycleRegression": {
+    "passed": 0,
+    "failed": 7,
+    "reason": "Missing full-horizon review, moves, duplicate-name/empty deletion and concurrent lifecycle behavior"
+  },
+  "priorLockOrderProbe": {
+    "passed": 0,
+    "failed": 1,
+    "reason": "Approval did not wait on the common global lock. This probe does not claim an observed deadlock."
+  },
+  "firstExpandedRun": {
+    "passed": 100,
+    "failed": 1,
+    "reason": "Lock-observation assertion used transaction-state polling and was unreliable in the full run. Changed the test to observe the exact waiting global-policy query through the live process list."
+  },
+  "finalRun": {
+    "passed": 102,
+    "failed": 0
+  },
+  "firstWorkflowProbe": "The area select lacked a distinct accessible label. Added Room area; all nine workflow checks then passed.",
+  "keyboardProbe": "Wait for native keyboard scrolling to advance before measuring scrollTop; five final checks pass."
+}

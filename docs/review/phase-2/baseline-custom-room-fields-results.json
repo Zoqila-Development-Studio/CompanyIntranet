@@ -1,0 +1,12 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated reference database only; temporary synthetic columns removed in finally; no production schema/data changed",
+  "checks": [
+    "Source schema columns generate checkbox, integer/decimal text input, limited text and textarea controls",
+    "Boolean/integer/decimal/text values persist, including false/zero distinction and decimal scale",
+    "Ordinary room viewers see escaped custom values but editing controls are disabled",
+    "Blank nullable integers become NULL; blank nonnullable integers become zero",
+    "Source truncates character values at the database field length; native explicit validation should disclose an overlong value rather than silently discard it"
+  ],
+  "configurationMechanism": "MRBS adds room-table columns and optional translated labels; native equivalent should use structured typed definitions/values instead of deployment schema changes. The inspected source room generator has no select/mandatory configuration branch; those are not asserted as source room-field requirements."
+}

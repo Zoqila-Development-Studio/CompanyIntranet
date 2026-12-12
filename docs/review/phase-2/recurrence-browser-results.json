@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Whole-series edit uses original anchor when first monthly date is skipped",
+    "Monthly day-of-month and skipped dates reopen correctly",
+    "Switching back to occurrence restores original occurrence start/end",
+    "Occurrence scope clears repeat mode",
+    "Title-only series save retains exactly the original dates and duration",
+    "Fifth-weekday monthly option is available",
+    "Backward monthly ordinals preview successfully through the server",
+    "Changing frequency does not submit stale weekday/monthly constraints",
+    "Desktop and tablet editor fit viewport"
+  ],
+  "errors": []
+}

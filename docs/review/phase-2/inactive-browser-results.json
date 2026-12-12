@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Employee and admin calendars/new-booking choices omit inactive rooms and areas",
+    "Deactivation refresh removes the old selection and schedule with an explicit explanation",
+    "My Bookings retains inactive-room details and cancellation, with writes and copies unavailable",
+    "Retained booking register remains usable on narrow mobile",
+    "Reports include authorised inactive history while private meeting content stays Busy",
+    "Admin management retains inactive room settings for reactivation",
+    "Reactivation restores the preserved reservation to availability without changing its identity",
+    "No uncaught browser errors"
+  ],
+  "errors": []
+}

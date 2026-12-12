@@ -1,0 +1,200 @@
+{
+  "capabilities": 57,
+  "counts": {
+    "pending": 12,
+    "in progress": 32,
+    "verified": 10,
+    "blocked": 3
+  },
+  "gatePassed": false,
+  "unresolved": [
+    {
+      "id": "CAL-01",
+      "status": "in progress"
+    },
+    {
+      "id": "CAL-03",
+      "status": "pending"
+    },
+    {
+      "id": "BOOK-01",
+      "status": "in progress"
+    },
+    {
+      "id": "BOOK-02",
+      "status": "in progress"
+    },
+    {
+      "id": "BOOK-03",
+      "status": "in progress"
+    },
+    {
+      "id": "BOOK-05",
+      "status": "in progress"
+    },
+    {
+      "id": "BOOK-06",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-01",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-02",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-03",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-04",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-05",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-06",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-07",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-08",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-09",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-10",
+      "status": "in progress"
+    },
+    {
+      "id": "AUTH-01",
+      "status": "in progress"
+    },
+    {
+      "id": "AUTH-03",
+      "status": "pending"
+    },
+    {
+      "id": "REPORT-01",
+      "status": "in progress"
+    },
+    {
+      "id": "REPORT-02",
+      "status": "in progress"
+    },
+    {
+      "id": "ICAL-01",
+      "status": "in progress"
+    },
+    {
+      "id": "ICAL-02",
+      "status": "in progress"
+    },
+    {
+      "id": "ICAL-03",
+      "status": "in progress"
+    },
+    {
+      "id": "MAIL-01",
+      "status": "in progress"
+    },
+    {
+      "id": "MAIL-02",
+      "status": "in progress"
+    },
+    {
+      "id": "LOCALE-01",
+      "status": "in progress"
+    },
+    {
+      "id": "LOCALE-02",
+      "status": "in progress"
+    },
+    {
+      "id": "KIOSK-01",
+      "status": "in progress"
+    },
+    {
+      "id": "IMPORT-01",
+      "status": "in progress"
+    },
+    {
+      "id": "IMPORT-02",
+      "status": "in progress"
+    },
+    {
+      "id": "COMPARE-01",
+      "status": "in progress"
+    },
+    {
+      "id": "DEPLOY-01",
+      "status": "blocked"
+    },
+    {
+      "id": "DEPLOY-02",
+      "status": "blocked"
+    },
+    {
+      "id": "REG-01",
+      "status": "in progress"
+    },
+    {
+      "id": "BOOK-07",
+      "status": "in progress"
+    },
+    {
+      "id": "ADMIN-11",
+      "status": "pending"
+    },
+    {
+      "id": "AUTH-04",
+      "status": "blocked"
+    },
+    {
+      "id": "BOOK-08",
+      "status": "pending"
+    },
+    {
+      "id": "CAL-04",
+      "status": "pending"
+    },
+    {
+      "id": "REPORT-04",
+      "status": "pending"
+    },
+    {
+      "id": "AUTH-05",
+      "status": "pending"
+    },
+    {
+      "id": "REG-02",
+      "status": "pending"
+    },
+    {
+      "id": "MAIL-03",
+      "status": "pending"
+    },
+    {
+      "id": "IMPORT-03",
+      "status": "pending"
+    },
+    {
+      "id": "OPS-01",
+      "status": "pending"
+    },
+    {
+      "id": "ADMIN-15",
+      "status": "pending"
+    }
+  ]
+}

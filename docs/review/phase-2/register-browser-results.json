@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Register pagination at 25 rows",
+    "Confirmed atomic cancellation of 25 selected bookings",
+    "Changed selections are removed after refresh",
+    "Organiser search respects detail visibility",
+    "Availability viewers cannot see organiser or title",
+    "Standard employee can select only owned bookings",
+    "Editor role alone cannot perform bulk actions",
+    "Explicit room approver can bulk approve private queue",
+    "Revoked approver fails using the same session",
+    "Tablet register keeps page width within viewport"
+  ],
+  "errors": []
+}

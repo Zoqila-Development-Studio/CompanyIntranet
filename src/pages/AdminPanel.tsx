@@ -1,3 +1,4 @@
+import { Link as RouterLink } from "react-router-dom";
 import AdminSideNavigation from "@/components/AdminSideNavigation";
 import ToolbarUserMenu from "@/components/ToolbarUserMenu";
 import { getThemePrimaryHex, emailColors } from "@/lib/theme-colors";
@@ -1827,6 +1828,7 @@ const AdminPanel = () => {
           {backendChecking ? <LoadingSection /> : (
             <>
               {backendAvailable === false && <BackendWarning />}
+              {authUser?.role === "admin" && <Button asChild variant="outline" className="mb-4"><RouterLink to="/boardrooms"><Calendar className="mr-2 h-4 w-4" />Boardroom Booking management</RouterLink></Button>}
               <Tabs value={activeTab} className="w-full" onValueChange={(val) => { setActiveTab(val); setSidebarTab(val); }}>
                 {/* NEWS SECTION - Articles and Categories */}
                 {(canViewTab("news") || canViewTab("categories")) && (activeTab === "news" || activeTab === "categories") && (

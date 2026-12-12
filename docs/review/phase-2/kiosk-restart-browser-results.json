@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Stable room URL has no pairing or session credential",
+    "Cached Available response is rejected while actual room is Busy",
+    "Private current reservation produces time blocks without details",
+    "Offline state cannot show Available and reconnect restores Busy",
+    "Portrait and landscape fit the viewport",
+    "Fullscreen API enters and exits",
+    "Next reservation beyond today includes its date",
+    "Deactivated room shows Closed without losing pairing",
+    "Browser process restart preserves room pairing without staff login",
+    "Room credential cannot write reservations",
+    "Revoked credential requires pairing again"
+  ],
+  "errors": []
+}

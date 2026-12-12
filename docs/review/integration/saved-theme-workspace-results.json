@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Previously saved editor scene loads through the combined API",
+    "Dashboard navigation and styles remain usable after Excalidraw CSS loads",
+    "Quick Access shows the first three permitted resources",
+    "Resource links preserve target URL and open a new tab",
+    "Restricted resource category stays out of dashboard and search",
+    "Resource search remains usable beside both feature links",
+    "News search and expand/collapse interactions still work",
+    "News filter controls remain usable",
+    "Notification read state persists through the shared session",
+    "Mobile dashboard keeps search visible and shortcuts stacked",
+    "Mobile resource menu exposes both allowed native features",
+    "Admin Panel reaches booking management with native settings",
+    "Admin user menu reaches an owner-scoped whiteboard library"
+  ],
+  "errors": [],
+  "externalMessagesSent": 0
+}

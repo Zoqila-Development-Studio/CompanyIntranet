@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Two-room multiday conflict preview and save",
+    "Multiday booking visible on following date",
+    "Tablet layout without horizontal overflow",
+    "Advanced policy edit persists without overriding inheritance",
+    "Scoped approval information request",
+    "Owner sees private approval conversation",
+    "Owner response reaches approver",
+    "Approval after response"
+  ],
+  "errors": []
+}

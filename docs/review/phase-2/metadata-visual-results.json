@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engines": {
+        "playwright": 2,
+        "puppeteer": 2
+      },
+      "blankPages": 0,
+      "pageOrConsoleErrors": []
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "engines": {
+        "playwright": 2,
+        "puppeteer": 2
+      },
+      "blankPages": 0,
+      "pageOrConsoleErrors": []
+    }
+  ],
+  "inspection": "All repeated captures and independent desktop/mobile/tablet workflow screenshots inspected. Admin camera clips the long synthetic background list while the modal is open; application layout is unchanged.",
+  "initialHarnessCorrection": "Option elements are attached but not visible; corrected the Playwright setup wait before repeating both engines.",
+  "regression": "An earlier employee capture showed the previous room schedule beneath a newly selected room. The dedicated six-scenario delayed/failure test now passes and final captures show only confirmed selected-room results."
+}

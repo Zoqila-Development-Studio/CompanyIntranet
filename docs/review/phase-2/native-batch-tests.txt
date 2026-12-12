@@ -1,0 +1,45 @@
+✔ availability is separate from detail access for direct reads and search (447.8511ms)
+✔ a live group detail grant enables details, and removal revokes it on the same JWT (57.6275ms)
+✔ JSON, CSV, XLSX, PDF, HTML and ICS reports redact details and carry area-local time (1164.195ms)
+✔ private-safe room device pairing is single-use, room-scoped and revocable (227.2835ms)
+✔ future availability review and historical retention are enforced through HTTP (64.3399ms)
+✔ simultaneous reservations cannot double-book; adjacency remains legal (159.5149ms)
+✔ recurring conflict rejection is atomic and lists the conflicting date (22.6196ms)
+✔ two recurring series serialize against the same room (18.6107ms)
+✔ maintenance and employee creation share the overlap invariant (15.1743ms)
+✔ edit conflict leaves the original booking intact and concurrent edits use revision (38.998ms)
+✔ private entries redact details, search and reports before filtering (1652.6186ms)
+✔ restricted room access follows current group membership; editor role is not management (116.8165ms)
+✔ room-scoped approvals require grants and reserve pending intervals (55.5935ms)
+✔ occurrence cancellation preserves remaining series and audit (19.1871ms)
+✔ DST recurrence retains local wall time and supports exceptions (2.8484ms)
+✔ slots, periods, duration, custom fields and quotas enforce server policies (39.1454ms)
+✔ inactive rooms keep history and reject new bookings (7.1408ms)
+✔ MRBS dry run maps status bits and owners; reruns are idempotent (25.8183ms)
+✔ area restrictions cannot be bypassed by a room-only grant (10.7888ms)
+✔ global quotas serialize writes across different rooms (18.3319ms)
+✔ concurrent identical imports remain idempotent (24.373ms)
+✔ mail delivery uses current permissions and privacy-safe calendar attachments (121.0265ms)
+✔ plain, gzip, ZIP and bounded bzip2 decode without extracting files (131.4495ms)
+✔ recurrence, UTC exclusions, overrides and DST produce the correct reserved instants (32.8658ms)
+✔ dry run and apply require explicit management; group removal takes effect immediately (52.2426ms)
+✔ UID/SEQUENCE reconciliation is idempotent and rejects changed same-sequence files (72.0726ms)
+✔ conflicting calendar series are rejected atomically with dates (30.6058ms)
+✔ concurrent calendar imports and native bookings cannot overlap (19.2571ms)
+✔ native edits are preserved until a manager explicitly confirms source replacement (44.3645ms)
+✔ unmatched owners prevent any writes and private imports remain Busy to other users (1546.8285ms)
+✔ URL imports require an explicit host grant and refuse redirects (175.4259ms)
+✔ tablet status expires monotonically at server validity even with a different device date (36.1606ms)
+✔ a response arriving after the offline event cannot restore Available (3.3579ms)
+✔ MRBS area settings and relative monthly exceptions map to native policy/rules (100.8874ms)
+✔ data-only source import preserves custom fields/UTC/source IDs and reruns do not duplicate (39.9639ms)
+✔ missing owners and period exports report explicit blockers without writing (5.9634ms)
+✔ Unicode iCalendar lines fold within 75 octets and round-trip without changing text (8.4193ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12470.1521

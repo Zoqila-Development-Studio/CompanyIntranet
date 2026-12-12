@@ -33,3 +33,7 @@ core
 .github/
 
 **/tempobook/**
+
+# Python migration tooling
+__pycache__/
+*.pyc

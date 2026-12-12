@@ -3,25 +3,39 @@
   "version": "1.0.0",
   "description": "Company Portal Backend API Server",
   "main": "src/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "migrate": "node src/database/migrate.js",
-    "seed": "node src/database/seed.js"
+    "seed": "node src/database/seed.js",
+    "migrate:booking": "node src/booking/migrate.js",
+    "test:booking": "node --test --test-concurrency=1 test/booking.test.js test/booking-http.test.js test/calendar.test.js test/mrbs-import.test.js test/display.test.js test/reports.test.js test/approvals.test.js test/batch.test.js test/policy.test.js test/series-integrity.test.js test/notice.test.js test/lifecycle.test.js test/metadata.test.js test/inactive.test.js"
   },
   "dependencies": {
+    "adm-zip": "^0.5.16",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
+    "exceljs": "^4.4.0",
     "express": "^4.18.2",
     "express-rate-limit": "^7.1.5",
     "express-validator": "^7.0.1",
     "helmet": "^7.1.0",
+    "ical.js": "^2.2.1",
     "jsonwebtoken": "^9.0.2",
+    "luxon": "^3.7.2",
     "mariadb": "^3.2.3",
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^6.9.7",
-    "uuid": "^9.0.1"
+    "pdfkit": "^0.17.2",
+    "rrule": "^2.8.1",
+    "sanitize-html": "2.18.2",
+    "seek-bzip": "2.0.0",
+    "uuid": "^9.0.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "nodemon": "^3.0.2"
