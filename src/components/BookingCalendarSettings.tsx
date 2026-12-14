@@ -4,7 +4,7 @@ import { bookingRequest as api, type BookingRoom } from "@/lib/booking-api";
 import type { CalendarSettings } from "@/lib/booking-calendar-settings";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-const select = "h-10 rounded-md border bg-card px-3 text-sm text-foreground";
+const select = "h-10 w-full min-w-0 max-w-full rounded-md border bg-card px-3 text-sm text-foreground";
 const weekdays = [
   "Sunday",
   "Monday",
@@ -69,7 +69,7 @@ export default function BookingCalendarSettings({
         </Button>
       ) : (
         <>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>label]:min-w-0">
             <label className="grid gap-1 text-sm">
               Default view
               <select

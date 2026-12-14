@@ -88,6 +88,12 @@ try {
   await p.getByRole("button", { name: "Reports", exact: true }).click(); await p.getByRole("button", { name: "CSV", exact: true }).waitFor();
   await p.setViewportSize({ width: 390, height: 844 }); await p.getByRole("button", { name: "Open admin menu", exact: true }).click();
   await p.getByRole("navigation", { name: "Administration", exact: true }).getByRole("button", { name: "Boardroom", exact: true }).click();
+  await p.getByLabel("Site / area", { exact: true }).selectOption("");
+  await p.getByLabel("Room", { exact: true }).locator(`option[value="${room.id}"]`).waitFor({ state: "attached" });
+  await p.getByLabel("Room", { exact: true }).selectOption(room.id);
+  await p.getByLabel("Calendar date").fill("2027-06-08");
+  await p.getByLabel("View", { exact: true }).selectOption("day");
+  await p.getByText("Private navigation " + tag, { exact: true }).waitFor();
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false); await p.screenshot({ path: dir + "/employee-report-mobile.png" });
   log("The scoped Boardroom menu works on a phone and reports fit the viewport");
   await pool.query("DELETE FROM user_groups WHERE user_id=? AND group_id=?", [user.id, group]);
