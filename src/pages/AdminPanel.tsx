@@ -810,7 +810,8 @@ const AdminPanel = () => {
   useEffect(() => {
     const allTabs = ["news", "categories", "urls", "users", "roles", "groups", "faqs", "email", "theme", "signatures", "boardroom"];
     const visibleTabs = allTabs.filter(tab => canViewTab(tab));
-    if (visibleTabs.length > 0 && !canViewTab(activeTab) && !(activeTab === "boardroom" && boardroomAccess.loading)) {
+    // Boardroom deep links render their scoped access feedback, including zero-room accounts.
+    if (visibleTabs.length > 0 && activeTab !== "boardroom" && !canViewTab(activeTab)) {
       setActiveTab(visibleTabs[0]);
       setSidebarTab(visibleTabs[0]);
     }
