@@ -1,0 +1,19 @@
+{
+  "url": "http://portal.darlingromery.com",
+  "readOnly": true,
+  "checks": [
+    "Live desktop sign-in renders",
+    "Password reset dialog opens; no email sent",
+    "Live mobile sign-in has no horizontal overflow",
+    "Unauthenticated Whiteboards navigation requires sign-in",
+    "Board list, direct board/image and resource reads reject anonymous requests",
+    "Live HTML matches the tested release artifact",
+    "Current HTTP-compatible editor chunk is served intact",
+    "Self-hosted editor font is served intact",
+    "Live API health confirms database connectivity",
+    "No uncaught page errors"
+  ],
+  "errors": [],
+  "authenticatedAccountFlows": "Not tested on production; no application session was available",
+  "https": "No listener on port 443"
+}

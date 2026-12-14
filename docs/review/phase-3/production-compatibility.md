@@ -1,6 +1,6 @@
 # Production dependency compatibility â€” 2026-12-14
 
-The authorized Phase 1/Whiteboards deployment preflight found newer dependency versions in the deployed portal than in the feature branch. Preserve those versions and overrides: React Router 7.18.4, Zod 4.6.7, hookform resolvers 5.9.2, Multer 2.5.0, Nodemailer 10.2.1 and UUID 11.1.1. Start with the deployed lockfiles and add Excalidraw 0.18.0 and image-size 2.3.0. No booking dependency is included.
+The authorized Phase 1/Whiteboards deployment preflight found newer dependency versions in the deployed portal than in the feature branch. Preserve those versions and overrides: React Router 7.18.4, Zod 4.6.7, hookform resolvers 5.9.2, Multer 2.5.0, Nodemailer 10.2.1 and UUID 11.1.1. Start with the deployed lockfiles and add Excalidraw 0.18.0 and image-size 2.1.0. No booking dependency is included.
 
 Remove the unused Tempo development integration, including its generated routes import. Its React Router 6 peer requirement prevents a normal installation with the production router. The intranet's own routes are retained.
 
@@ -19,3 +19,9 @@ The production hostname currently accepts HTTP and has no HTTPS listener. The im
 A focused browser regression disables SubtleCrypto before the app loads. It reproduces image insertion failure in the prior built artifact, then passes image insertion, confirmed scene/file save, identifier validation, server reopen and PNG export with the fallback. See http-image-before.txt, http-image-after.txt and http-image-results.json.
 
 The prior production dependency artifact passed all 16 Whiteboard browser workflows and eight repeated nonblank editor screenshots (two per engine at desktop and tablet sizes). These used Chromium/Playwright and Edge/Puppeteer against the isolated local API; they are not authenticated production account tests. The HTTP fallback adds no layout or server changes. The final fallback artifact passes TypeScript separately and Vite build again on the existing server runtime. Evidence and synthetic desktop/tablet screenshots are stored alongside this note.
+
+## Final Node runtime pin
+
+The initial image-size 2.3.0 candidate can decode the logo under Node 20, but declares Node >=22. Pin the newly introduced dependency to image-size 2.1.0, whose upstream npm metadata declares Node >=18. The existing production Node 20.19.2 runtime and every pre-existing dependency upgrade are retained. The staged npm audit returned no image-size advisory.
+
+The independent-session and seven owner/file/revision/validation API groups pass again with 2.1.0 (8/8) on the isolated review database. On the actual production Node runtime, the scene image validator accepts synthetic PNG, JPEG, GIF and WebP fixtures and rejects a mismatched MIME type, without writing production data. Package files and the intermediate image-size package were backed up before this compatibility adjustment, followed by a backend restart, health retry and PM2 save.

@@ -1,6 +1,6 @@
 ﻿# Phase 3 personal whiteboards
 
-Branch: feat/phase-3-profile-whiteboards, based on the Phase 1 interface. Independent of Phase 2: no booking routes, schema or packages are required. Nothing was merged into Com-6 or deployed.
+Branch: feat/phase-3-profile-whiteboards, based on the Phase 1 interface. Independent of Phase 2: no booking routes, schema or packages are required. Nothing was merged into Com-6. The user-authorized Phase 1/Whiteboards production deployment completed on 2026-12-14; see [the deployment result](production-deployment.md).
 
 ## Behaviour
 
@@ -38,12 +38,10 @@ Firefox automation timed out during sign-in/navigation; its cause was not establ
 
 Review screenshots and evidence here before any merge or deployment. The independent feature branches will need their shared navigation/routes integrated when combined.
 
-## Production release candidate — 2026-12-14
+## Production release ? 2026-12-14
 
-The user requested deploying the Phase 1 interface and Excalidraw version to `portal.darlingromery.com`. Candidate `0cbeb726e9c6db37aa0484b2a973dedada5955f3` contains no booking routes, packages or migrations. Its 32 changed deployable source files are staged locally with an exact checksum manifest; credentials, environments, review artifacts and generated builds are excluded from the source archive.
+The user authorized Phase 1 plus Excalidraw on `portal.darlingromery.com`. The deployment is complete, with a file-specific backup, preserved branding/settings/uploads, only the additive Whiteboards migration, separate TypeScript and Vite checks, and a healthy restarted API. No booking code, migration, MRBS import or cutover was deployed. PRs remain draft and Com-6 is unmerged.
 
-Separate TypeScript checking and a production Vite build pass (`release-tsc.txt`, `release-build.txt`). The pinned self-hosted editor fonts were regenerated. Seven MariaDB/Express owner, file, revision and validation test groups pass in the isolated review database (`release-api-tests.txt`). All 16 existing browser workflows were rerun against the local combined preview, including a fresh Edge reopen, drawing/image round trip, save failures, conflict copies and tablet touch. The Phase 3 editor/library/hook/API source files match the candidate; the integration preview additionally contains independent booking code.
+See [deployment details and live verification limits](production-deployment.md), [dependency/runtime and HTTP image compatibility](production-compatibility.md), [live read-only checks](production-live-checks.json) and production sign-in captures. Authenticated production application workflows remain unverified; all detailed account, save, image and cross-browser tests ran against isolated local data. The host currently serves HTTP only.
 
-**Deployment has not happened.** SSH rejected the supplied account credential before any remote command ran. No backup, upload, schema change, service restart or production write was attempted. Authentication clarification is pending; the next step is remote inspection and a file-specific backup before deploying. See `release-preflight.json`. Production sign-in and authenticated Whiteboard smoke checks remain unverified.
-
-The subsequent [independent-session correction](auth-session-race.md) adds a unique token identifier per login after reproducing a same-second login collision. The new concurrency regression and all seven owner-only Whiteboard groups pass together (8/8). It changes no frontend source or database schema. The prepared deployment archive must include this correction; production SSH access remains unresolved.
+Earlier release-preflight.json and release-* evidence describe the initial SSH-blocked preparation, before the corrected account became available. The [same-second session correction](auth-session-race.md) is included in the deployed backend.

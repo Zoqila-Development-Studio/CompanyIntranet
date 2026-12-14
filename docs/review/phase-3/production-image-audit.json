@@ -1,0 +1,6 @@
+{
+  "kind": "exec",
+  "exit": 0,
+  "stdout": "{\"auditCompleted\":true,\"imageSizeAdvisory\":null}\n",
+  "stderr": ""
+}
