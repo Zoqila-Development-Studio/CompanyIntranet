@@ -42,6 +42,7 @@ test("MRBS area settings and relative monthly exceptions map to native policy/ru
       max_per_week_enabled: 1,
       max_per_week: 5,
       confirmed_default: 1,
+      times_along_top: 1,
     },
     ["I"],
     [{ key: "Department", label: "Department", hidden: true, required: false }],
@@ -49,6 +50,8 @@ test("MRBS area settings and relative monthly exceptions map to native policy/ru
   assert.equal(p.open, "07:00");
   assert.equal(p.close, "17:30");
   assert.equal(p.approvals, true);
+  assert.equal(p.timesAlongTop, true);
+  assert.equal(areaPolicy({}, [], []).timesAlongTop, false);
   assert.equal(p.quotas.week.count, 5);
   assert.equal(p.customFields[0].key, "Department");
   const rep = {

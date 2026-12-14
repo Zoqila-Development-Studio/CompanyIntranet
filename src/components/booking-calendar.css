@@ -176,6 +176,85 @@ input[aria-label="Calendar date"] {
 .mrbs-time-labels span:nth-child(odd) {
   background: var(--mrbs-stripe);
 }
+.mrbs-timetable tfoot th {
+  border-top: 1px solid hsl(var(--primary));
+}
+.mrbs-timetable .mrbs-last-label {
+  position: sticky;
+  left: auto;
+  right: 0;
+  background: hsl(var(--card));
+  z-index: 3;
+}
+.mrbs-slot-heading {
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+  padding: 6px 4px !important;
+  border-left: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--primary));
+}
+.mrbs-horizontal .mrbs-lane-heading {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  vertical-align: middle !important;
+}
+.mrbs-horizontal .mrbs-lane-heading.mrbs-last-label {
+  left: auto;
+  right: 0;
+}
+.mrbs-horizontal .mrbs-lane-heading button {
+  overflow-wrap: anywhere;
+}
+.mrbs-horizontal .mrbs-time-column {
+  border-left: 0;
+  border-top: 1px solid hsl(var(--border));
+  background: repeating-linear-gradient(
+    to right,
+    var(--mrbs-stripe) 0,
+    var(--mrbs-stripe) var(--slot-height),
+    hsl(var(--card)) var(--slot-height),
+    hsl(var(--card)) calc(var(--slot-height) * 2)
+  );
+}
+.mrbs-horizontal .mrbs-time-column.mrbs-closed {
+  background: hsl(var(--muted));
+}
+.mrbs-horizontal .mrbs-outside-hours,
+.mrbs-horizontal .mrbs-free-space,
+.mrbs-horizontal .mrbs-reservation-position,
+.mrbs-horizontal .mrbs-drag-preview {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  height: auto;
+}
+.mrbs-horizontal .mrbs-resize-handle {
+  top: calc(50% - 18px);
+  bottom: auto;
+  width: 8px;
+  height: 36px;
+  cursor: ew-resize;
+}
+.mrbs-horizontal .mrbs-resize-start {
+  left: 0;
+  right: auto;
+}
+.mrbs-horizontal .mrbs-resize-end {
+  right: 0;
+  left: auto;
+}
+.mrbs-horizontal .mrbs-now-line {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  width: 2px;
+  height: auto;
+  box-shadow:
+    -1px 0 #fff,
+    1px 0 #fff;
+}
 .mrbs-time-column {
   position: relative;
   border-left: 1px solid hsl(var(--border));
@@ -359,6 +438,13 @@ input[aria-label="Calendar date"] {
   left: 0;
   z-index: 3;
   border-right: 1px solid hsl(var(--border));
+}
+.mrbs-room-matrix .mrbs-last-label {
+  width: 145px;
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  border-left: 1px solid hsl(var(--border));
 }
 .mrbs-room-matrix tbody th {
   font-weight: 500;

@@ -4,7 +4,8 @@ import { bookingRequest as api, type BookingRoom } from "@/lib/booking-api";
 import type { CalendarSettings } from "@/lib/booking-calendar-settings";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-const select = "h-10 w-full min-w-0 max-w-full rounded-md border bg-card px-3 text-sm text-foreground";
+const select =
+  "h-10 w-full min-w-0 max-w-full rounded-md border bg-card px-3 text-sm text-foreground";
 const weekdays = [
   "Sunday",
   "Monday",
@@ -219,6 +220,13 @@ export default function BookingCalendarSettings({
                 ],
                 ["showTimezone", "Show the area timezone"],
                 ["showTimeline", "Show the current time line"],
+                [
+                  "defaultTimesAlongTop",
+                  "Default new areas to times across the top",
+                ],
+                ["showSlotEndTime", "Show slot end times"],
+                ["rowLabelsBothSides", "Repeat row labels on the right"],
+                ["columnLabelsBothEnds", "Repeat column labels at the bottom"],
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="flex items-center gap-2 text-sm">

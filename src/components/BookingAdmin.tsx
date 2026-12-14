@@ -78,6 +78,19 @@ export default function BookingAdmin({
   }, [rooms]);
   const open = async (type: string, item?: any) => {
     const request = ++openRequest.current;
+    let newPolicy = {};
+    if (type === "areas" && !item) {
+      try {
+        const config = await api<{ defaultTimesAlongTop: boolean }>(
+          "/calendar/configuration",
+        );
+        if (request !== openRequest.current) return;
+        newPolicy = { timesAlongTop: !!config.defaultTimesAlongTop };
+      } catch (error) {
+        if (request === openRequest.current) setError(error.message);
+        return;
+      }
+    }
     setKind(type);
     setEdit(
       item
@@ -102,14 +115,14 @@ export default function BookingAdmin({
             admin_emails: "",
             description: "",
             sort_key: "",
-            policy: {},
+            policy: newPolicy,
             custom_fields: {},
             room_field_definitions: [],
           },
     );
     setAdvanced(
       JSON.stringify(
-        (type === "rooms" ? item?.room_policy : item?.policy) || {},
+        (type === "rooms" ? item?.room_policy : item?.policy) || newPolicy,
         null,
         2,
       ),
@@ -882,6 +895,19 @@ export default function BookingAdmin({
                       </label>
                     ))}
                   </div>
+                  {kind === "areas" && (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={!!edit.policy.timesAlongTop}
+                        onChange={(event) =>
+                          changePolicy("timesAlongTop", event.target.checked)
+                        }
+                      />
+                      Show times across the top in Day and single-room Week
+                      calendars
+                    </label>
+                  )}
                   <details className="rounded border p-3">
                     <summary className="cursor-pointer text-sm font-medium">
                       Advanced booking policies

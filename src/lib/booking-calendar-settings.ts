@@ -22,6 +22,10 @@ export const calendarDefaults = {
   miniCalendarWeekNumbers: false,
   showTimezone: false,
   showTimeline: true,
+  defaultTimesAlongTop: false,
+  showSlotEndTime: false,
+  rowLabelsBothSides: false,
+  columnLabelsBothEnds: false,
   refreshSeconds: 0,
   revision: 1,
 };

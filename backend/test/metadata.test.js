@@ -78,6 +78,129 @@ async function createRoom(area, extra = {}) {
 const rooms = async (actor = user) =>
   (await request("/rooms", actor)).body.data;
 
+test("calendar orientation belongs to the area, inherits on current rooms and remains administrator-only", async () => {
+  assert.equal(
+    (await request("/global-policy", admin, "PUT", { timesAlongTop: true }))
+      .status,
+    400,
+  );
+  const area = await createArea({ policy: { timesAlongTop: true } });
+  const room = await createRoom(area);
+  assert.equal(
+    (await rooms()).find((r) => r.id === room.id).policy.timesAlongTop,
+    true,
+  );
+  assert.equal(
+    (
+      await request("/areas/" + area.id, user, "PUT", {
+        name: area.name,
+        policy: { timesAlongTop: false },
+      })
+    ).status,
+    403,
+  );
+  assert.equal(
+    (
+      await request("/rooms/" + room.id + "/grants", admin, "PUT", {
+        grants: [
+          { subject_type: "user", subject_id: editor.id, permission: "manage" },
+        ],
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (
+      await request("/areas/" + area.id, editor, "PUT", {
+        name: area.name,
+        policy: { timesAlongTop: false },
+      })
+    ).status,
+    403,
+  );
+  assert.equal(
+    (
+      await request("/rooms/" + room.id, editor, "PUT", {
+        name: room.name,
+        policy: { timesAlongTop: false },
+      })
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await request("/areas/" + area.id, admin, "PUT", {
+        name: area.name,
+        policy: { timesAlongTop: "yes" },
+      })
+    ).status,
+    400,
+  );
+  assert.equal(
+    (await rooms()).find((r) => r.id === room.id).policy.timesAlongTop,
+    true,
+  );
+  assert.equal(
+    (
+      await request("/areas/" + area.id, admin, "PUT", {
+        name: area.name,
+        policy: { timesAlongTop: false },
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (await rooms()).find((r) => r.id === room.id).policy.timesAlongTop,
+    false,
+  );
+});
+
+test("new-area orientation defaults preserve existing areas and explicit choices", async () => {
+  const original = (await request("/calendar/configuration")).body.data;
+  const { revision, ...options } = original;
+  const existing = await createArea({ policy: { timesAlongTop: false } });
+  const existingRoom = await createRoom(existing);
+  try {
+    assert.equal(
+      (
+        await request("/calendar/configuration", admin, "PUT", {
+          revision,
+          options: { ...options, defaultTimesAlongTop: true },
+        })
+      ).status,
+      200,
+    );
+    const inherited = await createArea();
+    const inheritedRoom = await createRoom(inherited);
+    const explicit = await createArea({ policy: { timesAlongTop: false } });
+    const explicitRoom = await createRoom(explicit);
+    const current = await rooms();
+    assert.equal(
+      current.find((r) => r.id === inheritedRoom.id).policy.timesAlongTop,
+      true,
+    );
+    assert.equal(
+      current.find((r) => r.id === existingRoom.id).policy.timesAlongTop,
+      false,
+    );
+    assert.equal(
+      current.find((r) => r.id === explicitRoom.id).policy.timesAlongTop,
+      false,
+    );
+  } finally {
+    const current = (await request("/calendar/configuration")).body.data;
+    assert.equal(
+      (
+        await request("/calendar/configuration", admin, "PUT", {
+          revision: current.revision,
+          options,
+        })
+      ).status,
+      200,
+    );
+  }
+});
+
 test("room descriptions and area/room contacts persist and remain visible only within current availability access", async () => {
   const area = await createArea({
     admin_emails: ["area@example.invalid", "area@example.invalid"],
@@ -241,7 +364,10 @@ test("omitted metadata survives updates; invalid contacts and oversized descript
   assert.equal(currentArea.timezone, "Europe/London");
   assert.equal(currentArea.active, false);
   assert.equal(currentArea.restricted, true);
-  assert.deepEqual(currentArea.policy, area.policy);
+  assert.deepEqual(currentArea.policy, {
+    ...area.policy,
+    timesAlongTop: false,
+  });
 });
 test("MRBS metadata dry run validates and maps contacts/order/description and repeated apply retains source identity", async () => {
   process.env.BOOKING_IMPORT_APPLY_ENABLED = "true";
@@ -252,6 +378,7 @@ test("MRBS metadata dry run validates and maps contacts/order/description and re
         {
           id: 1,
           area_name: "Imported area " + source,
+          times_along_top: 1,
           timezone: "Africa/Johannesburg",
           sort_key: "01",
           area_admin_email: "area@example.invalid, area@example.invalid",
@@ -282,6 +409,7 @@ test("MRBS metadata dry run validates and maps contacts/order/description and re
   const preview = await importExport(admin, envelope);
   assert.deepEqual(preview.errors, []);
   assert.equal(preview.plan.areas[0].sort_key, "01");
+  assert.equal(preview.plan.areas[0].policy.timesAlongTop, true);
   assert.deepEqual(preview.plan.areas[0].admin_emails, [
     "area@example.invalid",
   ]);
@@ -299,6 +427,10 @@ test("MRBS metadata dry run validates and maps contacts/order/description and re
   assert.equal(imported.length, 1);
   assert.equal(imported[0].description, input.rooms[0].description);
   assert.equal(imported[0].sort_key, "02");
+  assert.equal(
+    (await rooms()).find((r) => r.id === imported[0].id).policy.timesAlongTop,
+    true,
+  );
   const bad = await importExport(admin, {
     source: "invalid-" + randomUUID(),
     data: {

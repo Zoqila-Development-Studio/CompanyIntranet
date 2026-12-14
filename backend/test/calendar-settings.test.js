@@ -141,6 +141,9 @@ test("calendar defaults are explicit and settings require administrators with at
       hiddenDays: [6, 0],
       yearStartMonth: 4,
       showWeekNumbers: true,
+      showSlotEndTime: true,
+      rowLabelsBothSides: true,
+      columnLabelsBothEnds: true,
     };
   const results = await Promise.all([
     request("/calendar/configuration", admin, "PUT", {
@@ -156,6 +159,12 @@ test("calendar defaults are explicit and settings require administrators with at
   const current = await config();
   assert.equal(current.revision, first.revision + 1);
   assert.deepEqual(current.hiddenDays, [0, 6]);
+  for (const field of [
+    "showSlotEndTime",
+    "rowLabelsBothSides",
+    "columnLabelsBothEnds",
+  ])
+    assert.equal(current[field], true);
   const audit = await query(
     "SELECT revision,payload FROM booking_calendar_settings_audit WHERE actor_id=?",
     [admin.id],

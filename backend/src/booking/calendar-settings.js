@@ -26,6 +26,10 @@ const optionsSchema = z
     miniCalendarWeekNumbers: z.boolean().default(false),
     showTimezone: z.boolean().default(false),
     showTimeline: z.boolean().default(true),
+    defaultTimesAlongTop: z.boolean().default(false),
+    showSlotEndTime: z.boolean().default(false),
+    rowLabelsBothSides: z.boolean().default(false),
+    columnLabelsBothEnds: z.boolean().default(false),
     refreshSeconds: z.number().int().min(0).max(2147483).default(0),
   })
   .strict();

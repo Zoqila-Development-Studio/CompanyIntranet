@@ -18,6 +18,7 @@ const defaults = {
   close: "19:00",
   slotMinutes: 30,
   forceSlots: false,
+  timesAlongTop: false,
   maxDurationMinutes: 480,
   minAdvanceMinutes: 0,
   maxAdvanceDays: 365,
@@ -74,6 +75,7 @@ const policySchema = z
       )
       .optional(),
     forceSlots: z.boolean().optional(),
+    timesAlongTop: z.boolean().optional(),
     maxDurationMinutes: z
       .number()
       .min(1 / 60)

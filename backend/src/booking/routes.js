@@ -203,6 +203,11 @@ router.put(
   wrap(async (req, res) => {
     if (req.user.role !== "admin")
       throw new s.BookingError(403, "Administrator required");
+    if (Object.hasOwn(req.body, "timesAlongTop"))
+      throw new s.BookingError(
+        400,
+        "Configure calendar orientation on the site / area",
+      );
     const policy = s.parse(s.policySchema, req.body);
     await s.transaction((conn) =>
       conn.query("UPDATE booking_global_policy SET policy=? WHERE id=1", [
@@ -315,6 +320,14 @@ for (const type of ["areas", "rooms"])
         delete raw.ack_future;
         const data = s.parse(s.metadataSchema, raw);
         if (
+          type === "rooms" &&
+          Object.hasOwn(raw.policy || {}, "timesAlongTop")
+        )
+          throw new s.BookingError(
+            400,
+            "Configure calendar orientation on the site / area",
+          );
+        if (
           type === "areas" &&
           (data.description !== undefined ||
             data.custom_fields !== undefined ||
@@ -334,6 +347,14 @@ for (const type of ["areas", "rooms"])
           if (type === "areas") {
             if (req.user.role !== "admin")
               throw new s.BookingError(403, "Administrator required");
+            if (
+              method === "post" &&
+              !Object.hasOwn(data.policy, "timesAlongTop")
+            ) {
+              const defaults =
+                await require("./calendar-settings").configuration(conn);
+              data.policy.timesAlongTop = defaults.defaultTimesAlongTop;
+            }
             const old =
               method === "put"
                 ? await conn.query(
