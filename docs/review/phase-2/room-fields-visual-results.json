@@ -1,0 +1,40 @@
+[
+  {
+    "viewport": "1440x1050",
+    "playwright": [
+      {
+        "blank": false
+      },
+      {
+        "blank": false
+      }
+    ],
+    "puppeteer": [
+      {
+        "blank": false
+      },
+      {
+        "blank": false
+      }
+    ]
+  },
+  {
+    "viewport": "820x1180",
+    "playwright": [
+      {
+        "blank": false
+      },
+      {
+        "blank": false
+      }
+    ],
+    "puppeteer": [
+      {
+        "blank": false
+      },
+      {
+        "blank": false
+      }
+    ]
+  }
+]
