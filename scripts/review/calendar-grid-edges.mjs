@@ -153,6 +153,8 @@ async function choose(a, r) {
     .locator(`option[value="${r.id}"]`)
     .waitFor({ state: "attached" });
   await p.getByLabel("Room", { exact: true }).selectOption(r.id);
+  // Earlier reviews may have persisted another view for this account.
+  await p.getByLabel("View", { exact: true }).selectOption("day");
   await p.getByLabel("Calendar date").fill(date.toISODate());
   await p
     .getByRole("table", { name: "Room availability by time", exact: true })

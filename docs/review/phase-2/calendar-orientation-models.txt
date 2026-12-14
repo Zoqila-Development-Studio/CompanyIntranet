@@ -1,0 +1,74 @@
+(node:16476) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:39464) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date
+ok 1 - configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date
+  ---
+  duration_ms: 42.4468
+  ...
+# Subtest: fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries
+ok 2 - fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries
+  ---
+  duration_ms: 8.8493
+  ...
+# Subtest: a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts
+ok 3 - a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts
+  ---
+  duration_ms: 18.2746
+  ...
+# Subtest: source-style Sunday weeks preserve calendar dates across year boundaries
+ok 4 - source-style Sunday weeks preserve calendar dates across year boundaries
+  ---
+  duration_ms: 1.1442
+  ...
+# Subtest: free intervals merge blocking reservations, allow adjacency and ignore cancelled history
+ok 5 - free intervals merge blocking reservations, allow adjacency and ignore cancelled history
+  ---
+  duration_ms: 1.7323
+  ...
+# Subtest: overnight reservations after midnight belong to the preceding operating day
+ok 6 - overnight reservations after midnight belong to the preceding operating day
+  ---
+  duration_ms: 1.4394
+  ...
+# Subtest: DST dates use local opening times and real elapsed ranges
+ok 7 - DST dates use local opening times and real elapsed ranges
+  ---
+  duration_ms: 64.4608
+  ...
+# Subtest: closed dates never offer a free-booking target; precise slot snapping stays within gaps
+ok 8 - closed dates never offer a free-booking target; precise slot snapping stays within gaps
+  ---
+  duration_ms: 4.5434
+  ...
+# Subtest: drag rectangles select complete slots in either direction across bookable rooms
+ok 9 - drag rectangles select complete slots in either direction across bookable rooms
+  ---
+  duration_ms: 9.9991
+  ...
+# Subtest: week rectangles create daily wall-time occurrences and obey current repeat permission
+ok 10 - week rectangles create daily wall-time occurrences and obey current repeat permission
+  ---
+  duration_ms: 26.12
+  ...
+# Subtest: time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency
+ok 11 - time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency
+  ---
+  duration_ms: 1.9991
+  ...
+# Subtest: overnight and DST edge changes retain actual instants and disallow joined or period-mode edges
+ok 12 - overnight and DST edge changes retain actual instants and disallow joined or period-mode edges
+  ---
+  duration_ms: 2.6262
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 618.4716

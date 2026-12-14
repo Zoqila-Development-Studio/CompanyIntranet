@@ -1,0 +1,14 @@
+[
+  {
+    "check": "typescript",
+    "exitCode": 0
+  },
+  {
+    "check": "vite",
+    "exitCode": 0
+  },
+  {
+    "check": "models",
+    "exitCode": 0
+  }
+]
