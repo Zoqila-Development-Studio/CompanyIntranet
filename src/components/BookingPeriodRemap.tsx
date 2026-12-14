@@ -238,6 +238,7 @@ export default function BookingPeriodRemap({
                                   ? "New start date"
                                   : "New end date"}
                                 <Input
+                                className="[color-scheme:light] dark:[color-scheme:dark]"
                                   type="date"
                                   value={day}
                                   onChange={(e) =>
@@ -283,6 +284,7 @@ export default function BookingPeriodRemap({
                                 ? "New start time"
                                 : "New end time"}
                               <Input
+                              className="[color-scheme:light] dark:[color-scheme:dark]"
                                 type="datetime-local"
                                 step="1"
                                 value={value[edge]}
