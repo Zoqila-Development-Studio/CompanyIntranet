@@ -76,6 +76,7 @@ export default function BookingPeriodPolicy({
                     <label className="block text-xs">
                       Period {i + 1} start
                       <Input
+                        className="[color-scheme:light] dark:[color-scheme:dark]"
                         type="time"
                         step="1"
                         required
@@ -86,11 +87,20 @@ export default function BookingPeriodPolicy({
                     <label className="block text-xs">
                       Period {i + 1} end
                       <Input
+                        className="[color-scheme:light] dark:[color-scheme:dark]"
                         type="time"
                         step="1"
                         required
                         value={p.end === "24:00" ? "00:00" : p.end || ""}
-                        onChange={(e) => change(i, "end", e.target.value)}
+                        onChange={(e) =>
+                          change(
+                            i,
+                            "end",
+                            e.target.value === "00:00"
+                              ? "24:00"
+                              : e.target.value,
+                          )
+                        }
                       />
                     </label>
                   </>

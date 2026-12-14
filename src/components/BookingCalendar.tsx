@@ -64,7 +64,7 @@ type Props = {
     room: BookingRoom,
     start: string,
     end: string,
-    selection?: { roomIds: string[]; days: number },
+    selection?: { roomIds: string[]; days: number; explicitRange?: boolean },
   ) => void;
   onResize?: (row: Reservation, start: string, end: string) => Promise<void>;
   options?: CalendarSettings;
@@ -530,7 +530,14 @@ function Timetable({
           selected.room,
           localISO(selected.start, selected.room.timezone),
           localISO(selected.end, selected.room.timezone),
-          { roomIds: selected.roomIds, days: selected.days },
+          {
+            roomIds: selected.roomIds,
+            days: selected.days,
+            explicitRange:
+              active.from.column !== end.column ||
+              (active.from.periodIndex ?? active.from.offset) !==
+                (end.periodIndex ?? end.offset),
+          },
         );
     } else if (active.row) void commitResize(active.row, resize(value));
   };

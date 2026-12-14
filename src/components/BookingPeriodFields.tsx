@@ -8,12 +8,14 @@ export default function BookingPeriodFields({
   start,
   end,
   disabled,
+  allDay = false,
   onChange,
 }: {
   room: BookingRoom;
   start: string;
   end: string;
   disabled: boolean;
+  allDay?: boolean;
   onChange: (value: { start: string; end: string }) => void;
 }) {
   const value = { start, end };
@@ -46,6 +48,7 @@ export default function BookingPeriodFields({
             <label className="block text-sm font-medium">
               {edge === "start" ? "Start date" : "End date"}
               <Input
+                className="[color-scheme:light] dark:[color-scheme:dark]"
                 type="date"
                 required
                 value={date}
@@ -55,6 +58,7 @@ export default function BookingPeriodFields({
             <label className="block text-sm font-medium">
               {edge === "start" ? "Start period" : "End period (included)"}
               <select
+                disabled={allDay}
                 aria-label={
                   edge === "start" ? "Start period" : "End period (included)"
                 }

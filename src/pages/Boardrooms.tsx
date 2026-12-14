@@ -16,8 +16,17 @@ import BookingRegister from "@/components/BookingRegister";
 import BookingNotice from "@/components/BookingNotice";
 import BookingCalendar from "@/components/BookingCalendar";
 import BookingPeriodFields from "@/components/BookingPeriodFields";
-import { periodWindows, periodRangeLabel } from "@/lib/booking-periods";
-import { clockSeconds, roomWindow, weekStart } from "@/lib/booking-calendar";
+import BookingAllDayDates from "@/components/BookingAllDayDates";
+import { periodRangeLabel } from "@/lib/booking-periods";
+import {
+  allDayAllowed,
+  bookingDay,
+  isWholeDay,
+  newBookingRange,
+  wholeDayRange,
+  type BookingRange,
+} from "@/lib/booking-defaults";
+import { clockSeconds, weekStart } from "@/lib/booking-calendar";
 import {
   calendarDefaults,
   calendarYearStart,
@@ -101,6 +110,8 @@ export default function Boardrooms({
     [exceptions, setExceptions] = useState(""),
     [preview, setPreview] = useState<any>(null),
     [saving, setSaving] = useState(false);
+  const [allDay, setAllDay] = useState(false);
+  const previousRange = useRef<BookingRange | null>(null);
   const busyRef = useRef(busy);
   busyRef.current = busy;
   const [nth, setNth] = useState(""),
@@ -143,6 +154,9 @@ export default function Boardrooms({
   const zone = selected?.timezone || "Africa/Johannesburg";
   const keepingSchedule =
     !!editing?.series_id && form.scope === "series" && preserveSchedule;
+  const showAllDay =
+    formRoom && allDayAllowed(formRoom, form.start.slice(0, 10), form.type);
+  const usingAllDay = allDay && !!showAllDay;
   const anchor = DateTime.fromISO(date, { zone });
   const start =
     view === "week"
@@ -462,7 +476,7 @@ export default function Boardrooms({
     target?: BookingRoom,
     from?: string,
     to?: string,
-    selection?: { roomIds: string[]; days: number },
+    selection?: { roomIds: string[]; days: number; explicitRange?: boolean },
   ) => {
     setPreserveSchedule(true);
     setEditing(null);
@@ -472,17 +486,20 @@ export default function Boardrooms({
       bookableRooms.find((r) => r.area_id === activeArea) ||
       bookableRooms[0];
     if (!room) return;
-    const window = roomWindow(room, date);
-    const firstPeriod = periodWindows(room, date)[0];
+    const range = newBookingRange(
+      room,
+      date,
+      calendarConfig.defaultDurationPeriods,
+      from,
+      to,
+      !!selection && selection.explicitRange !== false,
+    );
+    previousRange.current = range.normal;
+    setAllDay(range.allDay);
     setForm({
       ...blank(room),
-      start: from || window.start.toFormat("yyyy-MM-dd'T'HH:mm:ss"),
-      end:
-        to ||
-        (firstPeriod
-          ? DateTime.fromMillis(firstPeriod.end, { zone: room.timezone })
-          : window.start.plus({ minutes: room.policy.slotMinutes || 30 })
-        ).toFormat("yyyy-MM-dd'T'HH:mm:ss"),
+      start: range.start,
+      end: range.end,
     });
     setRecurring((selection?.days || 1) > 1);
     if ((selection?.days || 1) > 1) {
@@ -513,6 +530,12 @@ export default function Boardrooms({
           .catch((e) => setError(e.message));
       setEditing(detail);
       setPreserveSchedule(true);
+      const range = {
+        start: local(detail.start, r.timezone),
+        end: local(detail.end, r.timezone),
+      };
+      previousRange.current = range;
+      setAllDay(isWholeDay(r, range));
       setForm({
         ...blank(r),
         ...detail,
@@ -1216,25 +1239,19 @@ export default function Boardrooms({
                   className={select + " mt-1 w-full"}
                   value={form.room_id}
                   onChange={(e) => {
-                  const room = rooms.find((r) => r.id === e.target.value);
-                  const first =
-                    room && periodWindows(room, form.start.slice(0, 10))[0];
-                  setForm({
-                    ...form,
-                    room_id: e.target.value,
-                    ...(first
-                      ? {
-                          start: local(
-                            new Date(first.start).toISOString(),
-                            room.timezone,
-                          ),
-                          end: local(
-                            new Date(first.end).toISOString(),
-                            room.timezone,
-                          ),
-                        }
-                      : {}),
-                  });
+                    const room = rooms.find((r) => r.id === e.target.value);
+                    const range = room && newBookingRange(
+                      room, form.start.slice(0, 10), calendarConfig.defaultDurationPeriods,
+                    );
+                    if (range) {
+                      previousRange.current = range.normal;
+                      setAllDay(range.allDay);
+                    }
+                    setForm({
+                      ...form,
+                      room_id: e.target.value,
+                      ...(range ? { start: range.start, end: range.end } : {}),
+                    });
                     setAdditionalRooms([]);
                     setPreview(null);
                   }}
@@ -1305,14 +1322,53 @@ export default function Boardrooms({
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                 />
               </label>
+            {showAllDay && (
+              <label className="flex items-center gap-2 text-sm font-medium">
+                <input
+                  type="checkbox"
+                  checked={usingAllDay}
+                  disabled={(!!editing && !editing.can_edit) || keepingSchedule}
+                  onChange={(event) => {
+                    if (event.target.checked) {
+                      previousRange.current = { start: form.start, end: form.end };
+                      setForm({
+                        ...form,
+                        ...wholeDayRange(
+                          formRoom,
+                          bookingDay(formRoom, form.start),
+                          bookingDay(formRoom, form.end, true),
+                        ),
+                      });
+                    } else if (previousRange.current) {
+                      setForm({ ...form, ...previousRange.current });
+                    }
+                    setAllDay(event.target.checked);
+                    setPreview(null);
+                  }}
+                />
+                All day
+              </label>
+            )}
             {formRoom?.policy.periods?.length ? (
               <BookingPeriodFields
                 room={formRoom}
                 start={form.start}
                 end={form.end}
                 disabled={(!!editing && !editing.can_edit) || keepingSchedule}
+                allDay={usingAllDay}
                 onChange={(value) => {
                   setForm({ ...form, ...value });
+                  setPreview(null);
+                }}
+              />
+            ) : usingAllDay && formRoom ? (
+              <BookingAllDayDates
+                room={formRoom}
+                start={form.start}
+                end={form.end}
+                disabled={(!!editing && !editing.can_edit) || keepingSchedule}
+                onChange={(range) => {
+                  setForm({ ...form, ...range });
                   setPreview(null);
                 }}
               />
@@ -1325,6 +1381,7 @@ export default function Boardrooms({
                   >
                     {key}
                     <Input
+                      className="[color-scheme:light] dark:[color-scheme:dark]"
                       type="datetime-local"
                       step="1"
                       required

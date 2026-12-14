@@ -27,6 +27,13 @@ const optionsSchema = z
     showTimezone: z.boolean().default(false),
     showTimeline: z.boolean().default(true),
     defaultTimesAlongTop: z.boolean().default(false),
+    defaultDurationPeriods: z.number().int().min(1).max(21900).default(1),
+    newAreaPolicy: s.policySchema
+      .default({})
+      .refine(
+        (policy) => !Object.hasOwn(policy, "timesAlongTop"),
+        "Use the dedicated default orientation setting",
+      ),
     showSlotEndTime: z.boolean().default(false),
     rowLabelsBothSides: z.boolean().default(false),
     columnLabelsBothEnds: z.boolean().default(false),

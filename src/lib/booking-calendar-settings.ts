@@ -23,6 +23,8 @@ export const calendarDefaults = {
   showTimezone: false,
   showTimeline: true,
   defaultTimesAlongTop: false,
+  defaultDurationPeriods: 1,
+  newAreaPolicy: {} as Record<string, any>,
   showSlotEndTime: false,
   rowLabelsBothSides: false,
   columnLabelsBothEnds: false,

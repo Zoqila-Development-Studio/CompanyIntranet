@@ -2,6 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DateTime } from "luxon";
 import {
+  newBookingRange,
+  wholeDayRange,
+  bookingDay,
+  isWholeDay,
+  allDayAllowed,
+} from "../../src/lib/booking-defaults.ts";
+import {
   weekStart,
   roomWindow,
   freeIntervals,
@@ -41,6 +48,94 @@ const periodDefinitions = [
   { name: "Review", start: "10:40", end: "11:00" },
   { name: "Wrap-up", start: "13:00", end: "14:10" },
 ];
+
+test("period defaults count units, clamp at closing and retain explicit drag ranges", () => {
+  const r = room({ periods: periodDefinitions });
+  let value = newBookingRange(r, "2030-03-18", 3);
+  assert.equal(value.start, "2030-03-18T12:00:00");
+  assert.equal(value.end, "2030-03-18T12:03:00");
+  value = newBookingRange(r, "2030-03-18", 3, "2030-03-19T12:03:00");
+  assert.equal(value.start, "2030-03-19T12:03:00");
+  assert.equal(value.end, "2030-03-19T12:04:00");
+  value = newBookingRange(
+    r,
+    "2030-03-18",
+    3,
+    "2030-03-19T12:01:00",
+    "2030-03-19T12:02:00",
+    true,
+  );
+  assert.equal(value.end, "2030-03-19T12:02:00");
+});
+test("default All Day restores its ordinary duration and explicit selections ignore automatic All Day", () => {
+  const r = room({ periods: periodDefinitions, defaultAllDay: true });
+  const auto = newBookingRange(r, "2030-03-18", 3, "2030-03-18T12:01:00");
+  assert.equal(auto.start, "2030-03-18T12:00:00");
+  assert.equal(auto.end, "2030-03-18T12:04:00");
+  assert.equal(auto.normal.end, "2030-03-18T12:03:00");
+  assert.ok(auto.allDay);
+  const drag = newBookingRange(
+    r,
+    "2030-03-18",
+    3,
+    "2030-03-18T12:01:00",
+    "2030-03-18T12:02:00",
+    true,
+  );
+  assert.equal(drag.end, "2030-03-18T12:02:00");
+  assert.equal(drag.allDay, false);
+});
+test("period limits use counts consistently and forbidden All Day defaults fall back to a legal range", () => {
+  const r = room({
+    periods: periodDefinitions,
+    defaultAllDay: true,
+    maxDurationPeriods: 2,
+  });
+  assert.equal(allDayAllowed(r, "2030-03-18"), false);
+  const value = newBookingRange(r, "2030-03-18", 3);
+  assert.equal(value.end, "2030-03-18T12:02:00");
+  assert.equal(value.allDay, false);
+  r.policy.exemptTypes = ["Internal"];
+  assert.ok(allDayAllowed(r, "2030-03-18"));
+  assert.equal(newBookingRange(r, "2030-03-18", 3).end, "2030-03-18T12:04:00");
+});
+test("clock defaults round to area slots, clamp at closing and obey maximum duration", () => {
+  const r = room({ defaultDurationMinutes: 75 });
+  let value = newBookingRange(r, "2030-03-18", 1, "2030-03-18T09:00:00");
+  assert.equal(value.end, "2030-03-18T10:30:00");
+  value = newBookingRange(r, "2030-03-18", 1, "2030-03-18T17:00:00");
+  assert.equal(value.end, "2030-03-18T17:30:00");
+  r.policy.maxDurationMinutes = 30;
+  assert.equal(
+    newBookingRange(r, "2030-03-18", 1, "2030-03-18T09:00:00").end,
+    "2030-03-18T09:30:00",
+  );
+});
+test("All Day covers overnight operating days and recognises exclusive midnight boundaries", () => {
+  const r = room({ open: "22:00", close: "06:00" }),
+    full = wholeDayRange(r, "2030-03-18");
+  assert.equal(full.end, "2030-03-19T06:00:00");
+  assert.equal(bookingDay(r, "2030-03-19T05:00:00"), "2030-03-18");
+  assert.ok(isWholeDay(r, full));
+  const midnight = room({ open: "00:00", close: "24:00" });
+  assert.ok(isWholeDay(midnight, wholeDayRange(midnight, "2030-03-18")));
+  assert.equal(bookingDay(midnight, "2030-03-19T00:00:00", true), "2030-03-18");
+});
+test("All Day preserves local boundaries across daylight-saving and multi-day dates", () => {
+  const r = room({ open: "00:00", close: "24:00" }, "Europe/London"),
+    full = wholeDayRange(r, "2030-03-31");
+  assert.equal(
+    DateTime.fromISO(full.end, { zone: r.timezone }).diff(
+      DateTime.fromISO(full.start, { zone: r.timezone }),
+      "hours",
+    ).hours,
+    23,
+  );
+  assert.ok(isWholeDay(r, full));
+  const days = wholeDayRange(r, "2030-03-30", "2030-04-01");
+  assert.ok(isWholeDay(r, days));
+  assert.equal(days.end, "2030-04-02T00:00:00");
+});
 test("named units override clock hours/slots and preserve uniform positions independently of real clock mappings", () => {
   const r = room({
     periods: periodDefinitions,

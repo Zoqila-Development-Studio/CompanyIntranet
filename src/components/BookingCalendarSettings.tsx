@@ -4,6 +4,7 @@ import { bookingRequest as api, type BookingRoom } from "@/lib/booking-api";
 import type { CalendarSettings } from "@/lib/booking-calendar-settings";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import BookingNewAreaDefaults from "./BookingNewAreaDefaults";
 const select =
   "h-10 w-full min-w-0 max-w-full rounded-md border bg-card px-3 text-sm text-foreground";
 const weekdays = [
@@ -26,14 +27,18 @@ export default function BookingCalendarSettings({
     [error, setError] = useState(""),
     [message, setMessage] = useState(""),
     [saving, setSaving] = useState(false);
-  const load = () =>
-    api<CalendarSettings>("/calendar/configuration")
+  const [newAreaValid, setNewAreaValid] = useState(true);
+  const load = () => {
+    setDraft(null);
+    setNewAreaValid(true);
+    return api<CalendarSettings>("/calendar/configuration")
       .then((x) => {
         setDraft(x);
         setError("");
         setMessage("Current calendar settings loaded.");
       })
       .catch((e) => setError(e.message));
+  };
   useEffect(() => {
     void load();
   }, []);
@@ -243,9 +248,33 @@ export default function BookingCalendarSettings({
             Week numbers follow the browser’s locale and appear only when the
             configured first day agrees with that locale.
           </p>
+          <label className="mt-4 block text-sm">
+            Default booking length (periods)
+            <Input
+              aria-label="Default booking length (periods)"
+              type="number"
+              min={1}
+              max={21900}
+              step={1}
+              value={draft.defaultDurationPeriods}
+              onChange={(e) =>
+                set("defaultDurationPeriods", Number(e.target.value))
+              }
+            />
+            <span className="text-xs text-muted-foreground">
+              Applies to existing and new period areas. Booking limits and the
+              final unit of the day cap the initial range.
+            </span>
+          </label>
+          <BookingNewAreaDefaults
+            key={draft.revision}
+            policy={draft.newAreaPolicy}
+            onChange={(policy) => set("newAreaPolicy", policy)}
+            onValidityChange={setNewAreaValid}
+          />
           <div className="mt-4 flex flex-wrap gap-2">
             <Button
-              disabled={saving}
+              disabled={saving || !newAreaValid}
               onClick={async () => {
                 setSaving(true);
                 setError("");

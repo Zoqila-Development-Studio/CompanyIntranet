@@ -98,6 +98,8 @@ function areaPolicy(a, types, customFields) {
     })(),
     slotMinutes: Number(a.resolution || 1800) / 60,
     timesAlongTop: !!Number(a.times_along_top),
+    defaultDurationMinutes: Number(a.default_duration || 3600) / 60,
+    defaultAllDay: !!Number(a.default_duration_all_day),
     types: types.length ? types : ["I", "E"],
     approvals: !!Number(a.approval_enabled),
     privateDefault: !!Number(a.private_default),

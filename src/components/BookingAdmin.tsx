@@ -116,11 +116,15 @@ export default function BookingAdmin({
     let newPolicy = {};
     if (type === "areas" && !item) {
       try {
-        const config = await api<{ defaultTimesAlongTop: boolean }>(
-          "/calendar/configuration",
-        );
+        const config = await api<{
+          defaultTimesAlongTop: boolean;
+          newAreaPolicy: Record<string, unknown>;
+        }>("/calendar/configuration");
         if (request !== openRequest.current) return;
-        newPolicy = { timesAlongTop: !!config.defaultTimesAlongTop };
+        newPolicy = {
+          ...config.newAreaPolicy,
+          timesAlongTop: !!config.defaultTimesAlongTop,
+        };
       } catch (error) {
         if (request === openRequest.current) setError(error.message);
         return;
@@ -790,6 +794,12 @@ export default function BookingAdmin({
                       ["close", "Closes", "time", "19:00"],
                       ["slotMinutes", "Slot length (minutes)", "number", 30],
                       [
+                        "defaultDurationMinutes",
+                        "Default clock duration (minutes)",
+                        "number",
+                        60,
+                      ],
+                      [
                         "maxDurationMinutes",
                         "Maximum duration (minutes)",
                         "number",
@@ -823,21 +833,24 @@ export default function BookingAdmin({
                       <div key={key} className="text-sm">
                         <label htmlFor={"booking-policy-" + key}>{label}</label>
                         <Input
+                          className="[color-scheme:light] dark:[color-scheme:dark]"
                           id={"booking-policy-" + key}
                           type={String(type)}
                           step={type === "time" ? 1 : "any"}
                           min={
-                            ["slotMinutes", "maxDurationMinutes"].includes(
-                              String(key),
-                            )
+                            [
+                              "slotMinutes",
+                              "maxDurationMinutes",
+                              "defaultDurationMinutes",
+                            ].includes(String(key))
                               ? 1 / 60
                               : undefined
                           }
-                          disabled={edit.policy[key] === null}
+                          disabled={periodPolicy[key] === null}
                           value={
-                            edit.policy[key] === "24:00"
+                            periodPolicy[key] === "24:00"
                               ? "00:00"
-                              : (edit.policy[key] ?? fallback)
+                              : (periodPolicy[key] ?? fallback)
                           }
                           onChange={(e) =>
                             changePolicy(
@@ -859,7 +872,7 @@ export default function BookingAdmin({
                             <input
                               type="checkbox"
                               aria-label={"Disable " + label}
-                              checked={edit.policy[key] === null}
+                              checked={periodPolicy[key] === null}
                               onChange={(e) =>
                                 changePolicy(
                                   String(key),
@@ -882,8 +895,8 @@ export default function BookingAdmin({
                     <input
                       type="checkbox"
                       checked={
-                        edit.policy.open === "00:00" &&
-                        edit.policy.close === "24:00"
+                        periodPolicy.open === "00:00" &&
+                        periodPolicy.close === "24:00"
                       }
                       onChange={(e) => {
                         changePolicy("open", "00:00");
@@ -899,6 +912,7 @@ export default function BookingAdmin({
                     {[
                       ["approvals", "Require room approval"],
                       ["forceSlots", "Require slot boundaries"],
+                      ["defaultAllDay", "Default bookings to All day"],
                       ["allowOwnChanges", "Allow owners to edit/cancel"],
                       ["privateDefault", "Private by default"],
                       ["privateMandatory", "Always private"],
@@ -927,7 +941,7 @@ export default function BookingAdmin({
                         <input
                           type="checkbox"
                           checked={
-                            edit.policy[key] ??
+                            periodPolicy[key] ??
                             [
                               "allowOwnChanges",
                               "allowMultiRoom",

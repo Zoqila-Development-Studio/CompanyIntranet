@@ -363,3 +363,149 @@ test("disabled remembering prevents reads/writes while reset only clears the aut
   );
   assert.equal((await request("/calendar/selection", user)).data, null);
 });
+
+test("global period duration and new-area policy defaults are validated, revision checked and admin-only", async () => {
+  const { revision, ...options } = await config();
+  const target = {
+    ...options,
+    defaultDurationPeriods: 3,
+    newAreaPolicy: {
+      defaultDurationMinutes: 90,
+      defaultAllDay: true,
+      periods: [{ name: "Morning" }, { name: "Afternoon" }],
+    },
+  };
+  const denied = await request("/calendar/configuration", editor, "PUT", {
+    revision,
+    options: target,
+  });
+  assert.equal(denied.status, 403);
+  for (const update of [
+    { defaultDurationPeriods: 0 },
+    { defaultDurationPeriods: 1.5 },
+    { newAreaPolicy: { defaultDurationMinutes: 0 } },
+    { newAreaPolicy: { defaultAllDay: "yes" } },
+    { newAreaPolicy: { timesAlongTop: true } },
+    { newAreaPolicy: { unexpected: true } },
+  ])
+    assert.equal((await save({ ...target, ...update })).status, 400);
+  assert.equal((await save(target)).status, 200);
+  assert.equal(
+    (
+      await request("/calendar/configuration", admin, "PUT", {
+        revision,
+        options,
+      })
+    ).status,
+    409,
+  );
+  const employee = await request("/calendar/settings", user);
+  assert.equal(employee.data.defaultDurationPeriods, 3);
+  assert.equal((await save(options)).status, 200);
+});
+
+test("new areas copy configured policy defaults once, explicit controls override them and old areas remain unchanged", async () => {
+  const { revision, ...options } = await config();
+  const create = (policy) =>
+    request("/areas", admin, "POST", {
+      name: "Defaults " + randomUUID(),
+      site: "Local default review",
+      ...(policy === undefined ? {} : { policy }),
+    });
+  const before = await create();
+  assert.equal(before.status, 200);
+  const original = (
+    await query("SELECT policy FROM booking_areas WHERE id=?", [before.data.id])
+  )[0].policy;
+  const target = {
+    ...options,
+    defaultTimesAlongTop: true,
+    newAreaPolicy: {
+      periods: [{ name: "First" }, { name: "Last" }],
+      defaultDurationMinutes: 90,
+      defaultAllDay: true,
+      minAdvanceMinutes: null,
+    },
+  };
+  assert.equal((await save(target)).status, 200);
+  const copied = await create();
+  assert.equal(copied.status, 200);
+  const schema = require("../src/booking/service");
+  const policy = schema.json(
+    (
+      await query("SELECT policy FROM booking_areas WHERE id=?", [
+        copied.data.id,
+      ])
+    )[0].policy,
+  );
+  assert.deepEqual(policy, { ...target.newAreaPolicy, timesAlongTop: true });
+  const explicit = await create({
+    periods: [],
+    defaultDurationMinutes: 30,
+    defaultAllDay: false,
+    timesAlongTop: false,
+  });
+  assert.equal(explicit.status, 200);
+  const custom = schema.json(
+    (
+      await query("SELECT policy FROM booking_areas WHERE id=?", [
+        explicit.data.id,
+      ])
+    )[0].policy,
+  );
+  assert.equal(custom.defaultDurationMinutes, 30);
+  assert.equal(custom.defaultAllDay, false);
+  assert.equal(custom.timesAlongTop, false);
+  assert.deepEqual(custom.periods, []);
+  assert.equal(custom.minAdvanceMinutes, null);
+  assert.deepEqual(
+    (
+      await query("SELECT policy FROM booking_areas WHERE id=?", [
+        before.data.id,
+      ])
+    )[0].policy,
+    original,
+  );
+  assert.equal(
+    (await save({ ...options, newAreaPolicy: { defaultAllDay: false } }))
+      .status,
+    200,
+  );
+  assert.deepEqual(
+    schema.json(
+      (
+        await query("SELECT policy FROM booking_areas WHERE id=?", [
+          copied.data.id,
+        ])
+      )[0].policy,
+    ),
+    policy,
+  );
+  assert.equal((await save(options)).status, 200);
+});
+
+test("MRBS default duration and All Day metadata map independently of new-area intranet settings", () => {
+  const { areaPolicy } = require("../src/booking/importer");
+  const source = areaPolicy(
+    { default_duration: 5400, default_duration_all_day: 1 },
+    [],
+    [],
+  );
+  assert.equal(source.defaultDurationMinutes, 90);
+  assert.equal(source.defaultAllDay, true);
+  assert.equal(areaPolicy({}, [], []).defaultDurationMinutes, 60);
+  assert.equal(
+    areaPolicy({ default_duration_all_day: 0 }, [], []).defaultAllDay,
+    false,
+  );
+  const s = require("../src/booking/service");
+  assert.throws(() =>
+    s.parse(s.policySchema, { defaultDurationMinutes: 0.001 }),
+  );
+  assert.throws(() => s.parse(s.policySchema, { defaultDurationMinutes: 0 }));
+  assert.equal(
+    s.parse(s.policySchema, { defaultDurationMinutes: 1 / 60 })
+      .defaultDurationMinutes,
+    1 / 60,
+  );
+});

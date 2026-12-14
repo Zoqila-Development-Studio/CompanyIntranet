@@ -20,6 +20,8 @@ const defaults = {
   slotMinutes: 30,
   forceSlots: false,
   timesAlongTop: false,
+  defaultDurationMinutes: 60,
+  defaultAllDay: false,
   maxDurationMinutes: 480,
   maxDurationPeriods: null,
   periodBookingOpens: "00:00",
@@ -79,6 +81,16 @@ const policySchema = z
       .optional(),
     forceSlots: z.boolean().optional(),
     timesAlongTop: z.boolean().optional(),
+    defaultDurationMinutes: z
+      .number()
+      .min(1 / 60)
+      .max(527040)
+      .refine(
+        (value) => Math.abs(value * 60 - Math.round(value * 60)) < 0.000001,
+        "Use a whole number of seconds",
+      )
+      .optional(),
+    defaultAllDay: z.boolean().optional(),
     maxDurationMinutes: z
       .number()
       .min(1 / 60)

@@ -440,13 +440,14 @@ for (const type of ["areas", "rooms"])
           if (type === "areas") {
             if (req.user.role !== "admin")
               throw new s.BookingError(403, "Administrator required");
-            if (
-              method === "post" &&
-              !Object.hasOwn(data.policy, "timesAlongTop")
-            ) {
+            if (method === "post") {
               const defaults =
                 await require("./calendar-settings").configuration(conn);
-              data.policy.timesAlongTop = defaults.defaultTimesAlongTop;
+              data.policy = {
+                ...defaults.newAreaPolicy,
+                timesAlongTop: defaults.defaultTimesAlongTop,
+                ...data.policy,
+              };
             }
             const old =
               method === "put"
