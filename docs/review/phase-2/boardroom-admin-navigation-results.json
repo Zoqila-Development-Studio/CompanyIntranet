@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Admin sidebar Boardroom category opens native room setup without a detour through employee tabs",
+    "Room setup and Reports have working deep links and browser Back navigation inside the Admin Panel",
+    "Employee booking navigation contains Availability and My Bookings; scoped Admin Panel access exposes reports without general administration",
+    "Relocated report register and CSV preserve Busy visibility for private bookings",
+    "A direct Room setup URL and direct write cannot bypass an employee's room permissions",
+    "Editor role alone grants neither the Room setup menu nor direct room management",
+    "An explicitly granted standard-user room manager can use native Room setup without gaining global settings",
+    "Room-scoped approval management is available inside the Boardroom category",
+    "The scoped Boardroom menu works on a phone and reports fit the viewport",
+    "Removing group membership revokes Room setup and direct writes with the same signed-in session",
+    "Admin and scoped Boardroom screens produce no uncaught browser errors"
+  ],
+  "errors": [],
+  "productionRequests": 0
+}

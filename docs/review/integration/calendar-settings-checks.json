@@ -1,0 +1,28 @@
+{
+  "bookingSource": "af70ee82e52846c4fc8968893912127f6018219d",
+  "integrationSource": "bb6580e5215aa7595c36c2ff692d2a4fefa693af",
+  "phase1Source": "99bed941161555dd1b4f96f5b8e95e8b6d75a0a2",
+  "whiteboardsSource": "a0e43c500dc9f3fa78b31e0a2163eecf64326bfc",
+  "separateBuildChecks": [
+    {
+      "check": "typescript",
+      "exitCode": 0
+    },
+    {
+      "check": "vite",
+      "exitCode": 0
+    }
+  ],
+  "backendTests": 135,
+  "browserFlows": {
+    "navigation": 15,
+    "workspace": 13,
+    "settings": 18,
+    "admin": 11,
+    "grid": 18
+  },
+  "browserTotal": 75,
+  "productionRequests": 0,
+  "bookingCutover": false,
+  "parityGatePassed": false
+}
