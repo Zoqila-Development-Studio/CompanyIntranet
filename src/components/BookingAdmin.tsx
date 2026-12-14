@@ -3,6 +3,9 @@ import BookingRoomFieldSettings, { RoomFieldsForm } from "./BookingRoomFields";
 import { BookingNoticeEditor } from "./BookingNotice";
 import BookingCalendarSettings from "./BookingCalendarSettings";
 import BookingPeriodPolicy from "./BookingPeriodPolicy";
+import BookingPeriodRemap, {
+  type PeriodRemapApproval,
+} from "./BookingPeriodRemap";
 import { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import { useAuth } from "@/contexts/AuthContext";
@@ -58,6 +61,10 @@ export default function BookingAdmin({
     [policyChanges, setPolicyChanges] = useState<Record<string, unknown>>({});
   const openRequest = useRef(0);
   const [fieldsLoading, setFieldsLoading] = useState(false);
+  const [periodRemap, setPeriodRemap] = useState<PeriodRemapApproval | null>(
+    null,
+  );
+  const [remapStale, setRemapStale] = useState(0);
   const originalRoom = rooms.find((room) => room.id === edit?.id);
   const targetArea = areas.find((area) => area.id === edit?.area_id);
   const periodPolicy =
@@ -68,6 +75,29 @@ export default function BookingAdmin({
     kind === "rooms" &&
     !!originalRoom &&
     edit?.area_id !== originalRoom.area_id;
+  const remapTarget = (() => {
+    try {
+      return {
+        policy: { ...JSON.parse(advanced), ...policyChanges },
+        ...(kind === "areas"
+          ? { timezone: edit?.timezone }
+          : { area_id: edit?.area_id }),
+      };
+    } catch {
+      return null;
+    }
+  })();
+  const canChangePeriods =
+    !!edit?.id &&
+    !!(
+      remapTarget?.policy.periods?.length ||
+      periodPolicy.periods?.length ||
+      (kind === "rooms"
+        ? originalRoom?.policy.periods?.length
+        : rooms.some(
+            (room) => room.area_id === edit?.id && room.policy.periods?.length,
+          ))
+    );
   useEffect(() => {
     if (admin)
       api("/global-policy")
@@ -133,6 +163,7 @@ export default function BookingAdmin({
       ),
     );
     setPolicyChanges({});
+    setPeriodRemap(null);
     setTab("settings");
     setFuture([]);
     setAck(false);
@@ -241,6 +272,7 @@ export default function BookingAdmin({
             .filter(Boolean),
         });
       if (ack) data.ack_future = future.map((x) => x.id);
+      if (periodRemap) data.period_remap = periodRemap;
       await api(
         "/" + kind + (edit.id ? "/" + edit.id : ""),
         edit.id ? "PUT" : "POST",
@@ -251,6 +283,15 @@ export default function BookingAdmin({
       onChange();
     } catch (e) {
       setError(e.message);
+      if (e.body?.period_transition) {
+        setRemapStale((value) => value + 1);
+        setAck(false);
+        try {
+          setFuture(await api("/" + kind + "/" + edit.id + "/future"));
+        } catch {
+          /* Keep the failed save and original draft visible for retry. */
+        }
+      }
       if (e.body?.future) {
         setFuture(e.body.future);
         setAck(false);
@@ -994,10 +1035,11 @@ export default function BookingAdmin({
                   {movedRoom && (
                     <p role="status" className="rounded-lg border p-3 text-sm">
                       Moving to {targetArea?.site} · {targetArea?.name}.
-                      Bookings retain their reserved instants; local times
-                      follow the destination timezone. Its inherited policies
-                      and access restrictions apply immediately. Review the
-                      current and proposed times below.
+                      Bookings retain their reserved instants unless you review
+                      and apply a period remap below; local times follow the
+                      destination timezone. Its inherited policies and access
+                      restrictions apply immediately. Review the current and
+                      proposed times below.
                     </p>
                   )}
                   {futureLoading && (
@@ -1117,6 +1159,16 @@ export default function BookingAdmin({
                         I have reviewed these future bookings.
                       </label>
                     </div>
+                  )}
+                  {canChangePeriods && (
+                    <BookingPeriodRemap
+                      kind={kind}
+                      id={edit.id}
+                      target={remapTarget}
+                      disabled={saving}
+                      stale={remapStale}
+                      onChange={setPeriodRemap}
+                    />
                   )}
                   <Button
                     disabled={

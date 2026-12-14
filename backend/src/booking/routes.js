@@ -12,19 +12,6 @@ const wrap = (fn) => (req, res, next) =>
 const hash = (text) => createHash("sha256").update(text).digest("hex");
 const ok = (res, data) => res.json({ success: true, data });
 const bool = (x) => !!Number(x);
-async function requirePeriodTransition(conn, before, after) {
-  if (!require("./periods").needsRemap(before, after)) return;
-  const history = await conn.query(
-    "SELECT id FROM booking_reservations WHERE room_id=? LIMIT 1",
-    [before.id],
-  );
-  if (history.length)
-    throw new s.BookingError(
-      409,
-      "Existing bookings need a reviewed period remap before changing period order, timezone or scheduling mode",
-      { period_transition: true, room_id: before.id },
-    );
-}
 const safeRoom = (r) => ({
   ...r,
   active: bool(r.active),
@@ -410,6 +397,19 @@ for (const type of ["areas", "rooms"])
         const raw = { ...req.body };
         const ack = raw.ack_future;
         delete raw.ack_future;
+        const remap =
+          raw.period_remap === undefined
+            ? undefined
+            : s.parse(
+                require("./period-remap").approvalSchema,
+                raw.period_remap,
+              );
+        delete raw.period_remap;
+        if (remap && method !== "put")
+          throw new s.BookingError(
+            400,
+            "Period remapping requires an existing area or room",
+          );
         const data = s.parse(s.metadataSchema, raw);
         if (
           type === "rooms" &&
@@ -433,6 +433,7 @@ for (const type of ["areas", "rooms"])
         const supplied = (key, fallback) =>
           Object.hasOwn(raw, key) ? data[key] : fallback;
         await s.transaction(async (conn) => {
+          const remapPlans = [];
           await conn.query(
             "SELECT id FROM booking_global_policy WHERE id=1 FOR UPDATE",
           );
@@ -469,15 +470,22 @@ for (const type of ["areas", "rooms"])
               );
               for (const room of rooms) {
                 const previous = await s.room(conn, room.id);
-                await requirePeriodTransition(conn, previous, {
-                  ...previous,
-                  timezone: zone,
-                  policy: {
-                    ...s.defaults,
-                    ...supplied("policy", s.json(old[0].policy)),
-                    ...previous.room_policy,
-                  },
-                });
+                remapPlans.push(
+                  await require("./period-remap").authorize(
+                    conn,
+                    previous,
+                    {
+                      ...previous,
+                      timezone: zone,
+                      policy: {
+                        ...s.defaults,
+                        ...supplied("policy", s.json(old[0].policy)),
+                        ...previous.room_policy,
+                      },
+                    },
+                    remap,
+                  ),
+                );
               }
               const future = await require("./lifecycle").futureReservations(
                 conn,
@@ -577,15 +585,23 @@ for (const type of ["areas", "rooms"])
                 "SELECT timezone,policy FROM booking_areas WHERE id=?",
                 [destination],
               );
-              await requirePeriodTransition(conn, r, {
-                ...r,
-                timezone: target[0].timezone,
-                policy: {
-                  ...s.defaults,
-                  ...s.json(target[0].policy),
-                  ...supplied("policy", r.room_policy),
-                },
-              });
+              remapPlans.push(
+                await require("./period-remap").authorize(
+                  conn,
+                  r,
+                  {
+                    ...r,
+                    area_id: destination,
+                    timezone: target[0].timezone,
+                    policy: {
+                      ...s.defaults,
+                      ...s.json(target[0].policy),
+                      ...supplied("policy", r.room_policy),
+                    },
+                  },
+                  remap,
+                ),
+              );
               const future = await require("./lifecycle").futureReservations(
                 conn,
                 id,
@@ -667,6 +683,17 @@ for (const type of ["areas", "rooms"])
               method === "post" ? "room-created" : "room-updated",
             );
           }
+          if (
+            remap?.rooms.some(
+              (selection) =>
+                !remapPlans.some((plan) => plan?.room_id === selection.room_id),
+            )
+          )
+            throw new s.BookingError(
+              400,
+              "Period remap contains an unaffected room",
+            );
+          await require("./period-remap").apply(conn, req.user, remapPlans);
         });
         ok(res, { id });
       }),
@@ -1125,6 +1152,7 @@ router.use(require("./calendar-import").router);
 router.use(require("./importer").router);
 router.use(require("./room-fields").router);
 router.use(require("./calendar-settings").router);
+router.use(require("./period-remap").router);
 router.use((err, req, res, next) => {
   if (err instanceof s.BookingError || err instanceof roomFields.RoomFieldError)
     return res.status(err.status).json({

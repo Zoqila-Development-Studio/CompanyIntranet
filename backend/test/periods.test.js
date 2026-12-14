@@ -110,6 +110,357 @@ const list = (room, actor = user) =>
     actor,
   );
 
+const transition = (type, entity, target, choices = {}, actor = admin) =>
+  api(`/${type}/${entity.id}/period-remap-preview`, actor, "POST", {
+    target,
+    choices,
+  });
+const approval = (preview) => ({
+  rooms: preview.rooms.map(({ room_id, revision, choices }) => ({
+    room_id,
+    revision,
+    choices,
+  })),
+});
+const reviewedUpdate = async (type, entity, target, preview, actor = admin) => {
+  const future = await api(`/${type}/${entity.id}/future`, actor);
+  const current = (
+    await query(`SELECT name FROM booking_${type} WHERE id=?`, [entity.id])
+  )[0];
+  return request(`/${type}/${entity.id}`, actor, "PUT", {
+    name: current.name,
+    ...target,
+    ack_future: future.map((row) => row.id),
+    period_remap: approval(preview),
+  });
+};
+
+test("reviewed period insertion remaps history, repeat anchors and exceptions without changing ownership or source IDs", async () => {
+  const { area, room } = await fixture({
+    periods: names.map((name) => ({ name })),
+  });
+  await api("/reservations", user, "POST", {
+    ...input(room, 1, 2),
+    private: true,
+    recurrence: { frequency: "daily", count: 3, exceptions: ["2030-03-19"] },
+  });
+  const old = await query(
+    "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY start_utc_ms",
+    [room.id],
+  );
+  old[0].source_id = "remap-review:entry:" + randomUUID();
+  await query("UPDATE booking_reservations SET source_id=? WHERE id=?", [
+    old[0].source_id,
+    old[0].id,
+  ]);
+  await query("UPDATE booking_series SET source_id=? WHERE id=?", [
+    "remap-review:repeat:" + randomUUID(),
+    old[0].series_id,
+  ]);
+  await api(`/reservations/${old[0].id}/cancel`, user, "POST", {
+    revision: old[0].revision,
+    scope: "occurrence",
+  });
+  const group = (
+    await query("SELECT * FROM booking_series WHERE id=?", [old[0].series_id])
+  )[0];
+  const target = {
+    policy: {
+      periods: [{ name: "Opening" }, ...names.map((name) => ({ name }))],
+    },
+  };
+  const preview = await transition("areas", area, target);
+  assert.equal(preview.rooms[0].count, 2);
+  assert.equal(preview.rooms[0].series_count, 1);
+  assert.equal(preview.can_apply, true);
+  assert.equal(
+    (await reviewedUpdate("areas", area, target, preview)).status,
+    200,
+  );
+  const after = await query(
+    "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY start_utc_ms",
+    [room.id],
+  );
+  assert.deepEqual(
+    after.map((row) => [
+      row.id,
+      row.owner_id,
+      row.series_id,
+      row.status,
+      row.private,
+      row.source_id,
+    ]),
+    old.map((row, i) => [
+      row.id,
+      row.owner_id,
+      row.series_id,
+      i === 0 ? "cancelled" : row.status,
+      row.private,
+      row.source_id,
+    ]),
+  );
+  assert.ok(
+    after.every(
+      (row, i) =>
+        Number(row.start_utc_ms) === Number(old[i].start_utc_ms) + 60000 &&
+        Number(row.end_utc_ms) === Number(old[i].end_utc_ms) + 60000,
+    ),
+  );
+  const rule = s.json(
+    (await query("SELECT rule FROM booking_series WHERE id=?", [group.id]))[0]
+      .rule,
+  );
+  assert.equal(
+    (
+      await query("SELECT source_id FROM booking_series WHERE id=?", [group.id])
+    )[0].source_id,
+    group.source_id,
+  );
+  assert.deepEqual(rule.exceptions, s.json(group.rule).exceptions);
+  assert.equal(
+    DateTime.fromISO(rule.anchor.start).toMillis(),
+    DateTime.fromISO(s.json(group.rule).anchor.start).toMillis() + 60000,
+  );
+  assert.equal(
+    (await api(`/reservations/${after[1].id}`, user)).period_range,
+    "Workshop–Review",
+  );
+  assert.equal(
+    Number(
+      (
+        await query(
+          "SELECT COUNT(*) n FROM booking_audit WHERE room_id=? AND action='period-remapped'",
+          [room.id],
+        )
+      )[0].n,
+    ),
+    2,
+  );
+});
+
+test("a conflicting period remap rolls back every room and lists dates; cancelled overlaps are retained", async () => {
+  const { area, room } = await fixture({
+    periods: names.map((name) => ({ name })),
+  });
+  const second = await api("/rooms", admin, "POST", {
+    name: "Second",
+    area_id: area.id,
+  });
+  for (const r of [room, second])
+    for (const i of [0, 1])
+      await api("/reservations", user, "POST", input(r, i));
+  const target = {
+    policy: {
+      periods: [
+        { name: "Merged" },
+        ...names.slice(2).map((name) => ({ name })),
+      ],
+    },
+  };
+  const initial = await transition("areas", area, target),
+    choices = {};
+  for (const plan of initial.rooms)
+    choices[plan.room_id] = Object.fromEntries(
+      plan.items.map((item) => [
+        item.key,
+        { start: date + "T12:00:00", end: date + "T12:01:00" },
+      ]),
+    );
+  const review = await transition("areas", area, target, choices);
+  assert.equal(review.can_apply, false);
+  assert.ok(review.rooms.every((plan) => plan.conflicts[0].date === date));
+  const original = await query(
+    "SELECT id,start_utc_ms,end_utc_ms,revision FROM booking_reservations WHERE room_id IN (?,?) ORDER BY id",
+    [room.id, second.id],
+  );
+  const failed = await reviewedUpdate("areas", area, target, review);
+  assert.equal(failed.status, 409);
+  assert.ok(failed.value.conflicts.length);
+  assert.deepEqual(
+    await query(
+      "SELECT id,start_utc_ms,end_utc_ms,revision FROM booking_reservations WHERE room_id IN (?,?) ORDER BY id",
+      [room.id, second.id],
+    ),
+    original,
+  );
+  assert.equal(
+    s.json(
+      (await query("SELECT policy FROM booking_areas WHERE id=?", [area.id]))[0]
+        .policy,
+    ).periods[0].name,
+    names[0],
+  );
+  for (const r of [room, second]) {
+    const row = (await list(r)).find((row) => row.period_start === names[1]);
+    await api(`/reservations/${row.id}/cancel`, user, "POST", {
+      revision: row.revision,
+      scope: "occurrence",
+    });
+  }
+  const valid = await transition("areas", area, target, choices);
+  assert.equal(valid.can_apply, true);
+  assert.equal(
+    (await reviewedUpdate("areas", area, target, valid)).status,
+    200,
+  );
+});
+
+test("period preview revisions reject changed bookings, changed choices and concurrent writers", async () => {
+  const { area, room } = await fixture({
+    periods: names.map((name) => ({ name })),
+  });
+  await api("/reservations", user, "POST", input(room, 0));
+  const target = {
+    policy: {
+      periods: [{ name: "Opening" }, ...names.map((name) => ({ name }))],
+    },
+  };
+  let review = await transition("areas", area, target);
+  await api("/reservations", user, "POST", input(room, 2));
+  assert.equal(
+    (await reviewedUpdate("areas", area, target, review)).status,
+    409,
+  );
+  review = await transition("areas", area, target);
+  const tampered = structuredClone(review);
+  tampered.rooms[0].choices[tampered.rooms[0].items[0].key].end =
+    date + "T12:03:00";
+  assert.equal(
+    (await reviewedUpdate("areas", area, target, tampered)).status,
+    409,
+  );
+  const [change, booking] = await Promise.all([
+    reviewedUpdate("areas", area, target, review),
+    request("/reservations", admin, "POST", input(room, 1)),
+  ]);
+  assert.equal(booking.status, 200);
+  assert.ok([200, 409].includes(change.status));
+  const active = await query(
+    "SELECT start_utc_ms,end_utc_ms FROM booking_reservations WHERE room_id=? AND status='approved' ORDER BY start_utc_ms",
+    [room.id],
+  );
+  assert.ok(
+    active.every(
+      (row, i) =>
+        !i || Number(active[i - 1].end_utc_ms) <= Number(row.start_utc_ms),
+    ),
+  );
+});
+
+test("period timezone and schedule-mode transitions require explicit boundaries and retain local dates", async () => {
+  const { area, room } = await fixture({
+    periods: names.map((name) => ({ name })),
+  });
+  await api("/reservations", user, "POST", input(room, 1, 2));
+  const target = {
+    timezone: "Europe/London",
+    policy: { periods: names.map((name) => ({ name })) },
+  };
+  const timezone = await transition("areas", area, target);
+  assert.equal(
+    (await reviewedUpdate("areas", area, target, timezone)).status,
+    200,
+  );
+  assert.equal(
+    (await api(`/reservations/${timezone.rooms[0].items[0].id}`, user))
+      .period_start_date,
+    date,
+  );
+  const clockTarget = {
+    policy: { periods: [], open: "00:00", close: "24:00" },
+  };
+  const missing = await transition("areas", area, clockTarget);
+  assert.equal(missing.can_apply, false);
+  const key = missing.rooms[0].items[0].key;
+  const choices = {
+    [room.id]: {
+      [key]: { start: date + "T09:00:00", end: date + "T10:00:00" },
+    },
+  };
+  const clock = await transition("areas", area, clockTarget, choices);
+  assert.equal(
+    (await reviewedUpdate("areas", area, clockTarget, clock)).status,
+    200,
+  );
+  const toPeriods = { policy: { periods: names.map((name) => ({ name })) } };
+  const unchosen = await transition("areas", area, toPeriods);
+  assert.equal(unchosen.can_apply, false);
+  const back = await transition("areas", area, toPeriods, {
+    [room.id]: {
+      [key]: { start: date + "T12:01:00", end: date + "T12:03:00" },
+    },
+  });
+  assert.equal(
+    (await reviewedUpdate("areas", area, toPeriods, back)).status,
+    200,
+  );
+  assert.equal(
+    (await api(`/reservations/${timezone.rooms[0].items[0].id}`, user))
+      .period_range,
+    "Workshop–Review",
+  );
+});
+
+test("only current room managers may preview/apply room remaps, including group removal", async () => {
+  const { room } = await fixture({ periods: names.map((name) => ({ name })) });
+  await api("/reservations", user, "POST", {
+    ...input(room),
+    private: true,
+    title: "Private remap test",
+  });
+  const target = {
+    policy: {
+      periods: [{ name: "Opening" }, ...names.map((name) => ({ name }))],
+    },
+  };
+  assert.equal(
+    (
+      await request(`/rooms/${room.id}/period-remap-preview`, editor, "POST", {
+        target,
+      })
+    ).status,
+    403,
+  );
+  const group = randomUUID();
+  await query("INSERT INTO `groups` (id,name) VALUES (?,?)", [
+    group,
+    "Period manager " + group,
+  ]);
+  await query("INSERT INTO user_groups (user_id,group_id) VALUES (?,?)", [
+    editor.id,
+    group,
+  ]);
+  await api(`/rooms/${room.id}/grants`, admin, "PUT", {
+    grants: [
+      { subject_type: "group", subject_id: group, permission: "manage" },
+    ],
+  });
+  const review = await transition("rooms", room, target, {}, editor);
+  assert.equal(review.rooms[0].items[0].title, "Private remap test");
+  await query("DELETE FROM user_groups WHERE user_id=? AND group_id=?", [
+    editor.id,
+    group,
+  ]);
+  assert.equal(
+    (
+      await request(`/rooms/${room.id}`, editor, "PUT", {
+        name: "Period room",
+        policy: target.policy,
+        period_remap: approval(review),
+      })
+    ).status,
+    403,
+  );
+  assert.equal(
+    (
+      await request(`/rooms/${room.id}/period-remap-preview`, editor, "POST", {
+        target,
+      })
+    ).status,
+    403,
+  );
+});
+
 test("period definitions require unique names, consistent mappings, positive ordered times and at most sixty units", () => {
   for (const definition of [
     [{ name: "One", start: "09:00" }],
@@ -128,6 +479,129 @@ test("period definitions require unique names, consistent mappings, positive ord
     s.parse(s.policySchema, { periods: names.map((name) => ({ name })) })
       .periods.length,
     4,
+  );
+});
+
+test("room reordering retains pending approvals, maintenance and private visibility with stable IDs", async () => {
+  const { room } = await fixture({
+    periods: names.map((name) => ({ name })),
+    approvals: true,
+  });
+  await api("/reservations", user, "POST", {
+    ...input(room, 0),
+    private: true,
+    title: "Private pending",
+  });
+  await api("/reservations", admin, "POST", {
+    ...input(room, 2),
+    kind: "maintenance",
+    title: "Maintenance",
+  });
+  const original = await query(
+    "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY id",
+    [room.id],
+  );
+  const target = {
+    policy: {
+      periods: [...names].reverse().map((name) => ({ name })),
+      approvals: true,
+    },
+  };
+  const preview = await transition("rooms", room, target);
+  assert.equal(preview.can_apply, true);
+  assert.equal(
+    (await reviewedUpdate("rooms", room, target, preview)).status,
+    200,
+  );
+  const after = await query(
+    "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY id",
+    [room.id],
+  );
+  assert.deepEqual(
+    after.map((row) => [row.id, row.status, row.kind, row.owner_id]),
+    original.map((row) => [row.id, row.status, row.kind, row.owner_id]),
+  );
+  const pending = after.find((row) => row.status === "pending");
+  assert.equal((await api(`/reservations/${pending.id}`, other)).title, "Busy");
+  assert.equal(
+    (await api(`/reservations/${pending.id}`, other)).period_range,
+    "Assembly",
+  );
+  await api(`/reservations/${pending.id}/approve`, admin, "POST", {
+    revision: pending.revision,
+  });
+  assert.equal(
+    (await api(`/reservations/${pending.id}`, user)).status,
+    "approved",
+  );
+});
+
+test("a failure after remap writes rolls back metadata, history, series anchors and audit together", async () => {
+  const { area, room } = await fixture({
+    periods: names.map((name) => ({ name })),
+  });
+  await api("/reservations", user, "POST", {
+    ...input(room, 0),
+    recurrence: { frequency: "daily", count: 2 },
+  });
+  const target = {
+    policy: {
+      periods: [{ name: "Opening" }, ...names.map((name) => ({ name }))],
+    },
+  };
+  const preview = await transition("areas", area, target);
+  const rows = await query(
+    "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY id",
+    [room.id],
+  );
+  const anchors = await query("SELECT * FROM booking_series WHERE id=?", [
+    rows[0].series_id,
+  ]);
+  const audit = await query(
+    "SELECT * FROM booking_audit WHERE room_id=? ORDER BY id",
+    [room.id],
+  );
+  const original = s.audit;
+  let reached = false;
+  s.audit = async (...args) => {
+    if (args[4] === "period-remapped") {
+      reached = true;
+      throw new Error("Synthetic post-write failure");
+    }
+    return original(...args);
+  };
+  try {
+    assert.equal(
+      (await reviewedUpdate("areas", area, target, preview)).status,
+      500,
+    );
+  } finally {
+    s.audit = original;
+  }
+  assert.ok(reached);
+  assert.deepEqual(
+    await query(
+      "SELECT * FROM booking_reservations WHERE room_id=? ORDER BY id",
+      [room.id],
+    ),
+    rows,
+  );
+  assert.deepEqual(
+    await query("SELECT * FROM booking_series WHERE id=?", [rows[0].series_id]),
+    anchors,
+  );
+  assert.deepEqual(
+    await query("SELECT * FROM booking_audit WHERE room_id=? ORDER BY id", [
+      room.id,
+    ]),
+    audit,
+  );
+  assert.equal(
+    s.json(
+      (await query("SELECT policy FROM booking_areas WHERE id=?", [area.id]))[0]
+        .policy,
+    ).periods[0].name,
+    names[0],
   );
 });
 test("timed and untimed periods retain identical logical UTC boundaries while actual mappings remain separate", () => {
