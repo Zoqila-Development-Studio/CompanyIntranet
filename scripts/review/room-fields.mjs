@@ -85,7 +85,7 @@ async function pageFor(actor, viewport = { width: 1440, height: 1050 }) {
   return page;
 }
 async function openRoom(page) {
-  await page.getByRole("button", { name: "Manage rooms", exact: true }).click();
+  await page.goto(base + "/admin?section=boardroom&view=rooms");
   await page.getByRole("button", { name: new RegExp("^" + room.name) }).click();
   const dialog = page.getByRole("dialog");
   await dialog
@@ -197,7 +197,7 @@ try {
     tracesDir: path.join(dir, "traces"),
   });
   const p = await pageFor(actors[0]);
-  await p.getByRole("button", { name: "Manage rooms", exact: true }).click();
+  await p.getByRole("link", { name: "Admin Panel", exact: true }).click();
   await p
     .getByRole("button", { name: "Configure room fields", exact: true })
     .click();
@@ -374,7 +374,7 @@ try {
   assert.deepEqual(external, []);
   assert.equal(
     await employee
-      .getByRole("button", { name: "Manage rooms", exact: true })
+      .getByRole("button", { name: "Room setup", exact: true })
       .count(),
     0,
   );
@@ -596,7 +596,7 @@ try {
   await manager.reload();
   assert.equal(
     await manager
-      .getByRole("button", { name: "Manage rooms", exact: true })
+      .getByRole("button", { name: "Room setup", exact: true })
       .count(),
     0,
   );

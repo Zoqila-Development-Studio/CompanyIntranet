@@ -122,10 +122,38 @@ export function calendarRange(
       !anchor.room.permissions.manage
     : requested.some((c) => c.room.policy.allowMultiRoom === false);
   const last = confined ? from.column : to.column;
-  const chosen = columns.slice(
+  const visibleColumns = columns.slice(
     Math.min(from.column, last),
     Math.max(from.column, last) + 1,
   );
+  // A week rectangle means a daily series through the last selected date.
+  // Hidden display days still belong to that series and must participate in
+  // conflict preview; removing a visual column must never shift its end date.
+  const firstColumn = visibleColumns[0],
+    lastColumn = visibleColumns[visibleColumns.length - 1];
+  const selectedDate = DateTime.fromISO(firstColumn.date, {
+    zone: firstColumn.room.timezone,
+  });
+  const dayCount =
+    Math.round(
+      DateTime.fromISO(lastColumn.date, {
+        zone: firstColumn.room.timezone,
+      }).diff(selectedDate, "days").days,
+    ) + 1;
+  const chosen = isWeek
+    ? calendarDays(selectedDate, dayCount).map((day) => ({
+        room: firstColumn.room,
+        date: day.toISODate(),
+        origin: DateTime.fromISO(
+          day.toISODate() +
+            "T" +
+            DateTime.fromMillis(firstColumn.origin, {
+              zone: firstColumn.room.timezone,
+            }).toFormat("HH:mm:ss"),
+          { zone: firstColumn.room.timezone },
+        ).toMillis(),
+      }))
+    : visibleColumns;
   const spans = chosen.map((c) => {
     const window = roomWindow(c.room, c.date);
     const slot = Math.max(

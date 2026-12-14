@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { DateTime } from "luxon";
 import {
   CalendarDays,
@@ -15,6 +16,14 @@ import BookingRegister from "@/components/BookingRegister";
 import BookingNotice from "@/components/BookingNotice";
 import BookingCalendar from "@/components/BookingCalendar";
 import { clockSeconds, roomWindow, weekStart } from "@/lib/booking-calendar";
+import {
+  calendarDefaults,
+  calendarYearStart,
+  initialCalendarSelection,
+  visibleCalendarDay,
+  type CalendarSettings,
+  type CalendarSelection,
+} from "@/lib/booking-calendar-settings";
 import { RoomFieldsDisplay } from "@/components/BookingRoomFields";
 import { useAuth } from "@/contexts/AuthContext";
 import {
@@ -60,7 +69,7 @@ const blank = (room?: BookingRoom) => ({
   kind: "booking",
   scope: "occurrence",
 });
-export default function Boardrooms() {
+export default function Boardrooms({ adminView }: { adminView?: "rooms" | "reports" | "approvals" } = {}) {
   const { user } = useAuth();
   const [rooms, setRooms] = useState<BookingRoom[]>([]),
     [rows, setRows] = useState<Reservation[]>([]),
@@ -68,9 +77,10 @@ export default function Boardrooms() {
     [roomId, setRoomId] = useState("");
   const [date, setDate] = useState(DateTime.now().toISODate()),
     [view, setView] = useState("day"),
-    [tab, setTab] = useState("calendar"),
+    [employeeTab, setTab] = useState("calendar"),
     [search, setSearch] = useState(""),
     [status, setStatus] = useState("");
+  const tab = adminView === "rooms" ? "admin" : adminView || employeeTab;
   const [busy, setBusy] = useState(false),
     [loadedKey, setLoadedKey] = useState(""),
     [dataError, setDataError] = useState(""),
@@ -87,6 +97,8 @@ export default function Boardrooms() {
     [exceptions, setExceptions] = useState(""),
     [preview, setPreview] = useState<any>(null),
     [saving, setSaving] = useState(false);
+  const busyRef = useRef(busy);
+  busyRef.current = busy;
   const [nth, setNth] = useState(""),
     [overflow, setOverflow] = useState("clamp"),
     [monthDay, setMonthDay] = useState(""),
@@ -96,6 +108,17 @@ export default function Boardrooms() {
   const [subscription, setSubscription] = useState(""),
     [subscriptions, setSubscriptions] = useState<any[]>([]),
     [registration, setRegistration] = useState<any>(null);
+  const [calendarConfig, setCalendarConfig] =
+      useState<CalendarSettings>(calendarDefaults),
+    [calendarReady, setCalendarReady] = useState(false),
+    [calendarLoadVersion, setCalendarLoadVersion] = useState(0),
+    [preferenceError, setPreferenceError] = useState("");
+  const preferenceWrites = useRef<{
+    running: boolean;
+    next: CalendarSelection | null;
+  }>({ running: false, next: null });
+  const currentUser = useRef(user?.id);
+  currentUser.current = user?.id;
   const visibleRooms = tab === "calendar" ? rooms.filter(isActive) : rooms;
   const activeArea = visibleRooms.some((r) => r.area_id === area) ? area : "";
   const filteredRooms = visibleRooms.filter(
@@ -119,16 +142,18 @@ export default function Boardrooms() {
   const anchor = DateTime.fromISO(date, { zone });
   const start =
     view === "week"
-      ? weekStart(anchor)
-      : anchor.startOf(
-          view === "year"
-            ? "year"
-            : view === "month"
-              ? "month"
-              : view === "week"
-                ? "week"
-                : "day",
-        );
+      ? weekStart(anchor, calendarConfig.weekStartsOn)
+      : view === "year"
+        ? calendarYearStart(anchor, calendarConfig.yearStartMonth)
+        : anchor.startOf(
+            view === "year"
+              ? "year"
+              : view === "month"
+                ? "month"
+                : view === "week"
+                  ? "week"
+                  : "day",
+          );
   const end = start.plus(
     view === "year"
       ? { years: 1 }
@@ -169,21 +194,60 @@ export default function Boardrooms() {
     tab,
     zone,
     queryString,
+    calendarConfig.revision,
   ]);
   const latestRequest = useRef({ key: dataKey, query: queryString });
   latestRequest.current = { key: dataKey, query: queryString };
   const requestVersion = useRef(0);
-  const selectionInitialised = useRef(false);
-  const initialiseSelection = (current: BookingRoom[]) => {
-    if (selectionInitialised.current) return;
-    selectionInitialised.current = true;
-    const first = current.find(
-      (room) => isActive(room) && room.permissions.availability,
-    );
-    if (first) setArea(first.area_id);
-  };
-  const viewReady = !busy && loadedKey === dataKey && !dataError;
+  useEffect(() => {
+    if (!user?.id) return;
+    let current = true;
+    setCalendarReady(false);
+    setLoadedKey("");
+    preferenceWrites.current.next = null;
+    preferenceWrites.current = { running: false, next: null };
+    setBusy(true);
+    setDataError("");
+    setPreferenceError("");
+    Promise.all([
+      api<CalendarSettings>("/calendar/settings"),
+      api<CalendarSelection | null>("/calendar/selection"),
+      api<BookingRoom[]>("/rooms?include_inactive=true"),
+    ])
+      .then(([config, saved, currentRooms]) => {
+        if (!current) return;
+        const initial = initialCalendarSelection(config, saved, currentRooms);
+        setCalendarConfig(config);
+        setRooms(currentRooms);
+        setArea(initial.areaId);
+        setRoomId(initial.roomId);
+        setView(initial.view);
+        setDate(initial.date);
+        setCalendarReady(true);
+      })
+      .catch((e) => {
+        if (current) {
+          setError(e.message);
+          setDataError(
+            "Calendar settings could not be loaded. Refresh to retry.",
+          );
+        }
+      })
+      .finally(() => {
+        if (current) setBusy(false);
+      });
+    return () => {
+      current = false;
+      preferenceWrites.current.next = null;
+    };
+  }, [user?.id, user?.role, calendarLoadVersion]);
+  const viewReady =
+    calendarReady && !busy && loadedKey === dataKey && !dataError;
   const load = async () => {
+    if (!calendarReady) {
+      setCalendarLoadVersion((v) => v + 1);
+      return;
+    }
     if (!anchor.isValid) {
       setBusy(false);
       setDataError("Choose a valid calendar date.");
@@ -196,6 +260,13 @@ export default function Boardrooms() {
     setDataError("");
     setError("");
     try {
+      const config = await api<CalendarSettings>("/calendar/settings");
+      if (config.revision !== calendarConfig.revision) {
+        setCalendarConfig(config);
+        if (anchor.isValid)
+          setDate(visibleCalendarDay(anchor, config.hiddenDays).toISODate());
+        return;
+      }
       const r = await api<BookingRoom[]>("/rooms?include_inactive=true");
       const b = await api<Reservation[]>("/reservations?" + target.query);
       if (
@@ -203,7 +274,6 @@ export default function Boardrooms() {
         target.key === latestRequest.current.key
       ) {
         setRooms(r);
-        initialiseSelection(r);
         setRows(b);
         setLoadedKey(target.key);
       }
@@ -220,6 +290,7 @@ export default function Boardrooms() {
     }
   };
   useEffect(() => {
+    if (!calendarReady) return;
     let current = true;
     const target = latestRequest.current;
     const version = ++requestVersion.current;
@@ -241,7 +312,6 @@ export default function Boardrooms() {
           target.key === latestRequest.current.key
         ) {
           setRooms(r);
-          initialiseSelection(r);
           setRows(b);
           setLoadedKey(target.key);
           setError("");
@@ -263,7 +333,79 @@ export default function Boardrooms() {
       current = false;
       clearTimeout(timer);
     };
-  }, [dataKey]);
+  }, [dataKey, calendarReady]);
+  useEffect(() => {
+    if (
+      !viewReady ||
+      tab !== "calendar" ||
+      !calendarConfig.rememberSelection ||
+      !user?.id
+    )
+      return;
+    const owner = user.id;
+    const timer = setTimeout(() => {
+      const queue = preferenceWrites.current;
+      queue.next = { areaId: activeArea, roomId: activeRoomId, date, view };
+      if (queue.running) return;
+      queue.running = true;
+      void (async () => {
+        try {
+          while (queue.next && currentUser.current === owner) {
+            const next = queue.next;
+            queue.next = null;
+            try {
+              await api("/calendar/selection", "PUT", next);
+              if (currentUser.current === owner) setPreferenceError("");
+            } catch (e) {
+              if (currentUser.current === owner && !queue.next)
+                setPreferenceError(
+                  "Your calendar choices could not be remembered. Refresh or choose a view to retry.",
+                );
+            }
+          }
+        } finally {
+          queue.running = false;
+        }
+      })();
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [
+    viewReady,
+    tab,
+    calendarConfig.rememberSelection,
+    activeArea,
+    activeRoomId,
+    date,
+    view,
+    user?.id,
+  ]);
+  useEffect(() => {
+    if (!calendarReady || !calendarConfig.refreshSeconds) return;
+    let current = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = async () => {
+      if (
+        document.visibilityState === "visible" &&
+        !busyRef.current &&
+        !(navigator as any).connection?.saveData &&
+        !dialog &&
+        !saving
+      )
+        await load();
+      // Wait after completion so slow requests cannot starve rendering or overlap.
+      if (current) timer = setTimeout(refresh, calendarConfig.refreshSeconds * 1000);
+    };
+    timer = setTimeout(refresh, calendarConfig.refreshSeconds * 1000);
+    return () => { current = false; clearTimeout(timer); };
+  }, [calendarReady, calendarConfig.refreshSeconds, dataKey, dialog, saving]);
+  const setCalendarDate = (value: string) => {
+    const parsed = DateTime.fromISO(value, { zone });
+    setDate(
+      parsed.isValid
+        ? visibleCalendarDay(parsed, calendarConfig.hiddenDays).toISODate()
+        : value,
+    );
+  };
   const canManage =
       user?.role === "admin" || rooms.some((r) => r.permissions.manage),
     canApprove = rooms.some((r) => r.permissions.approve);
@@ -537,9 +679,9 @@ export default function Boardrooms() {
         : DateTime.TIME_SIMPLE,
     );
   };
-  return (
-    <WorkspaceShell title="Boardroom Booking">
-      <main className="mx-auto w-full max-w-[1500px] flex-1 p-4 sm:p-6">
+  const content = (
+      <div className={adminView ? "w-full min-w-0" : "mx-auto w-full max-w-[1500px] flex-1 p-4 sm:p-6"}>
+        {!adminView && <>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold">Boardroom Booking</h1>
@@ -562,9 +704,6 @@ export default function Boardrooms() {
           {[
             ["calendar", "Availability"],
             ["mine", "My Bookings"],
-            ...(canApprove ? [["approvals", "Approvals"]] : []),
-            ...(canManage ? [["admin", "Manage rooms"]] : []),
-            ["reports", "Reports"],
           ].map(([key, label]) => (
             <Button
               key={key}
@@ -574,6 +713,7 @@ export default function Boardrooms() {
               {label}
             </Button>
           ))}
+          {(user?.role === "admin" || rooms.length > 0) && <Button asChild variant="outline"><Link to={`/admin?section=boardroom&view=${canManage ? "rooms" : canApprove ? "approvals" : "reports"}`}><Settings size={16} className="mr-2" />Admin Panel</Link></Button>}
           {tab === "calendar" && (
             <Input
               aria-label="Search bookings"
@@ -584,6 +724,7 @@ export default function Boardrooms() {
             />
           )}
         </nav>
+        </>}
         {error && (
           <div
             role="alert"
@@ -596,15 +737,20 @@ export default function Boardrooms() {
           </div>
         )}
         {tab === "admin" ? (
-          viewReady ? (
-            <BookingAdmin rooms={rooms} onChange={load} />
-          ) : (
-            <p role="status" className="text-sm">
-              {dataError
-                ? "Room settings could not be loaded. Retry the current selection."
-                : "Loading room settings…"}
-            </p>
-          )
+          <>
+            {!viewReady && (
+              <p role="status" className="text-sm">
+                {dataError
+                  ? "Room settings could not be loaded. Retry the current selection."
+                  : "Loading room settings…"}
+              </p>
+            )}
+            <div hidden={!viewReady || !canManage}>
+              {calendarReady && canManage && (
+                <BookingAdmin rooms={rooms} onChange={load} />
+              )}
+            </div>
+          </>
         ) : (
           <>
             <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border bg-card p-3">
@@ -612,6 +758,7 @@ export default function Boardrooms() {
                 Site / area
                 <select
                   aria-label="Site / area"
+                  disabled={!calendarReady}
                   className={select}
                   value={activeArea}
                   onChange={(e) => {
@@ -634,6 +781,7 @@ export default function Boardrooms() {
                 Room
                 <select
                   aria-label="Room"
+                  disabled={!calendarReady}
                   className={select}
                   value={activeRoomId}
                   onChange={(e) => setRoomId(e.target.value)}
@@ -651,15 +799,21 @@ export default function Boardrooms() {
                 Date
                 <Input
                   aria-label="Calendar date"
+                  disabled={!calendarReady}
                   type="date"
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) =>
+                    tab === "calendar"
+                      ? setCalendarDate(e.target.value)
+                      : setDate(e.target.value)
+                  }
                 />
               </label>
               <label className="flex flex-col gap-1 text-xs font-medium">
                 View
                 <select
                   aria-label="View"
+                  disabled={!calendarReady}
                   className={select}
                   value={view}
                   onChange={(e) => setView(e.target.value)}
@@ -680,13 +834,18 @@ export default function Boardrooms() {
                 <RefreshCw className={busy ? "animate-spin" : ""} size={16} />
               </Button>
             </div>
+            {preferenceError && (
+              <p role="status" className="mb-3 text-sm text-muted-foreground">
+                {preferenceError}
+              </p>
+            )}
             {inactiveSelection && (
               <p
                 role="status"
                 className="mb-4 rounded-lg border bg-card p-3 text-sm"
               >
                 The selected room or area is inactive. Availability shows active
-                rooms. Use My Bookings or Reports for retained bookings.
+                rooms. Use My Bookings or Boardroom reports in the Admin Panel for retained bookings.
               </p>
             )}
             {tab !== "calendar" && (
@@ -850,8 +1009,8 @@ export default function Boardrooms() {
                 <h2 className="font-semibold">No rooms available</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {user?.role === "admin"
-                    ? "Add or activate an area and room in Manage rooms."
-                    : "No active rooms are available. You can still review authorised history in My Bookings and Reports."}
+                    ? "Add or activate an area and room in Admin Panel → Boardroom → Room setup."
+                    : "No active rooms are available. Review authorised history in My Bookings or Admin Panel → Boardroom → Reports."}
                 </p>
               </div>
             )}
@@ -970,12 +1129,16 @@ export default function Boardrooms() {
                   roomId={activeRoomId}
                   zone={zone}
                   search={search}
-                  onDate={setDate}
+                  onDate={setCalendarDate}
                   onView={setView}
                   onRoom={setRoomId}
                   onOpen={openBooking}
                   onNew={openNew}
                   onResize={resizeBooking}
+                  options={calendarConfig}
+                  isBookAdmin={
+                    user?.role === "admin" || !!selected?.permissions.manage
+                  }
                 />
               )}
             </div>
@@ -1774,7 +1937,7 @@ export default function Boardrooms() {
             </form>
           </DialogContent>
         </Dialog>
-      </main>
-    </WorkspaceShell>
+      </div>
   );
+  return adminView ? content : <WorkspaceShell title="Boardroom Booking">{content}</WorkspaceShell>;
 }

@@ -70,6 +70,7 @@ const area = await call("/booking/areas", admin, "POST", {
     },
   }),
   rooms = [];
+area.name = "Gesture review " + tag;
 for (const name of ["First room", "Second room", "Single-room policy"])
   rooms.push({
     ...(await call("/booking/rooms", admin, "POST", {

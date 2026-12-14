@@ -986,6 +986,7 @@ router.use(require("./notice").router);
 router.use(require("./calendar-import").router);
 router.use(require("./importer").router);
 router.use(require("./room-fields").router);
+router.use(require("./calendar-settings").router);
 router.use((err, req, res, next) => {
   if (err instanceof s.BookingError || err instanceof roomFields.RoomFieldError)
     return res.status(err.status).json({

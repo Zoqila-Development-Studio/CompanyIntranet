@@ -1,4 +1,5 @@
-import { Link as RouterLink } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import BoardroomAdministration, { useBoardroomAccess } from "@/components/BoardroomAdministration";
 import AdminSideNavigation from "@/components/AdminSideNavigation";
 import ToolbarUserMenu from "@/components/ToolbarUserMenu";
 import { getThemePrimaryHex, emailColors } from "@/lib/theme-colors";
@@ -476,10 +477,17 @@ const SortableUrlLink = ({
 
 const AdminPanel = () => {
   const navigate = useNavigate();
+  const [sectionParams, setSectionParams] = useSearchParams();
+  const boardroomAccess = useBoardroomAccess();
   const { user: authUser, logout } = useAuth();
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState("news");
-  const [sidebarTab, setSidebarTab] = useState("news");
+  const [activeTab, setActiveTab] = useState(sectionParams.get("section") || "news");
+  const [sidebarTab, setSidebarTab] = useState(sectionParams.get("section") || "news");
+  useEffect(() => {
+    const section = sectionParams.get("section") || "news";
+    setActiveTab(section);
+    setSidebarTab(section);
+  }, [sectionParams]);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -721,6 +729,8 @@ const AdminPanel = () => {
   };
 
   const canViewTab = (tabValue: string): boolean => {
+    // Room access is resolved by the booking API, independently of editor role permissions.
+    if (tabValue === "boardroom") return authUser?.role === "admin" || boardroomAccess.reports;
     // Admins can always see everything
     if (authUser?.role === "admin") return true;
     // If permissions haven't loaded from backend yet, only show news for non-admins
@@ -798,13 +808,13 @@ const AdminPanel = () => {
 
   // Set initial active tab to first visible tab when permissions load
   useEffect(() => {
-    const allTabs = ["news", "categories", "urls", "users", "roles", "groups", "faqs", "email", "theme", "signatures"];
+    const allTabs = ["news", "categories", "urls", "users", "roles", "groups", "faqs", "email", "theme", "signatures", "boardroom"];
     const visibleTabs = allTabs.filter(tab => canViewTab(tab));
-    if (visibleTabs.length > 0 && !canViewTab(activeTab)) {
+    if (visibleTabs.length > 0 && !canViewTab(activeTab) && !(activeTab === "boardroom" && boardroomAccess.loading)) {
       setActiveTab(visibleTabs[0]);
       setSidebarTab(visibleTabs[0]);
     }
-  }, [rolePermissions, authUser?.role, permissionsLoaded]);
+  }, [rolePermissions, authUser?.role, permissionsLoaded, boardroomAccess.loading, boardroomAccess.reports]);
 
   // Load settings on mount
   useEffect(() => {
@@ -1762,6 +1772,7 @@ const AdminPanel = () => {
     { key: "email", icon: Mail, label: "Email Settings" },
     { key: "theme", icon: Palette, label: "Theme & Logo" },
     { key: "signatures", icon: PenLine, label: "Signatures" },
+    { key: "boardroom", icon: Calendar, label: "Boardroom" },
   ].filter(({ key }) => canViewTab(key) || (key === "news" && (canViewTab("news") || canViewTab("categories"))) || (key === "users" && (canViewTab("users") || canViewTab("roles") || canViewTab("groups")))).map(section => ({
     ...section,
     active: section.key === 'news'
@@ -1774,7 +1785,7 @@ const AdminPanel = () => {
     logoUrl,
     items: sidebarItems,
     onNavigate: (path: string) => navigate(path),
-    onSelect: (key: string) => { setSidebarTab(key); setActiveTab(key); },
+    onSelect: (key: string) => { setSidebarTab(key); setActiveTab(key); setSectionParams({ section: key }); },
     onSettings: () => setIsSettingsDialogOpen(true),
     onHelp: () => setIsHelpDialogOpen(true),
   };
@@ -1828,7 +1839,7 @@ const AdminPanel = () => {
           {backendChecking ? <LoadingSection /> : (
             <>
               {backendAvailable === false && <BackendWarning />}
-              {authUser?.role === "admin" && <Button asChild variant="outline" className="mb-4"><RouterLink to="/boardrooms"><Calendar className="mr-2 h-4 w-4" />Boardroom Booking management</RouterLink></Button>}
+              {activeTab === "boardroom" && <BoardroomAdministration />}
               <Tabs value={activeTab} className="w-full" onValueChange={(val) => { setActiveTab(val); setSidebarTab(val); }}>
                 {/* NEWS SECTION - Articles and Categories */}
                 {(canViewTab("news") || canViewTab("categories")) && (activeTab === "news" || activeTab === "categories") && (

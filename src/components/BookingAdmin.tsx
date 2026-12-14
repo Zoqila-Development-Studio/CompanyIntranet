@@ -1,6 +1,7 @@
 import BookingCalendarImport from "./BookingCalendarImport";
 import BookingRoomFieldSettings, { RoomFieldsForm } from "./BookingRoomFields";
 import { BookingNoticeEditor } from "./BookingNotice";
+import BookingCalendarSettings from "./BookingCalendarSettings";
 import { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import { useAuth } from "@/contexts/AuthContext";
@@ -339,6 +340,7 @@ export default function BookingAdmin({
         </div>
       </section>
       {admin && <BookingNoticeEditor />}
+      {admin && <BookingCalendarSettings rooms={rooms} onChange={onChange} />}
       {admin && (
         <details className="rounded-lg border bg-card p-4">
           <summary className="cursor-pointer font-semibold">

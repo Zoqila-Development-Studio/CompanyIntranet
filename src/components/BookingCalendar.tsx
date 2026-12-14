@@ -15,6 +15,15 @@ import {
 } from "lucide-react";
 import type { BookingRoom, Reservation } from "@/lib/booking-api";
 import {
+  calendarDefaults,
+  calendarYearStart,
+  calendarWeekNumber,
+  calendarFirstWeekContainsDate,
+  calendarWeekNumbersAllowed,
+  visibleCalendarDay,
+  type CalendarSettings,
+} from "@/lib/booking-calendar-settings";
+import {
   calendarDays,
   clockSeconds,
   freeIntervals,
@@ -50,6 +59,8 @@ type Props = {
     selection?: { roomIds: string[]; days: number },
   ) => void;
   onResize?: (row: Reservation, start: string, end: string) => Promise<void>;
+  options?: CalendarSettings;
+  isBookAdmin?: boolean;
 };
 type Gesture = {
   pointer: number;
@@ -182,6 +193,7 @@ function Timetable({
   onRoom,
   onDate,
   onResize,
+  showTimeline = true,
 }: {
   columns: {
     room: BookingRoom;
@@ -195,7 +207,15 @@ function Timetable({
   onRoom?: Props["onRoom"];
   onDate?: Props["onDate"];
   onResize?: Props["onResize"];
+  showTimeline?: boolean;
 }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (!showTimeline) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, [showTimeline]);
   const windows = columns.map((column) => roomWindow(column.room, column.date));
   const base = Math.min(
     ...columns.map((column) =>
@@ -701,6 +721,21 @@ function Timetable({
                           }}
                         />
                       )}
+                      {showTimeline &&
+                        !column.room.policy.periods?.length &&
+                        now >= window.start.toMillis() &&
+                        now < window.end.toMillis() && (
+                          <div
+                            className="mrbs-now-line"
+                            data-calendar-now
+                            title={`Current time: ${time(now, column.room.timezone)}`}
+                            style={{ top: y(now, index) }}
+                          >
+                            <span className="sr-only">
+                              Current time {time(now, column.room.timezone)}
+                            </span>
+                          </div>
+                        )}
                     </div>
                   </td>
                 );
@@ -788,6 +823,7 @@ function Month({
   onOpen,
   onNew,
   onDate,
+  options,
 }: {
   room: BookingRoom;
   anchor: DateTime;
@@ -795,11 +831,14 @@ function Month({
   onOpen: Props["onOpen"];
   onNew: Props["onNew"];
   onDate: Props["onDate"];
+  options: CalendarSettings;
 }) {
-  const first = weekStart(anchor.startOf("month")),
+  const first = weekStart(anchor.startOf("month"), options.weekStartsOn),
     last = anchor.endOf("month"),
     count = Math.ceil(last.diff(first, "days").days / 7) * 7;
-  const days = calendarDays(first, count);
+  const days = calendarDays(first, count),
+    showWeekNumbers =
+      options.showWeekNumbers && calendarWeekNumbersAllowed(options);
   return (
     <div
       className="mrbs-scroll"
@@ -810,44 +849,59 @@ function Month({
       <table className="mrbs-month">
         <thead>
           <tr>
-            {calendarDays(first, 7).map((day) => (
-              <th scope="col" key={day.weekday}>
-                {day.toFormat("cccc")}
+            {showWeekNumbers && (
+              <th scope="col" className="mrbs-week-number">
+                Week
               </th>
-            ))}
+            )}
+            {calendarDays(first, 7)
+              .filter((day) => !options.hiddenDays.includes(day.weekday % 7))
+              .map((day) => (
+                <th scope="col" key={day.weekday}>
+                  {day.toFormat("cccc")}
+                </th>
+              ))}
           </tr>
         </thead>
         <tbody>
           {Array.from({ length: count / 7 }, (_, week) => (
             <tr key={week}>
-              {days.slice(week * 7, week * 7 + 7).map((day) => (
-                <td
-                  key={day.toISODate()}
-                  className={
-                    day.month !== anchor.month ? "mrbs-other-month" : ""
-                  }
-                >
-                  {day.month === anchor.month && (
-                    <>
-                      <button
-                        className="mrbs-day-number"
-                        type="button"
-                        onClick={() => onDate(day.toISODate())}
-                      >
-                        {day.day}
-                      </button>
-                      <RoomDay
-                        room={room}
-                        date={day.toISODate()}
-                        rows={rows}
-                        onOpen={onOpen}
-                        onNew={onNew}
-                        minimumHeight
-                      />
-                    </>
-                  )}
-                </td>
-              ))}
+              {showWeekNumbers && (
+                <th scope="row" className="mrbs-week-number">
+                  {calendarWeekNumber(days[week * 7])}
+                </th>
+              )}
+              {days
+                .slice(week * 7, week * 7 + 7)
+                .filter((day) => !options.hiddenDays.includes(day.weekday % 7))
+                .map((day) => (
+                  <td
+                    key={day.toISODate()}
+                    className={
+                      day.month !== anchor.month ? "mrbs-other-month" : ""
+                    }
+                  >
+                    {day.month === anchor.month && (
+                      <>
+                        <button
+                          className="mrbs-day-number"
+                          type="button"
+                          onClick={() => onDate(day.toISODate())}
+                        >
+                          {day.day}
+                        </button>
+                        <RoomDay
+                          room={room}
+                          date={day.toISODate()}
+                          rows={rows}
+                          onOpen={onOpen}
+                          onNew={onNew}
+                          minimumHeight
+                        />
+                      </>
+                    )}
+                  </td>
+                ))}
             </tr>
           ))}
         </tbody>
@@ -871,9 +925,12 @@ export default function BookingCalendar(props: Props) {
     onOpen,
     onNew,
     onResize,
+    options = calendarDefaults,
+    isBookAdmin = false,
   } = props;
   const anchor = DateTime.fromISO(date, { zone }),
-    week = weekStart(anchor);
+    week = weekStart(anchor, options.weekStartsOn),
+    yearStart = calendarYearStart(anchor, options.yearStartMonth);
   const [miniMonth, setMiniMonth] = useState(
     anchor.startOf("month").toISODate(),
   );
@@ -903,28 +960,44 @@ export default function BookingCalendar(props: Props) {
       : view === "month"
         ? anchor.startOf("month")
         : view === "year"
-          ? anchor.startOf("year")
+          ? yearStart
           : anchor.startOf("day"),
     view === "week"
       ? 7
       : view === "month"
         ? anchor.daysInMonth
         : view === "year"
-          ? anchor.daysInYear
+          ? Math.round(
+              yearStart.plus({ years: 1 }).diff(yearStart, "days").days,
+            )
           : 1,
+  ).filter(
+    (day) =>
+      view === "day" ||
+      !!search ||
+      !options.hiddenDays.includes(day.weekday % 7),
+  );
+  const weekDays = calendarDays(week, 7).filter(
+    (day) => !options.hiddenDays.includes(day.weekday % 7),
   );
   const header =
     view === "day"
       ? anchor.toLocaleString(DateTime.DATE_HUGE)
       : view === "week"
         ? `${week.toFormat("MMMM d")} – ${week.plus({ days: 6 }).toFormat("MMMM d, yyyy")}`
-        : anchor.toFormat(view === "year" ? "yyyy" : "MMMM yyyy");
+        : view === "year"
+          ? `${yearStart.toFormat("MMM yyyy")} – ${yearStart.plus({ years: 1 }).minus({ days: 1 }).toFormat("MMM yyyy")}`
+          : anchor.toFormat("MMMM yyyy");
   const calendarDate = (value: DateTime) =>
     new Date(value.year, value.month - 1, value.day);
-  const highlighted = {
-    from: calendarDate(dates[0]),
-    to: calendarDate(dates[dates.length - 1]),
-  };
+  const highlighted = dates.length
+    ? {
+        from: calendarDate(dates[0]),
+        to: calendarDate(dates[dates.length - 1]),
+      }
+    : undefined;
+  const allDaysHidden =
+    options.hiddenDays.length === 7 && view !== "day" && !search;
   const changeDay = (date: string) => {
     onDate(date);
     onView("day");
@@ -934,51 +1007,79 @@ export default function BookingCalendar(props: Props) {
     onView("week");
   };
   return (
-    <div className="mrbs-calendar" data-calendar-view={view}>
-      <aside className="mrbs-mini-calendars" aria-label="Date navigation">
-        {[0, 1].map((offset) => {
-          const month = DateTime.fromISO(
-            miniMonth || anchor.startOf("month").toISODate(),
-          ).plus({ months: offset });
-          return (
-            <Calendar
-              key={offset}
-              mode="range"
-              weekStartsOn={0}
-              month={month.toJSDate()}
-              selected={highlighted}
-              onMonthChange={(value) =>
-                setMiniMonth(
-                  DateTime.fromJSDate(value)
-                    .minus({ months: offset })
-                    .toISODate(),
-                )
-              }
-              onDayClick={(value) =>
-                onDate(DateTime.fromJSDate(value).toISODate())
-              }
-              className="mrbs-mini-calendar"
-              classNames={{
-                months: "flex flex-col",
-                month: "space-y-1",
-                caption: "flex justify-center relative items-center mb-2",
-                caption_label: "text-xs font-medium",
-                head_cell: "w-6 text-[10px] font-normal text-muted-foreground",
-                day: "h-6 w-6 p-0 text-[11px] rounded-full",
-                day_range_middle:
-                  "aria-selected:bg-muted aria-selected:text-foreground rounded-none",
-                row: "flex w-full",
-                cell: "relative p-0 text-center",
-                nav_button: "h-6 w-6 p-0 text-muted-foreground",
-                nav_button_previous: "absolute left-0",
-                nav_button_next: "absolute right-0",
-              }}
-            />
-          );
-        })}
-      </aside>
+    <div
+      className={`mrbs-calendar ${!options.showMiniCalendars ? "mrbs-without-minis" : ""} ${options.miniCalendarsAbove ? "mrbs-minis-above" : ""} ${options.showMiniCalendars && options.miniCalendarWeekNumbers && calendarWeekNumbersAllowed(options) ? "mrbs-minis-week-numbers" : ""}`}
+      data-calendar-view={view}
+    >
+      {options.showMiniCalendars && (
+        <aside className="mrbs-mini-calendars" aria-label="Date navigation">
+          {[0, 1].map((offset) => {
+            const month = DateTime.fromISO(
+              miniMonth || anchor.startOf("month").toISODate(),
+            ).plus({ months: offset });
+            return (
+              <Calendar
+                key={offset}
+                mode="range"
+                weekStartsOn={options.weekStartsOn as 0 | 1 | 2 | 3 | 4 | 5 | 6}
+                firstWeekContainsDate={calendarFirstWeekContainsDate()}
+                showWeekNumber={
+                  options.miniCalendarWeekNumbers &&
+                  calendarWeekNumbersAllowed(options)
+                }
+                disabled={
+                  isBookAdmin ? undefined : { dayOfWeek: options.hiddenDays }
+                }
+                modifiers={{
+                  hiddenNavigationDay: { dayOfWeek: options.hiddenDays },
+                }}
+                modifiersClassNames={{
+                  hiddenNavigationDay: "mrbs-hidden-date",
+                }}
+                month={month.toJSDate()}
+                selected={highlighted}
+                onMonthChange={(value) =>
+                  setMiniMonth(
+                    DateTime.fromJSDate(value)
+                      .minus({ months: offset })
+                      .toISODate(),
+                  )
+                }
+                onDayClick={(value) =>
+                  onDate(DateTime.fromJSDate(value).toISODate())
+                }
+                className="mrbs-mini-calendar"
+                classNames={{
+                  months: "flex flex-col",
+                  month: "space-y-1",
+                  caption: "flex justify-center relative items-center mb-2",
+                  caption_label: "text-xs font-medium",
+                  head_cell:
+                    "w-6 text-[10px] font-normal text-muted-foreground",
+                  day: "h-6 w-6 p-0 text-[11px] rounded-full",
+                  day_range_middle:
+                    "aria-selected:bg-muted aria-selected:text-foreground rounded-none",
+                  row: "flex w-full",
+                  cell: "relative p-0 text-center",
+                  nav_button: "h-6 w-6 p-0 text-muted-foreground",
+                  nav_button_previous: "absolute left-0",
+                  nav_button_next: "absolute right-0",
+                }}
+              />
+            );
+          })}
+        </aside>
+      )}
       <div className="mrbs-main-calendar">
         <h2 className="mrbs-calendar-title">{header}</h2>
+        {options.showTimezone && <p className="mrbs-calendar-zone">{zone}</p>}
+        {view === "week" &&
+          options.showWeekNumbers &&
+          calendarWeekNumbersAllowed(options) && (
+            <p className="mrbs-calendar-zone">
+              Week {calendarWeekNumber(week)}
+            </p>
+          )}
         <div className="mrbs-calendar-navigation">
           <div className="mrbs-nav-buttons">
             {view === "day" && (
@@ -995,7 +1096,15 @@ export default function BookingCalendar(props: Props) {
               variant="outline"
               size="icon"
               aria-label="Previous dates"
-              onClick={() => onDate(anchor.minus(period).toISODate())}
+              onClick={() =>
+                onDate(
+                  visibleCalendarDay(
+                    anchor.minus(period),
+                    options.hiddenDays,
+                    -1,
+                  ).toISODate(),
+                )
+              }
             >
               <ChevronLeft size={14} />
             </Button>
@@ -1009,7 +1118,14 @@ export default function BookingCalendar(props: Props) {
               variant="outline"
               size="icon"
               aria-label="Next dates"
-              onClick={() => onDate(anchor.plus(period).toISODate())}
+              onClick={() =>
+                onDate(
+                  visibleCalendarDay(
+                    anchor.plus(period),
+                    options.hiddenDays,
+                  ).toISODate(),
+                )
+              }
             >
               <ChevronRight size={14} />
             </Button>
@@ -1044,7 +1160,22 @@ export default function BookingCalendar(props: Props) {
             availability.
           </p>
         )}
-        {!search && (
+        {allDaysHidden && (
+          <div role="status" className="rounded-lg border bg-card p-4 text-sm">
+            <p>
+              All days are hidden in this calendar view. Open a day to see its
+              schedule.
+            </p>
+            <Button
+              className="mt-3"
+              variant="outline"
+              onClick={() => onView("day")}
+            >
+              Open Day view
+            </Button>
+          </div>
+        )}
+        {!search && !allDaysHidden && (
           <div className="mrbs-desktop-calendar">
             {groups.map((group) => (
               <section key={group[0].area_id} className="mrbs-area-calendar">
@@ -1055,6 +1186,8 @@ export default function BookingCalendar(props: Props) {
                 )}
                 {view === "day" ? (
                   <Timetable
+                    key={options.revision}
+                    showTimeline={options.showTimeline}
                     onResize={onResize}
                     columns={group.map((room) => ({
                       room,
@@ -1069,8 +1202,10 @@ export default function BookingCalendar(props: Props) {
                 ) : view === "week" ? (
                   roomId ? (
                     <Timetable
+                      key={options.revision}
+                      showTimeline={options.showTimeline}
                       onResize={onResize}
-                      columns={calendarDays(week, 7).map((day) => ({
+                      columns={weekDays.map((day) => ({
                         room: group[0],
                         date: day.toISODate(),
                         label: day.toFormat("ccc"),
@@ -1084,7 +1219,7 @@ export default function BookingCalendar(props: Props) {
                   ) : (
                     <RoomMatrix
                       rooms={group}
-                      days={calendarDays(week, 7)}
+                      days={weekDays}
                       rows={rows}
                       onOpen={onOpen}
                       onNew={onNew}
@@ -1095,6 +1230,7 @@ export default function BookingCalendar(props: Props) {
                 ) : view === "month" ? (
                   roomId ? (
                     <Month
+                      options={options}
                       room={group[0]}
                       anchor={anchor}
                       rows={rows}
@@ -1109,6 +1245,8 @@ export default function BookingCalendar(props: Props) {
                       days={calendarDays(
                         anchor.startOf("month"),
                         anchor.daysInMonth,
+                      ).filter(
+                        (day) => !options.hiddenDays.includes(day.weekday % 7),
                       )}
                       rows={rows}
                       onOpen={onOpen}
@@ -1120,9 +1258,7 @@ export default function BookingCalendar(props: Props) {
                 ) : (
                   <div className="mrbs-year">
                     {Array.from({ length: 12 }, (_, index) => {
-                      const month = anchor
-                        .startOf("year")
-                        .plus({ months: index });
+                      const month = yearStart.plus({ months: index });
                       return (
                         <section key={index}>
                           <button
@@ -1135,28 +1271,41 @@ export default function BookingCalendar(props: Props) {
                           >
                             {month.toFormat("MMMM")}
                           </button>
-                          <div className="mrbs-year-days">
-                            {calendarDays(weekStart(month), 42).map((day) => {
-                              const count = group.reduce(
-                                (sum, room) =>
-                                  sum +
-                                  windowBookings(rows, room, day.toISODate())
-                                    .length,
-                                0,
-                              );
-                              return (
-                                <button
-                                  key={day.toISODate()}
-                                  disabled={day.month !== month.month}
-                                  type="button"
-                                  className={count ? "mrbs-year-busy" : ""}
-                                  aria-label={`${day.toISODate()}, ${count} reservations`}
-                                  onClick={() => changeDay(day.toISODate())}
-                                >
-                                  {day.day}
-                                </button>
-                              );
-                            })}
+                          <div
+                            className="mrbs-year-days"
+                            style={{
+                              gridTemplateColumns: `repeat(${7 - options.hiddenDays.length},minmax(0,1fr))`,
+                            }}
+                          >
+                            {calendarDays(
+                              weekStart(month, options.weekStartsOn),
+                              42,
+                            )
+                              .filter(
+                                (day) =>
+                                  !options.hiddenDays.includes(day.weekday % 7),
+                              )
+                              .map((day) => {
+                                const count = group.reduce(
+                                  (sum, room) =>
+                                    sum +
+                                    windowBookings(rows, room, day.toISODate())
+                                      .length,
+                                  0,
+                                );
+                                return (
+                                  <button
+                                    key={day.toISODate()}
+                                    disabled={day.month !== month.month}
+                                    type="button"
+                                    className={count ? "mrbs-year-busy" : ""}
+                                    aria-label={`${day.toISODate()}, ${count} reservations`}
+                                    onClick={() => changeDay(day.toISODate())}
+                                  >
+                                    {day.day}
+                                  </button>
+                                );
+                              })}
                           </div>
                         </section>
                       );

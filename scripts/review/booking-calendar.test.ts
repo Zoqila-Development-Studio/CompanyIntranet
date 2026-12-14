@@ -11,6 +11,14 @@ import {
   resizedInterval,
 } from "../../src/lib/booking-calendar.ts";
 import type { BookingRoom, Reservation } from "../../src/lib/booking-api.ts";
+import {
+  calendarDefaults,
+  calendarYearStart,
+  initialCalendarSelection,
+  visibleCalendarDay,
+  calendarWeekNumbersAllowed,
+  calendarWeekNumber,
+} from "../../src/lib/booking-calendar-settings.ts";
 const room = (policy = {}, timezone = "Africa/Johannesburg") =>
   ({
     id: "room",
@@ -20,6 +28,138 @@ const room = (policy = {}, timezone = "Africa/Johannesburg") =>
   }) as BookingRoom;
 const booking = (start: string, end: string, status = "approved") =>
   ({ id: start, room_id: "room", start, end, status }) as Reservation;
+
+test("configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date", () => {
+  const r = {
+      ...room(),
+      id: "a-room",
+      area_id: "a",
+      active: true,
+      area_active: true,
+    },
+    other = {
+      ...room({}, "Pacific/Kiritimati"),
+      id: "b-room",
+      area_id: "b",
+      active: true,
+      area_active: true,
+    },
+    inactive = { ...r, id: "inactive", active: false };
+  const now = DateTime.fromISO("2027-03-07T22:30:00Z");
+  const config = {
+    ...calendarDefaults,
+    defaultRoomId: other.id,
+    defaultView: "week",
+    defaultViewAll: false,
+  };
+  assert.deepEqual(
+    initialCalendarSelection(config, null, [r, inactive, other], now),
+    { areaId: "b", roomId: "b-room", view: "week", date: "2027-03-08" },
+  );
+  const all = { areaId: "", roomId: "", date: "2027-04-12", view: "month" };
+  assert.deepEqual(initialCalendarSelection(config, all, [r, other], now), all);
+  const revoked = initialCalendarSelection(
+    config,
+    { ...all, areaId: "unavailable", roomId: "unavailable" },
+    [r, inactive],
+    now,
+  );
+  assert.equal(revoked.areaId, "a");
+  assert.equal(revoked.roomId, r.id);
+  assert.equal(revoked.view, "month");
+  assert.equal(
+    initialCalendarSelection(
+      { ...config, rememberSelection: false },
+      all,
+      [r, other],
+      now,
+    ).view,
+    "week",
+  );
+});
+test("fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries", () => {
+  const zone = "Africa/Johannesburg",
+    anchor = DateTime.fromISO("2028-02-29", { zone });
+  assert.equal(calendarYearStart(anchor, 4).toISODate(), "2027-04-01");
+  assert.equal(
+    calendarYearStart(anchor, 4)
+      .plus({ years: 1 })
+      .diff(calendarYearStart(anchor, 4), "days").days,
+    366,
+  );
+  assert.equal(calendarYearStart(anchor, 0).toISODate(), "2028-02-01");
+  assert.equal(
+    calendarYearStart(DateTime.fromISO("2028-04-01", { zone }), 4).toISODate(),
+    "2028-04-01",
+  );
+  assert.equal(
+    visibleCalendarDay(
+      DateTime.fromISO("2027-03-06", { zone }),
+      [0, 6],
+    ).toISODate(),
+    "2027-03-08",
+  );
+  assert.equal(
+    visibleCalendarDay(
+      DateTime.fromISO("2027-03-06", { zone }),
+      [0, 1, 2, 3, 4, 5, 6],
+    ).toISODate(),
+    "2027-03-06",
+  );
+  assert.equal(
+    visibleCalendarDay(
+      DateTime.fromISO("2027-03-07", { zone }),
+      [0, 6],
+      -1,
+    ).toISODate(),
+    "2027-03-05",
+  );
+  assert.equal(
+    calendarWeekNumbersAllowed(
+      { ...calendarDefaults, weekStartsOn: 1 },
+      "en-GB",
+    ),
+    true,
+  );
+  assert.equal(
+    calendarWeekNumbersAllowed(
+      { ...calendarDefaults, weekStartsOn: 1 },
+      "en-US",
+    ),
+    false,
+  );
+  assert.equal(
+    calendarWeekNumber(DateTime.fromISO("2027-01-04", { locale: "en-GB" })),
+    1,
+  );
+});
+test("a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts", () => {
+  const r = room(),
+    zone = r.timezone;
+  const cols = ["2027-03-08", "2027-03-09", "2027-03-11"].map((date) => ({
+    room: r,
+    date,
+    origin: DateTime.fromISO(date + "T07:00", { zone }).toMillis(),
+  }));
+  const range = calendarRange(
+    cols,
+    [],
+    { column: 0, offset: 6 * 3600000 },
+    { column: 2, offset: 7 * 3600000 },
+  );
+  assert.equal(range.days, 4);
+  assert.equal(range.spans.length, 4);
+  assert.equal(range.spans[2].date, "2027-03-10");
+  const busy = booking("2027-03-10T11:00:00Z", "2027-03-10T12:00:00Z");
+  assert.ok(
+    calendarRange(
+      cols,
+      [busy],
+      { column: 0, offset: 6 * 3600000 },
+      { column: 2, offset: 7 * 3600000 },
+    ).error,
+  );
+});
 test("source-style Sunday weeks preserve calendar dates across year boundaries", () => {
   assert.equal(
     weekStart(

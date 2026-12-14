@@ -15,16 +15,7 @@ export async function setup(page, context, { phase, engine }) {
     else await page.evaluateOnNewDocument(init, data);
     return;
   }
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll("button")].some(
-      (b) => b.textContent.trim() === "Manage rooms",
-    ),
-  );
-  await page.evaluate(() =>
-    [...document.querySelectorAll("button")]
-      .find((b) => b.textContent.trim() === "Manage rooms")
-      .click(),
-  );
+  await page.goto(new URL("/admin?section=boardroom&view=rooms", process.env.REVIEW_URL).href);
   await wait(
     (name) =>
       [...document.querySelectorAll("button")].some((b) =>

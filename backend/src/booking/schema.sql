@@ -88,6 +88,14 @@ CREATE TABLE IF NOT EXISTS booking_calendar_tokens (
  FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE,
  FOREIGN KEY (room_id) REFERENCES booking_rooms(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS booking_calendar_settings (
+ id INT PRIMARY KEY, payload JSON NOT NULL, revision INT NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+INSERT IGNORE INTO booking_calendar_settings(id,payload) VALUES (1,'{}');
+CREATE TABLE IF NOT EXISTS booking_calendar_settings_audit (
+ id VARCHAR(36) PRIMARY KEY, actor_id VARCHAR(36) NOT NULL, revision INT NOT NULL, payload JSON NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS booking_registrations (
  id VARCHAR(36) PRIMARY KEY, reservation_id VARCHAR(36) NOT NULL, user_id VARCHAR(36) NOT NULL, registered_by VARCHAR(36) NOT NULL,
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

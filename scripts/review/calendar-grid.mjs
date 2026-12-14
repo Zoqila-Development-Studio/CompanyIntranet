@@ -140,13 +140,12 @@ try {
     .locator(`option[value="${area.id}"]`)
     .waitFor({ state: "attached" });
   await p.getByLabel("Site / area").selectOption(area.id);
+  await chooseView("day");
   await p.getByLabel("Calendar date").fill(date);
   await grid().waitFor({ timeout: 30000 });
   assert.equal(await p.getByLabel("View", { exact: true }).inputValue(), "day");
   assert.equal(await p.locator(".mrbs-column-heading").count(), 6);
-  pass(
-    "Default Day view compares the six permitted rooms in a banded time grid",
-  );
+  pass("Day view compares the six permitted rooms in a banded time grid");
   assert.equal(await p.locator(".mrbs-mini-calendar:visible").count(), 2);
   assert.match(
     await p

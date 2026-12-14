@@ -2,7 +2,7 @@ import { Suspense, useEffect, lazy } from "react";
 import { useRoutes, Routes, Route, Navigate } from "react-router-dom";
 import Home from "@/components/home";
 import Dashboard from "@/pages/Dashboard";
-import AdminPanel from "@/pages/AdminPanel";
+import AdminPanel from "@/pages/AdminPanelRoute";
 import UserProfile from "@/pages/UserProfile";
 import ResetPassword from "@/pages/ResetPassword";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
@@ -188,7 +188,7 @@ function AppRoutes() {
         <Route
           path="/admin"
           element={
-            <ProtectedRoute allowedRoles={["admin", "editor"]}>
+            <ProtectedRoute>
               <AdminPanel />
             </ProtectedRoute>
           }

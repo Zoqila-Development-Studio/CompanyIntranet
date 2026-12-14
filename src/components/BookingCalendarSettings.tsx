@@ -1,0 +1,288 @@
+import { useEffect, useState } from "react";
+import { DateTime } from "luxon";
+import { bookingRequest as api, type BookingRoom } from "@/lib/booking-api";
+import type { CalendarSettings } from "@/lib/booking-calendar-settings";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+const select = "h-10 rounded-md border bg-card px-3 text-sm text-foreground";
+const weekdays = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+export default function BookingCalendarSettings({
+  rooms,
+  onChange,
+}: {
+  rooms: BookingRoom[];
+  onChange: () => void;
+}) {
+  const [draft, setDraft] = useState<CalendarSettings | null>(null),
+    [error, setError] = useState(""),
+    [message, setMessage] = useState(""),
+    [saving, setSaving] = useState(false);
+  const load = () =>
+    api<CalendarSettings>("/calendar/configuration")
+      .then((x) => {
+        setDraft(x);
+        setError("");
+        setMessage("Current calendar settings loaded.");
+      })
+      .catch((e) => setError(e.message));
+  useEffect(() => {
+    void load();
+  }, []);
+  const set = (key: keyof CalendarSettings, value: unknown) => {
+    setDraft((d) => (d ? { ...d, [key]: value } : d));
+    setMessage("");
+  };
+  const areas = [
+    ...new Map(
+      rooms.map((r) => [
+        r.area_id,
+        { id: r.area_id, name: r.area_name, site: r.site },
+      ]),
+    ).values(),
+  ];
+  return (
+    <section
+      aria-label="Calendar display settings"
+      className="rounded-lg border bg-card p-4"
+    >
+      <h2 className="font-semibold">Calendar display</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Choose the starting view and calendar layout. People see only areas and
+        rooms they can currently access.
+      </p>
+      {error && (
+        <p role="alert" className="mt-3 text-sm text-destructive-foreground">
+          {error}
+        </p>
+      )}
+      {!draft ? (
+        <Button className="mt-3" variant="outline" onClick={() => void load()}>
+          Load calendar settings
+        </Button>
+      ) : (
+        <>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <label className="grid gap-1 text-sm">
+              Default view
+              <select
+                aria-label="Default calendar view"
+                className={select}
+                value={draft.defaultView}
+                onChange={(e) => set("defaultView", e.target.value)}
+              >
+                {["day", "week", "month", "year"].map((v) => (
+                  <option key={v} value={v}>
+                    {v[0].toUpperCase() + v.slice(1)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm">
+              Default site / area
+              <select
+                aria-label="Default calendar area"
+                className={select}
+                value={draft.defaultAreaId}
+                onChange={(e) => {
+                  set("defaultAreaId", e.target.value);
+                  set("defaultRoomId", "");
+                }}
+              >
+                <option value="">First permitted area</option>
+                {areas.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.site} · {a.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm">
+              Default room
+              <select
+                aria-label="Default calendar room"
+                className={select}
+                value={draft.defaultRoomId}
+                onChange={(e) => set("defaultRoomId", e.target.value)}
+              >
+                <option value="">First permitted room</option>
+                {rooms
+                  .filter(
+                    (r) =>
+                      !draft.defaultAreaId || r.area_id === draft.defaultAreaId,
+                  )
+                  .map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                      {!r.active || !r.area_active ? " (inactive)" : ""}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm">
+              Week starts on
+              <select
+                aria-label="Week starts on"
+                className={select}
+                value={draft.weekStartsOn}
+                onChange={(e) => set("weekStartsOn", Number(e.target.value))}
+              >
+                {weekdays.map((v, i) => (
+                  <option key={v} value={i}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm">
+              Year starts in
+              <select
+                aria-label="Calendar year starts in"
+                className={select}
+                value={draft.yearStartMonth}
+                onChange={(e) => set("yearStartMonth", Number(e.target.value))}
+              >
+                <option value={0}>Current selected month</option>
+                {Array.from({ length: 12 }, (_, i) => (
+                  <option key={i} value={i + 1}>
+                    {DateTime.local(2027, i + 1, 1).toFormat("MMMM")}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm">
+              Refresh every (seconds; 0 is off)
+              <Input
+                aria-label="Calendar refresh seconds"
+                type="number"
+                min={0}
+                max={2147483}
+                value={draft.refreshSeconds}
+                onChange={(e) => set("refreshSeconds", Number(e.target.value))}
+              />
+              <span className="text-xs text-muted-foreground">
+                Zero disables automatic refresh.
+              </span>
+            </label>
+          </div>
+          <fieldset className="mt-4">
+            <legend className="text-sm font-medium">Hidden days</legend>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Hide these days in week/month calendars. A selected hidden date
+              advances to the next visible day; this does not change booking
+              policy.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-4">
+              {weekdays.map((v, i) => (
+                <label key={v} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={draft.hiddenDays.includes(i)}
+                    onChange={(e) =>
+                      set(
+                        "hiddenDays",
+                        e.target.checked
+                          ? [...draft.hiddenDays, i]
+                          : draft.hiddenDays.filter((d) => d !== i),
+                      )
+                    }
+                  />
+                  {v}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {(
+              [
+                ["defaultViewAll", "Start with all permitted rooms"],
+                [
+                  "rememberSelection",
+                  "Remember each person’s view, room and date",
+                ],
+                ["showMiniCalendars", "Show mini calendars"],
+                [
+                  "miniCalendarsAbove",
+                  "Show mini calendars above on smaller screens",
+                ],
+                ["showWeekNumbers", "Show week numbers in the main calendar"],
+                [
+                  "miniCalendarWeekNumbers",
+                  "Show week numbers in mini calendars",
+                ],
+                ["showTimezone", "Show the area timezone"],
+                ["showTimeline", "Show the current time line"],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={draft[key]}
+                  onChange={(e) => set(key, e.target.checked)}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Week numbers follow the browser’s locale and appear only when the
+            configured first day agrees with that locale.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button
+              disabled={saving}
+              onClick={async () => {
+                setSaving(true);
+                setError("");
+                setMessage("");
+                const { revision, ...options } = draft;
+                try {
+                  const saved = await api<CalendarSettings>(
+                    "/calendar/configuration",
+                    "PUT",
+                    { revision, options },
+                  );
+                  setDraft(saved);
+                  setMessage("Calendar settings saved.");
+                  onChange();
+                } catch (e) {
+                  setError(e.message);
+                } finally {
+                  setSaving(false);
+                }
+              }}
+            >
+              {saving ? "Saving…" : "Save calendar settings"}
+            </Button>
+            <Button
+              variant="outline"
+              disabled={saving}
+              onClick={() => {
+                if (
+                  window.confirm(
+                    "Reload saved calendar settings? Unsaved display changes will be discarded.",
+                  )
+                )
+                  void load();
+              }}
+            >
+              Reload calendar settings
+            </Button>
+          </div>
+        </>
+      )}
+      {message && (
+        <p role="status" className="mt-3 text-sm">
+          {message}
+        </p>
+      )}
+    </section>
+  );
+}
