@@ -1,0 +1,25 @@
+node : node:internal/modules/run_main:107
+At line:2 char:1
++ node scripts/review/whiteboards-http.mjs > tmp/phase-review/portal-ht ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(board.scene.elements.some(e => e.type==='image'&&!e.isDeleted))
+
+    at file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/scripts/review/whi
+teboards-http.mjs:33:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0

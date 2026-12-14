@@ -1,4 +1,4 @@
-# Production dependency compatibility — 2026-12-14
+# Production dependency compatibility â€” 2026-12-14
 
 The authorized Phase 1/Whiteboards deployment preflight found newer dependency versions in the deployed portal than in the feature branch. Preserve those versions and overrides: React Router 7.18.4, Zod 4.6.7, hookform resolvers 5.9.2, Multer 2.5.0, Nodemailer 10.2.1 and UUID 11.1.1. Start with the deployed lockfiles and add Excalidraw 0.18.0 and image-size 2.3.0. No booking dependency is included.
 
@@ -11,3 +11,11 @@ The retained backend dependencies pass the independent-session regression and al
 Production has custom company logo files and is a deployment directory without Git metadata. Preserve its existing `public/logo.png` and `public/login-logo.png`, environments, uploads and seed script. The deployed source predates some Phase 1 support files, so a diff against Com-6 alone is insufficient: compare the entire frontend runtime and include the existing server-side resource membership checks. Back up every overwritten file and the previous frontend before publication. Run only the additive Whiteboards migration; never the base migration, seed or booking migrations.
 
 This is release preparation evidence. The deployment result and authenticated production verification limits are recorded separately after publication.
+
+## HTTP image compatibility
+
+The production hostname currently accepts HTTP and has no HTTPS listener. The image ID hook previously required SubtleCrypto, which browsers omit on an HTTP intranet origin. Keep SHA-1 content IDs where SubtleCrypto is available and otherwise generate a random 20-byte scene asset identifier with getRandomValues. Asset IDs are not an authorization mechanism; all board and embedded file access remains owner-scoped on the server. No image data leaves the intranet.
+
+A focused browser regression disables SubtleCrypto before the app loads. It reproduces image insertion failure in the prior built artifact, then passes image insertion, confirmed scene/file save, identifier validation, server reopen and PNG export with the fallback. See http-image-before.txt, http-image-after.txt and http-image-results.json.
+
+The prior production dependency artifact passed all 16 Whiteboard browser workflows and eight repeated nonblank editor screenshots (two per engine at desktop and tablet sizes). These used Chromium/Playwright and Edge/Puppeteer against the isolated local API; they are not authenticated production account tests. The HTTP fallback adds no layout or server changes. The final fallback artifact passes TypeScript separately and Vite build again on the existing server runtime. Evidence and synthetic desktop/tablet screenshots are stored alongside this note.

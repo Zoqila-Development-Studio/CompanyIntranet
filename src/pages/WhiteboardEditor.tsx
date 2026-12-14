@@ -205,8 +205,12 @@ function Editor({ board }: { board: WhiteboardDocument }) {
       setError("Choose a PNG, JPEG, GIF or WebP image up to 4 MB");
       throw Error("Unsupported image type or size");
     }
-    const bytes = await file.arrayBuffer();
-    return [...new Uint8Array(await crypto.subtle.digest("SHA-1", bytes))]
+    // File IDs identify scene assets; ownership is enforced by the API.
+    // SubtleCrypto is unavailable on the existing HTTP intranet host.
+    const bytes = crypto.subtle
+      ? new Uint8Array(await crypto.subtle.digest("SHA-1", await file.arrayBuffer()))
+      : crypto.getRandomValues(new Uint8Array(20));
+    return [...bytes]
       .map((x) => x.toString(16).padStart(2, "0"))
       .join("");
   };

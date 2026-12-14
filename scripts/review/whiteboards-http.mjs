@@ -1,0 +1,48 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const base = process.env.REVIEW_URL || 'http://localhost:5191';
+if (!['localhost', '127.0.0.1'].includes(new URL(base).hostname)) throw Error('Use an isolated local review');
+const dir = 'tmp/phase-review/whiteboards-http';
+fs.mkdirSync(dir, {recursive:true});
+const browser = await chromium.launch();
+try {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  await context.addInitScript(() => Object.defineProperty(crypto, 'subtle', {value:undefined}));
+  const page = await context.newPage();
+  await page.goto(base);
+  assert.equal(await page.evaluate(() => typeof crypto.subtle), 'undefined');
+  await page.getByLabel('Email', {exact:true}).fill('user@company.com');
+  await page.getByLabel('Password', {exact:true}).fill('user123');
+  await page.getByRole('button', {name:'Sign in',exact:true}).click();
+  await page.waitForURL('**/dashboard');
+  await page.goto(base+'/whiteboards');
+  await page.getByRole('button', {name:'New whiteboard',exact:true}).click();
+  await page.waitForSelector('.excalidraw');
+  const id = page.url().split('/').pop();
+  await page.getByLabel('Whiteboard title').fill('HTTP image compatibility review');
+  await page.locator('input[aria-label="Add image"]').setInputFiles('public/logo.png');
+  const read = () => page.evaluate(async id => {
+    const response = await fetch('/api/whiteboards/'+id, {headers:{Authorization:'Bearer '+localStorage.getItem('auth_token')}});
+    if (!response.ok) throw Error('Review board read failed');
+    return (await response.json()).data;
+  }, id);
+  await page.waitForTimeout(1600);
+  await page.locator('[data-save-status="saved"]').waitFor();
+  const board = await read();
+  assert.ok(board.scene.elements.some(e => e.type==='image'&&!e.isDeleted));
+  assert.equal(Object.keys(board.scene.files).length,1);
+  assert.match(Object.keys(board.scene.files)[0], /^[a-f0-9]{40}$/);
+  await page.reload();
+  await page.waitForSelector('.excalidraw');
+  assert.deepEqual((await read()).scene.files,board.scene.files);
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button',{name:'PNG',exact:true}).click();
+  const download = await downloadEvent;
+  await download.saveAs(dir+'/http-image.png');
+  assert.equal(fs.readFileSync(dir+'/http-image.png').subarray(1,4).toString(),'PNG');
+  await page.screenshot({path:dir+'/http-editor.png'});
+  const result = {passed:true,checks:['image insertion without SubtleCrypto','server-confirmed scene and embedded file save','40-character scene asset identifier','image reopened from server','PNG export without SubtleCrypto'],board:id};
+  fs.writeFileSync(dir+'/results.json',JSON.stringify(result,null,2));
+  console.log(JSON.stringify(result));
+} finally { await browser.close(); }

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "image insertion without SubtleCrypto",
+    "server-confirmed scene and embedded file save",
+    "40-character scene asset identifier",
+    "image reopened from server",
+    "PNG export without SubtleCrypto"
+  ],
+  "board": "80ca091a-8be7-41c5-be35-253e2e6d9a68"
+}
