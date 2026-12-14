@@ -740,6 +740,7 @@ try {
   });
   await futureReview.getByText(/Assembly–Review/).waitFor();
   assert.ok(!(await futureReview.innerText()).includes("12:00"));
+  await futureReview.scrollIntoViewIfNeeded();
   await a.screenshot({ path: dir + "/period-admin-future-review.png" });
   await adminDialog
     .getByLabel("No period duration limit", { exact: true })
