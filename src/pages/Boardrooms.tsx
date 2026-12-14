@@ -267,7 +267,53 @@ export default function Boardrooms() {
   const canManage =
       user?.role === "admin" || rooms.some((r) => r.permissions.manage),
     canApprove = rooms.some((r) => r.permissions.approve);
-  const openNew = (target?: BookingRoom, from?: string, to?: string) => {
+  const calendarWrite = useRef(false);
+  const resizeBooking = async (row: Reservation, from: string, to: string) => {
+    if (calendarWrite.current)
+      throw Error("Wait for the current booking change to finish.");
+    calendarWrite.current = true;
+    const key = latestRequest.current.key;
+    try {
+      const detail = await api<Reservation>("/reservations/" + row.id);
+      if (key !== latestRequest.current.key)
+        throw Error("The calendar changed. No edit was sent.");
+      if (!detail.can_edit || detail.revision !== row.revision)
+        throw Error(
+          "Booking or permissions changed. Review the refreshed calendar.",
+        );
+      await api("/reservations/" + row.id, "PUT", {
+        room_id: detail.room_id,
+        title: detail.title,
+        notes: detail.notes,
+        type: detail.type,
+        private: detail.private,
+        confirmed: detail.confirmed,
+        kind: detail.kind,
+        fields: detail.fields,
+        registration: (detail as any).registration,
+        start: from,
+        end: to,
+        revision: row.revision,
+        scope: "occurrence",
+      });
+      await load();
+    } catch (e) {
+      await load();
+      setError(
+        e.message ||
+          "The booking change could not be confirmed. Refresh before trying again.",
+      );
+      throw e;
+    } finally {
+      calendarWrite.current = false;
+    }
+  };
+  const openNew = (
+    target?: BookingRoom,
+    from?: string,
+    to?: string,
+    selection?: { roomIds: string[]; days: number },
+  ) => {
     setPreserveSchedule(true);
     setEditing(null);
     const room =
@@ -286,7 +332,12 @@ export default function Boardrooms() {
           .plus({ minutes: room.policy.slotMinutes || 30 })
           .toFormat("yyyy-MM-dd'T'HH:mm:ss"),
     });
-    setRecurring(false);
+    setRecurring((selection?.days || 1) > 1);
+    if ((selection?.days || 1) > 1) {
+      setFrequency("daily");
+      setIntervalValue(1);
+      setCount(selection.days);
+    }
     setPreview(null);
     setWeekdays([]);
     setExceptions("");
@@ -294,7 +345,9 @@ export default function Boardrooms() {
     setMonthDay("");
     setOverflow("clamp");
     setUntil("");
-    setAdditionalRooms([]);
+    setAdditionalRooms(
+      (selection?.roomIds || []).filter((id) => id !== room.id),
+    );
     setDialog(true);
   };
   const openBooking = async (row: Reservation) => {
@@ -922,6 +975,7 @@ export default function Boardrooms() {
                   onRoom={setRoomId}
                   onOpen={openBooking}
                   onNew={openNew}
+                  onResize={resizeBooking}
                 />
               )}
             </div>
@@ -1274,6 +1328,10 @@ export default function Boardrooms() {
                       <input
                         type="checkbox"
                         checked={recurring}
+                        disabled={
+                          formRoom?.policy.allowRepeats === false &&
+                          !formRoom?.permissions.manage
+                        }
                         onChange={(e) => setRecurring(e.target.checked)}
                       />
                       Repeat booking

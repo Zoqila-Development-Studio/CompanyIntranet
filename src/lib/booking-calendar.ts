@@ -91,3 +91,155 @@ export function slotInGap(
 }
 export const calendarDays = (start: DateTime, count: number) =>
   Array.from({ length: count }, (_, i) => start.plus({ days: i }));
+
+export type CalendarColumn = {
+  room: BookingRoom;
+  date: string;
+  origin: number;
+};
+export type CalendarPoint = { column: number; offset: number };
+export function calendarRange(
+  columns: CalendarColumn[],
+  rows: Reservation[],
+  from: CalendarPoint,
+  to: CalendarPoint,
+) {
+  const anchor = columns[from.column];
+  if (
+    !anchor ||
+    !columns[to.column] ||
+    !Number.isFinite(from.offset) ||
+    !Number.isFinite(to.offset)
+  )
+    return null;
+  const isWeek = columns.every((c) => c.room.id === anchor.room.id);
+  const requested = columns.slice(
+    Math.min(from.column, to.column),
+    Math.max(from.column, to.column) + 1,
+  );
+  const confined = isWeek
+    ? anchor.room.policy.allowRepeats === false &&
+      !anchor.room.permissions.manage
+    : requested.some((c) => c.room.policy.allowMultiRoom === false);
+  const last = confined ? from.column : to.column;
+  const chosen = columns.slice(
+    Math.min(from.column, last),
+    Math.max(from.column, last) + 1,
+  );
+  const spans = chosen.map((c) => {
+    const window = roomWindow(c.room, c.date);
+    const slot = Math.max(
+      1000,
+      Math.round((c.room.policy.slotMinutes || 30) * 60000),
+    );
+    const origin = window.start.toMillis();
+    const start =
+      origin +
+      Math.floor(
+        (c.origin + Math.min(from.offset, to.offset) - origin) / slot,
+      ) *
+        slot;
+    const end =
+      origin +
+      (Math.floor(
+        (c.origin + Math.max(from.offset, to.offset) - origin) / slot,
+      ) +
+        1) *
+        slot;
+    return { ...c, start, end, closed: window.closed };
+  });
+  const invalid = spans.some(
+    (s) =>
+      !s.room.permissions.book ||
+      s.closed ||
+      !freeIntervals(s.room, s.date, rows).some(
+        (gap) => s.start >= gap.start && s.end <= gap.end,
+      ),
+  );
+  const first = spans[0];
+  const clock = (n: number, zone: string) =>
+    DateTime.fromMillis(n, { zone }).toFormat("HH:mm:ss");
+  const mismatched = spans.some(
+    (s) =>
+      clock(s.start, s.room.timezone) !==
+        clock(first.start, first.room.timezone) ||
+      clock(s.end, s.room.timezone) !== clock(first.end, first.room.timezone),
+  );
+  return {
+    spans,
+    room: first.room,
+    start: first.start,
+    end: first.end,
+    roomIds: [...new Set(spans.map((s) => s.room.id))],
+    days: isWeek ? spans.length : 1,
+    confined,
+    error:
+      chosen.length > 25
+        ? "Choose up to 25 rooms at a time."
+        : invalid
+          ? "The selected range is not free or bookable in every cell."
+          : mismatched
+            ? "These rooms use different slot boundaries. Select one room or matching intervals."
+            : "",
+  };
+}
+
+export function resizedInterval(
+  room: BookingRoom,
+  date: string,
+  rows: Reservation[],
+  row: Reservation,
+  edge: "start" | "end",
+  instant: number,
+) {
+  if (!row.can_edit || !reserved(row) || !Number.isFinite(instant)) return null;
+  const window = roomWindow(room, date);
+  if (window.closed || room.policy.periods?.length) return null;
+  const start = Date.parse(row.start),
+    end = Date.parse(row.end);
+  if (
+    (edge === "start" && start < window.start.toMillis()) ||
+    (edge === "end" && end > window.end.toMillis())
+  )
+    return null;
+  const slot = Math.max(
+    1000,
+    Math.round((room.policy.slotMinutes || 30) * 60000),
+  );
+  const minimum = room.policy.forceSlots ? slot : 1000;
+  const neighbours = windowBookings(rows, room, date).filter(
+    (r) => r.id !== row.id,
+  );
+  let lower =
+    edge === "start"
+      ? Math.max(
+          window.start.toMillis(),
+          ...neighbours
+            .filter((r) => Date.parse(r.end) <= start)
+            .map((r) => Date.parse(r.end)),
+        )
+      : start + minimum;
+  let upper =
+    edge === "end"
+      ? Math.min(
+          window.end.toMillis(),
+          ...neighbours
+            .filter((r) => Date.parse(r.start) >= end)
+            .map((r) => Date.parse(r.start)),
+        )
+      : end - minimum;
+  const origin = window.start.toMillis();
+  if (room.policy.forceSlots) {
+    lower = origin + Math.ceil((lower - origin) / slot) * slot;
+    upper = origin + Math.floor((upper - origin) / slot) * slot;
+  }
+  if (lower > upper) return null;
+  const value = Math.max(
+    lower,
+    Math.min(upper, origin + Math.round((instant - origin) / slot) * slot),
+  );
+  return {
+    start: edge === "start" ? value : start,
+    end: edge === "end" ? value : end,
+  };
+}

@@ -159,16 +159,16 @@ try {
   await p.getByLabel("Room", { exact: true }).selectOption(rooms[0].id);
   await p.getByLabel("View", { exact: true }).selectOption("day");
   await p.getByLabel("Calendar date").fill(date);
-  await p.getByRole("button", { name: /Fresh schedule A/ }).waitFor();
+  await p.getByRole("button", { name: /^Fresh schedule A/ }).waitFor();
   const loading = hold(rooms[1].id);
   await p.getByLabel("Room", { exact: true }).selectOption(rooms[1].id);
   await loading.started;
   assert.equal(
-    await p.getByRole("button", { name: /Fresh schedule A/ }).isVisible(),
+    await p.getByRole("button", { name: /^Fresh schedule A/ }).isVisible(),
     false,
   );
   assert.equal(
-    await p.getByRole("button", { name: /Fresh schedule B/ }).count(),
+    await p.getByRole("button", { name: /^Fresh schedule B/ }).count(),
     0,
   );
   await p.getByText("Loading availability…", { exact: true }).waitFor();
@@ -178,7 +178,7 @@ try {
   );
   loading.release();
   await loading.completed;
-  await p.getByRole("button", { name: /Fresh schedule B/ }).waitFor();
+  await p.getByRole("button", { name: /^Fresh schedule B/ }).waitFor();
   checks.push(
     "Only the selected room appears after its delayed response completes",
   );
@@ -188,16 +188,16 @@ try {
     .click();
   await refresh.started;
   await p.getByLabel("Room", { exact: true }).selectOption(rooms[0].id);
-  await p.getByRole("button", { name: /Fresh schedule A/ }).waitFor();
+  await p.getByRole("button", { name: /^Fresh schedule A/ }).waitFor();
   refresh.release();
   await refresh.completed;
   await p.waitForTimeout(200);
   assert.equal(
-    await p.getByRole("button", { name: /Fresh schedule A/ }).isVisible(),
+    await p.getByRole("button", { name: /^Fresh schedule A/ }).isVisible(),
     true,
   );
   assert.equal(
-    await p.getByRole("button", { name: /Fresh schedule B/ }).isVisible(),
+    await p.getByRole("button", { name: /^Fresh schedule B/ }).isVisible(),
     false,
   );
   checks.push(
@@ -212,7 +212,7 @@ try {
     )
     .waitFor();
   assert.equal(
-    await p.getByRole("button", { name: /Fresh schedule A/ }).isVisible(),
+    await p.getByRole("button", { name: /^Fresh schedule A/ }).isVisible(),
     false,
   );
   assert.equal(
@@ -231,11 +231,11 @@ try {
   await p.getByRole("button", { name: "Retry", exact: true }).click();
   await p.getByText("No reservations", { exact: true }).waitFor();
   assert.equal(
-    await p.getByRole("button", { name: /Fresh schedule A/ }).isVisible(),
+    await p.getByRole("button", { name: /^Fresh schedule A/ }).isVisible(),
     false,
   );
   assert.equal(
-    await p.getByRole("button", { name: /Fresh schedule B/ }).isVisible(),
+    await p.getByRole("button", { name: /^Fresh schedule B/ }).isVisible(),
     false,
   );
   checks.push(

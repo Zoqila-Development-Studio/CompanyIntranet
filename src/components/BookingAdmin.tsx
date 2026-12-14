@@ -851,6 +851,10 @@ export default function BookingAdmin({
                       ],
                       ["allowMultiRoom", "Allow bookings with other rooms"],
                       [
+                        "allowRepeats",
+                        "Allow employees to create repeating bookings",
+                      ],
+                      [
                         "measureMaxToStart",
                         "Measure maximum advance to booking start",
                       ],
@@ -866,6 +870,7 @@ export default function BookingAdmin({
                             [
                               "allowOwnChanges",
                               "allowMultiRoom",
+                              "allowRepeats",
                               "measureMaxToStart",
                             ].includes(key)
                           }

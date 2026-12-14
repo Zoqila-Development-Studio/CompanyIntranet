@@ -248,3 +248,115 @@ test("required custom fields never accept inherited object properties", async ()
   });
   assert.equal(result.ids.length, 1);
 });
+
+test("repeat policy guards direct writes, previews and atomic multi-room batches", async () => {
+  await policy({
+    allowRepeats: false,
+    maxAdvanceDays: null,
+    minAdvanceMinutes: null,
+  });
+  const date = DateTime.now()
+    .setZone("Africa/Johannesburg")
+    .plus({ days: 40 })
+    .toISODate();
+  const repeating = {
+    ...input(date),
+    recurrence: { frequency: "daily", count: 2 },
+  };
+  for (const preview of [false, true])
+    await assert.rejects(
+      s.writeBooking(user, repeating, null, preview),
+      (e) => e.status === 403,
+    );
+  const other = randomUUID();
+  await query(
+    "INSERT INTO booking_rooms(id,area_id,name,equipment,policy) VALUES (?,?,?,?,?)",
+    [
+      other,
+      area,
+      "Repeat batch peer",
+      "[]",
+      JSON.stringify({ maxAdvanceDays: null, minAdvanceMinutes: null }),
+    ],
+  );
+  const before = (
+    await query(
+      "SELECT COUNT(*) AS n FROM booking_reservations WHERE room_id IN (?,?)",
+      [room, other],
+    )
+  )[0].n;
+  const { writeBatch } = require("../src/booking/batch");
+  for (const preview of [false, true])
+    await assert.rejects(
+      writeBatch(
+        user,
+        { bookings: [{ ...input(date), room_id: other }, repeating] },
+        preview,
+      ),
+      (e) => e.status === 403,
+    );
+  assert.equal(
+    (
+      await query(
+        "SELECT COUNT(*) AS n FROM booking_reservations WHERE room_id IN (?,?)",
+        [room, other],
+      )
+    )[0].n,
+    before,
+  );
+  assert.equal((await s.writeBooking(user, input(date))).ids.length, 1);
+  await policy({});
+});
+test("repeat policy uses explicit current room management rather than the editor role", async () => {
+  await policy({
+    allowRepeats: false,
+    maxAdvanceDays: null,
+    minAdvanceMinutes: null,
+  });
+  const editor = { id: randomUUID(), role: "editor" };
+  await query(
+    "INSERT INTO users(id,email,name,password,role,status) VALUES (?,?,?,?,?,'active')",
+    [
+      editor.id,
+      editor.id + "@example.invalid",
+      "Repeat policy editor",
+      "local-review-only",
+      editor.role,
+    ],
+  );
+  const date = DateTime.now()
+    .setZone("Africa/Johannesburg")
+    .plus({ days: 50 })
+    .toISODate();
+  const repeating = {
+    ...input(date),
+    recurrence: { frequency: "daily", count: 2 },
+  };
+  await assert.rejects(
+    s.writeBooking(editor, repeating),
+    (e) => e.status === 403,
+  );
+  const grant = randomUUID();
+  await query(
+    "INSERT INTO booking_grants(id,scope_type,scope_id,subject_type,subject_id,permission) VALUES (?,'room',?,'user',?,'manage')",
+    [grant, room, editor.id],
+  );
+  const result = await s.writeBooking(editor, repeating);
+  assert.equal(result.ids.length, 2);
+  await query("DELETE FROM booking_grants WHERE id=?", [grant]);
+  await assert.rejects(
+    s.writeBooking(
+      editor,
+      {
+        ...repeating,
+        start: DateTime.fromISO(repeating.start).plus({ days: 10 }).toISO(),
+        end: DateTime.fromISO(repeating.end).plus({ days: 10 }).toISO(),
+      },
+      null,
+      true,
+    ),
+    (e) => e.status === 403,
+  );
+  await query("UPDATE users SET status='inactive' WHERE id=?", [editor.id]);
+  await policy({});
+});

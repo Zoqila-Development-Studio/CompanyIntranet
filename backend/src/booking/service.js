@@ -48,6 +48,7 @@ const defaults = {
   workingDays: [1, 2, 3, 4, 5],
   allowMultiDay: false,
   allowMultiRoom: true,
+  allowRepeats: true,
   measureMaxToStart: true,
 };
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/);
@@ -119,6 +120,7 @@ const policySchema = z
       .optional(),
     allowMultiDay: z.boolean().optional(),
     allowMultiRoom: z.boolean().optional(),
+    allowRepeats: z.boolean().optional(),
     measureMaxToStart: z.boolean().optional(),
     periods: z
       .array(
@@ -525,6 +527,11 @@ function policyCheck(input, occurrences, r, manager) {
     now = Date.now();
   if (!r.active || !r.area_active)
     throw new BookingError(409, "Room or area is inactive");
+  if (input.recurrence && !manager && !p.allowRepeats)
+    throw new BookingError(
+      403,
+      "Repeating bookings require room management permission",
+    );
   for (const o of occurrences) {
     const a = DateTime.fromMillis(o.start, { zone: r.timezone }),
       b = DateTime.fromMillis(o.end, { zone: r.timezone });

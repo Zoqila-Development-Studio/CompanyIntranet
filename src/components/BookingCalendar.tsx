@@ -1,8 +1,10 @@
 import {
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type MouseEvent,
+  type PointerEvent,
 } from "react";
 import { DateTime } from "luxon";
 import {
@@ -21,6 +23,9 @@ import {
   slotInGap,
   weekStart,
   windowBookings,
+  calendarRange,
+  resizedInterval,
+  type CalendarPoint,
 } from "@/lib/booking-calendar";
 import { Button } from "./ui/button";
 import { Calendar } from "./ui/calendar";
@@ -38,7 +43,21 @@ type Props = {
   onView: (view: string) => void;
   onRoom: (id: string) => void;
   onOpen: (row: Reservation) => void;
-  onNew: (room: BookingRoom, start: string, end: string) => void;
+  onNew: (
+    room: BookingRoom,
+    start: string,
+    end: string,
+    selection?: { roomIds: string[]; days: number },
+  ) => void;
+  onResize?: (row: Reservation, start: string, end: string) => Promise<void>;
+};
+type Gesture = {
+  pointer: number;
+  mode: "new" | "start" | "end";
+  from: CalendarPoint;
+  to: CalendarPoint;
+  row?: Reservation;
+  outside: boolean;
 };
 const time = (instant: string | number, zone: string) =>
   (typeof instant === "number"
@@ -162,6 +181,7 @@ function Timetable({
   onNew,
   onRoom,
   onDate,
+  onResize,
 }: {
   columns: {
     room: BookingRoom;
@@ -174,6 +194,7 @@ function Timetable({
   onNew: Props["onNew"];
   onRoom?: Props["onRoom"];
   onDate?: Props["onDate"];
+  onResize?: Props["onResize"];
 }) {
   const windows = columns.map((column) => roomWindow(column.room, column.date));
   const base = Math.min(
@@ -204,8 +225,208 @@ function Timetable({
     height = count * rowHeight;
   const y = (instant: number, index: number) =>
     ((instant - origins[index]) / (slot * 1000)) * rowHeight;
+  const grid = useRef<HTMLDivElement>(null);
+  const currentGesture = useRef<Gesture | null>(null);
+  const suppressClick = useRef(0);
+  const [gesture, setGesture] = useState<Gesture | null>(null);
+  const [pending, setPending] = useState("");
+  const [notice, setNotice] = useState("");
+  const model = columns.map((c, index) => ({ ...c, origin: origins[index] }));
+  const version = JSON.stringify([
+    columns.map((c) => [c.room.id, c.date, c.room.policy, c.room.permissions]),
+    rows.map((r) => [r.id, r.revision, r.can_edit]),
+  ]);
+  const location = JSON.stringify(columns.map((c) => [c.room.id, c.date]));
+  const paint = (value: Gesture | null) => {
+    currentGesture.current = value;
+    setGesture(value);
+  };
+  useEffect(() => {
+    paint(null);
+  }, [version]);
+  useEffect(() => {
+    setNotice("");
+  }, [location]);
+  useEffect(() => {
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && currentGesture.current) {
+        suppressClick.current = Date.now() + 350;
+        paint(null);
+        setNotice("Calendar change cancelled.");
+      }
+    };
+    window.addEventListener("keydown", cancel);
+    return () => {
+      window.removeEventListener("keydown", cancel);
+      currentGesture.current = null;
+    };
+  }, []);
+  const point = (
+    event: PointerEvent<HTMLDivElement>,
+    fixed?: number,
+  ): CalendarPoint | null => {
+    const container = grid.current?.getBoundingClientRect();
+    if (
+      !container ||
+      event.clientX < container.left ||
+      event.clientX > container.right
+    )
+      return null;
+    const elements = [
+      ...grid.current.querySelectorAll<HTMLElement>("[data-calendar-column]"),
+    ];
+    const index =
+      fixed ??
+      elements.findIndex((el) => {
+        const b = el.getBoundingClientRect();
+        return (
+          event.clientX >= b.left &&
+          event.clientX < b.right &&
+          event.clientY >= b.top &&
+          event.clientY <= b.bottom
+        );
+      });
+    if (index < 0 || !elements[index]) return null;
+    const bounds = elements[index].getBoundingClientRect();
+    if (event.clientY < bounds.top || event.clientY > bounds.bottom)
+      return null;
+    return {
+      column: index,
+      offset: ((event.clientY - bounds.top) / height) * count * slot * 1000,
+    };
+  };
+  const proposal = (value: Gesture) =>
+    value.mode === "new"
+      ? calendarRange(model, rows, value.from, value.to)
+      : null;
+  const resize = (value: Gesture) =>
+    value.row && value.mode !== "new"
+      ? resizedInterval(
+          columns[value.from.column].room,
+          columns[value.from.column].date,
+          rows,
+          value.row,
+          value.mode,
+          origins[value.from.column] + value.to.offset,
+        )
+      : null;
+  const commitResize = async (
+    row: Reservation,
+    value: { start: number; end: number } | null,
+  ) => {
+    if (
+      !onResize ||
+      !value ||
+      pending ||
+      (value.start === Date.parse(row.start) &&
+        value.end === Date.parse(row.end))
+    )
+      return;
+    setPending(row.id);
+    setNotice("Saving booking time…");
+    try {
+      await onResize(
+        row,
+        new Date(value.start).toISOString(),
+        new Date(value.end).toISOString(),
+      );
+      setNotice("Booking time saved.");
+    } catch (e) {
+      setNotice(
+        e.message ||
+          "Booking time could not be saved. The original reservation is unchanged.",
+      );
+    } finally {
+      setPending("");
+    }
+  };
+  const begin = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 || event.pointerType === "touch" || pending) return;
+    const target = event.target as HTMLElement;
+    const handle = target.closest<HTMLElement>("[data-calendar-resize]");
+    const free = target.closest<HTMLElement>(".mrbs-free-space");
+    if (!handle && !free) return;
+    const first = point(event);
+    if (!first) return;
+    const row = handle
+      ? rows.find((r) => r.id === handle.dataset.bookingId && r.can_edit)
+      : undefined;
+    if (handle && (!row || !onResize)) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setNotice("");
+    paint({
+      pointer: event.pointerId,
+      from: first,
+      to: first,
+      mode: handle ? (handle.dataset.calendarResize as "start" | "end") : "new",
+      row,
+      outside: false,
+    });
+  };
+  const move = (event: PointerEvent<HTMLDivElement>) => {
+    const active = currentGesture.current;
+    if (!active || active.pointer !== event.pointerId) return;
+    const next = point(
+      event,
+      active.mode === "new" ? undefined : active.from.column,
+    );
+    paint({ ...active, to: next || active.to, outside: !next });
+  };
+  const finish = (event: PointerEvent<HTMLDivElement>, cancelled = false) => {
+    const active = currentGesture.current;
+    if (!active || active.pointer !== event.pointerId) return;
+    event.preventDefault();
+    suppressClick.current = Date.now() + 350;
+    const end = point(
+      event,
+      active.mode === "new" ? undefined : active.from.column,
+    );
+    paint(null);
+    if (event.currentTarget.hasPointerCapture(event.pointerId))
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    if (cancelled || !end) {
+      setNotice("Calendar change cancelled.");
+      return;
+    }
+    const value = { ...active, to: end, outside: false };
+    if (active.mode === "new") {
+      const selected = proposal(value);
+      if (selected?.error) {
+        setNotice(selected.error);
+        return;
+      }
+      if (selected)
+        onNew(
+          selected.room,
+          localISO(selected.start, selected.room.timezone),
+          localISO(selected.end, selected.room.timezone),
+          { roomIds: selected.roomIds, days: selected.days },
+        );
+    } else if (active.row) void commitResize(active.row, resize(value));
+  };
+  const selection = gesture && !gesture.outside ? proposal(gesture) : null;
+  const changedTime = gesture && !gesture.outside ? resize(gesture) : null;
   return (
     <>
+      <p className="mrbs-gesture-help">
+        Drag free time to select a range. Drag a booking's top or bottom edge to
+        adjust its time; changes apply to that occurrence. Use booking details
+        for series changes.
+      </p>
+      <p
+        role="status"
+        className="mrbs-gesture-status"
+        title={notice || selection?.error || undefined}
+      >
+        {notice ||
+          selection?.error ||
+          (selection
+            ? `${time(selection.start, selection.room.timezone)}–${time(selection.end, selection.room.timezone)} · ${selection.roomIds.length > 1 ? selection.roomIds.length + " rooms" : selection.days > 1 ? selection.days + " daily occurrences" : selection.room.name}${selection.confined ? " · Room policy limits selection to this column" : ""}`
+            : changedTime
+              ? `${time(changedTime.start, columns[gesture.from.column].room.timezone)}–${time(changedTime.end, columns[gesture.from.column].room.timezone)}`
+              : "\u00a0")}
+      </p>
       {windows.some((window) => window.start.offset !== window.end.offset) && (
         <p className="mrbs-scale-note">
           Daylight saving time changes within this schedule. Booking details and
@@ -219,10 +440,22 @@ function Timetable({
         </p>
       )}
       <div
+        ref={grid}
         className="mrbs-scroll"
         role="region"
         aria-label="Booking timetable"
         tabIndex={0}
+        aria-busy={!!pending}
+        onPointerDown={begin}
+        onPointerMove={move}
+        onPointerUp={(event) => finish(event)}
+        onPointerCancel={(event) => finish(event, true)}
+        onClickCapture={(event) => {
+          if (event.detail && Date.now() < suppressClick.current) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
       >
         <table
           className="mrbs-timetable"
@@ -309,6 +542,7 @@ function Timetable({
                     className="mrbs-time-column-cell"
                   >
                     <div
+                      data-calendar-column={index}
                       className={`mrbs-time-column ${window.closed ? "mrbs-closed" : ""}`}
                       style={
                         {
@@ -347,6 +581,7 @@ function Timetable({
                             <button
                               key={gap.start}
                               type="button"
+                              disabled={!!pending}
                               className="mrbs-free-space"
                               style={{
                                 top: y(gap.start, index),
@@ -359,11 +594,9 @@ function Timetable({
                             />
                           ))}
                       {bookings.map((row) => (
-                        <Booking
+                        <div
                           key={row.id}
-                          row={row}
-                          zone={column.room.timezone}
-                          onOpen={onOpen}
+                          className="mrbs-reservation-position"
                           style={{
                             top: Math.max(0, y(Date.parse(row.start), index)),
                             height: Math.max(
@@ -380,8 +613,94 @@ function Timetable({
                                 rowHeight,
                             ),
                           }}
-                        />
+                        >
+                          <Booking
+                            row={row}
+                            zone={column.room.timezone}
+                            onOpen={onOpen}
+                            style={{ height: "100%" }}
+                          />
+                          {onResize &&
+                            row.can_edit &&
+                            !column.room.policy.periods?.length &&
+                            (["start", "end"] as const)
+                              .filter((edge) =>
+                                edge === "start"
+                                  ? Date.parse(row.start) >=
+                                    window.start.toMillis()
+                                  : Date.parse(row.end) <=
+                                    window.end.toMillis(),
+                              )
+                              .map((edge) => (
+                                <button
+                                  key={edge}
+                                  type="button"
+                                  className={`mrbs-resize-handle mrbs-resize-${edge}`}
+                                  data-calendar-resize={edge}
+                                  data-booking-id={row.id}
+                                  disabled={!!pending}
+                                  aria-label={`Adjust ${edge} time for ${row.title}`}
+                                  title="Drag to resize; use Up/Down for one slot, Enter for booking details"
+                                  onClick={() => onOpen(row)}
+                                  onKeyDown={(event) => {
+                                    if (
+                                      !["ArrowUp", "ArrowDown"].includes(
+                                        event.key,
+                                      )
+                                    )
+                                      return;
+                                    event.preventDefault();
+                                    event.stopPropagation();
+                                    const at =
+                                      Date.parse(row[edge]) +
+                                      (event.key === "ArrowUp" ? -1 : 1) *
+                                        (column.room.policy.slotMinutes || 30) *
+                                        60000;
+                                    void commitResize(
+                                      row,
+                                      resizedInterval(
+                                        column.room,
+                                        column.date,
+                                        rows,
+                                        row,
+                                        edge,
+                                        at,
+                                      ),
+                                    );
+                                  }}
+                                />
+                              ))}
+                        </div>
                       ))}
+                      {selection?.spans
+                        .filter(
+                          (s) =>
+                            s.room.id === column.room.id &&
+                            s.date === column.date,
+                        )
+                        .map((s) => (
+                          <div
+                            key="selection"
+                            aria-hidden="true"
+                            className={`mrbs-drag-preview ${selection.error ? "mrbs-drag-invalid" : ""}`}
+                            style={{
+                              top: y(s.start, index),
+                              height: y(s.end, index) - y(s.start, index),
+                            }}
+                          />
+                        ))}
+                      {changedTime && gesture?.from.column === index && (
+                        <div
+                          aria-hidden="true"
+                          className="mrbs-drag-preview"
+                          style={{
+                            top: Math.max(0, y(changedTime.start, index)),
+                            height:
+                              y(changedTime.end, index) -
+                              y(changedTime.start, index),
+                          }}
+                        />
+                      )}
                     </div>
                   </td>
                 );
@@ -551,6 +870,7 @@ export default function BookingCalendar(props: Props) {
     onRoom,
     onOpen,
     onNew,
+    onResize,
   } = props;
   const anchor = DateTime.fromISO(date, { zone }),
     week = weekStart(anchor);
@@ -735,6 +1055,7 @@ export default function BookingCalendar(props: Props) {
                 )}
                 {view === "day" ? (
                   <Timetable
+                    onResize={onResize}
                     columns={group.map((room) => ({
                       room,
                       date,
@@ -748,6 +1069,7 @@ export default function BookingCalendar(props: Props) {
                 ) : view === "week" ? (
                   roomId ? (
                     <Timetable
+                      onResize={onResize}
                       columns={calendarDays(week, 7).map((day) => ({
                         room: group[0],
                         date: day.toISODate(),

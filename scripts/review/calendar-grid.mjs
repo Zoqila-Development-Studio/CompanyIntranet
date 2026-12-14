@@ -159,7 +159,7 @@ try {
     "Two compact mini calendars and alternating time-slot bands match the installed layout",
   );
   const planning = p
-    .locator(".mrbs-time-column>.mrbs-reservation")
+    .locator(".mrbs-time-column>.mrbs-reservation-position")
     .filter({ hasText: "Planning workshop" });
   assert.equal(await planning.evaluate((el) => el.style.top), "108px");
   assert.equal(await planning.evaluate((el) => el.style.height), "108px");

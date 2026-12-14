@@ -172,7 +172,7 @@ try {
   if (process.env.REVIEW_REQUIRE_DARK === "1")
     assert.equal(initialSavedDark, true);
   await p
-    .locator(".mrbs-time-column>.mrbs-reservation")
+    .locator(".mrbs-time-column>.mrbs-reservation-position")
     .filter({ hasText: "After midnight reservation" })
     .waitFor();
   assert.ok(
@@ -186,7 +186,7 @@ try {
     "Overnight day queries include reservations beginning after midnight in the final operating day",
   );
   const block = p
-    .locator(".mrbs-time-column>.mrbs-reservation")
+    .locator(".mrbs-time-column>.mrbs-reservation-position")
     .filter({ hasText: "After midnight reservation" });
   assert.equal(await block.evaluate((el) => el.style.top), "162px");
   assert.equal(await block.evaluate((el) => el.style.height), "54px");
@@ -232,7 +232,7 @@ try {
   });
   await choose(pending.a, pending.r);
   const publicPending = p
-    .locator(".mrbs-time-column>.mrbs-reservation")
+    .locator(".mrbs-time-column .mrbs-reservation")
     .filter({ hasText: "Public pending request" });
   await publicPending.waitFor();
   assert.match(await publicPending.getAttribute("class"), /mrbs-tentative/);
@@ -244,7 +244,7 @@ try {
     "Pending public requests retain an explicit question-mark label alongside their lighter type colour",
   );
   const busy = p
-    .locator(".mrbs-time-column>.mrbs-reservation")
+    .locator(".mrbs-time-column .mrbs-reservation")
     .filter({ hasText: "Busy" });
   await busy.waitFor();
   assert.equal(
