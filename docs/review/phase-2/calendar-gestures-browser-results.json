@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "Pointer range selects complete configured slots without shifting the grid",
+    "Day drag creates both selected rooms through the existing atomic batch",
+    "A room that forbids multi-room booking visibly confines the drag to one column",
+    "Releasing outside the timetable cancels selection",
+    "Escape cancels an active range without opening a form",
+    "Private Busy entries expose no writable handles or private titles",
+    "Lower-edge resize saves only after acknowledgement and retains booking details",
+    "Resize clamps to the next reservation and permits adjacent endpoints",
+    "Keyboard edge controls adjust one slot through the same guarded write",
+    "Failed resize restores authoritative data and reports an error without a silent overwrite",
+    "Delayed writes retain the confirmed schedule and disable duplicate adjustments until acknowledgement",
+    "A concurrent writer wins its revision and a stale gesture cannot overwrite its time or details",
+    "Week range creates three daily occurrences at the selected wall times",
+    "Resizing a recurring occurrence preserves the other dates and exceptions",
+    "Repeat-restricted staff selection stays in one day and the form cannot enable repeats",
+    "Removing the current group during a drag denies the write and preserves the authoritative reservation",
+    "Tablet timetable and mobile agenda retain layout containment",
+    "No uncaught browser errors"
+  ],
+  "errors": [],
+  "fixture": {
+    "area": "0c78332d-9024-40b2-9831-87aa7368e0f2",
+    "rooms": [
+      "f8166f3b-db8d-4037-965d-6a799c2a982b",
+      "faaed6c4-0d7f-4979-9096-dfbdabb2e3a6",
+      "1f17140b-9e30-426e-b1b4-75ccf9a03ce8"
+    ],
+    "date": "2027-02-01"
+  },
+  "productionRequests": 0
+}

@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "area": "0c78332d-9024-40b2-9831-87aa7368e0f2",
+      "restricted": true,
+      "retainedFutureBookings": 9
+    },
+    {
+      "area": "4994e376-2617-49cc-9be8-0b2c1327981c",
+      "restricted": true,
+      "retainedFutureBookings": 9
+    },
+    {
+      "area": "c1b13ac4-c0e0-455f-9512-3bd45f87013f",
+      "restricted": true,
+      "retainedFutureBookings": 9
+    }
+  ],
+  "productionRequests": 0
+}

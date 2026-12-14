@@ -524,4 +524,12 @@ try {
 } finally {
   if (p) await p.screenshot({ path: dir + "/final-state.png" });
   await b.close();
+  if (process.env.REVIEW_KEEP_GESTURE_FIXTURE !== "1") {
+    const future = await call("/booking/areas/" + area.id + "/future");
+    await call("/booking/areas/" + area.id, admin, "PUT", {
+      name: area.name,
+      restricted: true,
+      ack_future: future.map((row) => row.id),
+    });
+  }
 }

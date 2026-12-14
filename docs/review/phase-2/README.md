@@ -2,6 +2,8 @@
 
 Branch: feat/phase-2-boardroom-booking. Interface base: Phase 1, including saved-theme fix caffcc7. No merge or production cutover is authorised by this report. Keep the PR draft: the full MRBS parity gate has not passed.
 
+Latest batch: [calendar gestures](calendar-gestures.md) and [combined 129-backend/80-browser checkpoint](../integration/calendar-gestures-checkpoint.md). The full matrix remains open (58 capabilities, 47 unresolved); no booking deployment or cutover has run.
+
 ## Native functionality
 
 - Employee day/week/month/year availability and mobile agenda, area/room filters, capacity/equipment, My Bookings, search, one-off and recurring bookings, occurrence/series changes, exceptions, conflict previews, copying and cancellation.

@@ -1,9 +1,9 @@
 {
   "capabilities": 58,
   "counts": {
-    "pending": 11,
-    "in progress": 34,
-    "verified": 10,
+    "pending": 9,
+    "in progress": 35,
+    "verified": 11,
     "blocked": 3
   },
   "gatePassed": false,
@@ -174,7 +174,7 @@
     },
     {
       "id": "AUTH-05",
-      "status": "pending"
+      "status": "in progress"
     },
     {
       "id": "REG-02",
@@ -193,12 +193,8 @@
       "status": "pending"
     },
     {
-      "id": "ADMIN-15",
-      "status": "in progress"
-    },
-    {
       "id": "CAL-05",
-      "status": "pending"
+      "status": "in progress"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Free drag selects 13:00–14:30 and opens the real booking form",
+    "Horizontal day drag selects both rooms",
+    "Releasing free selection outside the table cancels navigation",
+    "Writable lower edge snaps and saves through the normal AJAX handler",
+    "Week drag across three days seeds a daily repeat with the same selected wall times"
+  ],
+  "fields": {
+    "start": "46800",
+    "end": "52200",
+    "rooms": [
+      "19"
+    ]
+  },
+  "resizeHandler": true
+}
