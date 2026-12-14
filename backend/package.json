@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
+    "test:auth": "node --test test/auth-sessions.test.js",
     "migrate": "node src/database/migrate.js",
     "seed": "node src/database/seed.js",
     "migrate:booking": "node src/booking/migrate.js",
