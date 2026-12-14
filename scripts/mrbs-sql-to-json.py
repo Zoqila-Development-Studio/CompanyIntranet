@@ -55,9 +55,12 @@ def rows(text):
                 if token.upper() == "NULL":
                     row.append(None)
                 elif re.fullmatch(r"-?\d+", token):
-                    row.append(int(token))
+                    number = int(token)
+                    # JSON consumers use IEEE-754 numbers. Keep larger SQL
+                    # integers exact across the Python -> JSON -> Node boundary.
+                    row.append(number if abs(number) <= 9007199254740991 else token)
                 elif re.fullmatch(r"-?\d+\.\d+", token):
-                    row.append(float(token))
+                    row.append(token)
                 else:
                     raise ValueError("Unsupported VALUES expression")
                 i = end

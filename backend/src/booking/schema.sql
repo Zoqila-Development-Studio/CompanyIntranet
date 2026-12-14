@@ -15,6 +15,12 @@ CREATE TABLE IF NOT EXISTS booking_rooms (
 ALTER TABLE booking_rooms ADD COLUMN IF NOT EXISTS sort_key VARCHAR(120) NOT NULL DEFAULT '';
 ALTER TABLE booking_rooms ADD COLUMN IF NOT EXISTS admin_emails JSON NOT NULL DEFAULT '[]';
 ALTER TABLE booking_rooms ADD COLUMN IF NOT EXISTS description VARCHAR(2000) NOT NULL DEFAULT '';
+ALTER TABLE booking_rooms ADD COLUMN IF NOT EXISTS custom_fields JSON NOT NULL DEFAULT '{}';
+CREATE TABLE IF NOT EXISTS booking_room_fields (
+ id TINYINT PRIMARY KEY, revision INT NOT NULL DEFAULT 1, definitions JSON NOT NULL,
+ updated_by VARCHAR(36), updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+INSERT IGNORE INTO booking_room_fields (id,definitions) VALUES (1,'[]');
 CREATE TABLE IF NOT EXISTS booking_grants (
  id VARCHAR(36) PRIMARY KEY, scope_type ENUM('area','room') NOT NULL, scope_id VARCHAR(36) NOT NULL,
  subject_type ENUM('user','group') NOT NULL, subject_id VARCHAR(36) NOT NULL,

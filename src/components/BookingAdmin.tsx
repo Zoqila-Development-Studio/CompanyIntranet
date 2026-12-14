@@ -1,4 +1,5 @@
 import BookingCalendarImport from "./BookingCalendarImport";
+import BookingRoomFieldSettings, { RoomFieldsForm } from "./BookingRoomFields";
 import { BookingNoticeEditor } from "./BookingNotice";
 import { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
@@ -7,6 +8,7 @@ import {
   bookingRequest as api,
   bookingBase,
   type BookingRoom,
+  type RoomFieldConfiguration,
 } from "@/lib/booking-api";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -53,6 +55,7 @@ export default function BookingAdmin({
     [globalPolicy, setGlobalPolicy] = useState("{}"),
     [policyChanges, setPolicyChanges] = useState<Record<string, unknown>>({});
   const openRequest = useRef(0);
+  const [fieldsLoading, setFieldsLoading] = useState(false);
   const originalRoom = rooms.find((room) => room.id === edit?.id);
   const targetArea = areas.find((area) => area.id === edit?.area_id);
   const movedRoom =
@@ -84,6 +87,7 @@ export default function BookingAdmin({
             admin_emails: (item.admin_emails || []).join(", "),
             description: item.description || "",
             sort_key: item.sort_key || "",
+            custom_fields: { ...item.custom_fields },
           }
         : {
             name: "",
@@ -98,6 +102,8 @@ export default function BookingAdmin({
             description: "",
             sort_key: "",
             policy: {},
+            custom_fields: {},
+            room_field_definitions: [],
           },
     );
     setAdvanced(
@@ -115,6 +121,27 @@ export default function BookingAdmin({
     setPreview(null);
     setError("");
     setFutureLoading(!!item);
+    setFieldsLoading(type === "rooms");
+    if (type === "rooms") {
+      try {
+        const config = admin
+          ? await api<RoomFieldConfiguration>("/room-fields")
+          : {
+              revision: item.room_fields_revision,
+              definitions: item.room_field_definitions || [],
+            };
+        if (request === openRequest.current)
+          setEdit((current) => ({
+            ...current,
+            room_field_definitions: config.definitions,
+            room_fields_revision: config.revision,
+          }));
+      } catch (e) {
+        if (request === openRequest.current) setError(e.message);
+      } finally {
+        if (request === openRequest.current) setFieldsLoading(false);
+      }
+    }
     if (item) {
       try {
         const reservations = await api("/" + type + "/" + item.id + "/future");
@@ -173,6 +200,22 @@ export default function BookingAdmin({
           area_id: edit.area_id,
           capacity: Number(edit.capacity),
           description: edit.description || "",
+          custom_fields: Object.fromEntries(
+            Object.entries(edit.custom_fields || {}).map(([key, value]) => {
+              const field = edit.room_field_definitions?.find(
+                (field) => field.key === key,
+              );
+              return [
+                key,
+                value === "" && ["integer", "decimal"].includes(field?.type)
+                  ? field.nullable
+                    ? null
+                    : "0"
+                  : value,
+              ];
+            }),
+          ),
+          room_fields_revision: edit.room_fields_revision,
           equipment: edit.equipment
             .split(",")
             .map((x) => x.trim())
@@ -247,6 +290,7 @@ export default function BookingAdmin({
             <Button onClick={() => open("rooms")} disabled={!areas.length}>
               Add room
             </Button>
+            <BookingRoomFieldSettings onChange={onChange} />
           </>
         )}
       </div>
@@ -572,6 +616,74 @@ export default function BookingAdmin({
                       />
                     </label>
                   )}
+                  {kind === "rooms" && (
+                    <>
+                      {fieldsLoading ? (
+                        <p
+                          role="status"
+                          className="text-sm text-muted-foreground"
+                        >
+                          Loading additional room fields…
+                        </p>
+                      ) : (
+                        <RoomFieldsForm
+                          definitions={edit.room_field_definitions || []}
+                          values={edit.custom_fields || {}}
+                          onChange={(values) =>
+                            setEdit((current) => ({
+                              ...current,
+                              custom_fields: values,
+                            }))
+                          }
+                        />
+                      )}
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={saving || fieldsLoading}
+                        onClick={async () => {
+                          if (
+                            !window.confirm(
+                              "Reload saved room fields? Unsaved additional room values will be discarded. Other room settings will be kept.",
+                            )
+                          )
+                            return;
+                          setFieldsLoading(true);
+                          try {
+                            const data = await api<BookingRoom[]>(
+                                "/rooms?include_inactive=true",
+                              ),
+                              current = data.find(
+                                (room) => room.id === edit.id,
+                              );
+                            const config = admin
+                              ? await api<RoomFieldConfiguration>(
+                                  "/room-fields",
+                                )
+                              : {
+                                  definitions:
+                                    current?.room_field_definitions || [],
+                                  revision: current?.room_fields_revision,
+                                };
+                            setEdit((previous) => ({
+                              ...previous,
+                              custom_fields: current?.custom_fields || {},
+                              room_field_definitions: config.definitions,
+                              room_fields_revision: config.revision,
+                            }));
+                            setError("");
+                          } catch (e) {
+                            setError(e.message);
+                          } finally {
+                            setFieldsLoading(false);
+                          }
+                        }}
+                      >
+                        Reload saved room fields
+                      </Button>
+                    </>
+                  )}
                   <label className="block text-sm">
                     Contact email addresses
                     <Textarea
@@ -896,7 +1008,11 @@ export default function BookingAdmin({
                   )}
                   <Button
                     disabled={
-                      saving || futureLoading || (future.length > 0 && !ack)
+                      saving ||
+                      futureLoading ||
+                      fieldsLoading ||
+                      (kind === "rooms" && !edit.room_fields_revision) ||
+                      (future.length > 0 && !ack)
                     }
                   >
                     {saving ? "Saving…" : "Save settings"}

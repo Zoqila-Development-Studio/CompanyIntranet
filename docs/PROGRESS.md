@@ -1,6 +1,6 @@
 # CompanyIntranet delivery checklist
 
-Last reviewed: 2026-12-12. The goal remains **active**. No production deploy,
+Last reviewed: 2026-12-14. The goal remains **active**. No production deploy,
 MRBS import/cutover or feature-PR merge has been performed. A temporary local
 review branch combines the features solely for integration verification. Existing
 untracked local files remain preserved. This checklist tracks completion
@@ -29,3 +29,9 @@ December 8 source/config/export or provide the newer differences; approve stable
 native owners and the anonymous/Email mapping (924 entries have blank create_by);
 qualify production runtime/SMTP and actual devices. These dependencies do not stop
 independent native implementation or local comparisons.
+
+## December 14 steering and active batch
+
+- The user explicitly requires the native booking calendars to follow the look and feel of the installed `http://boardroom.darlingromery.com/`. Read-only local-browser inspection succeeded. Private day/week/month captures remain under `tmp/`; staff booking text is not copied into public evidence. The live desktop uses a time-by-room day timetable, time-by-day week timetable, Sunday-first month cells, two mini calendars, compact previous/Today/next and Day/Week/Month controls, banded slots and a booking-type legend. Implement this presentation inside the Phase 1 intranet shell; an agenda alone does not satisfy the request.
+- Typed custom room metadata is implemented with six passing field test groups, two SQL-converter regressions, separate TypeScript/build checks and a 118-test full-suite checkpoint. ADMIN-15 remains in progress until native browser/source comparisons pass. See review/phase-2/room-fields-batch.md.
+- The user separately authorised deploying Phase 1 plus Excalidraw to `portal.darlingromery.com`; unfinished booking changes and MRBS cutover remain excluded. Phase 3 candidate `0cbeb72` passes 7 API groups, 16 freshly rerun browser checks and separate TypeScript/build checks. Its 32-file source archive is ready locally. SSH rejected the supplied account credential before any remote command ran. Authentication clarification is pending. No remote backup, upload, migration, restart or deployment ran; continue independent booking work meanwhile.

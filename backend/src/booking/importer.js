@@ -2,7 +2,62 @@ const express = require("express");
 const { randomUUID } = require("crypto");
 const { DateTime } = require("luxon");
 const s = require("./service");
+const roomFields = require("./room-field-values");
 const router = express.Router();
+const standardRoomColumns = new Set([
+  "id",
+  "disabled",
+  "area_id",
+  "room_name",
+  "name",
+  "sort_key",
+  "description",
+  "capacity",
+  "room_admin_email",
+  "admin_emails",
+  "invalid_types",
+  "custom_html",
+  "equipment",
+]);
+function sourceRoomFields(row, config) {
+  const supplied = {};
+  for (const field of config.definitions)
+    if (
+      field.source_column &&
+      standardRoomColumns.has(field.source_column.toLowerCase())
+    )
+      throw new roomFields.RoomFieldError(
+        400,
+        `Custom room source column ${field.source_column} overlaps a standard room field`,
+      );
+  const columns = new Map(
+    config.definitions.map((field) => [
+      field.source_column || field.key,
+      field,
+    ]),
+  );
+  for (const key of Object.keys(row)) {
+    if (standardRoomColumns.has(key)) continue;
+    const field = columns.get(key);
+    if (!field)
+      throw new roomFields.RoomFieldError(
+        400,
+        `Unmapped custom room column: ${key}. Configure its typed field and source column before importing`,
+      );
+    let value = row[key];
+    if (field.type === "boolean" && value !== null) {
+      if ([0, "0", false].includes(value)) value = false;
+      else if ([1, "1", true].includes(value)) value = true;
+    }
+    supplied[field.key] = value;
+  }
+  return roomFields.values(
+    config.definitions,
+    supplied,
+    {},
+    { allowRetired: true },
+  );
+}
 function sourceMetadata(row, type) {
   const value = row[type + "_admin_email"] ?? row.admin_emails ?? "";
   const contacts =
@@ -414,6 +469,7 @@ async function dryRun(conn, user, input) {
       policy,
     });
   }
+  const roomFieldConfig = await roomFields.configuration(conn);
   for (const r of rooms) {
     if (
       typeof (r.room_name ?? r.name) !== "string" ||
@@ -443,7 +499,10 @@ async function dryRun(conn, user, input) {
     );
     let metadata;
     try {
-      metadata = sourceMetadata(r, "room");
+      metadata = {
+        ...sourceMetadata(r, "room"),
+        custom_fields: sourceRoomFields(r, roomFieldConfig),
+      };
     } catch (e) {
       errors.push({ room: r.id, error: e.message });
       continue;
@@ -699,7 +758,7 @@ async function importExport(user, input, apply = false) {
       );
     for (const r of p.rooms.filter((x) => !x.exists))
       await conn.query(
-        "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,policy,source_id,sort_key,admin_emails,description) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,policy,source_id,sort_key,admin_emails,description,custom_fields) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
         [
           r.id,
           r.area_id,
@@ -712,6 +771,7 @@ async function importExport(user, input, apply = false) {
           r.sort_key,
           JSON.stringify(r.admin_emails),
           r.description,
+          JSON.stringify(r.custom_fields),
         ],
       );
     for (const rep of p.series.filter((x) => !x.exists))

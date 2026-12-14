@@ -3,6 +3,7 @@ const { DateTime } = require("luxon");
 const { RRule } = require("rrule");
 const { z } = require("zod");
 const { pool } = require("../database/connection");
+const roomFields = require("./room-field-values");
 
 class BookingError extends Error {
   constructor(status, message, extra = {}) {
@@ -170,6 +171,8 @@ const metadataSchema = z
     sort_key: z.string().max(120).optional(),
     admin_emails: contactSchema.optional(),
     description: z.string().max(2000).optional(),
+    custom_fields: z.unknown().optional(),
+    room_fields_revision: z.number().int().positive().optional(),
     active: z.boolean().default(true),
     restricted: z.boolean().default(false),
     policy: policySchema.default({}),
@@ -303,6 +306,7 @@ async function room(conn, id, lock = false) {
     equipment: json(r.equipment),
     admin_emails: json(r.admin_emails || "[]"),
     area_admin_emails: json(r.area_admin_emails || "[]"),
+    custom_fields: json(r.custom_fields || "{}"),
   };
 }
 async function permissions(conn, user, r) {
@@ -776,6 +780,7 @@ async function quotas(
     }
 }
 async function listRooms(conn, user) {
+  const fieldConfiguration = await roomFields.configuration(conn);
   const ids = await conn.query(
     "SELECT r.id FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id ORDER BY a.site,a.sort_key,a.name,a.id,r.sort_key,r.name,r.id",
   );
@@ -783,7 +788,10 @@ async function listRooms(conn, user) {
   for (const id of ids) {
     const r = await room(conn, id.id);
     const p = await permissions(conn, user, r);
-    if (p.availability || p.manage) result.push({ ...r, permissions: p });
+    if (p.availability || p.manage)
+      result.push(
+        roomFields.view({ ...r, permissions: p }, fieldConfiguration, p.manage),
+      );
   }
   return result;
 }

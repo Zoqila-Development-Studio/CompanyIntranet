@@ -13,6 +13,7 @@ import WorkspaceShell from "@/components/WorkspaceShell";
 import BookingAdmin from "@/components/BookingAdmin";
 import BookingRegister from "@/components/BookingRegister";
 import BookingNotice from "@/components/BookingNotice";
+import { RoomFieldsDisplay } from "@/components/BookingRoomFields";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   bookingRequest as api,
@@ -681,6 +682,10 @@ export default function Boardrooms() {
                     {selected.description}
                   </p>
                 )}
+                <RoomFieldsDisplay
+                  definitions={selected.room_field_definitions}
+                  values={selected.custom_fields}
+                />
                 {!!selected.admin_emails?.length && (
                   <p className="min-w-0 basis-full break-words">
                     Room contacts: {selected.admin_emails.join(", ")}

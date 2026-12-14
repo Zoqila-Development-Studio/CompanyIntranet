@@ -1,8 +1,8 @@
 {
   "capabilities": 57,
   "counts": {
-    "pending": 12,
-    "in progress": 32,
+    "pending": 11,
+    "in progress": 33,
     "verified": 10,
     "blocked": 3
   },
@@ -194,7 +194,7 @@
     },
     {
       "id": "ADMIN-15",
-      "status": "pending"
+      "status": "in progress"
     }
   ]
 }

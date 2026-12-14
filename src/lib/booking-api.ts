@@ -46,6 +46,33 @@ export async function downloadBookingReport(
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+export type RoomFieldValue = string | boolean | null;
+export interface RoomFieldDefinition {
+  key: string;
+  label: string;
+  type:
+    | "text"
+    | "textarea"
+    | "boolean"
+    | "integer"
+    | "decimal"
+    | "date"
+    | "time"
+    | "datetime";
+  nullable: boolean;
+  active: boolean;
+  maxLength?: number;
+  min?: string;
+  max?: string;
+  precision?: number;
+  scale?: number;
+  default?: RoomFieldValue;
+  source_column?: string;
+}
+export interface RoomFieldConfiguration {
+  revision: number;
+  definitions: RoomFieldDefinition[];
+}
 export interface BookingRoom {
   id: string;
   area_id: string;
@@ -58,6 +85,9 @@ export interface BookingRoom {
   capacity: number;
   equipment: string[];
   description?: string;
+  custom_fields?: Record<string, RoomFieldValue>;
+  room_field_definitions?: RoomFieldDefinition[];
+  room_fields_revision?: number;
   sort_key?: string;
   admin_emails?: string[];
   area_admin_emails?: string[];

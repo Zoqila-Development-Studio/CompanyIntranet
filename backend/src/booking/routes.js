@@ -5,6 +5,7 @@ const { DateTime } = require("luxon");
 const { verifyToken } = require("../middleware/auth");
 const { query } = require("../database/connection");
 const s = require("./service");
+const roomFields = require("./room-field-values");
 const router = express.Router();
 const wrap = (fn) => (req, res, next) =>
   Promise.resolve(fn(req, res)).catch(next);
@@ -313,8 +314,16 @@ for (const type of ["areas", "rooms"])
         const ack = raw.ack_future;
         delete raw.ack_future;
         const data = s.parse(s.metadataSchema, raw);
-        if (type === "areas" && data.description !== undefined)
-          throw new s.BookingError(400, "Descriptions apply to rooms");
+        if (
+          type === "areas" &&
+          (data.description !== undefined ||
+            data.custom_fields !== undefined ||
+            data.room_fields_revision !== undefined)
+        )
+          throw new s.BookingError(
+            400,
+            "Descriptions and custom room fields apply to rooms",
+          );
         const id = req.params.id || randomUUID();
         const supplied = (key, fallback) =>
           Object.hasOwn(raw, key) ? data[key] : fallback;
@@ -453,8 +462,14 @@ for (const type of ["areas", "rooms"])
                   "Review future bookings before changing room availability",
                   { future },
                 );
+              const customFields = roomFields.update(
+                await roomFields.configuration(conn),
+                data.custom_fields,
+                r.custom_fields,
+                data.room_fields_revision,
+              );
               await conn.query(
-                "UPDATE booking_rooms SET area_id=?,name=?,capacity=?,equipment=?,active=?,restricted=?,policy=?,sort_key=?,admin_emails=?,description=? WHERE id=?",
+                "UPDATE booking_rooms SET area_id=?,name=?,capacity=?,equipment=?,active=?,restricted=?,policy=?,sort_key=?,admin_emails=?,description=?,custom_fields=? WHERE id=?",
                 [
                   destination,
                   data.name,
@@ -466,6 +481,7 @@ for (const type of ["areas", "rooms"])
                   data.sort_key ?? r.sort_key,
                   JSON.stringify(data.admin_emails ?? r.admin_emails),
                   data.description ?? r.description,
+                  JSON.stringify(customFields),
                   id,
                 ],
               );
@@ -481,8 +497,14 @@ for (const type of ["areas", "rooms"])
                 throw new s.BookingError(403, "Administrator required");
               if (!data.area_id) throw new s.BookingError(400, "Area required");
               await ensureName();
+              const customFields = roomFields.update(
+                await roomFields.configuration(conn),
+                data.custom_fields,
+                {},
+                data.room_fields_revision,
+              );
               await conn.query(
-                "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,restricted,policy,sort_key,admin_emails,description) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO booking_rooms (id,area_id,name,capacity,equipment,active,restricted,policy,sort_key,admin_emails,description,custom_fields) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 [
                   id,
                   destination,
@@ -495,6 +517,7 @@ for (const type of ["areas", "rooms"])
                   data.sort_key ?? "",
                   JSON.stringify(data.admin_emails ?? []),
                   data.description ?? "",
+                  JSON.stringify(customFields),
                 ],
               );
             }
@@ -962,8 +985,9 @@ router.use(require("./lifecycle").router);
 router.use(require("./notice").router);
 router.use(require("./calendar-import").router);
 router.use(require("./importer").router);
+router.use(require("./room-fields").router);
 router.use((err, req, res, next) => {
-  if (err instanceof s.BookingError)
+  if (err instanceof s.BookingError || err instanceof roomFields.RoomFieldError)
     return res.status(err.status).json({
       success: false,
       message: err.message,
