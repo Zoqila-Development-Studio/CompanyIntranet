@@ -1,0 +1,21 @@
+vite v6.2.3 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Routes generated at 2026-12-14T12:01:45.719Z: 0
+WARNING: Empty routes array generated
+✓ 2608 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.48 kB │ gzip:   0.30 kB
+dist/assets/Boardrooms-eebVzYvw.css     10.23 kB │ gzip:   2.55 kB
+dist/assets/index-rqr1nyqt.css          62.47 kB │ gzip:  11.58 kB
+dist/assets/Boardrooms-t3ShOdSR.js     265.65 kB │ gzip:  78.25 kB
+dist/assets/index-YyiDgy9F.js        1,558.44 kB │ gzip: 463.52 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 17.86s
