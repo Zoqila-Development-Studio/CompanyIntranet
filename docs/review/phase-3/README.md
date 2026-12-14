@@ -37,3 +37,11 @@ Firefox automation timed out during sign-in/navigation; its cause was not establ
 5. Run `node node_modules/typescript/bin/tsc --noEmit` and `node node_modules/vite/bin/vite.js build` separately.
 
 Review screenshots and evidence here before any merge or deployment. The independent feature branches will need their shared navigation/routes integrated when combined.
+
+## Production release candidate — 2026-12-14
+
+The user requested deploying the Phase 1 interface and Excalidraw version to `portal.darlingromery.com`. Candidate `0cbeb726e9c6db37aa0484b2a973dedada5955f3` contains no booking routes, packages or migrations. Its 32 changed deployable source files are staged locally with an exact checksum manifest; credentials, environments, review artifacts and generated builds are excluded from the source archive.
+
+Separate TypeScript checking and a production Vite build pass (`release-tsc.txt`, `release-build.txt`). The pinned self-hosted editor fonts were regenerated. Seven MariaDB/Express owner, file, revision and validation test groups pass in the isolated review database (`release-api-tests.txt`). All 16 existing browser workflows were rerun against the local combined preview, including a fresh Edge reopen, drawing/image round trip, save failures, conflict copies and tablet touch. The Phase 3 editor/library/hook/API source files match the candidate; the integration preview additionally contains independent booking code.
+
+**Deployment has not happened.** SSH rejected the supplied account credential before any remote command ran. No backup, upload, schema change, service restart or production write was attempted. Authentication clarification is pending; the next step is remote inspection and a file-specific backup before deploying. See `release-preflight.json`. Production sign-in and authenticated Whiteboard smoke checks remain unverified.
