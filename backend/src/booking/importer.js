@@ -113,6 +113,31 @@ function areaPolicy(a, types, customFields) {
     quotas: {},
     measureMaxToStart: false,
   };
+  if (Number(a.enable_periods)) {
+    const source =
+      typeof a.periods === "string" ? JSON.parse(a.periods) : a.periods;
+    if (!source || !Object.keys(source).length)
+      throw new s.BookingError(400, "Period definitions are required");
+    policy.periods = Array.isArray(source)
+      ? source.map((name) => ({ name }))
+      : Object.entries(source).map(([name, times]) => {
+          if (!Array.isArray(times) || times.length !== 2)
+            throw new s.BookingError(
+              400,
+              "Invalid source period clock mapping",
+            );
+          return {
+            name,
+            ...(times[0] !== null || times[1] !== null
+              ? { start: times[0], end: times[1] }
+              : {}),
+          };
+        });
+    policy.maxDurationPeriods = Number(a.max_duration_enabled)
+      ? Number(a.max_duration_periods ?? 2)
+      : null;
+    policy.periodBookingOpens = a.periods_booking_opens || "00:00";
+  }
   for (const [flag, field, value, divisor] of [
     ["max_duration_enabled", "maxDurationMinutes", "max_duration_secs", 60],
     [
@@ -140,6 +165,10 @@ function areaPolicy(a, types, customFields) {
       86400,
     ],
   ]) {
+    if (Number(a.enable_periods) && field === "maxDurationMinutes") {
+      policy[field] = null;
+      continue;
+    }
     if (a[flag] !== undefined && a[flag] !== null)
       policy[field] = Number(a[flag]) ? Number(a[value]) / divisor : null;
   }
@@ -429,14 +458,6 @@ async function dryRun(conn, user, input) {
       [key("area", a.id)],
     );
     const id = existing[0]?.id || randomUUID();
-    if (Number(a.enable_periods)) {
-      errors.push({
-        area: a.id,
-        error:
-          "Period-based export requires an explicit period-to-time mapping before migration",
-      });
-      continue;
-    }
     let policy, metadata, site;
     try {
       site = s.parse(s.metadataSchema.pick({ site: true }), {

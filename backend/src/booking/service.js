@@ -4,6 +4,7 @@ const { RRule } = require("rrule");
 const { z } = require("zod");
 const { pool } = require("../database/connection");
 const roomFields = require("./room-field-values");
+const periods = require("./periods");
 
 class BookingError extends Error {
   constructor(status, message, extra = {}) {
@@ -20,6 +21,8 @@ const defaults = {
   forceSlots: false,
   timesAlongTop: false,
   maxDurationMinutes: 480,
+  maxDurationPeriods: null,
+  periodBookingOpens: "00:00",
   minAdvanceMinutes: 0,
   maxAdvanceDays: 365,
   minCancelMinutes: 0,
@@ -82,6 +85,14 @@ const policySchema = z
       .max(527040)
       .nullable()
       .optional(),
+    maxDurationPeriods: z
+      .number()
+      .int()
+      .min(1)
+      .max(21900)
+      .nullable()
+      .optional(),
+    periodBookingOpens: hhmm.optional(),
     minAdvanceMinutes: z
       .number()
       .min(-527040)
@@ -127,9 +138,9 @@ const policySchema = z
     periods: z
       .array(
         z.object({
-          name: z.string().min(1).max(80),
-          start: hhmm,
-          end: closingTime,
+          name: z.string().trim().min(1).max(80),
+          start: hhmm.optional(),
+          end: closingTime.optional(),
         }),
       )
       .max(60)
@@ -160,7 +171,12 @@ const policySchema = z
       .max(20)
       .optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    const message = periods.validate(value.periods);
+    if (message)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["periods"], message });
+  });
 const contactSchema = z
   .array(z.string().trim().max(254).email())
   .max(20000)
@@ -537,13 +553,23 @@ function policyCheck(input, occurrences, r, manager) {
   for (const o of occurrences) {
     const a = DateTime.fromMillis(o.start, { zone: r.timezone }),
       b = DateTime.fromMillis(o.end, { zone: r.timezone });
+    const ahead = (instant) =>
+      p.periods.length
+        ? periods.aheadMinutes(p, instant, now, r.timezone)
+        : (instant - now) / 60000;
+    const minimum =
+      p.periods.length && p.minAdvanceMinutes !== null
+        ? Math.trunc(p.minAdvanceMinutes / 1440) * 1440
+        : p.minAdvanceMinutes;
+    const maximum =
+      p.periods.length && p.maxAdvanceDays !== null
+        ? Math.trunc(p.maxAdvanceDays)
+        : p.maxAdvanceDays;
     if (
       !manager &&
-      ((p.minAdvanceMinutes !== null &&
-        o.start - now < p.minAdvanceMinutes * 60000) ||
-        (p.maxAdvanceDays !== null &&
-          (p.measureMaxToStart ? o.start : o.end) - now >
-            p.maxAdvanceDays * 86400000))
+      ((minimum !== null && ahead(o.start) < minimum) ||
+        (maximum !== null &&
+          ahead(p.measureMaxToStart ? o.start : o.end) > maximum * 1440))
     )
       throw new BookingError(
         400,
@@ -555,11 +581,14 @@ function policyCheck(input, occurrences, r, manager) {
       throw new BookingError(400, "Bookings are not allowed on this holiday");
     if (!manager && !p.weekdays.includes(firstWindow.start.weekday % 7))
       throw new BookingError(400, "Bookings are not allowed on this weekday");
+    if (p.periods.length && !periods.metadata(r, o.start, o.end).period_count)
+      throw new BookingError(400, "Select complete periods");
     if (input.kind === "maintenance" && manager) continue;
     if (!p.types.includes(input.type) || p.invalidTypes.includes(input.type))
       throw new BookingError(400, "Booking type is not allowed");
     if (
       !p.exemptTypes.includes(input.type) &&
+      !p.periods.length &&
       p.maxDurationMinutes !== null &&
       o.end - o.start > p.maxDurationMinutes * 60000
     )
@@ -590,6 +619,7 @@ function policyCheck(input, occurrences, r, manager) {
     const slot = Math.round(p.slotMinutes * 60);
     if (
       p.forceSlots &&
+      !p.periods.length &&
       ((o.start - firstWindow.start.toMillis()) % (slot * 1000) ||
         (o.end - lastWindow.start.toMillis()) % (slot * 1000) ||
         a.millisecond ||
@@ -598,24 +628,11 @@ function policyCheck(input, occurrences, r, manager) {
       throw new BookingError(400, "Use the configured slot length");
     if (
       p.periods.length &&
-      (!p.periods.some((x) => {
-        let start = DateTime.fromISO(
-          firstWindow.start.toISODate() + "T" + x.start,
-          { zone: r.timezone },
-        );
-        if (start < firstWindow.start) start = start.plus({ days: 1 });
-        return start.toMillis() === o.start;
-      }) ||
-        !p.periods.some((x) => {
-          let end = DateTime.fromISO(
-            lastWindow.start.toISODate() + "T" + x.end,
-            { zone: r.timezone },
-          );
-          if (end <= lastWindow.start) end = end.plus({ days: 1 });
-          return end.toMillis() === o.end;
-        }))
+      !p.exemptTypes.includes(input.type) &&
+      p.maxDurationPeriods !== null &&
+      periods.metadata(r, o.start, o.end).period_count > p.maxDurationPeriods
     )
-      throw new BookingError(400, "Select complete periods");
+      throw new BookingError(400, "Booking exceeds maximum number of periods");
   }
   for (const f of p.customFields)
     if (
@@ -627,6 +644,16 @@ function policyCheck(input, occurrences, r, manager) {
 function operatingWindow(instant, r) {
   const local = DateTime.fromMillis(instant, { zone: r.timezone }),
     date = local.toISODate();
+  if (r.policy.periods.length) {
+    let units = periods.windows(r.policy, date, r.timezone);
+    if (local < units[0].start && units.at(-1).end.toISODate() !== date)
+      units = periods.windows(
+        r.policy,
+        local.minus({ days: 1 }).toISODate(),
+        r.timezone,
+      );
+    return { start: units[0].start, end: units.at(-1).end };
+  }
   let start = DateTime.fromISO(date + "T" + r.policy.open, {
       zone: r.timezone,
     }),
@@ -646,6 +673,7 @@ function redacted(row, p, user, r) {
     room_id: row.room_id,
     start: new Date(Number(row.start_utc_ms)).toISOString(),
     end: new Date(Number(row.end_utc_ms)).toISOString(),
+    ...periods.metadata(r, Number(row.start_utc_ms), Number(row.end_utc_ms)),
     status: row.status,
     kind: row.kind,
     title: canSee ? row.title : "Busy",
@@ -685,16 +713,25 @@ function redacted(row, p, user, r) {
   return value;
 }
 function withinChangeWindow(row, r, now = Date.now()) {
-  const ahead = (Number(row.start_utc_ms) - now) / 60000;
-  const maximumAhead =
-    (Number(r.policy.measureMaxToStart ? row.start_utc_ms : row.end_utc_ms) -
-      now) /
-    60000;
+  const aheadOf = (instant) =>
+    r.policy.periods.length
+      ? periods.aheadMinutes(r.policy, instant, now, r.timezone)
+      : (instant - now) / 60000;
+  const ahead = aheadOf(Number(row.start_utc_ms));
+  const maximumAhead = aheadOf(
+    Number(r.policy.measureMaxToStart ? row.start_utc_ms : row.end_utc_ms),
+  );
+  const minimum =
+    r.policy.periods.length && r.policy.minCancelMinutes !== null
+      ? Math.trunc(r.policy.minCancelMinutes / 1440) * 1440
+      : r.policy.minCancelMinutes;
+  const maximum =
+    r.policy.periods.length && r.policy.maxCancelDays !== null
+      ? Math.trunc(r.policy.maxCancelDays)
+      : r.policy.maxCancelDays;
   return (
-    (r.policy.minCancelMinutes === null ||
-      ahead >= r.policy.minCancelMinutes) &&
-    (r.policy.maxCancelDays === null ||
-      maximumAhead <= r.policy.maxCancelDays * 1440)
+    (minimum === null || ahead >= minimum) &&
+    (maximum === null || maximumAhead <= maximum * 1440)
   );
 }
 function canRemind(row, r, now = Date.now()) {

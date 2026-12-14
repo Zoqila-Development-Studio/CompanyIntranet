@@ -102,6 +102,15 @@ export interface BookingRoom {
   };
 }
 export interface Reservation {
+  period_mode?: "timed" | "untimed";
+  period_range?: string;
+  period_start?: string;
+  period_end?: string;
+  period_start_date?: string;
+  period_end_date?: string;
+  period_count?: number;
+  period_clock_start?: string;
+  period_clock_end?: string;
   id: string;
   room_id: string;
   room_name: string;

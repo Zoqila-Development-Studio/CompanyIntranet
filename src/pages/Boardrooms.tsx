@@ -15,6 +15,8 @@ import BookingAdmin from "@/components/BookingAdmin";
 import BookingRegister from "@/components/BookingRegister";
 import BookingNotice from "@/components/BookingNotice";
 import BookingCalendar from "@/components/BookingCalendar";
+import BookingPeriodFields from "@/components/BookingPeriodFields";
+import { periodWindows, periodRangeLabel } from "@/lib/booking-periods";
 import { clockSeconds, roomWindow, weekStart } from "@/lib/booking-calendar";
 import {
   calendarDefaults,
@@ -69,7 +71,9 @@ const blank = (room?: BookingRoom) => ({
   kind: "booking",
   scope: "occurrence",
 });
-export default function Boardrooms({ adminView }: { adminView?: "rooms" | "reports" | "approvals" } = {}) {
+export default function Boardrooms({
+  adminView,
+}: { adminView?: "rooms" | "reports" | "approvals" } = {}) {
   const { user } = useAuth();
   const [rooms, setRooms] = useState<BookingRoom[]>([]),
     [rows, setRows] = useState<Reservation[]>([]),
@@ -393,10 +397,14 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
       )
         await load();
       // Wait after completion so slow requests cannot starve rendering or overlap.
-      if (current) timer = setTimeout(refresh, calendarConfig.refreshSeconds * 1000);
+      if (current)
+        timer = setTimeout(refresh, calendarConfig.refreshSeconds * 1000);
     };
     timer = setTimeout(refresh, calendarConfig.refreshSeconds * 1000);
-    return () => { current = false; clearTimeout(timer); };
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
   }, [calendarReady, calendarConfig.refreshSeconds, dataKey, dialog, saving]);
   const setCalendarDate = (value: string) => {
     const parsed = DateTime.fromISO(value, { zone });
@@ -465,14 +473,16 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
       bookableRooms[0];
     if (!room) return;
     const window = roomWindow(room, date);
+    const firstPeriod = periodWindows(room, date)[0];
     setForm({
       ...blank(room),
       start: from || window.start.toFormat("yyyy-MM-dd'T'HH:mm:ss"),
       end:
         to ||
-        window.start
-          .plus({ minutes: room.policy.slotMinutes || 30 })
-          .toFormat("yyyy-MM-dd'T'HH:mm:ss"),
+        (firstPeriod
+          ? DateTime.fromMillis(firstPeriod.end, { zone: room.timezone })
+          : window.start.plus({ minutes: room.policy.slotMinutes || 30 })
+        ).toFormat("yyyy-MM-dd'T'HH:mm:ss"),
     });
     setRecurring((selection?.days || 1) > 1);
     if ((selection?.days || 1) > 1) {
@@ -680,8 +690,15 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
     );
   };
   const content = (
-      <div className={adminView ? "w-full min-w-0" : "mx-auto w-full max-w-[1500px] flex-1 p-4 sm:p-6"}>
-        {!adminView && <>
+    <div
+      className={
+        adminView
+          ? "w-full min-w-0"
+          : "mx-auto w-full max-w-[1500px] flex-1 p-4 sm:p-6"
+      }
+    >
+      {!adminView && (
+        <>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold">Boardroom Booking</h1>
@@ -713,7 +730,16 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
               {label}
             </Button>
           ))}
-          {(user?.role === "admin" || rooms.length > 0) && <Button asChild variant="outline"><Link to={`/admin?section=boardroom&view=${canManage ? "rooms" : canApprove ? "approvals" : "reports"}`}><Settings size={16} className="mr-2" />Admin Panel</Link></Button>}
+            {(user?.role === "admin" || rooms.length > 0) && (
+              <Button asChild variant="outline">
+                <Link
+                  to={`/admin?section=boardroom&view=${canManage ? "rooms" : canApprove ? "approvals" : "reports"}`}
+                >
+                  <Settings size={16} className="mr-2" />
+                  Admin Panel
+                </Link>
+              </Button>
+            )}
           {tab === "calendar" && (
             <Input
               aria-label="Search bookings"
@@ -724,7 +750,8 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
             />
           )}
         </nav>
-        </>}
+        </>
+      )}
         {error && (
           <div
             role="alert"
@@ -845,7 +872,8 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                 className="mb-4 rounded-lg border bg-card p-3 text-sm"
               >
                 The selected room or area is inactive. Availability shows active
-                rooms. Use My Bookings or Boardroom reports in the Admin Panel for retained bookings.
+              rooms. Use My Bookings or Boardroom reports in the Admin Panel for
+              retained bookings.
               </p>
             )}
             {tab !== "calendar" && (
@@ -894,8 +922,8 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                     </div>
                     <p className="text-sm text-muted-foreground">
                       {start.toLocaleString(DateTime.DATE_MED)} –{" "}
-                      {end.minus({ days: 1 }).toLocaleString(DateTime.DATE_MED)}{" "}
-                      · {zone}
+                    {end.minus({ days: 1 }).toLocaleString(DateTime.DATE_MED)} ·{" "}
+                    {zone}
                     </p>
                   </>
                 )}
@@ -967,11 +995,9 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                     onChange={(e) => setStatus(e.target.value)}
                   >
                     <option value="">All</option>
-                    {["approved", "pending", "cancelled", "rejected"].map(
-                      (x) => (
+                  {["approved", "pending", "cancelled", "rejected"].map((x) => (
                         <option key={x}>{x}</option>
-                      ),
-                    )}
+                  ))}
                   </select>
                 </label>
                 {["csv", "xlsx", "pdf", "html", "ical"].map((format) => (
@@ -1032,8 +1058,7 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                           });
                           setSubscription(
                             new URL(
-                              bookingBase +
-                                r.path.replace(/^\/api\/booking/, ""),
+                            bookingBase + r.path.replace(/^\/api\/booking/, ""),
                               window.location.origin,
                             ).href,
                           );
@@ -1105,11 +1130,16 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                         .reduce(
                           (sum, x) =>
                             sum +
-                            (Date.parse(x.end) - Date.parse(x.start)) / 60000,
+                          (x.period_mode
+                            ? 0
+                            : (Date.parse(x.end) - Date.parse(x.start)) /
+                              60000),
                           0,
                         ),
                     )}{" "}
                     reserved minutes
+                  {activeRows.some((row) => row.period_mode) &&
+                    ` · ${activeRows.filter((row) => !["cancelled", "rejected"].includes(row.status)).reduce((sum, row) => sum + (row.period_count || 0), 0)} reserved periods`}
                   </p>
                 </>
               )}
@@ -1186,7 +1216,25 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                   className={select + " mt-1 w-full"}
                   value={form.room_id}
                   onChange={(e) => {
-                    setForm({ ...form, room_id: e.target.value });
+                  const room = rooms.find((r) => r.id === e.target.value);
+                  const first =
+                    room && periodWindows(room, form.start.slice(0, 10))[0];
+                  setForm({
+                    ...form,
+                    room_id: e.target.value,
+                    ...(first
+                      ? {
+                          start: local(
+                            new Date(first.start).toISOString(),
+                            room.timezone,
+                          ),
+                          end: local(
+                            new Date(first.end).toISOString(),
+                            room.timezone,
+                          ),
+                        }
+                      : {}),
+                  });
                     setAdditionalRooms([]);
                     setPreview(null);
                   }}
@@ -1210,9 +1258,9 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                     Include other rooms
                   </summary>
                   <p className="my-2 text-xs text-muted-foreground">
-                    Reserve the same dates and times in other rooms in this
-                    area. Every room and date must be available; the entire
-                    request is saved together.
+                  Reserve the same dates and times in other rooms in this area.
+                  Every room and date must be available; the entire request is
+                  saved together.
                   </p>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {rooms
@@ -1257,6 +1305,18 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                 />
               </label>
+            {formRoom?.policy.periods?.length ? (
+              <BookingPeriodFields
+                room={formRoom}
+                start={form.start}
+                end={form.end}
+                disabled={(!!editing && !editing.can_edit) || keepingSchedule}
+                onChange={(value) => {
+                  setForm({ ...form, ...value });
+                  setPreview(null);
+                }}
+              />
+            ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {["start", "end"].map((key) => (
                   <label
@@ -1279,6 +1339,7 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                   </label>
                 ))}
               </div>
+            )}
               {(editing?.notes !== undefined || !editing) && (
                 <label className="block text-sm font-medium">
                   Notes
@@ -1286,9 +1347,7 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                     maxLength={20000}
                     value={form.notes}
                     disabled={!!editing && !editing.can_edit}
-                    onChange={(e) =>
-                      setForm({ ...form, notes: e.target.value })
-                    }
+                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   />
                 </label>
               )}
@@ -1304,11 +1363,11 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                           setForm({ ...form, type: e.target.value })
                         }
                       >
-                        {(
-                          formRoom?.policy.types || ["Internal", "External"]
-                        ).map((x) => (
+                      {(formRoom?.policy.types || ["Internal", "External"]).map(
+                        (x) => (
                           <option key={x}>{x}</option>
-                        ))}
+                        ),
+                      )}
                       </select>
                     </label>
                     <label className="flex items-center gap-2 text-sm">
@@ -1514,11 +1573,9 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                             value={frequency}
                             onChange={(e) => setFrequency(e.target.value)}
                           >
-                            {["daily", "weekly", "monthly", "yearly"].map(
-                              (x) => (
+                          {["daily", "weekly", "monthly", "yearly"].map((x) => (
                                 <option key={x}>{x}</option>
-                              ),
-                            )}
+                          ))}
                           </select>
                         </label>
                         <label className="text-sm">
@@ -1554,21 +1611,14 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                           onChange={(e) => setUntil(e.target.value)}
                         />
                         <span className="text-xs text-muted-foreground">
-                          Repeats stop at the first limit: maximum occurrences
-                          or this date.
+                        Repeats stop at the first limit: maximum occurrences or
+                        this date.
                         </span>
                       </label>
                       {frequency === "weekly" && (
                         <div className="flex flex-wrap gap-3">
-                          {[
-                            "Sun",
-                            "Mon",
-                            "Tue",
-                            "Wed",
-                            "Thu",
-                            "Fri",
-                            "Sat",
-                          ].map((name, i) => (
+                        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
+                          (name, i) => (
                             <label
                               key={name}
                               className="flex items-center gap-1 text-sm"
@@ -1586,7 +1636,8 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                               />
                               {name}
                             </label>
-                          ))}
+                          ),
+                        )}
                         </div>
                       )}
                       {frequency === "monthly" && (
@@ -1673,9 +1724,7 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                             <option value="clamp">
                               Use the last day of that month
                             </option>
-                            <option value="skip">
-                              Skip that month or year
-                            </option>
+                          <option value="skip">Skip that month or year</option>
                           </select>
                           <span className="block text-xs text-muted-foreground">
                             The chosen date is restored when it exists again,
@@ -1703,9 +1752,9 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
               )}
               {editing?.can_edit_series === false && (
                 <p role="status" className="text-sm text-muted-foreground">
-                  This series contains different owners or protected
-                  occurrences. Edit occurrences individually; authorised series
-                  approval and cancellation remain available.
+                This series contains different owners or protected occurrences.
+                Edit occurrences individually; authorised series approval and
+                cancellation remain available.
                 </p>
               )}
               {editing?.series_id &&
@@ -1738,19 +1787,28 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                       </p>
                       {preview.conflicts.map((c, i) => (
                         <p key={i}>
-                          {c.date}: {time(c.start)} – {time(c.end)}
+                        {c.date}:{" "}
+                        {formRoom?.policy.periods?.length
+                          ? periodRangeLabel(
+                              formRoom,
+                              c.date,
+                              Date.parse(c.start),
+                              Date.parse(c.end),
+                            )
+                          : time(c.start) + " – " + time(c.end)}
                         </p>
                       ))}
                     </>
                   ) : (
                     <>
                       <p className="font-medium">
-                        {preview.occurrences?.length} occurrence(s), no
-                        conflicts
+                      {preview.occurrences?.length} occurrence(s), no conflicts
                       </p>
                       {preview.occurrences?.map((x, i) => (
                         <p key={i}>
-                          {local(x.start, formRoom?.timezone || zone)}
+                        {formRoom?.policy.periods?.length
+                          ? `${DateTime.fromISO(x.start, { zone: formRoom.timezone }).toISODate()} · ${periodRangeLabel(formRoom, DateTime.fromISO(x.start, { zone: formRoom.timezone }).toISODate(), Date.parse(x.start), Date.parse(x.end))}`
+                          : local(x.start, formRoom?.timezone || zone)}
                         </p>
                       ))}
                     </>
@@ -1778,8 +1836,7 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
                   ))}
                 </section>
               )}
-              {editing?.owner_id === user?.id &&
-                editing.status === "pending" && (
+            {editing?.owner_id === user?.id && editing.status === "pending" && (
                   <Button
                     type="button"
                     variant="outline"
@@ -1939,5 +1996,9 @@ export default function Boardrooms({ adminView }: { adminView?: "rooms" | "repor
         </Dialog>
       </div>
   );
-  return adminView ? content : <WorkspaceShell title="Boardroom Booking">{content}</WorkspaceShell>;
+  return adminView ? (
+    content
+  ) : (
+    <WorkspaceShell title="Boardroom Booking">{content}</WorkspaceShell>
+  );
 }

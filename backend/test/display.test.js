@@ -13,7 +13,9 @@ function display(fetcher) {
         textContent: "",
         dataset: {},
         hidden: true,
-        addEventListener() {},
+        addEventListener(name, fn) {
+          events[id + ":" + name] = fn;
+        },
         replaceChildren() {},
       });
     return elements.get(id);
@@ -144,4 +146,34 @@ test("returning to a suspended display clears availability before the next fetch
   resolve();
   await d.settle();
   assert.equal(d.element("status").textContent, "Available");
+});
+test("successful pairing stays paired when untimed status is unverifiable and its reason survives clock ticks", async () => {
+  let paired = false;
+  const d = display(async (url, options) => {
+    if (options?.method === "POST") {
+      paired = true;
+      return { ok: true };
+    }
+    return paired
+      ? response(url, {
+          ...payload,
+          status: "Unknown",
+          period_mode: "untimed",
+          status_reason: "Configure clock times for this room's periods",
+          blocks: [{ period_start: "Assembly", period_end: "Workshop" }],
+        })
+      : { ok: false, status: 401 };
+  });
+  await d.settle();
+  assert.equal(d.element("pair").hidden, false);
+  d.element("code").value = "synthetic-pair-code";
+  await d.events["pair:submit"]({ preventDefault() {} });
+  await d.settle();
+  assert.equal(d.element("pair").hidden, true);
+  assert.equal(d.element("status").dataset.status, "Unknown");
+  assert.equal(d.element("room").textContent, payload.room);
+  assert.match(d.element("freshness").textContent, /Configure clock times/);
+  d.advance(5000);
+  assert.match(d.element("freshness").textContent, /Configure clock times/);
+  assert.equal(d.element("status").textContent, "Status unverified");
 });

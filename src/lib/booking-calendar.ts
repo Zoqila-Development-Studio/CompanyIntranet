@@ -1,5 +1,6 @@
 import { DateTime } from "luxon";
 import type { BookingRoom, Reservation } from "./booking-api";
+import { periodWindows } from "./booking-periods.ts";
 
 export const weekStart = (date: DateTime, first = 0) =>
   date.startOf("day").minus({ days: ((date.weekday % 7) - first + 7) % 7 });
@@ -17,9 +18,16 @@ export function roomWindow(room: BookingRoom, date: string) {
   const start = DateTime.fromISO(date + "T" + open, { zone: room.timezone });
   let end = DateTime.fromISO(date + "T" + close, { zone: room.timezone });
   if (end <= start) end = end.plus({ days: 1 });
+  const periods = periodWindows(room, date);
   return {
-    start,
-    end,
+    start: periods.length
+      ? DateTime.fromMillis(periods[0].start, { zone: room.timezone })
+      : start,
+    end: periods.length
+      ? DateTime.fromMillis(periods[periods.length - 1].end, {
+          zone: room.timezone,
+        })
+      : end,
     closed:
       !(room.policy.weekdays || [0, 1, 2, 3, 4, 5, 6]).includes(
         day.weekday % 7,
@@ -68,6 +76,19 @@ export function slotInGap(
   gap: { start: number; end: number },
   fraction = 0,
 ) {
+  const periods = periodWindows(room, date).filter(
+    (p) => p.start >= gap.start && p.end <= gap.end,
+  );
+  if (room.policy.periods?.length) {
+    const selected =
+      periods[
+        Math.min(
+          periods.length - 1,
+          Math.floor(Math.max(0, Math.min(1, fraction)) * periods.length),
+        )
+      ];
+    return selected ? { start: selected.start, end: selected.end } : null;
+  }
   const slot = Math.max(
     1000,
     Math.round((room.policy.slotMinutes || 30) * 60000),
@@ -97,7 +118,11 @@ export type CalendarColumn = {
   date: string;
   origin: number;
 };
-export type CalendarPoint = { column: number; offset: number };
+export type CalendarPoint = {
+  column: number;
+  offset: number;
+  periodIndex?: number;
+};
 export function calendarRange(
   columns: CalendarColumn[],
   rows: Reservation[],
@@ -156,6 +181,24 @@ export function calendarRange(
     : visibleColumns;
   const spans = chosen.map((c) => {
     const window = roomWindow(c.room, c.date);
+    const periods = periodWindows(c.room, c.date);
+    if (periods.length) {
+      const index = (point: CalendarPoint) =>
+        point.periodIndex ??
+        periods.findIndex(
+          (p) =>
+            p.start <= c.origin + point.offset &&
+            p.end > c.origin + point.offset,
+        );
+      const a = periods[Math.min(index(from), index(to))],
+        b = periods[Math.max(index(from), index(to))];
+      return {
+        ...c,
+        start: a?.start ?? NaN,
+        end: b?.end ?? NaN,
+        closed: window.closed,
+      };
+    }
     const slot = Math.max(
       1000,
       Math.round((c.room.policy.slotMinutes || 30) * 60000),
@@ -222,7 +265,7 @@ export function resizedInterval(
 ) {
   if (!row.can_edit || !reserved(row) || !Number.isFinite(instant)) return null;
   const window = roomWindow(room, date);
-  if (window.closed || room.policy.periods?.length) return null;
+  if (window.closed) return null;
   const start = Date.parse(row.start),
     end = Date.parse(row.end);
   if (
@@ -234,7 +277,8 @@ export function resizedInterval(
     1000,
     Math.round((room.policy.slotMinutes || 30) * 60000),
   );
-  const minimum = room.policy.forceSlots ? slot : 1000;
+  const minimum =
+    room.policy.forceSlots && !room.policy.periods?.length ? slot : 1000;
   const neighbours = windowBookings(rows, room, date).filter(
     (r) => r.id !== row.id,
   );
@@ -257,6 +301,20 @@ export function resizedInterval(
         )
       : end - minimum;
   const origin = window.start.toMillis();
+  const periods = periodWindows(room, date);
+  if (periods.length) {
+    const boundaries = periods
+      .map((p) => p[edge])
+      .filter((n) => n >= lower && n <= upper);
+    if (!boundaries.length) return null;
+    const value = boundaries.reduce((best, at) =>
+      Math.abs(at - instant) < Math.abs(best - instant) ? at : best,
+    );
+    return {
+      start: edge === "start" ? value : start,
+      end: edge === "end" ? value : end,
+    };
+  }
   if (room.policy.forceSlots) {
     lower = origin + Math.ceil((lower - origin) / slot) * slot;
     upper = origin + Math.floor((upper - origin) / slot) * slot;

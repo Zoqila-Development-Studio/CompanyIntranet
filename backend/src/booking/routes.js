@@ -42,22 +42,93 @@ async function status(conn, r) {
       .plus({ days: 1 })
       .startOf("day")
       .toMillis();
-  const rows = await conn.query(
+  let rows = await conn.query(
     `SELECT start_utc_ms,end_utc_ms,kind FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms<? AND end_utc_ms>? ORDER BY start_utc_ms`,
-    [r.id, end, start],
+    [r.id, end, start - (r.policy.periods.length ? 86400000 : 0)],
   );
-  const blocks = rows.map((x) => ({
-    start: new Date(Number(x.start_utc_ms)).toISOString(),
-    end: new Date(Number(x.end_utc_ms)).toISOString(),
-  }));
+  let periodWindows;
+  if (require("./periods").untimed(r.policy)) {
+    const p = require("./periods"),
+      date = DateTime.fromMillis(now, { zone: r.timezone }).toISODate(),
+      units = p.windows(r.policy, date, r.timezone);
+    return {
+      room: r.name,
+      timezone: r.timezone,
+      verified_at: new Date(now).toISOString(),
+      valid_until: new Date(now + 45000).toISOString(),
+      status: "Unknown",
+      period_mode: "untimed",
+      status_reason:
+        "Configure period clock times to verify current and next availability.",
+      next: null,
+      blocks: rows
+        .filter(
+          (row) =>
+            Number(row.start_utc_ms) < units.at(-1).end.toMillis() &&
+            Number(row.end_utc_ms) > units[0].start.toMillis(),
+        )
+        .map((row) => {
+          const info = p.metadata(
+            r,
+            Math.max(Number(row.start_utc_ms), units[0].start.toMillis()),
+            Math.min(Number(row.end_utc_ms), units.at(-1).end.toMillis()),
+          );
+          return {
+            period_start: info.period_start || "Reserved period",
+            period_end: info.period_end || "Mapping requires review",
+          };
+        }),
+    };
+  }
+  if (r.policy.periods.length) {
+    const p = require("./periods"),
+      day = DateTime.fromMillis(now, { zone: r.timezone }).startOf("day");
+    const future = await conn.query(
+      "SELECT start_utc_ms,end_utc_ms,kind FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms>=? ORDER BY start_utc_ms LIMIT 1",
+      [r.id, end],
+    );
+    try {
+      rows = p.clockBlocks(
+        r,
+        [...rows, ...future],
+        [-1, 0, 1].map((delta) => day.plus({ days: delta }).toISODate()),
+      );
+    } catch {
+      throw new s.BookingError(
+        409,
+        "A reservation's period mapping must be reviewed before verifying live wall status",
+      );
+    }
+    periodWindows = p.realWindows(r.policy, day.toISODate(), r.timezone);
+    const previous = p.realWindows(
+      r.policy,
+      day.minus({ days: 1 }).toISODate(),
+      r.timezone,
+    );
+    if (
+      now < periodWindows[0].start.toMillis() &&
+      now < previous.at(-1).end.toMillis()
+    )
+      periodWindows = previous;
+  }
+  const blocks = rows
+    .filter((x) => Number(x.start_utc_ms) < end && Number(x.end_utc_ms) > start)
+    .map((x) => ({
+      start: new Date(Number(x.start_utc_ms)).toISOString(),
+      end: new Date(Number(x.end_utc_ms)).toISOString(),
+    }));
   const current = rows.find(
     (x) => Number(x.start_utc_ms) <= now && Number(x.end_utc_ms) > now,
   );
-  const upcoming = await conn.query(
-    "SELECT start_utc_ms,end_utc_ms FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms>? ORDER BY start_utc_ms LIMIT 1",
-    [r.id, now],
-  );
-  const window = s.operatingWindow(now, r);
+  const upcoming = r.policy.periods.length
+    ? rows.filter((x) => Number(x.start_utc_ms) > now).slice(0, 1)
+    : await conn.query(
+        "SELECT start_utc_ms,end_utc_ms FROM booking_reservations WHERE room_id=? AND status IN ('approved','pending') AND start_utc_ms>? ORDER BY start_utc_ms LIMIT 1",
+        [r.id, now],
+      );
+  const window = periodWindows
+    ? { start: periodWindows[0].start, end: periodWindows.at(-1).end }
+    : s.operatingWindow(now, r);
   const closed =
     !r.active ||
     !r.area_active ||
@@ -65,6 +136,10 @@ async function status(conn, r) {
     r.policy.holidays.includes(window.start.toISODate()) ||
     now < window.start.toMillis() ||
     now >= window.end.toMillis() ||
+    (periodWindows &&
+      !periodWindows.some(
+        (p) => p.start.toMillis() <= now && p.end.toMillis() > now,
+      )) ||
     current?.kind === "maintenance";
   const transitions = rows
     .flatMap((x) => [Number(x.start_utc_ms), Number(x.end_utc_ms)])
@@ -73,6 +148,9 @@ async function status(conn, r) {
     now + 45000,
     ...transitions,
     ...[window.start.toMillis(), window.end.toMillis()].filter((t) => t > now),
+    ...(periodWindows || [])
+      .flatMap((p) => [p.start.toMillis(), p.end.toMillis()])
+      .filter((t) => t > now),
   );
   return {
     room: r.name,
@@ -168,7 +246,7 @@ router.get(
       );
     const token = tokens[0];
     const rows = await s.transaction((conn) =>
-      s.listBookings(
+      require("./reports").calendarRows(
         conn,
         { id: token.user_id, role: token.role },
         {
@@ -179,7 +257,8 @@ router.get(
         },
       ),
     );
-    res.type("text/calendar").send(require("./reports").ical(rows));
+    const content = require("./reports").ical(rows);
+    res.type("text/calendar").send(content);
   }),
 );
 router.use(verifyToken);

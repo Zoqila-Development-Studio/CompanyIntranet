@@ -8,6 +8,7 @@ let verifiedAt = 0,
   timer,
   generation = 0;
 let lastAccepted = 0;
+let unverifiedReason = "";
 const $ = (id) => document.getElementById(id);
 const time = (value) =>
   new Intl.DateTimeFormat(navigator.language, {
@@ -34,6 +35,7 @@ const range = (start, end) =>
   " – " +
   (day(end) === day(start) ? time(end) : dateTime(end));
 function unverified(message) {
+  unverifiedReason = message;
   $("status").textContent = "Status unverified";
   $("status").dataset.status = "Unknown";
   $("freshness").textContent = message;
@@ -52,7 +54,11 @@ function tick() {
     dateStyle: "full",
   }).format(now);
   if (!verifiedAt || elapsed >= validFor)
-    unverified("Data is stale. Reconnecting…");
+    unverified(
+      !verifiedAt && unverifiedReason
+        ? unverifiedReason
+        : "Data is stale. Reconnecting…",
+    );
 }
 async function refresh() {
   clearTimeout(timer);
@@ -74,6 +80,11 @@ async function refresh() {
       $("pair").hidden = false;
       throw Error("This tablet needs pairing.");
     }
+    if (response.status === 409) {
+      $("pair").hidden = true;
+      const problem = await response.json();
+      throw Error(problem.message || "Live room status is unavailable.");
+    }
     if (!response.ok) throw Error("Live room status is unavailable.");
     const result = await response.json(),
       data = result.data;
@@ -85,7 +96,7 @@ async function refresh() {
       !data ||
       data.verification !== verification ||
       verified <= lastAccepted ||
-      !["Available", "Busy", "Closed"].includes(data.status) ||
+      !["Available", "Busy", "Closed", "Unknown"].includes(data.status) ||
       !Number.isFinite(verified) ||
       !Number.isFinite(until) ||
       until <= verified ||
@@ -97,28 +108,47 @@ async function refresh() {
     zone = data.timezone;
     time(verified);
     verifiedAt = verified;
+    unverifiedReason = "";
     lastAccepted = verified;
     receivedAt = performance.now();
     validFor = until - verified - elapsed;
     $("pair").hidden = true;
     $("room").textContent = data.room;
-    $("status").textContent = data.status;
+    $("status").textContent =
+      data.status === "Unknown" ? "Status unverified" : data.status;
     $("status").dataset.status = data.status;
-    $("freshness").textContent = "Updated " + time(verifiedAt);
-    $("next").textContent = data.next
-      ? "Next reserved: " + range(data.next.start, data.next.end)
-      : "No upcoming reservations";
-    $("reserved-heading").textContent = "Today’s reserved times";
+    $("freshness").textContent =
+      (data.status_reason ? data.status_reason + " " : "") +
+      "Updated " +
+      time(verifiedAt);
+    $("next").textContent =
+      data.period_mode === "untimed"
+        ? "Current and next status need clock mappings."
+        : data.next
+          ? "Next reserved: " + range(data.next.start, data.next.end)
+          : "No upcoming reservations";
+    $("reserved-heading").textContent =
+      data.period_mode === "untimed"
+        ? "Today’s reserved periods"
+        : "Today’s reserved times";
     $("blocks").replaceChildren(
       ...data.blocks.map((block) => {
         const li = document.createElement("li");
-        li.textContent = range(block.start, block.end) + " · Reserved";
+        li.textContent =
+          (data.period_mode === "untimed"
+            ? block.period_start +
+              (block.period_end === block.period_start
+                ? ""
+                : "–" + block.period_end)
+            : range(block.start, block.end)) + " · Reserved";
         return li;
       }),
     );
     $("empty").textContent = data.blocks.length
       ? ""
-      : "No reserved times today";
+      : data.period_mode === "untimed"
+        ? "No reserved periods today"
+        : "No reserved times today";
     tick();
   } catch (error) {
     if (request !== generation) return;
@@ -142,6 +172,7 @@ $("pair").addEventListener("submit", async (event) => {
     if (!response.ok)
       throw Error("Pairing failed. Check the code and try again.");
     $("code").value = "";
+    $("pair").hidden = true;
     await refresh();
   } catch (error) {
     $("pair-error").textContent = error.message;

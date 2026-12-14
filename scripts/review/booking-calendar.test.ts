@@ -12,6 +12,12 @@ import {
 } from "../../src/lib/booking-calendar.ts";
 import type { BookingRoom, Reservation } from "../../src/lib/booking-api.ts";
 import {
+  periodWindows,
+  periodPosition,
+  periodBoundary,
+  periodDate,
+} from "../../src/lib/booking-periods.ts";
+import {
   calendarDefaults,
   calendarYearStart,
   initialCalendarSelection,
@@ -28,6 +34,152 @@ const room = (policy = {}, timezone = "Africa/Johannesburg") =>
   }) as BookingRoom;
 const booking = (start: string, end: string, status = "approved") =>
   ({ id: start, room_id: "room", start, end, status }) as Reservation;
+
+const periodDefinitions = [
+  { name: "Assembly", start: "08:10", end: "08:45" },
+  { name: "Workshop", start: "09:00", end: "10:20" },
+  { name: "Review", start: "10:40", end: "11:00" },
+  { name: "Wrap-up", start: "13:00", end: "14:10" },
+];
+test("named units override clock hours/slots and preserve uniform positions independently of real clock mappings", () => {
+  const r = room({
+    periods: periodDefinitions,
+    forceSlots: true,
+    slotMinutes: 30,
+  });
+  const units = periodWindows(r, "2030-03-18"),
+    window = roomWindow(r, "2030-03-18");
+  assert.equal(window.start.toISO(), "2030-03-18T12:00:00.000+02:00");
+  assert.equal(window.end.diff(window.start, "minutes").minutes, 4);
+  assert.deepEqual(
+    units.map((p) => periodPosition(units, p.start)),
+    [0, 1, 2, 3],
+  );
+  assert.deepEqual(
+    units.map((p) => periodPosition(units, p.end, "end")),
+    [1, 2, 3, 4],
+  );
+  const gap = { start: units[0].start, end: units[3].end };
+  assert.deepEqual(slotInGap(r, "2030-03-18", gap, 0.3), {
+    start: units[1].start,
+    end: units[1].end,
+  });
+  assert.equal(periodBoundary(units, 2.1, "end"), units[1].end);
+});
+test("period rectangles include the full named endpoints and every selected room", () => {
+  const r = room({ periods: periodDefinitions }),
+    other = { ...r, id: "other" };
+  const units = periodWindows(r, "2030-03-18"),
+    columns = [r, other].map((room) => ({
+      room,
+      date: "2030-03-18",
+      origin: units[0].start,
+    }));
+  const value = calendarRange(
+    columns,
+    [],
+    { column: 0, offset: 60000, periodIndex: 1 },
+    { column: 1, offset: 120000, periodIndex: 2 },
+  );
+  assert.equal(value.error, "");
+  assert.equal(value.spans.length, 2);
+  assert.equal(value.start, units[1].start);
+  assert.equal(value.end, units[2].end);
+  const busy = {
+    ...booking(
+      new Date(units[2].start).toISOString(),
+      new Date(units[2].end).toISOString(),
+    ),
+    room_id: other.id,
+  };
+  assert.match(
+    calendarRange(
+      columns,
+      [busy],
+      { column: 0, offset: 60000, periodIndex: 1 },
+      { column: 1, offset: 120000, periodIndex: 2 },
+    ).error,
+    /not free/,
+  );
+});
+test("period resize snaps to whole units and clamps adjacent bookings despite an unrelated forced clock slot", () => {
+  const r = room({
+      periods: periodDefinitions,
+      forceSlots: true,
+      slotMinutes: 30,
+    }),
+    date = "2030-03-18",
+    units = periodWindows(r, date);
+  const row = {
+    ...booking(
+      new Date(units[0].start).toISOString(),
+      new Date(units[0].end).toISOString(),
+    ),
+    can_edit: true,
+  };
+  const neighbour = booking(
+    new Date(units[2].start).toISOString(),
+    new Date(units[2].end).toISOString(),
+  );
+  assert.deepEqual(
+    resizedInterval(r, date, [row, neighbour], row, "end", units[3].end),
+    { start: units[0].start, end: units[1].end },
+  );
+  assert.deepEqual(resizedInterval(r, date, [row], row, "end", units[2].end), {
+    start: units[0].start,
+    end: units[2].end,
+  });
+});
+test("untimed and mapped period forms resolve the same inclusive start/end dates without exposing placeholder clock times", () => {
+  const mapped = room({ periods: periodDefinitions }),
+    untimed = room({
+      periods: periodDefinitions.map((p) => ({ name: p.name })),
+    });
+  const values = periodWindows(mapped, "2030-03-18");
+  assert.deepEqual(periodWindows(untimed, "2030-03-18"), values);
+  assert.equal(
+    periodDate(mapped, new Date(values[3].end).toISOString(), "end"),
+    "2030-03-18",
+  );
+});
+test("period Week rectangles preserve local noon indices across DST rather than adding elapsed days", () => {
+  const r = room({ periods: periodDefinitions }, "Europe/London"),
+    days = ["2027-03-27", "2027-03-28", "2027-03-29"];
+  const columns = days.map((date) => ({
+    room: r,
+    date,
+    origin: periodWindows(r, date)[0].start,
+  }));
+  const selected = calendarRange(
+    columns,
+    [],
+    { column: 0, offset: 0, periodIndex: 0 },
+    { column: 2, offset: 60000, periodIndex: 1 },
+  );
+  assert.equal(selected.error, "");
+  assert.equal(selected.days, 3);
+  assert.deepEqual(
+    selected.spans.map((p) => DateTime.fromMillis(p.start).toUTC().hour),
+    [12, 11, 11],
+  );
+});
+test("all sixty named units remain individually selectable at the end of the operating day", () => {
+  const r = room({
+      periods: Array.from({ length: 60 }, (_, i) => ({
+        name: "Period " + (i + 1),
+      })),
+    }),
+    date = "2030-03-18",
+    units = periodWindows(r, date);
+  const slot = slotInGap(
+    r,
+    date,
+    { start: units[0].start, end: units[59].end },
+    1,
+  );
+  assert.deepEqual(slot, { start: units[59].start, end: units[59].end });
+  assert.equal(periodPosition(units, units[59].end, "end"), 60);
+});
 
 test("configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date", () => {
   const r = {

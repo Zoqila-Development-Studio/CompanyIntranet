@@ -194,6 +194,11 @@ input[aria-label="Calendar date"] {
   border-left: 1px solid hsl(var(--border));
   border-bottom: 1px solid hsl(var(--primary));
 }
+.mrbs-timetable[data-calendar-units="periods"] .mrbs-slot-heading,
+.mrbs-timetable[data-calendar-units="periods"] .mrbs-time-labels span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .mrbs-horizontal .mrbs-lane-heading {
   position: sticky;
   left: 0;

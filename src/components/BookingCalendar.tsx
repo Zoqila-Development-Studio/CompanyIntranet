@@ -41,6 +41,12 @@ import { Button } from "./ui/button";
 import { Calendar } from "./ui/calendar";
 import "./booking-calendar.css";
 import BookingTimetableFrame from "./BookingTimetableFrame";
+import {
+  periodWindows,
+  periodPosition,
+  periodBoundary,
+  periodRangeLabel,
+} from "@/lib/booking-periods";
 
 type Props = {
   rooms: BookingRoom[];
@@ -109,7 +115,11 @@ function Booking({
   style?: CSSProperties;
   compact?: boolean;
 }) {
-  const range = time(row.start, zone) + "–" + time(row.end, zone);
+  const range =
+    row.period_range ||
+    (row.period_mode === "untimed"
+      ? "Period boundaries changed"
+      : time(row.start, zone) + "–" + time(row.end, zone));
   return (
     <button
       type="button"
@@ -215,6 +225,8 @@ function Timetable({
   options?: CalendarSettings;
 }) {
   const horizontal = !!columns[0]?.room.policy.timesAlongTop;
+  const periodLanes = columns.map((c) => periodWindows(c.room, c.date));
+  const namedPeriods = periodLanes[0]?.length > 0;
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     if (!showTimeline) return;
@@ -231,10 +243,12 @@ function Timetable({
   const clock = `${String(Math.floor(base / 3600)).padStart(2, "0")}:${String(Math.floor(base / 60) % 60).padStart(2, "0")}:${String(base % 60).padStart(2, "0")}`;
   // Construct each local start independently. Adding elapsed hours to midnight
   // shifts wall-clock opening times on daylight-saving transition dates.
-  const origins = columns.map((column) =>
-    DateTime.fromISO(column.date + "T" + clock, {
-      zone: column.room.timezone,
-    }).toMillis(),
+  const origins = columns.map(
+    (column, index) =>
+      periodLanes[index][0]?.start ??
+      DateTime.fromISO(column.date + "T" + clock, {
+        zone: column.room.timezone,
+      }).toMillis(),
   );
   const duration = Math.max(
     ...windows.map((window, i) => (window.end.toMillis() - origins[i]) / 1000),
@@ -246,11 +260,23 @@ function Timetable({
   );
   const slot =
     configuredSlot * Math.max(1, Math.ceil(duration / configuredSlot / 120));
-  const count = Math.ceil(duration / slot),
-    unitSize = horizontal ? (options.showSlotEndTime ? 132 : 84) : 27,
+  const count = namedPeriods
+      ? periodLanes[0].length
+      : Math.ceil(duration / slot),
+    unitSize = horizontal
+      ? namedPeriods || options.showSlotEndTime
+        ? 132
+        : 84
+      : 27,
     extent = count * unitSize;
-  const axisPosition = (instant: number, index: number) =>
-    ((instant - origins[index]) / (slot * 1000)) * unitSize;
+  const axisPosition = (
+    instant: number,
+    index: number,
+    edge: "start" | "end" = "start",
+  ) =>
+    namedPeriods
+      ? periodPosition(periodLanes[index], instant, edge) * unitSize
+      : ((instant - origins[index]) / (slot * 1000)) * unitSize;
   const spanStyle = (
     start: number,
     end: number,
@@ -260,7 +286,7 @@ function Timetable({
     const position = Math.max(0, axisPosition(start, index));
     const length = Math.max(
       minimum,
-      axisPosition(end, index) - axisPosition(start, index),
+      axisPosition(end, index, "end") - axisPosition(start, index),
     );
     return horizontal
       ? { left: position, width: length }
@@ -316,6 +342,7 @@ function Timetable({
   const point = (
     event: PointerEvent<HTMLDivElement>,
     fixed?: number,
+    edge?: "start" | "end",
   ): CalendarPoint | null => {
     const container = grid.current?.getBoundingClientRect();
     if (
@@ -348,6 +375,24 @@ function Timetable({
         : event.clientY < bounds.top || event.clientY > bounds.bottom
     )
       return null;
+    const position = Math.max(
+      0,
+      Math.min(
+        count - 0.00001,
+        (horizontal
+          ? (event.clientX - bounds.left) / bounds.width
+          : (event.clientY - bounds.top) / bounds.height) * count,
+      ),
+    );
+    if (namedPeriods)
+      return {
+        column: index,
+        offset:
+          (edge
+            ? periodBoundary(periodLanes[index], position, edge)
+            : periodLanes[index][Math.floor(position)].start) - origins[index],
+        periodIndex: Math.floor(position),
+      };
     return {
       column: index,
       offset:
@@ -414,7 +459,11 @@ function Timetable({
     const handle = target.closest<HTMLElement>("[data-calendar-resize]");
     const free = target.closest<HTMLElement>(".mrbs-free-space");
     if (!handle && !free) return;
-    const first = point(event);
+    const first = point(
+      event,
+      undefined,
+      handle?.dataset.calendarResize as "start" | "end" | undefined,
+    );
     if (!first) return;
     const row = handle
       ? rows.find((r) => r.id === handle.dataset.bookingId && r.can_edit)
@@ -443,6 +492,7 @@ function Timetable({
     const next = point(
       event,
       active.mode === "new" ? undefined : active.from.column,
+      active.mode === "new" ? undefined : active.mode,
     );
     paint({ ...active, to: next || active.to, outside: !next });
   };
@@ -459,6 +509,7 @@ function Timetable({
     const end = point(
       event,
       active.mode === "new" ? undefined : active.from.column,
+      active.mode === "new" ? undefined : active.mode,
     );
     paint(null);
     if (event.currentTarget.hasPointerCapture(event.pointerId))
@@ -531,19 +582,27 @@ function Timetable({
             style={spanStyle(origin, window.start.toMillis(), index)}
           />
         )}
-        {window.end.toMillis() < origin + count * slot * 1000 && (
-          <div
-            className="mrbs-outside-hours"
-            style={spanStyle(
-              window.end.toMillis(),
-              origin + count * slot * 1000,
-              index,
-            )}
-          />
-        )}
+        {!namedPeriods &&
+          window.end.toMillis() < origin + count * slot * 1000 && (
+            <div
+              className="mrbs-outside-hours"
+              style={spanStyle(
+                window.end.toMillis(),
+                origin + count * slot * 1000,
+                index,
+              )}
+            />
+          )}
         {window.closed && <span className="mrbs-closed-label">Closed</span>}
         {column.room.permissions.book &&
           freeIntervals(column.room, column.date, rows)
+            .flatMap((gap) =>
+              namedPeriods
+                ? periodLanes[index].filter(
+                    (p) => p.start >= gap.start && p.end <= gap.end,
+                  )
+                : [gap],
+            )
             .filter((gap) => slotInGap(column.room, column.date, gap))
             .map((gap) => (
               <button
@@ -553,7 +612,7 @@ function Timetable({
                 className="mrbs-free-space"
                 style={spanStyle(gap.start, gap.end, index)}
                 onClick={(event) => newSlot(gap, event)}
-                aria-label={`Book ${column.room.name}, ${column.date}, free ${time(gap.start, column.room.timezone)}–${time(gap.end, column.room.timezone)}`}
+                aria-label={`Book ${column.room.name}, ${column.date}, free ${namedPeriods ? periodLanes[index].find((p) => p.start === gap.start)?.name : time(gap.start, column.room.timezone) + "–" + time(gap.end, column.room.timezone)}`}
               />
             ))}
         {bookings.map((row) => (
@@ -575,7 +634,6 @@ function Timetable({
             />
             {onResize &&
               row.can_edit &&
-              !column.room.policy.periods?.length &&
               (["start", "end"] as const)
                 .filter((edge) =>
                   edge === "start"
@@ -590,8 +648,8 @@ function Timetable({
                     data-calendar-resize={edge}
                     data-booking-id={row.id}
                     disabled={!!pending}
-                    aria-label={`Adjust ${edge} time for ${row.title}`}
-                    title={`Drag to resize; use ${horizontal ? "Left/Right" : "Up/Down"} for one slot, Enter for booking details`}
+                    aria-label={`Adjust ${edge} ${namedPeriods ? "period" : "time"} for ${row.title}`}
+                    title={`Drag to resize; use ${horizontal ? "Left/Right" : "Up/Down"} for one ${namedPeriods ? "period" : "slot"}, Enter for booking details`}
                     onClick={() => onOpen(row)}
                     onKeyDown={(event) => {
                       if (
@@ -604,13 +662,27 @@ function Timetable({
                         return;
                       event.preventDefault();
                       event.stopPropagation();
-                      const at =
-                        Date.parse(row[edge]) +
-                        (["ArrowUp", "ArrowLeft"].includes(event.key)
-                          ? -1
-                          : 1) *
-                          (column.room.policy.slotMinutes || 30) *
-                          60000;
+                      const direction = ["ArrowUp", "ArrowLeft"].includes(
+                        event.key,
+                      )
+                        ? -1
+                        : 1;
+                      const periodIndex = periodLanes[index].findIndex(
+                        (p) => p[edge] === Date.parse(row[edge]),
+                      );
+                      const at = namedPeriods
+                        ? periodLanes[index][
+                            Math.max(
+                              0,
+                              Math.min(count - 1, periodIndex + direction),
+                            )
+                          ]?.[edge]
+                        : Date.parse(row[edge]) +
+                          (["ArrowUp", "ArrowLeft"].includes(event.key)
+                            ? -1
+                            : 1) *
+                            (column.room.policy.slotMinutes || 30) *
+                            60000;
                       void commitResize(
                         row,
                         resizedInterval(
@@ -669,10 +741,10 @@ function Timetable({
   return (
     <>
       <p className="mrbs-gesture-help">
-        Drag free time to select a range. Drag a booking's{" "}
-        {horizontal ? "left or right" : "top or bottom"} edge to adjust its
-        time; changes apply to that occurrence. Use booking details for series
-        changes.
+        Drag free {namedPeriods ? "periods" : "time"} to select a range. Drag a
+        booking's {horizontal ? "left or right" : "top or bottom"} edge to
+        adjust its time; changes apply to that occurrence. Use booking details
+        for series changes.
       </p>
       <p
         role="status"
@@ -682,9 +754,16 @@ function Timetable({
         {notice ||
           selection?.error ||
           (selection
-            ? `${time(selection.start, selection.room.timezone)}–${time(selection.end, selection.room.timezone)} · ${selection.roomIds.length > 1 ? selection.roomIds.length + " rooms" : selection.days > 1 ? selection.days + " daily occurrences" : selection.room.name}${selection.confined ? " · Room policy limits selection to this column" : ""}`
+            ? `${namedPeriods ? periodRangeLabel(selection.room, selection.spans[0].date, selection.start, selection.end) : time(selection.start, selection.room.timezone) + "–" + time(selection.end, selection.room.timezone)} · ${selection.roomIds.length > 1 ? selection.roomIds.length + " rooms" : selection.days > 1 ? selection.days + " daily occurrences" : selection.room.name}${selection.confined ? " · Room policy limits selection to this column" : ""}`
             : changedTime
-              ? `${time(changedTime.start, columns[gesture.from.column].room.timezone)}–${time(changedTime.end, columns[gesture.from.column].room.timezone)}`
+              ? namedPeriods
+                ? periodRangeLabel(
+                    columns[gesture.from.column].room,
+                    columns[gesture.from.column].date,
+                    changedTime.start,
+                    changedTime.end,
+                  )
+                : `${time(changedTime.start, columns[gesture.from.column].room.timezone)}–${time(changedTime.end, columns[gesture.from.column].room.timezone)}`
               : "\u00a0")}
       </p>
       {windows.some((window) => window.start.offset !== window.end.offset) && (
@@ -693,7 +772,7 @@ function Timetable({
           free-space controls show the exact local times.
         </p>
       )}
-      {slot !== configuredSlot && (
+      {!namedPeriods && slot !== configuredSlot && (
         <p className="mrbs-scale-note">
           Time scale: {slot / 60} minutes. Booking details retain exact times;
           click free space to choose a configured slot.
@@ -725,12 +804,20 @@ function Timetable({
           count={count}
           extent={extent}
           unitSize={unitSize}
-          labelWidth={horizontal ? 176 : options.showSlotEndTime ? 132 : 64}
+          labelWidth={
+            horizontal || namedPeriods
+              ? 176
+              : options.showSlotEndTime
+                ? 132
+                : 64
+          }
           laneCount={columns.length}
           labelName={onDate ? "Date" : "Room"}
+          axisName={namedPeriods ? "Period" : "Time"}
           rowLabelsBothSides={options.rowLabelsBothSides}
           columnLabelsBothEnds={options.columnLabelsBothEnds}
           labels={Array.from({ length: count }, (_, index) => {
+            if (namedPeriods) return periodLanes[0][index].name;
             const start = origins[0] + index * slot * 1000;
             return (
               time(start, columns[0].room.timezone) +
@@ -971,8 +1058,11 @@ export default function BookingCalendar(props: Props) {
   const visible = rooms.filter(
     (room) => (!roomId || room.id === roomId) && room.permissions.availability,
   );
-  const groups = [...new Set(visible.map((room) => room.area_id))].map((id) =>
-    visible.filter((room) => room.area_id === id),
+  const groupKey = (room: BookingRoom) =>
+    room.area_id +
+    (view === "day" ? JSON.stringify(room.policy.periods || []) : "");
+  const groups = [...new Set(visible.map(groupKey))].map((id) =>
+    visible.filter((room) => groupKey(room) === id),
   );
   const period =
     view === "year"
@@ -1206,7 +1296,7 @@ export default function BookingCalendar(props: Props) {
         {!search && !allDaysHidden && (
           <div className="mrbs-desktop-calendar">
             {groups.map((group) => (
-              <section key={group[0].area_id} className="mrbs-area-calendar">
+              <section key={groupKey(group[0])} className="mrbs-area-calendar">
                 {groups.length > 1 && (
                   <h3 className="mb-2 text-sm font-semibold">
                     {group[0].site} · {group[0].area_name} · {group[0].timezone}
@@ -1403,8 +1493,12 @@ export default function BookingCalendar(props: Props) {
                       <div className="mrbs-agenda-booking" key={row.id}>
                         <span className="text-xs text-muted-foreground">
                           {row.room_name} ·{" "}
-                          {time(row.start, row.timezone || zone)}–
-                          {time(row.end, row.timezone || zone)}
+                          {row.period_range ||
+                            (row.period_mode === "untimed"
+                              ? "Period boundaries changed"
+                              : time(row.start, row.timezone || zone) +
+                                "–" +
+                                time(row.end, row.timezone || zone))}
                         </span>
                         <Booking
                           row={row}

@@ -29,6 +29,11 @@ function foldLine(line) {
   return parts.join("\r\n");
 }
 function ical(rows) {
+  if (rows.some((row) => row.period_mode === "untimed"))
+    throw new s.BookingError(
+      400,
+      "Define clock times for named periods before exporting an iCalendar",
+    );
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -36,21 +41,28 @@ function ical(rows) {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
   ];
-  for (const row of rows)
-    lines.push(
-      "BEGIN:VEVENT",
-      `UID:${row.id}@company-intranet`,
-      `DTSTAMP:${stamp(new Date().toISOString())}`,
-      `DTSTART:${stamp(row.start)}`,
-      `DTEND:${stamp(row.end)}`,
-      `SUMMARY:${escapeICS(row.title)}`,
-      `LOCATION:${escapeICS(row.room_name)}`,
-      `DESCRIPTION:${escapeICS(row.notes)}`,
-      `CLASS:${row.private ? "PRIVATE" : "PUBLIC"}`,
-      `STATUS:${["cancelled", "rejected"].includes(row.status) ? "CANCELLED" : row.status === "pending" || row.confirmed === false ? "TENTATIVE" : "CONFIRMED"}`,
-      `SEQUENCE:${row.revision}`,
-      "END:VEVENT",
-    );
+  for (const row of rows) {
+    for (const event of row._calendar_intervals || [
+      {
+        start: row.period_clock_start || row.start,
+        end: row.period_clock_end || row.end,
+      },
+    ])
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:${row.id}${event.key ? ".p" + event.key : ""}@company-intranet`,
+        `DTSTAMP:${stamp(new Date().toISOString())}`,
+        `DTSTART:${stamp(event.start)}`,
+        `DTEND:${stamp(event.end)}`,
+        `SUMMARY:${escapeICS(row.title)}`,
+        `LOCATION:${escapeICS(row.room_name)}`,
+        `DESCRIPTION:${escapeICS(row.notes)}`,
+        `CLASS:${row.private ? "PRIVATE" : "PUBLIC"}`,
+        `STATUS:${["cancelled", "rejected"].includes(row.status) ? "CANCELLED" : row.status === "pending" || row.confirmed === false ? "TENTATIVE" : "CONFIRMED"}`,
+        `SEQUENCE:${row.revision}`,
+        "END:VEVENT",
+      );
+  }
   lines.push("END:VCALENDAR");
   return lines.map(foldLine).join("\r\n") + "\r\n";
 }
@@ -59,6 +71,12 @@ const columns = [
   "area_name",
   "local_start",
   "local_end",
+  "period_start",
+  "period_end",
+  "period_count",
+  "period_mode",
+  "period_clock_start",
+  "period_clock_end",
   "timezone",
   "start",
   "end",
@@ -75,10 +93,33 @@ const csvCell = (value) => {
   if (/^[\s]*[=+@-]|^[\t\r\n]/u.test(text)) text = "'" + text;
   return '"' + text.replace(/"/g, '""') + '"';
 };
+async function calendarRows(conn, user, query) {
+  const rows = await s.listBookings(conn, user, query),
+    rooms = new Map();
+  for (const row of rows) {
+    if (!row.period_mode) continue;
+    if (!rooms.has(row.room_id))
+      rooms.set(row.room_id, await s.room(conn, row.room_id));
+    try {
+      row._calendar_intervals = require("./periods").calendarIntervals(
+        rooms.get(row.room_id),
+        Date.parse(row.start),
+        Date.parse(row.end),
+      );
+    } catch (error) {
+      throw new s.BookingError(400, error.message);
+    }
+  }
+  return rows;
+}
 router.get("/reports", async (req, res, next) => {
   try {
     const rows = await s.transaction((conn) =>
-      s.listBookings(conn, req.user, { include_history: "true", ...req.query }),
+      (req.query.format === "ical" ? calendarRows : s.listBookings)(
+        conn,
+        req.user,
+        { include_history: "true", ...req.query },
+      ),
     );
     const locale = String(req.query.locale || "en-ZA");
     try {
@@ -91,6 +132,10 @@ router.get("/reports", async (req, res, next) => {
         .setZone(row.timezone)
         .toISO();
       row.local_end = DateTime.fromISO(row.end).setZone(row.timezone).toISO();
+      if (row.period_mode) {
+        row.local_start = `${row.period_start_date || ""} ${row.period_start || "Period boundary unavailable"}`;
+        row.local_end = `${row.period_end_date || ""} ${row.period_end || "Period boundary unavailable"}`;
+      }
     }
     const summary = Object.create(null);
     for (const row of rows) {
@@ -102,10 +147,13 @@ router.get("/reports", async (req, res, next) => {
         area_name: row.area_name,
         count: 0,
         minutes: 0,
+        periods: 0,
       };
       summary[key].count++;
-      summary[key].minutes +=
-        (Date.parse(row.end) - Date.parse(row.start)) / 60000;
+      summary[key].minutes += row.period_mode
+        ? 0
+        : (Date.parse(row.end) - Date.parse(row.start)) / 60000;
+      summary[key].periods += row.period_count || 0;
     }
     const format = req.query.format || "json";
     if (!["json", "ical", "csv", "xlsx", "pdf", "html"].includes(format))
@@ -116,7 +164,10 @@ router.get("/reports", async (req, res, next) => {
       "Content-Disposition",
       `attachment; filename="boardroom-report.${format === "ical" ? "ics" : format}"`,
     );
-    if (format === "ical") return res.type("text/calendar").send(ical(rows));
+    if (format === "ical") {
+      const content = ical(rows);
+      return res.type("text/calendar").send(content);
+    }
     if (format === "csv")
       return res
         .type("text/csv")
@@ -168,7 +219,11 @@ router.get("/reports", async (req, res, next) => {
           .fontSize(12)
           .text(`${row.room_name} | ${row.title}`)
           .fontSize(10)
-          .text(`${date(row.start)} – ${date(row.end)} (${row.timezone})`)
+          .text(
+            row.period_mode
+              ? `${row.local_start} – ${row.local_end} (${row.timezone})`
+              : `${date(row.start)} – ${date(row.end)} (${row.timezone})`,
+          )
           .text(`Status: ${row.status}`);
         if (row.notes) doc.text(row.notes);
       }
@@ -212,3 +267,4 @@ router.get("/reports", async (req, res, next) => {
 });
 module.exports = router;
 module.exports.ical = ical;
+module.exports.calendarRows = calendarRows;

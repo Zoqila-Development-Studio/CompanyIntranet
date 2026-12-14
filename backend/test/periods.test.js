@@ -1,0 +1,644 @@
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict"),
+  { randomUUID } = require("node:crypto");
+const express = require("express"),
+  jwt = require("jsonwebtoken"),
+  { DateTime } = require("luxon");
+if (
+  !/test|review/.test(process.env.DB_NAME || "") ||
+  !["localhost", "127.0.0.1"].includes(process.env.DB_HOST || "localhost")
+)
+  throw Error("Use an isolated local review database");
+const { query, pool } = require("../src/database/connection"),
+  s = require("../src/booking/service"),
+  periods = require("../src/booking/periods"),
+  reports = require("../src/booking/reports"),
+  { importExport, areaPolicy } = require("../src/booking/importer");
+const names = ["Assembly", "Workshop", "Review", "Wrap-up"];
+const timed = [
+  { name: names[0], start: "08:10", end: "08:45" },
+  { name: names[1], start: "09:00", end: "10:20" },
+  { name: names[2], start: "10:40", end: "11:00" },
+  { name: names[3], start: "13:00", end: "14:10" },
+];
+const date = "2030-03-18",
+  zone = "Africa/Johannesburg";
+let admin, user, other, editor, base, server;
+before(async () => {
+  const actors = [];
+  for (const role of ["admin", "user", "user", "editor"]) {
+    const id = randomUUID(),
+      email = id + "@example.invalid";
+    await query(
+      "INSERT INTO users (id,email,name,password,role,status) VALUES (?,?,?,?,?,?)",
+      [id, email, "Period review", "local-review-only", role, "active"],
+    );
+    actors.push({ id, email, role });
+  }
+  [admin, user, other, editor] = actors;
+  const app = express();
+  app.use(express.json());
+  app.use("/api/booking", require("../src/booking/routes").router);
+  server = app.listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  base = "http://127.0.0.1:" + server.address().port + "/api/booking";
+});
+after(async () => {
+  await query("UPDATE users SET status='inactive' WHERE id IN (?,?,?,?)", [
+    admin.id,
+    user.id,
+    other.id,
+    editor.id,
+  ]);
+  await new Promise((r) => server.close(r));
+  await pool.end();
+});
+async function request(path, actor = admin, method = "GET", body) {
+  const response = await fetch(base + path, {
+    method,
+    headers: {
+      Authorization:
+        "Bearer " + jwt.sign({ userId: actor.id }, process.env.JWT_SECRET),
+      "Content-Type": "application/json",
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  const text = await response.text();
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    value = text;
+  }
+  return { status: response.status, value, text };
+}
+async function api(...args) {
+  const r = await request(...args);
+  assert.equal(r.status, 200, r.text);
+  return r.value.data;
+}
+async function fixture(overrides = {}) {
+  const area = await api("/areas", admin, "POST", {
+    name: "Periods " + randomUUID(),
+    site: "Local period review",
+    policy: {
+      periods: timed,
+      minAdvanceMinutes: null,
+      maxAdvanceDays: null,
+      minCancelMinutes: null,
+      maxCancelDays: null,
+      ...overrides,
+    },
+  });
+  const room = await api("/rooms", admin, "POST", {
+    name: "Period room",
+    area_id: area.id,
+  });
+  return { area, room };
+}
+const input = (room, first = 0, last = first, day = date) => ({
+  room_id: room.id,
+  title: "Named unit reservation",
+  start: day + "T12:" + String(first).padStart(2, "0") + ":00",
+  end: day + "T12:" + String(last + 1).padStart(2, "0") + ":00",
+});
+const list = (room, actor = user) =>
+  api(
+    "/reservations?room=" +
+      room.id +
+      "&start_date=2030-03-01&end_date=2030-04-01",
+    actor,
+  );
+
+test("period definitions require unique names, consistent mappings, positive ordered times and at most sixty units", () => {
+  for (const definition of [
+    [{ name: "One", start: "09:00" }],
+    [{ name: "One" }, { name: "one" }],
+    [{ name: "A", start: "09:00", end: "09:00" }],
+    [{ name: "A", start: "10:00", end: "09:00" }],
+    [
+      { name: "A", start: "09:00", end: "10:00" },
+      { name: "B", start: "09:30", end: "11:00" },
+    ],
+    Array.from({ length: 61 }, (_, i) => ({ name: "Unit " + i })),
+  ])
+    assert.throws(() => s.parse(s.policySchema, { periods: definition }));
+  assert.equal(s.parse(s.policySchema, { periods: timed }).periods.length, 4);
+  assert.equal(
+    s.parse(s.policySchema, { periods: names.map((name) => ({ name })) })
+      .periods.length,
+    4,
+  );
+});
+test("timed and untimed periods retain identical logical UTC boundaries while actual mappings remain separate", () => {
+  const a = periods.windows({ periods: timed }, date, zone),
+    b = periods.windows(
+      { periods: names.map((name) => ({ name })) },
+      date,
+      zone,
+    );
+  assert.deepEqual(
+    a.map((p) => [p.start.toUTC().toISO(), p.end.toUTC().toISO()]),
+    b.map((p) => [p.start.toUTC().toISO(), p.end.toUTC().toISO()]),
+  );
+  assert.equal(a[0].start.toUTC().toISO(), "2030-03-18T10:00:00.000Z");
+  assert.equal(a[1].end.diff(a[0].start, "minutes").minutes, 2);
+  const actual = periods.realWindows({ periods: timed }, date, zone);
+  assert.equal(actual[1].start.toUTC().toISO(), "2030-03-18T07:00:00.000Z");
+});
+test("period notice clocks use the configured booking-day opening and wall-date arithmetic across DST", () => {
+  const instant = DateTime.fromISO("2030-03-18T12:00", { zone }).toMillis(),
+    now = DateTime.fromISO("2030-03-17T23:59", { zone }).toMillis();
+  assert.equal(periods.aheadMinutes({}, instant, now, zone), 1);
+  assert.equal(
+    periods.aheadMinutes({ periodBookingOpens: "08:00" }, instant, now, zone),
+    481,
+  );
+  const dst = DateTime.fromISO("2027-03-29T12:00", {
+      zone: "Europe/London",
+    }).toMillis(),
+    prior = DateTime.fromISO("2027-03-28T00:00", {
+      zone: "Europe/London",
+    }).toMillis();
+  assert.equal(periods.aheadMinutes({}, dst, prior, "Europe/London"), 1440);
+});
+test("source period arrays and associative mappings import as logical periods with their duration limit", () => {
+  const a = areaPolicy(
+    {
+      enable_periods: 1,
+      periods: JSON.stringify(names),
+      max_duration_enabled: 1,
+      max_duration_periods: 3,
+    },
+    [],
+    [],
+  );
+  assert.deepEqual(
+    a.periods,
+    names.map((name) => ({ name })),
+  );
+  assert.equal(a.maxDurationPeriods, 3);
+  const b = areaPolicy(
+    {
+      enable_periods: 1,
+      periods: JSON.stringify(
+        Object.fromEntries(timed.map((p) => [p.name, [p.start, p.end]])),
+      ),
+    },
+    [],
+    [],
+  );
+  assert.deepEqual(b.periods, timed);
+  assert.throws(() =>
+    areaPolicy(
+      { enable_periods: 1, periods: '{"Broken":["09:00",null]}' },
+      [],
+      [],
+    ),
+  );
+});
+test("period calendars split mapped clock gaps, merge adjacent units and refuse untimed iCalendar events", () => {
+  const room = {
+    policy: {
+      periods: [
+        { name: "A", start: "08:00", end: "09:00" },
+        { name: "B", start: "09:00", end: "09:30" },
+        { name: "C", start: "10:00", end: "11:00" },
+      ],
+    },
+    timezone: zone,
+  };
+  const a = periods.windows(room.policy, date, zone),
+    events = periods.calendarIntervals(
+      room,
+      a[0].start.toMillis(),
+      a[2].end.toMillis(),
+    );
+  assert.equal(events.length, 2);
+  assert.equal(events[0].start, "2030-03-18T06:00:00.000Z");
+  assert.equal(events[0].end, "2030-03-18T07:30:00.000Z");
+  const output = reports.ical([
+    {
+      id: "unit",
+      start: a[0].start.toUTC().toISO(),
+      end: a[2].end.toUTC().toISO(),
+      period_mode: "timed",
+      _calendar_intervals: events,
+      title: "Busy",
+      room_name: "Room",
+      revision: 1,
+    },
+  ]);
+  assert.equal((output.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.ok(!output.includes("DTSTART:20300318T100000Z"));
+  assert.throws(
+    () => reports.ical([{ period_mode: "untimed" }]),
+    (e) => e.status === 400,
+  );
+});
+test("admin area controls persist period definitions and editors gain no area management", async () => {
+  const { area, room } = await fixture();
+  assert.deepEqual(
+    (await api("/rooms", user)).find((r) => r.id === room.id).policy.periods,
+    timed,
+  );
+  assert.equal(
+    (
+      await request("/areas/" + area.id, editor, "PUT", {
+        name: "Denied",
+        policy: { periods: [] },
+      })
+    ).status,
+    403,
+  );
+  const invalid = await request("/areas", admin, "POST", {
+    name: "Bad units",
+    site: "Review",
+    policy: { periods: [{ name: "Bad", start: "10:00", end: "09:00" }] },
+  });
+  assert.equal(invalid.status, 400);
+});
+test("one-period writes use complete logical units, ignore clock slot alignment and allow adjacency", async () => {
+  const { room } = await fixture({
+    forceSlots: true,
+    slotMinutes: 30,
+    maxDurationMinutes: 1,
+    maxDurationPeriods: 2,
+  });
+  await api("/reservations", user, "POST", input(room, 1));
+  await api("/reservations", other, "POST", input(room, 2));
+  const rows = await list(room);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].period_range, "Workshop");
+  assert.equal(rows[0].period_count, 1);
+  assert.equal(rows[0].period_clock_start, "2030-03-18T07:00:00.000Z");
+  assert.equal(
+    (
+      await request("/reservations", user, "POST", {
+        ...input(room),
+        start: date + "T08:10",
+        end: date + "T08:45",
+      })
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await request("/reservations", user, "POST", {
+        ...input(room),
+        start: date + "T12:00:30",
+      })
+    ).status,
+    400,
+  );
+});
+test("period maximum duration counts named units and an enabled limit rejects a whole recurring request", async () => {
+  const { room } = await fixture({ maxDurationPeriods: 2 });
+  const response = await request("/reservations", user, "POST", {
+    ...input(room, 0, 2),
+    recurrence: { frequency: "daily", count: 3 },
+  });
+  assert.equal(response.status, 400);
+  assert.match(response.text, /maximum number of periods/);
+  assert.equal((await list(room)).length, 0);
+});
+test("period maintenance shares the room lock, rejects partial units and cannot race an employee booking", async () => {
+  const { room } = await fixture();
+  const malformed = await request("/reservations", admin, "POST", {
+    ...input(room),
+    start: date + "T12:00:30",
+    kind: "maintenance",
+  });
+  assert.equal(malformed.status, 400);
+  const race = await Promise.all([
+    request("/reservations", admin, "POST", {
+      ...input(room),
+      kind: "maintenance",
+    }),
+    request("/reservations", user, "POST", input(room)),
+  ]);
+  assert.deepEqual(race.map((r) => r.status).sort(), [200, 409]);
+  assert.equal((await list(room)).length, 1);
+});
+test("period approval uses an explicit grant and the pending reservation continues blocking concurrent writes", async () => {
+  const { room } = await fixture({ approvals: true });
+  await api("/reservations", user, "POST", input(room, 1));
+  const pending = (await list(room))[0];
+  assert.equal(pending.status, "pending");
+  assert.equal(
+    (
+      await request(
+        "/reservations/" + pending.id + "/approve",
+        editor,
+        "POST",
+        { revision: pending.revision },
+      )
+    ).status,
+    403,
+  );
+  await api("/rooms/" + room.id + "/grants", admin, "PUT", {
+    grants: [
+      { subject_type: "user", subject_id: other.id, permission: "approve" },
+    ],
+  });
+  const race = await Promise.all([
+    request("/reservations/" + pending.id + "/approve", other, "POST", {
+      revision: pending.revision,
+    }),
+    request("/reservations", user, "POST", input(room, 1)),
+  ]);
+  assert.deepEqual(race.map((r) => r.status).sort(), [200, 409]);
+  assert.equal((await list(room))[0].status, "approved");
+});
+test("simultaneous named-period requests serialize and a recurring conflict lists the date without partial writes", async () => {
+  const { room } = await fixture();
+  const attempts = await Promise.all([
+    request("/reservations", user, "POST", input(room)),
+    request("/reservations", other, "POST", input(room)),
+  ]);
+  assert.deepEqual(attempts.map((x) => x.status).sort(), [200, 409]);
+  await api("/reservations", other, "POST", input(room, 1, 1, "2030-03-19"));
+  const blocked = await request("/preview", user, "POST", {
+    ...input(room, 1),
+    recurrence: { frequency: "daily", count: 3 },
+  });
+  assert.equal(blocked.status, 409, blocked.text);
+  assert.ok(blocked.value.conflicts.some((c) => c.date === "2030-03-19"));
+  const failed = await request("/reservations", user, "POST", {
+    ...input(room, 1),
+    recurrence: { frequency: "daily", count: 3 },
+  });
+  assert.equal(failed.status, 409);
+  assert.equal((await list(room)).length, 2);
+});
+test("period occurrence edits keep other dates and server revision checks reject a stale writer", async () => {
+  const { room } = await fixture();
+  await api("/reservations", user, "POST", {
+    ...input(room, 0),
+    recurrence: { frequency: "daily", count: 3 },
+  });
+  const initial = await list(room);
+  const changed = await api("/reservations/" + initial[1].id, user, "PUT", {
+    ...input(room, 0, 1, "2030-03-19"),
+    revision: initial[1].revision,
+    scope: "occurrence",
+  });
+  const after = await list(room);
+  assert.equal(after.length, 3);
+  assert.equal(after.filter((x) => x.period_count === 1).length, 2);
+  assert.equal(after.filter((x) => x.period_count === 2).length, 1);
+  assert.equal(
+    (
+      await request("/reservations/" + initial[1].id, user, "PUT", {
+        ...input(room, 0, 2, "2030-03-19"),
+        revision: initial[1].revision,
+        scope: "occurrence",
+      })
+    ).status,
+    409,
+  );
+});
+test("private period calendars and exports reveal reserved units while withholding meeting and owner details", async () => {
+  const { room } = await fixture();
+  await api("/reservations", user, "POST", {
+    ...input(room, 0, 1),
+    title: "Secret period subject",
+    notes: "Private period notes",
+    private: true,
+  });
+  const visible = await list(room, other);
+  assert.equal(visible[0].title, "Busy");
+  assert.equal(visible[0].period_range, "Assembly–Workshop");
+  assert.equal(visible[0].notes, undefined);
+  assert.equal(visible[0].owner_id, undefined);
+  const csv = await request(
+    "/reports?room=" +
+      room.id +
+      "&start_date=2030-03-18&end_date=2030-03-19&format=csv",
+    other,
+  );
+  assert.equal(csv.status, 200);
+  assert.ok(csv.text.includes("Assembly") && csv.text.includes("Workshop"));
+  assert.ok(!/Secret period subject|Private period notes/.test(csv.text));
+  const ical = await request(
+    "/reports?room=" +
+      room.id +
+      "&start_date=2030-03-18&end_date=2030-03-19&format=ical",
+    other,
+  );
+  assert.equal(ical.status, 200);
+  assert.equal((ical.text.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.ok(ical.text.includes("SUMMARY:Busy"));
+  assert.ok(!ical.text.includes("Secret period subject"));
+});
+test("timed display previews use mapped clocks and untimed displays never claim Available", async (t) => {
+  const { room } = await fixture(),
+    untimedRoom = await fixture({ periods: names.map((name) => ({ name })) });
+  await api("/reservations", user, "POST", {
+    ...input(room, 1),
+    private: true,
+    title: "Do not display",
+    notes: "Omit details",
+  });
+  await api("/reservations", user, "POST", {
+    ...input(untimedRoom.room, 1),
+    private: true,
+    title: "Untimed private title",
+  });
+  t.mock.timers.enable({
+    apis: ["Date"],
+    now: Date.parse("2030-03-18T07:15:00Z"),
+  });
+  try {
+    const preview = await request("/rooms/" + room.id + "/display-preview");
+    assert.equal(preview.status, 200, preview.text);
+    assert.equal(preview.value.data.status, "Busy");
+    assert.equal(
+      preview.value.data.blocks[0].start,
+      "2030-03-18T07:00:00.000Z",
+    );
+    assert.ok(!/Do not display|Omit details|owner/.test(preview.text));
+    const unverified = await request(
+      "/rooms/" + untimedRoom.room.id + "/display-preview",
+    );
+    assert.equal(unverified.status, 200);
+    assert.equal(unverified.value.data.status, "Unknown");
+    assert.deepEqual(unverified.value.data.blocks, [
+      { period_start: "Workshop", period_end: "Workshop" },
+    ]);
+    assert.equal(unverified.value.data.room, "Period room");
+    assert.ok(!unverified.text.includes("Untimed private title"));
+    assert.match(unverified.text, /clock times/);
+  } finally {
+    t.mock.timers.reset();
+  }
+});
+test("updating clock mappings preserves logical reservations and immediately changes timed exports", async () => {
+  const { area, room } = await fixture();
+  await api("/reservations", user, "POST", input(room, 0));
+  const before = (await list(room))[0];
+  const future = await api("/areas/" + area.id + "/future");
+  const moved = timed.map((p, i) =>
+    i ? p : { ...p, start: "07:10", end: "07:45" },
+  );
+  await api("/areas/" + area.id, admin, "PUT", {
+    name: "Remapped periods",
+    policy: {
+      periods: moved,
+      minAdvanceMinutes: null,
+      maxAdvanceDays: null,
+      minCancelMinutes: null,
+      maxCancelDays: null,
+    },
+    ack_future: future.map((x) => x.id),
+  });
+  const after = (await list(room))[0];
+  assert.equal(after.start, before.start);
+  assert.equal(after.end, before.end);
+  assert.equal(after.revision, before.revision);
+  assert.equal(after.period_clock_start, "2030-03-18T05:10:00.000Z");
+});
+test("MRBS period migration rehearses names, owners and source IDs with an idempotent local apply", async () => {
+  const source = "period-review-" + randomUUID(),
+    start = DateTime.fromISO(date + "T12:01", { zone }).toSeconds(),
+    data = {
+      source,
+      data: {
+        areas: [
+          {
+            id: 1,
+            area_name: "Imported period area",
+            timezone: zone,
+            enable_periods: 1,
+            periods: JSON.stringify(names),
+          },
+        ],
+        rooms: [{ id: 1, area_id: 1, room_name: "Imported period room" }],
+        entries: [
+          {
+            id: 1,
+            room_id: 1,
+            start_time: start,
+            end_time: start + 60,
+            name: "Imported Workshop",
+            create_by: user.email,
+            status: 0,
+          },
+        ],
+      },
+    };
+  const dry = await importExport(admin, data);
+  assert.equal(dry.errors.length, 0, JSON.stringify(dry.errors));
+  assert.equal(dry.conflicts.length, 0);
+  assert.equal(dry.plan.areas[0].policy.periods.length, 4);
+  assert.equal(
+    Number(
+      (
+        await query(
+          "SELECT COUNT(*) n FROM booking_reservations WHERE source_id=?",
+          [source + ":entry:1"],
+        )
+      )[0].n,
+    ),
+    0,
+  );
+  const prior = process.env.BOOKING_IMPORT_APPLY_ENABLED;
+  process.env.BOOKING_IMPORT_APPLY_ENABLED = "true";
+  try {
+    await importExport(admin, data, true);
+    await importExport(admin, data, true);
+    const repeat = await importExport(admin, data);
+    assert.equal(repeat.counts.skipped, 1);
+    const row = (
+      await s.transaction((conn) =>
+        s.listBookings(conn, user, {
+          room: repeat.plan.rooms[0].id,
+          start_date: date,
+          end_date: "2030-03-19",
+        }),
+      )
+    )[0];
+    assert.equal(row.period_range, "Workshop");
+    assert.equal(row.period_mode, "untimed");
+    assert.equal(
+      (
+        await request(
+          "/reports?room=" +
+            row.room_id +
+            "&start_date=" +
+            date +
+            "&end_date=2030-03-19&format=ical",
+          user,
+        )
+      ).status,
+      400,
+    );
+  } finally {
+    if (prior === undefined) delete process.env.BOOKING_IMPORT_APPLY_ENABLED;
+    else process.env.BOOKING_IMPORT_APPLY_ENABLED = prior;
+  }
+});
+test("period mail preserves private Busy text and sends untimed notices without a fictitious calendar attachment", async () => {
+  const mapped = await fixture(),
+    untimedRoom = await fixture({ periods: names.map((name) => ({ name })) });
+  await api("/reservations", user, "POST", {
+    ...input(mapped.room, 0, 1),
+    title: "Secret mapped mail",
+    private: true,
+  });
+  await api("/reservations", user, "POST", {
+    ...input(untimedRoom.room, 2),
+    title: "Secret untimed mail",
+    private: true,
+  });
+  const ids = [];
+  for (const { room } of [mapped, untimedRoom]) {
+    const reservation = (await list(room))[0],
+      id = randomUUID();
+    ids.push(id);
+    await query(
+      "INSERT INTO booking_mail_outbox (id,recipient_id,event,reservation_id,created_at) VALUES (?,?,?,?,?)",
+      [
+        id,
+        other.id,
+        "period-mail-review",
+        reservation.id,
+        "2000-01-01 00:00:00",
+      ],
+    );
+  }
+  const captured = [];
+  await require("../src/booking/mail").deliver({
+    sendMail: async (message) => {
+      captured.push(message);
+      return { accepted: [message.to] };
+    },
+  });
+  const messages = captured.filter(
+    (message) =>
+      message.to === other.email &&
+      message.subject === "Boardroom booking: period-mail-review",
+  );
+  assert.equal(messages.length, 2);
+  for (const message of messages) {
+    assert.ok(message.text.startsWith("Busy\n"));
+    assert.ok(!/Secret mapped|Secret untimed|T10:0/.test(message.text));
+  }
+  const plain = messages.find((message) => message.text.includes("Review\n")),
+    mappedMessage = messages.find((message) =>
+      message.text.includes("Assembly–Workshop"),
+    );
+  assert.deepEqual(plain.attachments, []);
+  assert.equal(
+    (mappedMessage.attachments[0].content.match(/BEGIN:VEVENT/g) || []).length,
+    2,
+  );
+  assert.ok(
+    !mappedMessage.attachments[0].content.includes("Secret mapped mail"),
+  );
+  const delivered = await query(
+    "SELECT sent_at,attempts FROM booking_mail_outbox WHERE id IN (?,?)",
+    ids,
+  );
+  assert.ok(delivered.every((row) => row.sent_at && row.attempts === 0));
+});

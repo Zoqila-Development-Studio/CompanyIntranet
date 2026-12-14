@@ -2,6 +2,7 @@ import BookingCalendarImport from "./BookingCalendarImport";
 import BookingRoomFieldSettings, { RoomFieldsForm } from "./BookingRoomFields";
 import { BookingNoticeEditor } from "./BookingNotice";
 import BookingCalendarSettings from "./BookingCalendarSettings";
+import BookingPeriodPolicy from "./BookingPeriodPolicy";
 import { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import { useAuth } from "@/contexts/AuthContext";
@@ -59,6 +60,9 @@ export default function BookingAdmin({
   const [fieldsLoading, setFieldsLoading] = useState(false);
   const originalRoom = rooms.find((room) => room.id === edit?.id);
   const targetArea = areas.find((area) => area.id === edit?.area_id);
+  const periodPolicy = kind === "rooms"
+    ? { ...targetArea?.policy, ...edit?.room_policy, ...policyChanges }
+    : { ...edit?.policy };
   const movedRoom =
     kind === "rooms" &&
     !!originalRoom &&
@@ -908,18 +912,76 @@ export default function BookingAdmin({
                       calendars
                     </label>
                   )}
+                  <BookingPeriodPolicy
+                    periods={periodPolicy.periods}
+                    onChange={(value) => changePolicy("periods", value)}
+                  />
+                  {!!periodPolicy.periods?.length && (
+                    <div className="block text-sm">
+                      <label htmlFor="booking-max-periods">
+                        Maximum duration (periods)
+                      </label>
+                      <Input
+                        id="booking-max-periods"
+                        type="number"
+                        min="1"
+                        max="21900"
+                        step="1"
+                        disabled={periodPolicy.maxDurationPeriods == null}
+                        value={periodPolicy.maxDurationPeriods ?? ""}
+                        onChange={(event) =>
+                          changePolicy(
+                            "maxDurationPeriods",
+                            Number(event.target.value),
+                          )
+                        }
+                      />
+                      <label className="mt-1 flex items-center gap-2 text-xs">
+                        <input
+                          type="checkbox"
+                          aria-label="No period duration limit"
+                          checked={periodPolicy.maxDurationPeriods == null}
+                          onChange={(event) =>
+                            changePolicy(
+                              "maxDurationPeriods",
+                              event.target.checked ? null : 2,
+                            )
+                          }
+                        />{" "}
+                        No period duration limit
+                      </label>
+                    </div>
+                  )}
+                  {!!periodPolicy.periods?.length && (
+                    <label className="block text-sm">
+                      Period booking day opens at
+                      <Input
+                        aria-label="Period booking day opens at"
+                        type="time"
+                        step="1"
+                        value={periodPolicy.periodBookingOpens || "00:00"}
+                        onChange={(event) =>
+                          changePolicy("periodBookingOpens", event.target.value)
+                        }
+                      />
+                      <span className="text-xs text-muted-foreground">
+                        Period advance and cancellation limits use whole days.
+                        Clock mappings do not change the reserved period units.
+                      </span>
+                    </label>
+                  )}
                   <details className="rounded border p-3">
                     <summary className="cursor-pointer text-sm font-medium">
                       Advanced booking policies
                     </summary>
                     <p className="my-2 text-xs text-muted-foreground">
-                      JSON policy options: periods (name/start/end), types,
-                      holidays (YYYY-MM-DD), weekdays (0–6), quotas by
-                      day/week/month/year/future (count/minutes), customFields
-                      (key/label/required/hidden), exemptTypes,
-                      reminderIntervalMinutes and workingDays. Changed controls
-                      above take precedence; unchanged values retain
-                      inheritance.
+                      JSON policy options: periods (name, optional paired
+                      start/end clock mappings), types, holidays (YYYY-MM-DD),
+                      weekdays (0–6), quotas by day/week/month/year/future
+                      (count/minutes), customFields (key/label/required/hidden),
+                      exemptTypes, reminderIntervalMinutes and workingDays.
+                      Changed controls above take precedence; unchanged values
+                      retain inheritance.
                     </p>
                     <Textarea
                       aria-label="Advanced booking policies"

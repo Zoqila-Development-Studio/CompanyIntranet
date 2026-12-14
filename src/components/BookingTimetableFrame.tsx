@@ -9,6 +9,7 @@ export default function BookingTimetableFrame({
   labelWidth,
   laneCount,
   labelName,
+  axisName = "Time",
   rowLabelsBothSides,
   columnLabelsBothEnds,
   labels,
@@ -22,6 +23,7 @@ export default function BookingTimetableFrame({
   labelWidth: number;
   laneCount: number;
   labelName: string;
+  axisName?: string;
   rowLabelsBothSides: boolean;
   columnLabelsBothEnds: boolean;
   labels: string[];
@@ -32,7 +34,11 @@ export default function BookingTimetableFrame({
   const timeLabels = () => (
     <div className="mrbs-time-labels" style={{ height: extent }}>
       {labels.map((label, index) => (
-        <span key={index} style={{ top: index * unitSize, height: unitSize }}>
+        <span
+          key={index}
+          title={label}
+          style={{ top: index * unitSize, height: unitSize }}
+        >
           {label}
         </span>
       ))}
@@ -41,11 +47,16 @@ export default function BookingTimetableFrame({
   const header = () => (
     <tr>
       <th className="mrbs-time-heading" scope="col">
-        {horizontal ? labelName : "Time"}
+        {horizontal ? labelName : axisName}
       </th>
       {horizontal
         ? labels.map((label, index) => (
-            <th key={index} scope="col" className="mrbs-slot-heading">
+            <th
+              key={index}
+              title={label}
+              scope="col"
+              className="mrbs-slot-heading"
+            >
               {label}
             </th>
           ))
@@ -56,7 +67,7 @@ export default function BookingTimetableFrame({
           ))}
       {rowLabelsBothSides && (
         <th className="mrbs-time-heading mrbs-last-label" scope="col">
-          {horizontal ? labelName : "Time"}
+          {horizontal ? labelName : axisName}
         </th>
       )}
     </tr>
@@ -66,6 +77,7 @@ export default function BookingTimetableFrame({
       className={`mrbs-timetable${horizontal ? " mrbs-horizontal" : ""}`}
       aria-label="Room availability by time"
       data-calendar-orientation={horizontal ? "horizontal" : "vertical"}
+      data-calendar-units={axisName === "Period" ? "periods" : "time"}
       style={{
         minWidth: horizontal
           ? sides * labelWidth + extent

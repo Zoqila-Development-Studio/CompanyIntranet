@@ -86,7 +86,7 @@ test('slots, periods, duration, custom fields and quotas enforce server policies
   await s.writeBooking(user,input(16,{fields:{purpose:'Test'}}));
   await assert.rejects(s.writeBooking(user,input(16,{start:at(16,11),end:at(16,12),fields:{purpose:'Test'}})),e=>e.status===409);
   await query('UPDATE booking_rooms SET policy=? WHERE id=?',['{"periods":[{"name":"Morning","start":"09:00","end":"10:00"}]}',room]);
-  await assert.rejects(s.writeBooking(user,input(17,{end:at(17,11)})),e=>e.status===400);await s.writeBooking(user,input(17));
+  await assert.rejects(s.writeBooking(user,input(17,{end:at(17,11)})),e=>e.status===400);await assert.rejects(s.writeBooking(user,input(17)),e=>e.status===400);await s.writeBooking(user,input(17,{start:at(17,12),end:at(17,12).replace(':00',':01')}));
   await query('UPDATE booking_rooms SET policy=\'{}\' WHERE id=?',[room]);
 });
 test('inactive rooms keep history and reject new bookings',async()=>{

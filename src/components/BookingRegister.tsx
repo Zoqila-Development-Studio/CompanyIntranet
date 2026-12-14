@@ -268,13 +268,21 @@ export default function BookingRegister({
                   <time dateTime={row.start}>
                     {DateTime.fromISO(row.start, {
                       zone: row.timezone,
-                    }).toLocaleString(DateTime.DATETIME_SHORT)}
+                    }).toLocaleString(
+                      row.period_mode
+                        ? DateTime.DATE_SHORT
+                        : DateTime.DATETIME_SHORT,
+                    )}
                   </time>
                   <span className="block text-xs text-muted-foreground">
-                    to{" "}
+                    {row.period_mode ? row.period_range + " · " : "to "}
                     {DateTime.fromISO(row.end, {
                       zone: row.timezone,
-                    }).toLocaleString(DateTime.DATETIME_SHORT)}{" "}
+                    }).toLocaleString(
+                      row.period_mode
+                        ? DateTime.DATE_SHORT
+                        : DateTime.DATETIME_SHORT,
+                    )}{" "}
                     · {row.timezone}
                   </span>
                 </td>
