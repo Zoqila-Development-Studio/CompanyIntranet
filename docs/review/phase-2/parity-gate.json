@@ -1,8 +1,8 @@
 {
-  "capabilities": 57,
+  "capabilities": 58,
   "counts": {
     "pending": 11,
-    "in progress": 33,
+    "in progress": 34,
     "verified": 10,
     "blocked": 3
   },
@@ -166,7 +166,7 @@
     },
     {
       "id": "CAL-04",
-      "status": "pending"
+      "status": "in progress"
     },
     {
       "id": "REPORT-04",
@@ -195,6 +195,10 @@
     {
       "id": "ADMIN-15",
       "status": "in progress"
+    },
+    {
+      "id": "CAL-05",
+      "status": "pending"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "observed": "2026-12-14",
+  "url": "http://boardroom.darlingromery.com/",
+  "access": "Read-only anonymous calendar GET requests; no production booking, setting or database write",
+  "upstream": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "installedVersionQualification": "Last Help observation was 1.12.2 on December 11; this visual inspection does not prove configuration/version drift is absent",
+  "observedPresentation": {
+    "defaultView": "day",
+    "day": "time rows by rooms",
+    "weekSingle": "time rows by seven days",
+    "weekAll": "room rows by seven days",
+    "monthSingle": "Sunday-first calendar cells",
+    "monthAll": "room rows by month dates",
+    "miniCalendars": 2,
+    "weekStarts": "Sunday",
+    "timeLabels": "07:00 through 17:00 at 30-minute spacing",
+    "internalColour": "#99cc66",
+    "externalColour": "#6dd9c4"
+  },
+  "privacy": "Raw source screenshots contain staff text and remain private under tmp; public screenshots use synthetic local fixtures only",
+  "remaining": "Native configurable presentation/saved state, period scheduling, drag selection/resizing and full source comparison gate remain open"
+}

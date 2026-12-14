@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import {
   CalendarDays,
@@ -13,6 +13,8 @@ import WorkspaceShell from "@/components/WorkspaceShell";
 import BookingAdmin from "@/components/BookingAdmin";
 import BookingRegister from "@/components/BookingRegister";
 import BookingNotice from "@/components/BookingNotice";
+import BookingCalendar from "@/components/BookingCalendar";
+import { clockSeconds, roomWindow, weekStart } from "@/lib/booking-calendar";
 import { RoomFieldsDisplay } from "@/components/BookingRoomFields";
 import { useAuth } from "@/contexts/AuthContext";
 import {
@@ -65,7 +67,7 @@ export default function Boardrooms() {
     [area, setArea] = useState(""),
     [roomId, setRoomId] = useState("");
   const [date, setDate] = useState(DateTime.now().toISODate()),
-    [view, setView] = useState("week"),
+    [view, setView] = useState("day"),
     [tab, setTab] = useState("calendar"),
     [search, setSearch] = useState(""),
     [status, setStatus] = useState("");
@@ -115,15 +117,18 @@ export default function Boardrooms() {
   const keepingSchedule =
     !!editing?.series_id && form.scope === "series" && preserveSchedule;
   const anchor = DateTime.fromISO(date, { zone });
-  const start = anchor.startOf(
-    view === "year"
-      ? "year"
-      : view === "month"
-        ? "month"
-        : view === "week"
-          ? "week"
-          : "day",
-  );
+  const start =
+    view === "week"
+      ? weekStart(anchor)
+      : anchor.startOf(
+          view === "year"
+            ? "year"
+            : view === "month"
+              ? "month"
+              : view === "week"
+                ? "week"
+                : "day",
+        );
   const end = start.plus(
     view === "year"
       ? { years: 1 }
@@ -136,7 +141,15 @@ export default function Boardrooms() {
   const query = () =>
     new URLSearchParams({
       start_date: start.toISODate(),
-      end_date: end.toISODate(),
+      end_date: (tab === "calendar" &&
+      filteredRooms.some(
+        (room) =>
+          clockSeconds(room.policy.close || "19:00") <=
+          clockSeconds(room.policy.open || "07:00"),
+      )
+        ? end.plus({ days: 1 })
+        : end
+      ).toISODate(),
       ...(activeRoomId ? { room: activeRoomId } : {}),
       ...(activeArea ? { area: activeArea } : {}),
       ...(tab === "mine" ? { mine: "true" } : {}),
@@ -160,8 +173,23 @@ export default function Boardrooms() {
   const latestRequest = useRef({ key: dataKey, query: queryString });
   latestRequest.current = { key: dataKey, query: queryString };
   const requestVersion = useRef(0);
+  const selectionInitialised = useRef(false);
+  const initialiseSelection = (current: BookingRoom[]) => {
+    if (selectionInitialised.current) return;
+    selectionInitialised.current = true;
+    const first = current.find(
+      (room) => isActive(room) && room.permissions.availability,
+    );
+    if (first) setArea(first.area_id);
+  };
   const viewReady = !busy && loadedKey === dataKey && !dataError;
   const load = async () => {
+    if (!anchor.isValid) {
+      setBusy(false);
+      setDataError("Choose a valid calendar date.");
+      setError("Choose a valid calendar date.");
+      return;
+    }
     const target = latestRequest.current;
     const version = ++requestVersion.current;
     setBusy(true);
@@ -175,6 +203,7 @@ export default function Boardrooms() {
         target.key === latestRequest.current.key
       ) {
         setRooms(r);
+        initialiseSelection(r);
         setRows(b);
         setLoadedKey(target.key);
       }
@@ -196,6 +225,12 @@ export default function Boardrooms() {
     const version = ++requestVersion.current;
     setBusy(true);
     setDataError("");
+    if (!anchor.isValid) {
+      setBusy(false);
+      setDataError("Choose a valid calendar date.");
+      setError("Choose a valid calendar date.");
+      return;
+    }
     const timer = setTimeout(async () => {
       try {
         const r = await api<BookingRoom[]>("/rooms?include_inactive=true");
@@ -206,6 +241,7 @@ export default function Boardrooms() {
           target.key === latestRequest.current.key
         ) {
           setRooms(r);
+          initialiseSelection(r);
           setRows(b);
           setLoadedKey(target.key);
           setError("");
@@ -231,16 +267,25 @@ export default function Boardrooms() {
   const canManage =
       user?.role === "admin" || rooms.some((r) => r.permissions.manage),
     canApprove = rooms.some((r) => r.permissions.approve);
-  const openNew = () => {
+  const openNew = (target?: BookingRoom, from?: string, to?: string) => {
     setPreserveSchedule(true);
     setEditing(null);
-    setForm(
-      blank(
-        bookableRooms.find((r) => r.id === selected?.id) ||
-          bookableRooms.find((r) => r.area_id === activeArea) ||
-          bookableRooms[0],
-      ),
-    );
+    const room =
+      target ||
+      bookableRooms.find((r) => r.id === selected?.id) ||
+      bookableRooms.find((r) => r.area_id === activeArea) ||
+      bookableRooms[0];
+    if (!room) return;
+    const window = roomWindow(room, date);
+    setForm({
+      ...blank(room),
+      start: from || window.start.toFormat("yyyy-MM-dd'T'HH:mm:ss"),
+      end:
+        to ||
+        window.start
+          .plus({ minutes: room.policy.slotMinutes || 30 })
+          .toFormat("yyyy-MM-dd'T'HH:mm:ss"),
+    });
     setRecurring(false);
     setPreview(null);
     setWeekdays([]);
@@ -425,13 +470,6 @@ export default function Boardrooms() {
       setSaving(false);
     }
   };
-  const days = useMemo(
-    () =>
-      Array.from({ length: Math.ceil(end.diff(start, "days").days) }, (_, i) =>
-        start.plus({ days: i }),
-      ),
-    [date, view, zone],
-  );
   const activeRows = rows.filter((r) =>
     tab === "approvals"
       ? r.status === "pending" &&
@@ -446,26 +484,17 @@ export default function Boardrooms() {
         : DateTime.TIME_SIMPLE,
     );
   };
-  const onDay = (row: Reservation, day: DateTime) => {
-    const localDay = DateTime.fromISO(day.toISODate(), {
-      zone: row.timezone || zone,
-    });
-    return (
-      Date.parse(row.start) < localDay.plus({ days: 1 }).toMillis() &&
-      Date.parse(row.end) > localDay.toMillis()
-    );
-  };
   return (
     <WorkspaceShell title="Boardroom Booking">
       <main className="mx-auto w-full max-w-[1500px] flex-1 p-4 sm:p-6">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold">Boardroom Booking</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               Find a room and make time for your team.
             </p>
           </div>
-          <Button onClick={openNew} disabled={!bookableRooms.length}>
+          <Button onClick={() => openNew()} disabled={!bookableRooms.length}>
             <Plus className="mr-2 h-4 w-4" />
             New booking
           </Button>
@@ -473,7 +502,10 @@ export default function Boardrooms() {
         {tab !== "admin" && (
           <BookingNotice area={activeArea || selected?.area_id || ""} />
         )}
-        <nav aria-label="Booking views" className="mb-5 flex flex-wrap gap-2">
+        <nav
+          aria-label="Booking views"
+          className="mb-4 flex flex-wrap items-center gap-2"
+        >
           {[
             ["calendar", "Availability"],
             ["mine", "My Bookings"],
@@ -489,6 +521,15 @@ export default function Boardrooms() {
               {label}
             </Button>
           ))}
+          {tab === "calendar" && (
+            <Input
+              aria-label="Search bookings"
+              placeholder="Search bookings…"
+              className="w-full sm:ml-auto sm:w-64"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          )}
         </nav>
         {error && (
           <div
@@ -513,7 +554,7 @@ export default function Boardrooms() {
           )
         ) : (
           <>
-            <div className="mb-5 flex flex-wrap items-end gap-3 rounded-lg border bg-card p-4">
+            <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border bg-card p-3">
               <label className="flex min-w-40 flex-1 flex-col gap-1 text-xs font-medium">
                 Site / area
                 <select
@@ -595,78 +636,84 @@ export default function Boardrooms() {
                 rooms. Use My Bookings or Reports for retained bookings.
               </p>
             )}
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Previous dates"
-                  onClick={() =>
-                    setDate(
-                      start
-                        .minus(
-                          view === "year"
-                            ? { years: 1 }
-                            : view === "month"
-                              ? { months: 1 }
-                              : view === "week"
-                                ? { weeks: 1 }
-                                : { days: 1 },
-                        )
-                        .toISODate(),
-                    )
-                  }
-                >
-                  <ChevronLeft size={16} />
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() =>
-                    setDate(DateTime.now().setZone(zone).toISODate())
-                  }
-                >
-                  Today
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Next dates"
-                  onClick={() => setDate(end.toISODate())}
-                >
-                  <ChevronRight size={16} />
-                </Button>
+            {tab !== "calendar" && (
+              <div className="mb-4 flex flex-wrap items-center gap-3">
+                {tab !== "calendar" && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        aria-label="Previous dates"
+                        onClick={() =>
+                          setDate(
+                            start
+                              .minus(
+                                view === "year"
+                                  ? { years: 1 }
+                                  : view === "month"
+                                    ? { months: 1 }
+                                    : view === "week"
+                                      ? { weeks: 1 }
+                                      : { days: 1 },
+                              )
+                              .toISODate(),
+                          )
+                        }
+                      >
+                        <ChevronLeft size={16} />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() =>
+                          setDate(DateTime.now().setZone(zone).toISODate())
+                        }
+                      >
+                        Today
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        aria-label="Next dates"
+                        onClick={() => setDate(end.toISODate())}
+                      >
+                        <ChevronRight size={16} />
+                      </Button>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {start.toLocaleString(DateTime.DATE_MED)} –{" "}
+                      {end.minus({ days: 1 }).toLocaleString(DateTime.DATE_MED)}{" "}
+                      · {zone}
+                    </p>
+                  </>
+                )}
+                <Input
+                  aria-label="Search bookings"
+                  placeholder="Search bookings…"
+                  className="w-full md:ml-auto md:w-64"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+                {tab === "mine" && (
+                  <label className="flex items-center gap-2 text-sm">
+                    Status
+                    <select
+                      aria-label="Status"
+                      className={select}
+                      value={status}
+                      onChange={(e) => setStatus(e.target.value)}
+                    >
+                      <option value="">All history</option>
+                      {["approved", "pending", "cancelled", "rejected"].map(
+                        (value) => (
+                          <option key={value}>{value}</option>
+                        ),
+                      )}
+                    </select>
+                  </label>
+                )}
               </div>
-              <p className="text-sm text-muted-foreground">
-                {start.toLocaleString(DateTime.DATE_MED)} –{" "}
-                {end.minus({ days: 1 }).toLocaleString(DateTime.DATE_MED)} ·{" "}
-                {zone}
-              </p>
-              <Input
-                aria-label="Search bookings"
-                placeholder="Search bookings…"
-                className="w-full md:ml-auto md:w-64"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {tab === "mine" && (
-                <label className="flex items-center gap-2 text-sm">
-                  Status
-                  <select
-                    aria-label="Status"
-                    className={select}
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                  >
-                    <option value="">All history</option>
-                    {["approved", "pending", "cancelled", "rejected"].map(
-                      (value) => (
-                        <option key={value}>{value}</option>
-                      ),
-                    )}
-                  </select>
-                </label>
-              )}
-            </div>
+            )}
             {selected && activeRoomId && (
               <div className="mb-5 flex flex-wrap gap-3 text-sm text-muted-foreground">
                 <span className="font-medium text-foreground">
@@ -862,78 +909,20 @@ export default function Boardrooms() {
                   onRefresh={load}
                 />
               ) : (
-                <div
-                  className={`grid gap-3 ${view === "week" ? "lg:grid-cols-7" : view === "month" || view === "year" ? "lg:grid-cols-4" : "grid-cols-1"}`}
-                >
-                  {days
-                    .filter(
-                      (day) =>
-                        view !== "year" ||
-                        activeRows.some((r) => onDay(r, day)),
-                    )
-                    .map((day) => {
-                      const bookings = activeRows.filter((r) => onDay(r, day));
-                      return (
-                        <section
-                          key={day.toISODate()}
-                          className="min-w-0 rounded-lg border bg-card p-3"
-                        >
-                          <h2 className="mb-3 border-b pb-2 text-sm font-semibold">
-                            {day.toLocaleString({
-                              weekday: "short",
-                              day: "numeric",
-                              month: "short",
-                            })}
-                          </h2>
-                          {bookings.length ? (
-                            bookings.map((row) => (
-                              <button
-                                key={row.id}
-                                onClick={() => openBooking(row)}
-                                className={`mb-2 block w-full rounded-md border-l-4 p-2.5 text-left hover:bg-muted ${row.status === "pending" ? "border-amber-500 bg-amber-500/10" : row.kind === "maintenance" ? "border-destructive bg-destructive/5" : row.status === "cancelled" || row.status === "rejected" ? "border-muted bg-muted/50 opacity-70" : "border-primary bg-primary/5"}`}
-                              >
-                                <span className="block text-xs font-medium">
-                                  {DateTime.fromISO(row.start, {
-                                    zone: row.timezone || zone,
-                                  }).toISODate() !==
-                                  DateTime.fromISO(row.end, {
-                                    zone: row.timezone || zone,
-                                  }).toISODate()
-                                    ? DateTime.fromISO(row.start, {
-                                        zone: row.timezone || zone,
-                                      }).toLocaleString(
-                                        DateTime.DATETIME_SHORT,
-                                      ) +
-                                      " – " +
-                                      DateTime.fromISO(row.end, {
-                                        zone: row.timezone || zone,
-                                      }).toLocaleString(DateTime.DATETIME_SHORT)
-                                    : time(row.start, row.timezone) +
-                                      " – " +
-                                      time(row.end, row.timezone)}
-                                </span>
-                                <span className="my-1 block break-words text-sm font-semibold">
-                                  {row.title}
-                                </span>
-                                <span className="block text-xs text-muted-foreground">
-                                  {row.room_name} ·{" "}
-                                  {!area ? row.timezone + " · " : ""}
-                                  {row.status}
-                                  {row.confirmed === false
-                                    ? " · tentative"
-                                    : ""}
-                                </span>
-                              </button>
-                            ))
-                          ) : (
-                            <p className="py-3 text-xs text-muted-foreground">
-                              No reservations
-                            </p>
-                          )}
-                        </section>
-                      );
-                    })}
-                </div>
+                <BookingCalendar
+                  rooms={filteredRooms}
+                  rows={activeRows}
+                  date={date}
+                  view={view}
+                  roomId={activeRoomId}
+                  zone={zone}
+                  search={search}
+                  onDate={setDate}
+                  onView={setView}
+                  onRoom={setRoomId}
+                  onOpen={openBooking}
+                  onNew={openNew}
+                />
               )}
             </div>
           </>

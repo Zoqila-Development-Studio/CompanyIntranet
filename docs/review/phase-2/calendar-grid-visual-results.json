@@ -1,0 +1,19 @@
+{
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 1100
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "loops": 8,
+  "engines": [
+    "Playwright Chromium",
+    "Puppeteer Chromium"
+  ],
+  "blankFrames": 0,
+  "pageErrors": 0
+}
