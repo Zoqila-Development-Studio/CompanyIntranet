@@ -182,6 +182,20 @@ function aheadMinutes(policy, instant, now, timezone) {
     );
   return (wall(instant) - wall(now)) / 60000 - (720 - opening);
 }
+function needsRemap(before, after) {
+  const previous = before.policy.periods || [],
+    next = after.policy.periods || [];
+  if (!previous.length && !next.length) return false;
+  // Appending at the end is MRBS's documented no-remap case. Existing start
+  // and end indices retain their meaning, including the exclusive end edge.
+  return (
+    before.timezone !== after.timezone ||
+    !previous.length ||
+    !next.length ||
+    previous.length > next.length ||
+    previous.some((period, index) => period.name !== next[index]?.name)
+  );
+}
 module.exports = {
   untimed,
   windows,
@@ -191,4 +205,5 @@ module.exports = {
   clockBlocks,
   calendarIntervals,
   aheadMinutes,
+  needsRemap,
 };

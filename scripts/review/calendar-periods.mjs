@@ -735,6 +735,12 @@ try {
   );
   await adminDialog.getByLabel("Period 1 start", { exact: true }).fill("07:10");
   await adminDialog.getByLabel("Period 1 end", { exact: true }).fill("07:45");
+  const futureReview = adminDialog.getByLabel("Future reservation review", {
+    exact: true,
+  });
+  await futureReview.getByText(/Assembly–Review/).waitFor();
+  assert.ok(!(await futureReview.innerText()).includes("12:00"));
+  await a.screenshot({ path: dir + "/period-admin-future-review.png" });
   await adminDialog
     .getByLabel("No period duration limit", { exact: true })
     .uncheck();

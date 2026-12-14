@@ -478,6 +478,8 @@ test("updating clock mappings preserves logical reservations and immediately cha
   await api("/reservations", user, "POST", input(room, 0));
   const before = (await list(room))[0];
   const future = await api("/areas/" + area.id + "/future");
+  assert.equal(future[0].period_range, "Assembly");
+  assert.equal(future[0].period_start_date, date);
   const moved = timed.map((p, i) =>
     i ? p : { ...p, start: "07:10", end: "07:45" },
   );
@@ -497,6 +499,98 @@ test("updating clock mappings preserves logical reservations and immediately cha
   assert.equal(after.end, before.end);
   assert.equal(after.revision, before.revision);
   assert.equal(after.period_clock_start, "2030-03-18T05:10:00.000Z");
+});
+test("area period reindexing, mode changes and timezone changes cannot bypass booking history with a future acknowledgement", async () => {
+  const { area, room } = await fixture();
+  await api("/reservations", user, "POST", input(room, 1));
+  const initial = (await list(room))[0],
+    future = await api("/areas/" + area.id + "/future");
+  for (const changes of [
+    {
+      policy: {
+        periods: [
+          { name: "New first period", start: "07:00", end: "08:00" },
+          ...timed,
+        ],
+      },
+    },
+    { policy: { periods: [] } },
+    { timezone: "Europe/London" },
+  ]) {
+    const result = await request("/areas/" + area.id, admin, "PUT", {
+      name: "Protected period area",
+      ...changes,
+      ack_future: future.map((x) => x.id),
+    });
+    assert.equal(result.status, 409, result.text);
+    assert.equal(result.value.period_transition, true);
+    const unchanged = (await list(room))[0];
+    assert.equal(unchanged.start, initial.start);
+    assert.equal(unchanged.period_range, "Workshop");
+  }
+  await api("/areas/" + area.id, admin, "PUT", {
+    name: "Appended period",
+    policy: {
+      periods: [
+        ...timed,
+        { name: "Late period", start: "15:00", end: "16:00" },
+      ],
+    },
+    ack_future: future.map((x) => x.id),
+  });
+  assert.equal((await list(room))[0].start, initial.start);
+  assert.equal((await list(room))[0].period_range, "Workshop");
+  const cancelled = await api(
+    "/reservations/" + initial.id + "/cancel",
+    user,
+    "POST",
+    { revision: initial.revision },
+  );
+  const history = await request("/areas/" + area.id, admin, "PUT", {
+    name: "Retained history",
+    policy: { periods: [] },
+    ack_future: [],
+  });
+  assert.equal(history.status, 409);
+  assert.equal(history.value.period_transition, true);
+});
+test("room transitions reject incompatible indexed schedules, permit empty rooms and preserve compatible moves", async () => {
+  const { room } = await fixture();
+  await api("/reservations", user, "POST", input(room, 1));
+  const future = await api("/rooms/" + room.id + "/future"),
+    initial = (await list(room))[0];
+  const incompatible = await fixture({ periods: [{ name: "Different unit" }] });
+  const blocked = await request("/rooms/" + room.id, admin, "PUT", {
+    name: "No reindex",
+    area_id: incompatible.area.id,
+    ack_future: future.map((x) => x.id),
+  });
+  assert.equal(blocked.status, 409);
+  assert.equal(blocked.value.period_transition, true);
+  const override = await request("/rooms/" + room.id, admin, "PUT", {
+    name: "No bypass",
+    policy: { periods: [] },
+    ack_future: future.map((x) => x.id),
+  });
+  assert.equal(override.status, 409);
+  const compatible = await fixture();
+  await api("/rooms/" + room.id, admin, "PUT", {
+    name: "Compatible move",
+    area_id: compatible.area.id,
+    ack_future: future.map((x) => x.id),
+  });
+  const moved = (await list(room))[0];
+  assert.equal(moved.start, initial.start);
+  assert.equal(moved.period_range, "Workshop");
+  await api("/rooms/" + incompatible.room.id, admin, "PUT", {
+    name: "Empty clock room",
+    policy: { periods: [] },
+  });
+  assert.deepEqual(
+    (await api("/rooms", admin)).find((r) => r.id === incompatible.room.id)
+      .policy.periods,
+    [],
+  );
 });
 test("MRBS period migration rehearses names, owners and source IDs with an idempotent local apply", async () => {
   const source = "period-review-" + randomUUID(),

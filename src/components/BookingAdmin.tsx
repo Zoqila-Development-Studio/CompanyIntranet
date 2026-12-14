@@ -60,9 +60,10 @@ export default function BookingAdmin({
   const [fieldsLoading, setFieldsLoading] = useState(false);
   const originalRoom = rooms.find((room) => room.id === edit?.id);
   const targetArea = areas.find((area) => area.id === edit?.area_id);
-  const periodPolicy = kind === "rooms"
-    ? { ...targetArea?.policy, ...edit?.room_policy, ...policyChanges }
-    : { ...edit?.policy };
+  const periodPolicy =
+    kind === "rooms"
+      ? { ...targetArea?.policy, ...edit?.room_policy, ...policyChanges }
+      : { ...edit?.policy };
   const movedRoom =
     kind === "rooms" &&
     !!originalRoom &&
@@ -1022,41 +1023,19 @@ export default function BookingAdmin({
                               </span>
                             )}
                             {b.title || "Reserved"}
-                            <span className="block text-muted-foreground">
-                              {DateTime.fromISO(
-                                b.start ||
-                                  new Date(
-                                    Number(b.start_utc_ms),
-                                  ).toISOString(),
-                                {
-                                  zone:
-                                    b.timezone ||
-                                    originalRoom?.timezone ||
-                                    edit.timezone,
-                                },
-                              ).toLocaleString(DateTime.DATETIME_MED)}
-                              {" – "}
-                              {DateTime.fromISO(
-                                b.end ||
-                                  new Date(Number(b.end_utc_ms)).toISOString(),
-                                {
-                                  zone:
-                                    b.timezone ||
-                                    originalRoom?.timezone ||
-                                    edit.timezone,
-                                },
-                              ).toLocaleString(DateTime.DATETIME_MED)}
-                              {" · "}
-                              {b.timezone ||
-                                originalRoom?.timezone ||
-                                edit.timezone}
-                            </span>
-                            {(kind === "areas"
-                              ? edit.timezone
-                              : targetArea?.timezone) !==
-                              (b.timezone || originalRoom?.timezone) && (
-                              <span className="block text-sm">
-                                After change:{" "}
+                            {b.period_mode ? (
+                              <span className="block text-muted-foreground">
+                                {b.period_range ||
+                                  "Period mapping requires review"}
+                                {" · "}
+                                {b.period_start_date || b.start?.slice(0, 10)}
+                                {b.period_end_date !== b.period_start_date &&
+                                  ` through ${b.period_end_date}`}
+                                {" · "}
+                                {b.timezone}
+                              </span>
+                            ) : (
+                              <span className="block text-muted-foreground">
                                 {DateTime.fromISO(
                                   b.start ||
                                     new Date(
@@ -1064,16 +1043,12 @@ export default function BookingAdmin({
                                     ).toISOString(),
                                   {
                                     zone:
-                                      kind === "areas"
-                                        ? edit.timezone
-                                        : targetArea?.timezone,
+                                      b.timezone ||
+                                      originalRoom?.timezone ||
+                                      edit.timezone,
                                   },
                                 ).toLocaleString(DateTime.DATETIME_MED)}
-                                {" · "}
-                                {kind === "areas"
-                                  ? edit.timezone
-                                  : targetArea?.timezone}
-                                {" · ends "}
+                                {" – "}
                                 {DateTime.fromISO(
                                   b.end ||
                                     new Date(
@@ -1081,13 +1056,55 @@ export default function BookingAdmin({
                                     ).toISOString(),
                                   {
                                     zone:
-                                      kind === "areas"
-                                        ? edit.timezone
-                                        : targetArea?.timezone,
+                                      b.timezone ||
+                                      originalRoom?.timezone ||
+                                      edit.timezone,
                                   },
                                 ).toLocaleString(DateTime.DATETIME_MED)}
+                                {" · "}
+                                {b.timezone ||
+                                  originalRoom?.timezone ||
+                                  edit.timezone}
                               </span>
                             )}
+                            {!b.period_mode &&
+                              (kind === "areas"
+                                ? edit.timezone
+                                : targetArea?.timezone) !==
+                                (b.timezone || originalRoom?.timezone) && (
+                                <span className="block text-sm">
+                                  After change:{" "}
+                                  {DateTime.fromISO(
+                                    b.start ||
+                                      new Date(
+                                        Number(b.start_utc_ms),
+                                      ).toISOString(),
+                                    {
+                                      zone:
+                                        kind === "areas"
+                                          ? edit.timezone
+                                          : targetArea?.timezone,
+                                    },
+                                  ).toLocaleString(DateTime.DATETIME_MED)}
+                                  {" · "}
+                                  {kind === "areas"
+                                    ? edit.timezone
+                                    : targetArea?.timezone}
+                                  {" · ends "}
+                                  {DateTime.fromISO(
+                                    b.end ||
+                                      new Date(
+                                        Number(b.end_utc_ms),
+                                      ).toISOString(),
+                                    {
+                                      zone:
+                                        kind === "areas"
+                                          ? edit.timezone
+                                          : targetArea?.timezone,
+                                    },
+                                  ).toLocaleString(DateTime.DATETIME_MED)}
+                                </span>
+                              )}
                           </li>
                         ))}
                       </ul>

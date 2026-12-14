@@ -8,16 +8,30 @@ const wrap = (fn) => (req, res, next) =>
 // including recurring dates several years away and reservations already underway.
 async function futureReservations(conn, id, area = false) {
   const rows = await conn.query(
-    `SELECT b.id,b.room_id,b.title,b.status,b.kind,b.start_utc_ms,b.end_utc_ms,r.name room_name,a.timezone
+    `SELECT b.id,b.room_id,b.title,b.status,b.kind,b.start_utc_ms,b.end_utc_ms,r.name room_name,a.timezone,r.policy room_policy,a.policy area_policy
     FROM booking_reservations b JOIN booking_rooms r ON r.id=b.room_id JOIN booking_areas a ON a.id=r.area_id
     WHERE ${area ? "a.id" : "r.id"}=? AND b.end_utc_ms>? AND b.status IN ('approved','pending') ORDER BY b.start_utc_ms,b.id`,
     [id, Date.now()],
   );
-  return rows.map(({ start_utc_ms, end_utc_ms, ...row }) => ({
-    ...row,
-    start: new Date(Number(start_utc_ms)).toISOString(),
-    end: new Date(Number(end_utc_ms)).toISOString(),
-  }));
+  return rows.map(
+    ({ start_utc_ms, end_utc_ms, room_policy, area_policy, ...row }) => ({
+      ...row,
+      start: new Date(Number(start_utc_ms)).toISOString(),
+      end: new Date(Number(end_utc_ms)).toISOString(),
+      ...require("./periods").metadata(
+        {
+          timezone: row.timezone,
+          policy: {
+            ...s.defaults,
+            ...s.json(area_policy),
+            ...s.json(room_policy),
+          },
+        },
+        Number(start_utc_ms),
+        Number(end_utc_ms),
+      ),
+    }),
+  );
 }
 router.get(
   "/areas/:id/future",

@@ -12,6 +12,19 @@ const wrap = (fn) => (req, res, next) =>
 const hash = (text) => createHash("sha256").update(text).digest("hex");
 const ok = (res, data) => res.json({ success: true, data });
 const bool = (x) => !!Number(x);
+async function requirePeriodTransition(conn, before, after) {
+  if (!require("./periods").needsRemap(before, after)) return;
+  const history = await conn.query(
+    "SELECT id FROM booking_reservations WHERE room_id=? LIMIT 1",
+    [before.id],
+  );
+  if (history.length)
+    throw new s.BookingError(
+      409,
+      "Existing bookings need a reviewed period remap before changing period order, timezone or scheduling mode",
+      { period_transition: true, room_id: before.id },
+    );
+}
 const safeRoom = (r) => ({
   ...r,
   active: bool(r.active),
@@ -454,6 +467,18 @@ for (const type of ["areas", "rooms"])
                 "SELECT id FROM booking_rooms WHERE area_id=? ORDER BY id FOR UPDATE",
                 [id],
               );
+              for (const room of rooms) {
+                const previous = await s.room(conn, room.id);
+                await requirePeriodTransition(conn, previous, {
+                  ...previous,
+                  timezone: zone,
+                  policy: {
+                    ...s.defaults,
+                    ...supplied("policy", s.json(old[0].policy)),
+                    ...previous.room_policy,
+                  },
+                });
+              }
               const future = await require("./lifecycle").futureReservations(
                 conn,
                 id,
@@ -548,6 +573,19 @@ for (const type of ["areas", "rooms"])
                   "Administrator required to move rooms between areas",
                 );
               await ensureName();
+              const target = await conn.query(
+                "SELECT timezone,policy FROM booking_areas WHERE id=?",
+                [destination],
+              );
+              await requirePeriodTransition(conn, r, {
+                ...r,
+                timezone: target[0].timezone,
+                policy: {
+                  ...s.defaults,
+                  ...s.json(target[0].policy),
+                  ...supplied("policy", r.room_policy),
+                },
+              });
               const future = await require("./lifecycle").futureReservations(
                 conn,
                 id,
@@ -1095,6 +1133,7 @@ router.use((err, req, res, next) => {
       ...(err.conflicts ? { conflicts: err.conflicts } : {}),
       ...(err.issues ? { issues: err.issues } : {}),
       ...(err.future ? { future: err.future } : {}),
+      ...(err.period_transition ? { period_transition: true } : {}),
     });
   next(err);
 });
