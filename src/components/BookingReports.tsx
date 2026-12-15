@@ -197,6 +197,11 @@ export default function BookingReports({
   async function run() {
     const current = ++sequence.current;
     const requestedScope = latestScope.current;
+    const auth = getAuthToken();
+    const guard = () =>
+      current === sequence.current &&
+      requestedScope === latestScope.current &&
+      auth === getAuthToken();
     setLoading(true);
     setError("");
     setResult(null);
@@ -204,10 +209,7 @@ export default function BookingReports({
     try {
       const params = reportQuery();
       const data = await bookingRequest<Report>("/reports?" + params);
-      if (
-        current === sequence.current &&
-        requestedScope === latestScope.current
-      ) {
+      if (guard()) {
         setResult(data);
         setCompleted({
           query: params.toString(),
@@ -216,10 +218,7 @@ export default function BookingReports({
         });
       }
     } catch (e) {
-      if (
-        current === sequence.current &&
-        requestedScope === latestScope.current
-      ) {
+      if (guard()) {
         setError(e.message);
         setResult(null);
       }
@@ -246,7 +245,11 @@ export default function BookingReports({
     } catch (e) {
       if (guard()) setError(e.message);
     } finally {
-      if (guard()) setExporting("");
+      if (
+        current === sequence.current &&
+        requestedScope === latestScope.current
+      )
+        setExporting("");
     }
   }
   async function downloadFile(
@@ -344,7 +347,11 @@ export default function BookingReports({
       popup?.close();
       if (guard()) setError(e.message);
     } finally {
-      if (guard()) setExporting("");
+      if (
+        current === sequence.current &&
+        requestedScope === latestScope.current
+      )
+        setExporting("");
     }
   }
   const field = (key: string, title: string) => (
