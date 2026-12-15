@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { DateTime } from "luxon";
 import {
   CalendarDays,
@@ -31,11 +31,11 @@ import { yearViewNavigationAllowed } from "@/lib/booking-year";
 import {
   calendarDefaults,
   calendarYearStart,
-  initialCalendarSelection,
   visibleCalendarDay,
   type CalendarSettings,
   type CalendarSelection,
 } from "@/lib/booking-calendar-settings";
+import { linkedCalendarSelection } from "@/lib/booking-calendar-links";
 import { RoomFieldsDisplay } from "@/components/BookingRoomFields";
 import { useAuth } from "@/contexts/AuthContext";
 import {
@@ -84,6 +84,9 @@ export default function Boardrooms({
   adminView,
 }: { adminView?: "rooms" | "reports" | "approvals" } = {}) {
   const { user } = useAuth();
+  const location = useLocation();
+  const calendarLinkKey = adminView ? "" : location.key;
+  const calendarLinkSearch = adminView ? "" : location.search;
   const [rooms, setRooms] = useState<BookingRoom[]>([]),
     [rows, setRows] = useState<Reservation[]>([]),
     [area, setArea] = useState(""),
@@ -243,7 +246,7 @@ export default function Boardrooms({
     ])
       .then(([config, saved, currentRooms]) => {
         if (!current) return;
-        const initial = initialCalendarSelection(config, saved, currentRooms);
+        const initial = linkedCalendarSelection(config, saved, currentRooms, calendarLinkSearch);
         setCalendarConfig(config);
         setRooms(currentRooms);
         setArea(initial.areaId);
@@ -267,7 +270,7 @@ export default function Boardrooms({
       current = false;
       preferenceWrites.current.next = null;
     };
-  }, [user?.id, user?.role, calendarLoadVersion]);
+  }, [user?.id, user?.role, calendarLoadVersion, calendarLinkKey, calendarLinkSearch]);
   const viewReady =
     calendarReady && !busy && loadedKey === dataKey && !dataError;
   const load = async () => {
