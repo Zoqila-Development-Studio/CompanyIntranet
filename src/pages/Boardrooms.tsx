@@ -1023,7 +1023,7 @@ export default function Boardrooms({
               </div>
             )}
             {tab === "reports" && calendarReady && (
-              <BookingReports rooms={visibleRooms} query={query} />
+              <BookingReports rooms={visibleRooms} query={query} ownerId={user?.id || ""} />
             )}
             {!viewReady && !dataError && (
               <p role="status" className="mb-3 text-sm">
