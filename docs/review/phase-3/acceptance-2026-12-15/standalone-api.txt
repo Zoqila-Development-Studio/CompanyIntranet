@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: simultaneous same-second sign-ins create independent sessions for the same stable user
+ok 1 - simultaneous same-second sign-ins create independent sessions for the same stable user
+  ---
+  duration_ms: 4864.9683
+  ...
+# Subtest: authenticated creation derives ownership and persists scene, settings and image bytes
+ok 2 - authenticated creation derives ownership and persists scene, settings and image bytes
+  ---
+  duration_ms: 1453.8847
+  ...
+# Subtest: second users and administrators cannot list, read, mutate, duplicate, delete or download an owner board
+ok 3 - second users and administrators cannot list, read, mutate, duplicate, delete or download an owner board
+  ---
+  duration_ms: 299.3495
+  ...
+# Subtest: concurrent saves use compare-and-swap and return an explicit conflict
+ok 4 - concurrent saves use compare-and-swap and return an explicit conflict
+  ---
+  duration_ms: 432.3773
+  ...
+# Subtest: revision-checked renaming retains the drawing and duplication embeds independent images
+ok 5 - revision-checked renaming retains the drawing and duplication embeds independent images
+  ---
+  duration_ms: 319.2394
+  ...
+# Subtest: imports reject external files, SVG, mismatched image MIME, missing files and invalid geometry
+ok 6 - imports reject external files, SVG, mismatched image MIME, missing files and invalid geometry
+  ---
+  duration_ms: 224.5722
+  ...
+# Subtest: import and save enforce size, title, depth, unsafe keys and revision validation
+ok 7 - import and save enforce size, title, depth, unsafe keys and revision validation
+  ---
+  duration_ms: 283.7293
+  ...
+# Subtest: deactivating an owner revokes whiteboard and file access on existing tokens
+ok 8 - deactivating an owner revokes whiteboard and file access on existing tokens
+  ---
+  duration_ms: 149.3034
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15998.497

@@ -1,0 +1,17 @@
+# Portal deployment — 2026-12-14
+
+The user authorized deploying the Phase 1 interface and Excalidraw Whiteboards to [the production portal](http://portal.darlingromery.com). SSH access succeeded with the corrected account. Boardroom Booking, its migrations and MRBS cutover are excluded. Feature pull requests remain draft; Com-6 was not merged.
+
+The frontend publication uses source `93ef180a1887e76f0e39c5b6534abe00f1b2f7dc`, followed by the backend-only image-size 2.1.0 runtime pin in this release. The final source manifest records the resulting commit and verifies 142 source files. Only 54 differing source files needed copying: 32 replacements were backed up and 22 files were new. Existing company logos, environments, uploads and seed script were preserved. The deployed directory has no Git metadata, so the complete frontend runtime was compared instead of relying on a diff against Com-6 alone.
+
+Backup: `/var/www/company-portal/.deploy-backups/whiteboards-20261214T061235Z/`. It contains overwritten files, the previous frontend, previous backend dependencies and the deployment plan. The intermediate image validator package and package files were also saved under `intermediate-node20/` before its compatibility pin. Restoration must preserve any subsequently created Whiteboards; do not drop the additive table during an application rollback.
+
+Only the additive Whiteboards migration ran. The owner ID column uses the existing users table's charset/collation. No base migration, seed, booking migration, MRBS import or synthetic production account/board creation occurred.
+
+The frontend was built in an isolated server staging directory with the existing same-origin `/api` setting. TypeScript ran separately before Vite; both passed. A further TypeScript check passed in the live directory. Generated fonts and all hashed assets were copied before atomically replacing index.html; prior hashed assets remain available to existing tabs. Production's dependency upgrades were retained, the unused conflicting Tempo integration removed, and image-size pinned to a version supporting Node 20.19.2. See [compatibility evidence](production-compatibility.md).
+
+The backend was restarted and PM2 saved. Final health reports database connected, PM2 reports online, and the frontend returns HTTP 200. The live HTML, current editor chunk and self-hosted font match the tested artifact. Anonymous direct list/board/image/resource requests return 401. Desktop/mobile sign-in and password reset dialog checks pass without sending mail. See [live read-only checks](production-live-checks.json) and the accompanying sign-in captures.
+
+Before publication, the retained dependencies passed eight isolated MariaDB/Express test groups, sixteen detailed browser workflows and eight repeated editor captures across desktop/tablet and Playwright/Puppeteer. The HTTP image fallback has five additional passing browser checks. The final compatible image validator passes the same eight API groups and actual Node 20 PNG/JPEG/GIF/WebP validation with MIME rejection. These tests use isolated accounts and data; they are not authenticated production account tests.
+
+No application session was available for authenticated production board creation/reopen or production profile/admin/resource/news/notification smoke tests. Password reset email delivery was not triggered. Physical tablet/stylus, Safari and Firefox remain unverified. The existing host has no HTTPS listener; the verified URL uses HTTP. Production booking cutover remains a separate decision.

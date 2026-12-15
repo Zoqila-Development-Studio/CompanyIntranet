@@ -1,12 +1,14 @@
+import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { resolveUploadUrl } from "@/lib/utils";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, PenLine } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLabel,
+  DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -16,9 +18,10 @@ interface ToolbarUserMenuProps {
   avatar?: string;
   role?: string;
   children: ReactNode;
+  beforeNavigate?: () => boolean;
 }
 
-export default function ToolbarUserMenu({ name, avatar, role, children }: ToolbarUserMenuProps) {
+export default function ToolbarUserMenu({ name, avatar, role, children, beforeNavigate = () => true }: ToolbarUserMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -45,6 +48,7 @@ export default function ToolbarUserMenu({ name, avatar, role, children }: Toolba
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild><Link to="/whiteboards" onClick={e=>{if(!beforeNavigate())e.preventDefault();}}><PenLine className="mr-2 h-4 w-4"/>My Whiteboards</Link></DropdownMenuItem>
         {children}
       </DropdownMenuContent>
     </DropdownMenu>

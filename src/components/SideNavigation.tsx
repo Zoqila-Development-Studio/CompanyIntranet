@@ -5,9 +5,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Link } from "react-router-dom";
 import SidebarPanel from "@/components/SidebarPanel";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+import { Loader2, PenLine } from "lucide-react";
 import { type URLCategory } from "@/lib/api";
 import { resourceIconMap as iconMap, resourceHref } from "@/lib/resources";
 
@@ -41,6 +42,7 @@ const SideNavigation = ({
 
   return (
     <SidebarPanel title="Resources" logoUrl={logoUrl} collapsed={collapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} footer={footer}>
+        <Link to="/whiteboards" title="Whiteboard" className="mx-3 mb-4 flex min-h-10 items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"><PenLine size={17}/>{!collapsed&&"Whiteboard"}</Link>
         {loading ? (
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />

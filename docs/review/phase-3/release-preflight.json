@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-14",
+  "releaseCommit": "0cbeb726e9c6db37aa0484b2a973dedada5955f3",
+  "target": "portal.darlingromery.com",
+  "typeScript": "passed separately",
+  "productionBuild": "passed separately; self-hosted fonts synced; production HTTPS API URL",
+  "apiTestGroups": 7,
+  "browserChecks": 16,
+  "browserEnvironment": "Isolated local integration preview; Phase 3 editor/library/hook/API sources match the release candidate",
+  "releaseSourceFiles": 32,
+  "bookingChangesIncluded": false,
+  "sourceArchiveSha256": "9b76993c2045d35b044ab62858f27440f0acf3bc1bd6e0283f024cb73c7016b6",
+  "deploymentStatus": "blocked on SSH authentication; no remote command, backup, upload, migration, restart or deployment ran",
+  "requiredNextAction": "Authenticate the supplied production SSH account or an authorised key, inspect current files/runtime, preserve remote changes, back up affected files, install/build, apply only the additive whiteboards migration, restart and verify",
+  "authorization": "User explicitly requested deploying the Excalidraw version and confirmed portal.darlingromery.com. Booking/MRBS cutover and PR merges remain outside this deployment."
+}

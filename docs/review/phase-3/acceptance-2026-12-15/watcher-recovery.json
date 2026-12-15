@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Generated fonts recopied under the polling watcher",
+    "Development preview remains available after font synchronization"
+  ],
+  "statuses": [
+    200,
+    200,
+    200
+  ]
+}

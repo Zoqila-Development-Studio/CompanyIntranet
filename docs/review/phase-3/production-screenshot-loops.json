@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "loops": 2,
+    "playwrightNonblank": true,
+    "puppeteerNonblank": true,
+    "screenshotsPerEngine": 2
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 1366
+    },
+    "loops": 2,
+    "playwrightNonblank": true,
+    "puppeteerNonblank": true,
+    "screenshotsPerEngine": 2
+  }
+]

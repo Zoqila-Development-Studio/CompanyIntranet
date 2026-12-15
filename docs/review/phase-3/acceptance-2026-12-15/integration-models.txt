@@ -1,0 +1,32 @@
+✔ period defaults count units, clamp at closing and retain explicit drag ranges (96.8573ms)
+✔ default All Day restores its ordinary duration and explicit selections ignore automatic All Day (17.9576ms)
+✔ period limits use counts consistently and forbidden All Day defaults fall back to a legal range (10.9221ms)
+✔ clock defaults round to area slots, clamp at closing and obey maximum duration (9.8346ms)
+✔ All Day covers overnight operating days and recognises exclusive midnight boundaries (8.8528ms)
+✔ All Day preserves local boundaries across daylight-saving and multi-day dates (12.0773ms)
+✔ named units override clock hours/slots and preserve uniform positions independently of real clock mappings (5.9088ms)
+✔ period rectangles include the full named endpoints and every selected room (21.8611ms)
+✔ period resize snaps to whole units and clamps adjacent bookings despite an unrelated forced clock slot (7.0269ms)
+✔ untimed and mapped period forms resolve the same inclusive start/end dates without exposing placeholder clock times (3.5694ms)
+✔ period Week rectangles preserve local noon indices across DST rather than adding elapsed days (17.8361ms)
+✔ all sixty named units remain individually selectable at the end of the operating day (21.2583ms)
+✔ configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date (2.4279ms)
+✔ fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries (3.1477ms)
+✔ a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts (10.8798ms)
+✔ source-style Sunday weeks preserve calendar dates across year boundaries (1.3132ms)
+✔ free intervals merge blocking reservations, allow adjacency and ignore cancelled history (1.4576ms)
+✔ overnight reservations after midnight belong to the preceding operating day (1.4756ms)
+✔ DST dates use local opening times and real elapsed ranges (2.6415ms)
+✔ closed dates never offer a free-booking target; precise slot snapping stays within gaps (1.5683ms)
+✔ drag rectangles select complete slots in either direction across bookable rooms (8.6627ms)
+✔ week rectangles create daily wall-time occurrences and obey current repeat permission (13.3509ms)
+✔ time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency (1.1255ms)
+✔ overnight and DST edge changes retain actual instants and disallow joined or period-mode edges (2.5678ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1101.0363

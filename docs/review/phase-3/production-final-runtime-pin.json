@@ -1,0 +1,6 @@
+{
+  "kind": "exec",
+  "exit": 0,
+  "stdout": "{\"node\":\"v20.19.2\",\"imageSize\":\"2.1.0\",\"formats\":[\"image/png\",\"image/jpeg\",\"image/gif\",\"image/webp\"],\"mislabelledImageRejected\":true,\"productionDatabaseWrites\":0}\n{\"success\":true,\"status\":\"ok\",\"timestamp\":\"2026-12-14T06:21:17.315Z\",\"database\":\"connected\"}",
+  "stderr": "curl: (7) Failed to connect to 127.0.0.1 port 3001 after 0 ms: Could not connect to server\n"
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "exec",
+  "exit": 0,
+  "stdout": "[{\"name\":\"company-portal-api\",\"status\":\"online\",\"restarts\":2}]\n",
+  "stderr": ""
+}

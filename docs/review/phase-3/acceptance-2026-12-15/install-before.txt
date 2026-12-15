@@ -1,0 +1,15 @@
+node.exe : npm error code EUSAGE
+At line:1 char:1
++ & "C:\Users\tiaan\AppData\Local\Programs\nodejs\node-v24.18.0-win-x64 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm error code EUSAGE:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are
+in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Invalid: lock file's postcss-selector-parser@7.1.7 does not satisfy postcss-selector-parser@7.2.1
+npm error
+npm error Clean install a project
+npm error

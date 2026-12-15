@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-11",
+  "typescript": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "productionBuild": {
+    "command": "node node_modules/vite/bin/vite.js build",
+    "exitCode": 0,
+    "durationSeconds": 47.32,
+    "notes": "Bundle-size advisories; lazy editor/vendor chunks"
+  },
+  "apiTests": {
+    "groups": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "browserChecks": {
+    "passed": 16,
+    "browsers": [
+      "Chromium",
+      "Microsoft Edge"
+    ]
+  },
+  "draftRecovery": "passed",
+  "screenshotLoops": {
+    "playwright": 2,
+    "puppeteer": 2,
+    "passed": true
+  },
+  "physicalTablet": "not available",
+  "firefox": "navigation/sign-in timed out; unverified"
+}

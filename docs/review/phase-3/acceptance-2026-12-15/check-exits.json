@@ -1,0 +1,52 @@
+{
+  "standalone": {
+    "commit": "e5554a603ed0d424c96e997bac432773fd35ce93",
+    "frontendCleanInstall": 0,
+    "backendCleanInstall": 0,
+    "typescript": 0,
+    "productionBuild": 0,
+    "browserAcceptance": {
+      "exitCode": 0,
+      "checks": 17
+    },
+    "api": {
+      "exitCode": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "unchangedBackendTestedAt": "a4f57cbf51fdc5fc94dac5e7955a6904a10326bc"
+    }
+  },
+  "integration": {
+    "commit": "6b61223340b9c7fc233f9974d21e1c07b4cd506f",
+    "typescript": 0,
+    "productionBuild": 0,
+    "browserAcceptance": {
+      "exitCode": 0,
+      "checks": 64
+    },
+    "httpImages": {
+      "exitCode": 0,
+      "checks": 5
+    },
+    "backend": {
+      "exitCode": 0,
+      "passed": 167,
+      "failed": 0,
+      "skipped": 0,
+      "unchangedBackendTestedAt": "e3c9ddedae1944e54781a0a41ea248ed095e7312"
+    },
+    "calendarModels": {
+      "exitCode": 0,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "unchangedSourcesTestedAt": "e3c9ddedae1944e54781a0a41ea248ed095e7312"
+    }
+  },
+  "visual": {
+    "exitCode": 0,
+    "playwrightFrames": 2,
+    "puppeteerFrames": 2
+  }
+}
