@@ -119,25 +119,15 @@ export default function BookingQuotaPolicy({
                     ? "Count exemptions"
                     : "Clock-time exemptions"}
                 </legend>
-                <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={explicit === undefined}
-                    onChange={(event) =>
-                      onChange(
-                        key,
-                        event.target.checked ? undefined : [...selected],
-                      )
-                    }
-                  />
-                  Use shared policy type exemptions
-                </label>
+                <p className="text-xs text-muted-foreground">
+                  Select booking types exempt from this limit. Unchanged
+                  controls retain inherited settings.
+                </p>
                 {types.map((type) => (
                   <label key={type} className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={selected.includes(type)}
-                      disabled={explicit === undefined}
                       onChange={(event) =>
                         onChange(
                           key,
