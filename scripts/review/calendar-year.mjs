@@ -167,7 +167,10 @@ try {
   if (fs.existsSync(previousPath)) {
     const previous = JSON.parse(fs.readFileSync(previousPath, "utf8"));
     admin = previous.admin;
-    await settings(previous.original);
+    const statuses = await query("SELECT status FROM users WHERE id=?", [
+      admin.id,
+    ]);
+    if (statuses[0]?.status === "active") await settings(previous.original);
     for (const value of previous.actors)
       await query("UPDATE users SET status='inactive' WHERE id=?", [value.id]);
     for (const value of previous.rooms)
