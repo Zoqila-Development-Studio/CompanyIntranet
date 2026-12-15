@@ -281,6 +281,89 @@ test("recurring quota failure rolls back every occurrence; edit exclusions do no
   assert.equal(updated.status, 200, updated.message);
   assert.equal(await count(room), 2);
 });
+test("preserving series dates cannot bypass area or global quotas by changing an exempt type; previews and writes are atomic", async () => {
+  for (const global of [false, true]) {
+    const limits = {
+      quotas: { future: { count: 0, minutes: 0 } },
+      quotaCountExemptTypes: ["External"],
+      quotaDurationExemptTypes: ["External"],
+    };
+    const { room } = await fixture(global ? {} : limits);
+    if (global) await globalPolicy(limits);
+    const ids = await create(
+      input(room, undefined, undefined, {
+        type: "External",
+        recurrence: { frequency: "daily", count: 2 },
+      }),
+    );
+    const saved = (await request("/reservations/" + ids[0])).data;
+    const body = input(room, saved.start, saved.end, {
+      type: "Internal",
+      revision: saved.revision,
+      series_revision: saved.series_revision,
+      scope: "series",
+      preserve_schedule: true,
+    });
+    const before = await query(
+      "SELECT id,type,revision,start_utc_ms,end_utc_ms FROM booking_reservations WHERE room_id=? ORDER BY id",
+      [room],
+    );
+    quotaError(await request("/preview?id=" + ids[0], user, "POST", body));
+    quotaError(await request("/reservations/" + ids[0], user, "PUT", body));
+    const after = await query(
+      "SELECT id,type,revision,start_utc_ms,end_utc_ms FROM booking_reservations WHERE room_id=? ORDER BY id",
+      [room],
+    );
+    assert.deepEqual(after, before);
+    assert.ok(
+      after.every((row) => row.type === "External" && row.revision === 1),
+    );
+  }
+});
+test("notes-only preserved series edits account for each materialized occurrence's own type", async () => {
+  const { room } = await fixture({
+    quotas: { month: { count: 1 } },
+    quotaCountExemptTypes: ["External"],
+  });
+  const ids = await create(
+    input(room, undefined, undefined, {
+      type: "External",
+      recurrence: { frequency: "daily", count: 2 },
+    }),
+  );
+  let second = (await request("/reservations/" + ids[1])).data;
+  const converted = await request(
+    "/reservations/" + ids[1],
+    user,
+    "PUT",
+    input(room, second.start, second.end, {
+      type: "Internal",
+      revision: second.revision,
+      preserve_schedule: true,
+    }),
+  );
+  assert.equal(converted.status, 200, converted.message);
+  const first = (await request("/reservations/" + ids[0])).data;
+  const body = input(room, first.start, first.end, {
+    type: "External",
+    notes: "Updated without moving dates",
+    revision: first.revision,
+    series_revision: first.series_revision,
+    scope: "series",
+    preserve_schedule: true,
+  });
+  const result = await request("/reservations/" + ids[0], user, "PUT", body);
+  assert.equal(result.status, 200, result.message);
+  const rows = await query(
+    "SELECT type,notes FROM booking_reservations WHERE room_id=? ORDER BY start_utc_ms",
+    [room],
+  );
+  assert.deepEqual(
+    rows.map((row) => row.type),
+    ["External", "Internal"],
+  );
+  assert.ok(rows.every((row) => row.notes === body.notes));
+});
 test("area quotas serialize simultaneous writes in different rooms and global quotas serialize different areas", async () => {
   for (const global of [false, true]) {
     for (const { area } of owned)

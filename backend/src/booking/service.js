@@ -874,28 +874,26 @@ async function quotas(
   exclude,
   global = false,
 ) {
-  if (input.kind === "maintenance") return;
+  const proposed = occurrences
+    .map((entry) => ({
+      ...entry,
+      type: entry.type ?? input.type,
+      kind: entry.kind ?? input.kind,
+      period: !!r.policy.periods?.length,
+    }))
+    .filter((entry) => entry.kind !== "maintenance");
+  if (!proposed.length) return;
   const settings = await schedulingOptions(conn);
   const now = Date.now();
   const countExempt =
     r.policy.quotaCountExemptTypes ?? r.policy.exemptTypes ?? [];
   const durationExempt =
     r.policy.quotaDurationExemptTypes ?? r.policy.exemptTypes ?? [];
-  const proposed = occurrences.map((entry) => ({
-    ...entry,
-    type: input.type,
-    period: !!r.policy.periods?.length,
-  }));
+
   for (const [interval, limit] of Object.entries(r.policy.quotas)) {
-    const checkCount =
-      limit.count !== undefined && !countExempt.includes(input.type);
-    const checkDuration =
-      limit.minutes !== undefined &&
-      !r.policy.periods?.length &&
-      !durationExempt.includes(input.type);
-    if (!checkCount && !checkDuration) continue;
+    if (limit.count === undefined && limit.minutes === undefined) continue;
     const windows = quotaIntervals.windows(
-      occurrences,
+      proposed,
       interval,
       r.timezone,
       settings.weekStartsOn ?? 0,
@@ -927,6 +925,20 @@ async function quotas(
       }))
       .concat(proposed);
     for (const window of windows) {
+      const intersects = (entry) =>
+        entry.start < window.end && entry.end > window.start;
+      const checkCount =
+        limit.count !== undefined &&
+        proposed.some(
+          (entry) => intersects(entry) && !countExempt.includes(entry.type),
+        );
+      const checkDuration =
+        limit.minutes !== undefined &&
+        !r.policy.periods?.length &&
+        proposed.some(
+          (entry) => intersects(entry) && !durationExempt.includes(entry.type),
+        );
+      if (!checkCount && !checkDuration) continue;
       const { count, milliseconds } = quotaIntervals.usage(
         entries,
         window,
@@ -943,6 +955,42 @@ async function quotas(
         );
     }
   }
+}
+async function bookingQuotas(
+  conn,
+  user,
+  r,
+  globalPolicy,
+  input,
+  occurrences,
+  exclude,
+) {
+  await quotas(conn, user, r, input, occurrences, exclude);
+  await quotas(
+    conn,
+    user,
+    {
+      ...r,
+      policy: {
+        ...r.policy,
+        quotas: globalPolicy.quotas || {},
+        quotaCountExemptTypes:
+          globalPolicy.quotaCountExemptTypes ??
+          globalPolicy.exemptTypes ??
+          r.policy.quotaCountExemptTypes ??
+          r.policy.exemptTypes,
+        quotaDurationExemptTypes:
+          globalPolicy.quotaDurationExemptTypes ??
+          globalPolicy.exemptTypes ??
+          r.policy.quotaDurationExemptTypes ??
+          r.policy.exemptTypes,
+      },
+    },
+    input,
+    occurrences,
+    exclude,
+    true,
+  );
 }
 async function listRooms(conn, user) {
   const fieldConfiguration = await roomFields.configuration(conn);
@@ -1252,6 +1300,20 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
         if (!r.policy.confirmationEnabled) next.confirmed = true;
         return { row, next };
       });
+      if (!p.manage)
+        await bookingQuotas(
+          conn,
+          user,
+          r,
+          globalPolicy,
+          input,
+          planned.map(({ next }, index) => ({
+            ...occurrences[index],
+            type: next.type,
+            kind: next.kind,
+          })),
+          previous.map((row) => row.id),
+        );
       if (preview)
         return {
           occurrences: occurrences.map((o) => ({
@@ -1352,34 +1414,16 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
         "Conflicting dates; no bookings were changed",
         { conflicts: overlaps },
       );
-    if (!p.manage) {
-      await quotas(conn, user, r, input, occurrences, exclude);
-      await quotas(
+    if (!p.manage)
+      await bookingQuotas(
         conn,
         user,
-        {
-          ...r,
-          policy: {
-            ...r.policy,
-            quotas: globalPolicy.quotas || {},
-            quotaCountExemptTypes:
-              globalPolicy.quotaCountExemptTypes ??
-              globalPolicy.exemptTypes ??
-              r.policy.quotaCountExemptTypes ??
-              r.policy.exemptTypes,
-            quotaDurationExemptTypes:
-              globalPolicy.quotaDurationExemptTypes ??
-              globalPolicy.exemptTypes ??
-              r.policy.quotaDurationExemptTypes ??
-              r.policy.exemptTypes,
-          },
-        },
+        r,
+        globalPolicy,
         input,
         occurrences,
         exclude,
-        true,
       );
-    }
     if (globalPolicy.preventSimultaneous && !p.manage)
       for (const o of occurrences) {
         const other = await conn.query(
