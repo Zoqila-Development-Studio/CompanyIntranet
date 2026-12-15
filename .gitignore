@@ -36,3 +36,6 @@ core
 
 # Regenerated from the pinned Excalidraw package on install/build
 /public/excalidraw-assets/
+
+# Local test runs, browser profiles, credentials, and database snapshots
+/tmp/
