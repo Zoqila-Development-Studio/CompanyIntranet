@@ -1,0 +1,67 @@
+{
+  "scope": "Static upstream file digests; no 1.12.2 runtime or production claim",
+  "referenceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionUpstreamCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "files": [
+    {
+      "path": "web/kiosk.php",
+      "v1_12_2_sha256": "6ee3034b8c2f2629239e0bc3df0dc55cc270ff23042a71f87435787481f4a932",
+      "v1_13_2_sha256": "e13c0464cb19609421b71e84195735813491ca2e04c45ddfff16fb2e7efa90b9",
+      "identical": false
+    },
+    {
+      "path": "web/js/kiosk.js.php",
+      "v1_12_2_sha256": "fa46e98cfd9219f72673013f530203b028db94787849cb8a93ccb92c23da4e20",
+      "v1_13_2_sha256": "bc04db58385abf51829c3116fda15705fade1c69c1f50e11ab774a2368b5b633",
+      "identical": false
+    },
+    {
+      "path": "web/js/index.js.php",
+      "v1_12_2_sha256": "76d71e3110fa99c13d1814ad14d33138ac6dcba54b868879eb2570824c541b6c",
+      "v1_13_2_sha256": "83def6a53a3164f1129730d547b7fd3e090a5219ed18dba5f7f5401b83728464",
+      "identical": false
+    },
+    {
+      "path": "web/init.inc",
+      "v1_12_2_sha256": "e22ad48e722d6d337fddeceff6131996349a5a37a4da7651c3e7c7295f3421c7",
+      "v1_13_2_sha256": "d28aa22c90505cd8c8ba1b6c9ac66163954befaec62b3add990b8caa23f5b6a2",
+      "identical": false
+    },
+    {
+      "path": "web/standard_vars.inc.php",
+      "v1_12_2_sha256": "73000abb7306effa7b9c9a399b7643969bbb46f6c9ce91ab0a0b9667ece9567a",
+      "v1_13_2_sha256": "73000abb7306effa7b9c9a399b7643969bbb46f6c9ce91ab0a0b9667ece9567a",
+      "identical": true
+    },
+    {
+      "path": "web/Themes/default/header.inc",
+      "v1_12_2_sha256": "88108f1143b8806198bde558ea53b432cdb9f7f4d577ac6c862bda6d18802056",
+      "v1_13_2_sha256": "0e06fa241b9eac4464d7fd363d71d110dc09fe98b263140a1319bd5390d58476",
+      "identical": false
+    },
+    {
+      "path": "web/lib/MRBS/Calendar/CalendarMultislotDay.php",
+      "v1_12_2_sha256": "997401aba48bb78ab699fd5ecfc8d67bf19caa052014d0d17e49af6d096fa0d3",
+      "v1_13_2_sha256": "8950a7e9fc0ebfdbbd219f96baa4a8efde4ca82a6bff613c8c1c9f61372d71a2",
+      "identical": false
+    },
+    {
+      "path": "web/lib/MRBS/Calendar/Map.php",
+      "v1_12_2_sha256": "8e50688ece0c1097026cb9d222fc37a1059ddc797cf90fe0a527a04d4f771786",
+      "v1_13_2_sha256": "12c241dbed889bff89593baba2caf5fccaf377a49cd8976df55cc4ea92f31d7f",
+      "identical": false
+    },
+    {
+      "path": "web/lib/MRBS/Session/SessionPhp.php",
+      "v1_12_2_sha256": "1d3c3a370b585da8fcc733b80a5d266240265d94df1f70a99439141ec01285c9",
+      "v1_13_2_sha256": "41ee00eb5b50b86ef27dca7f5276936f6cb4e529aeb896bd864df69db5220198",
+      "identical": false
+    },
+    {
+      "path": "web/lib/MRBS/Session/SessionJoomla.php",
+      "v1_12_2_sha256": "91094f4263e74b3f8c3fe65f1b0d2c940584b7e1d0fa375afa35dc1229fa715f",
+      "v1_13_2_sha256": "cbb44ba3e815af524a5e63db84947cc4ea37e4a7c5ab85f2214a7e601b4e3da8",
+      "identical": false
+    }
+  ]
+}

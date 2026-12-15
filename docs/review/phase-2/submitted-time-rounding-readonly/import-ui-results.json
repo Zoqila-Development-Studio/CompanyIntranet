@@ -1,0 +1,212 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Actual administrator import form exposes source, room/location parsing/creation, creator, type, past and skip controls",
+    "Actual ordinary user is refused source import page",
+    "Source configuration unchanged; no import/upload/remote-fetch action submitted"
+  ],
+  "observations": {
+    "fields": [
+      {
+        "tag": "INPUT",
+        "name": "MAX_FILE_SIZE",
+        "type": "hidden",
+        "value": "2097152",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "source_type",
+        "type": "radio",
+        "value": "file",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "source_type",
+        "type": "radio",
+        "value": "url",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "upload_file",
+        "type": "file",
+        "value": "",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "url",
+        "type": "url",
+        "value": "",
+        "checked": false,
+        "disabled": true
+      },
+      {
+        "tag": "SELECT",
+        "name": "import_default_room",
+        "type": "select-one",
+        "value": "3",
+        "disabled": false,
+        "options": [
+          {
+            "value": "3",
+            "text": "Room C"
+          },
+          {
+            "value": "1",
+            "text": "Room A"
+          },
+          {
+            "value": "2",
+            "text": "Room B"
+          },
+          {
+            "value": "4",
+            "text": "Room D"
+          }
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "name": "ignore_location",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "area_room_order",
+        "type": "radio",
+        "value": "area_room",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "area_room_order",
+        "type": "radio",
+        "value": "room_area",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "area_room_delimiter",
+        "type": "text",
+        "value": "/",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "area_room_create",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "add_location[]",
+        "type": "checkbox",
+        "value": "summary",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "add_location[]",
+        "type": "checkbox",
+        "value": "description",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "import_creator",
+        "type": "radio",
+        "value": "1",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "import_creator",
+        "type": "radio",
+        "value": "0",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "import_default_type",
+        "type": "select-one",
+        "value": "E",
+        "disabled": false,
+        "options": [
+          {
+            "value": "E",
+            "text": "External"
+          },
+          {
+            "value": "I",
+            "text": "Internal"
+          }
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "name": "import_past",
+        "type": "hidden",
+        "value": "0",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "import_past",
+        "type": "checkbox",
+        "value": "on",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "skip",
+        "type": "hidden",
+        "value": "0",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "skip",
+        "type": "checkbox",
+        "value": "on",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "import",
+        "type": "submit",
+        "value": "Import",
+        "checked": false,
+        "disabled": false
+      }
+    ],
+    "supportedTypes": [
+      "\nuncompressed iCalendar files\ngzip files\n"
+    ]
+  },
+  "writes": 0,
+  "nativeVerification": false,
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728"
+}

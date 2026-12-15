@@ -1,0 +1,137 @@
+{
+  "referenceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionUpstreamTag": "v1.12.2",
+  "reportedProductionUpstreamCommit": "675d97ceda6f348637dcc6fb4f8af408935afc45",
+  "scope": "Static upstream source digests; not production drift verification or end-to-end handler/import tests",
+  "comparisons": [
+    {
+      "file": "web/functions.inc",
+      "function": "get_start_first_slot",
+      "pinnedLines": [
+        1316,
+        1336
+      ],
+      "v1_12_2_sha256": "9daaf8f8cc29655bd49288a6c6ed1bbf2d625c25c1e1286e8de5d5698786d46d",
+      "v1_13_2_sha256": "9daaf8f8cc29655bd49288a6c6ed1bbf2d625c25c1e1286e8de5d5698786d46d",
+      "identical": true
+    },
+    {
+      "file": "web/functions.inc",
+      "function": "round_t_down",
+      "pinnedLines": [
+        2381,
+        2400
+      ],
+      "v1_12_2_sha256": "99166885cc66db25397450a8e6b4447d8b67dc779aeb943cbdeb85897f0032f1",
+      "v1_13_2_sha256": "99166885cc66db25397450a8e6b4447d8b67dc779aeb943cbdeb85897f0032f1",
+      "identical": true
+    },
+    {
+      "file": "web/functions.inc",
+      "function": "round_t_up",
+      "pinnedLines": [
+        2404,
+        2428
+      ],
+      "v1_12_2_sha256": "ecc303bff478ad08b7821d87fd92b4809fee9531d975f29f7831cdaa8dc3070f",
+      "v1_13_2_sha256": "ecc303bff478ad08b7821d87fd92b4809fee9531d975f29f7831cdaa8dc3070f",
+      "identical": true
+    },
+    {
+      "file": "web/functions.inc",
+      "function": "nominal_seconds",
+      "pinnedLines": [
+        2433,
+        2445
+      ],
+      "v1_12_2_sha256": "db741764cf5b1a42c84031ffe30b1db30f5cde81625804570f54495e34a494db",
+      "v1_13_2_sha256": "db741764cf5b1a42c84031ffe30b1db30f5cde81625804570f54495e34a494db",
+      "identical": true
+    },
+    {
+      "file": "web/functions.inc",
+      "function": "cross_dst",
+      "pinnedLines": [
+        2630,
+        2646
+      ],
+      "v1_12_2_sha256": "6c9b762a3ea6527024476dc78098d5c964e8bbbb346ab94efae6b72ba067a8ed",
+      "v1_13_2_sha256": "e25f3b347ee09e99caf759a30f7d035f567d691fd83b4b4e1cc6f79126b88307",
+      "identical": false
+    },
+    {
+      "file": "web/import.php",
+      "function": "get_repeat_rule",
+      "pinnedLines": [
+        108,
+        235
+      ],
+      "v1_12_2_sha256": "43265f13c5d99b8571118d2d4b2ea711ec7e732ea7489eb267a8f4d10f5fec25",
+      "v1_13_2_sha256": "43265f13c5d99b8571118d2d4b2ea711ec7e732ea7489eb267a8f4d10f5fec25",
+      "identical": true
+    },
+    {
+      "file": "web/import.php",
+      "function": "get_create_by",
+      "pinnedLines": [
+        69,
+        102
+      ],
+      "v1_12_2_sha256": "1aeb0bf695ffc68062c6b748f39d2257154c3ad655c0c1df529f4d1a3a6484d5",
+      "v1_13_2_sha256": "1aeb0bf695ffc68062c6b748f39d2257154c3ad655c0c1df529f4d1a3a6484d5",
+      "identical": true
+    },
+    {
+      "file": "web/edit_entry_handler.php",
+      "section": "// Round down the starttime",
+      "v1_12_2_sha256": "18f79b25a4a3326ee21e1dee97c000d4a0f0f6547cca9596bc05418cb4fe11eb",
+      "v1_13_2_sha256": "18f79b25a4a3326ee21e1dee97c000d4a0f0f6547cca9596bc05418cb4fe11eb",
+      "identical": true
+    },
+    {
+      "file": "web/import.php",
+      "section": "// Round the start and end times",
+      "v1_12_2_sha256": "1b7b97897ee60ddca405ecf5594f2058be87aa3fa663933496374ccd12a69987",
+      "v1_13_2_sha256": "1b7b97897ee60ddca405ecf5594f2058be87aa3fa663933496374ccd12a69987",
+      "identical": true
+    }
+  ],
+  "files": [
+    {
+      "path": "web/edit_entry_handler.php",
+      "v1_12_2_sha256": "0ef4591b06e5c185b95c119ccd5ca3f2a38006c420c0ac2d9c8dfaa5d4c715ab",
+      "v1_13_2_sha256": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8"
+    },
+    {
+      "path": "web/import.php",
+      "v1_12_2_sha256": "2262820b2b4ae0d24cb752b09ac3f794ed2c28714a7d275644ffd3bec2afe0ab",
+      "v1_13_2_sha256": "b19f4a59f8454993551a516677c94f0caedb35945efeda9ac9bfe6d5eb570e49"
+    },
+    {
+      "path": "web/functions.inc",
+      "v1_12_2_sha256": "9c01801bc254ddbeeebc892d6769c63a20658a64e61bfeebbcbd907088624fc4",
+      "v1_13_2_sha256": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790"
+    },
+    {
+      "path": "web/mrbs_sql.inc",
+      "v1_12_2_sha256": "803c6e2ea90b9f923ebaac7e41de26a1f598c1f56d60e3957aa2f2fbf555bdb9",
+      "v1_13_2_sha256": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965"
+    },
+    {
+      "path": "web/lib/MRBS/DateTime.php",
+      "v1_12_2_sha256": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1",
+      "v1_13_2_sha256": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1"
+    },
+    {
+      "path": "web/lib/MRBS/ICalendar/Property.php",
+      "v1_12_2_sha256": "a1db44d67a31b8c5cc224b2554dbeb9b9a6f9649beb64aad6eacbb770f3e82f6",
+      "v1_13_2_sha256": "a1db44d67a31b8c5cc224b2554dbeb9b9a6f9649beb64aad6eacbb770f3e82f6"
+    },
+    {
+      "path": "web/lib/MRBS/ICalendar/Event.php",
+      "v1_12_2_sha256": "2d2f840c6c28fff42d220834ecbb5be6f87771cc279e332fec5dca85d7867ee8",
+      "v1_13_2_sha256": "c95204af1530413c40f664015f12865b78adf03b584609aa143d7660628462da"
+    }
+  ],
+  "nativeInspectedCommit": "4dd0c041678021eb74084750a1d221a1d80f5d7d"
+}

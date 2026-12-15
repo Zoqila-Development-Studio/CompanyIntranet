@@ -1,0 +1,22 @@
+{
+  "commit": "c6883ccf21779aee54289612684b4f346751d425",
+  "checks": [
+    "Actual standard-user sign-in reaches Admin Panel Boardroom reports through explicit room management; report dates replace calendar Date and View",
+    "Individual availability plus current group details reveals the authorised private B report",
+    "An authorised old B response held across a room-scope change cannot repopulate the current A report",
+    "Same-JWT group removal and Refresh rooms clear already-rendered private data while room A retains Admin Panel access",
+    "Generating again after detail removal shows Busy and reserved times without hidden private content",
+    "Access-fingerprint change also discards an authorised pending response after same-session group removal",
+    "A failed report clears stale rows and the visible retry action obtains a fresh private-safe result",
+    "Keyboard Tab traverses native date segments into the next inclusive date control with a visible focus ring",
+    "Real Admin Panel summary totals use the inclusive single-day range and hidden detail remains Busy",
+    "Actual summary download honours UTF-16BE, separator and BOM and contains Busy instead of private detail",
+    "Combined company report renders on desktop and tablet without document overflow",
+    "Saved Dark Professional persists through a real page reload and retains readable report/date/focus controls on desktop and tablet",
+    "Editor role without explicit room grants cannot enter booking administration or mutate a room directly",
+    "General administrator news management and Boardroom category/report navigation coexist in the actual shared Admin Panel"
+  ],
+  "errors": [],
+  "remoteRequestOrigins": [],
+  "productionWrites": 0
+}
