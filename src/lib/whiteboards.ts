@@ -111,7 +111,17 @@ export function sceneSnapshot(
     elements.filter((e) => e.type === "image").map((e) => e.fileId),
   );
   return {
-    elements: JSON.parse(JSON.stringify(elements)),
+    // Excalidraw restores an empty binding list as [], even when a freshly
+    // drawn element used null. Store both forms identically so reopening a
+    // saved shape cannot dirty the document or create a spurious conflict.
+    elements: JSON.parse(
+      JSON.stringify(
+        elements.map((element) => ({
+          ...element,
+          boundElements: element.boundElements || [],
+        })),
+      ),
+    ),
     appState: JSON.parse(JSON.stringify(appState)),
     files: Object.fromEntries(
       Object.entries(files)
