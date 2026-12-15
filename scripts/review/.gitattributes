@@ -1,0 +1,8 @@
+# Preserve the exact independently fingerprinted review runners.
+quota-acceptance.cjs -text
+quota-browser.mjs -text
+year-rounding-workspace.mjs -text
+# Preserve the exact independently fingerprinted review runners.
+quota-acceptance.cjs -text
+quota-browser.mjs -text
+year-rounding-workspace.mjs -text
