@@ -1,0 +1,890 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "applicationDataWrites": 0,
+  "nativeVerification": false,
+  "checks": [
+    "Actual area quota control supports enabled zero count and independent enable toggle",
+    "Actual duration quota supports zero and second/minute/hour units",
+    "Actual whole-system quota controls are disabled information fields; global policies use source configuration",
+    "Actual deletion notice control accepts negative quantity",
+    "Actual period area presents booking policy controls and period scheduling note",
+    "Standard employee direct area-policy form is refused",
+    "Source configuration unchanged; controls inspected and toggled without saving"
+  ],
+  "observations": {
+    "initial": [
+      {
+        "name": "area_min_create_ahead_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_min_create_ahead_value",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_min_create_ahead_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      },
+      {
+        "name": "area_max_create_ahead_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_create_ahead_value",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_max_create_ahead_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      },
+      {
+        "name": "area_min_delete_ahead_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_min_delete_ahead_value",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_min_delete_ahead_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      },
+      {
+        "name": "area_max_delete_ahead_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_delete_ahead_value",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_max_delete_ahead_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      },
+      {
+        "name": "area_max_per_day_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_per_day",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "1",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_max_per_week_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_per_week",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "5",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_max_per_month_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_per_month",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "10",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_max_per_year_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_per_year",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "50",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_max_per_future_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_per_future",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "100",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "area_max_secs_per_day_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_secs_per_day",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "area_max_secs_per_day_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "2",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "select-one",
+        "value": "hours",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "area_max_secs_per_week_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_secs_per_week",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "area_max_secs_per_week_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "10",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "select-one",
+        "value": "hours",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "area_max_secs_per_month_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_secs_per_month",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "area_max_secs_per_month_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "25",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "select-one",
+        "value": "hours",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "area_max_secs_per_year_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_secs_per_year",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "area_max_secs_per_year_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "100",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "select-one",
+        "value": "hours",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "area_max_secs_per_future_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_secs_per_future",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "area_max_secs_per_future_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "number",
+        "value": "100",
+        "checked": false,
+        "disabled": true,
+        "min": null
+      },
+      {
+        "name": "",
+        "type": "select-one",
+        "value": "hours",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          }
+        ]
+      },
+      {
+        "name": "area_max_duration_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null
+      },
+      {
+        "name": "area_max_duration_periods",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "area_max_duration_value",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": "0"
+      },
+      {
+        "name": "area_max_duration_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      }
+    ],
+    "durationUnits": [
+      "seconds",
+      "minutes",
+      "hours"
+    ],
+    "globalControls": [
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "select-one",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "select-one",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "select-one",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "select-one",
+        "disabled": true
+      },
+      {
+        "type": "checkbox",
+        "disabled": true
+      },
+      {
+        "type": "number",
+        "disabled": true
+      },
+      {
+        "type": "select-one",
+        "disabled": true
+      }
+    ],
+    "periodNote": "Booking policies\n\t\nWhen using periods, book ahead times are rounded down to the nearest whole day.\nBooking creation\nAdvance booking - minimum\t\nseconds\nminutes\nhours\ndays\nweeks\n\nAdvance booking - maximum\t\nseconds\nminutes\nhours\ndays\nweeks\nBooking deletion\nAdvance booking - minimum\t\nseconds\nminutes\nhours\ndays\nweeks\n\nAdvance booking - maximum\t\nseconds\nminutes\nhours\ndays\nweeks\nLimits on the number of bookings per user\n\t\nThis area\nWhole system\n\nMaximum number per day\t\n \n \n\nMaximum number per week\t\n \n \n\nMaximum number per month\t\n \n \n\nMaximum number per year\t\n \n \n\nMaximum number in the future\t\n \n \nLimits on the total length of bookings per user (times mode only)\n\t\nThis area\nWhole system\n\nMaximum time per day\t\n  \nseconds\nminutes\nhours\n  \nseconds\nminutes\nhours\n\nMaximum time per week\t\n  \nseconds\nminutes\nhours\n  \nseconds\nminutes\nhours\n\nMaximum time per month\t\n  \nseconds\nminutes\nhours\n  \nseconds\nminutes\nhours\n\nMaximum time per year\t\n  \nseconds\nminutes\nhours\n  \nseconds\nminutes\nhours\n\nMaximum time in the future\t\n  \nseconds\nminutes\nhours\n  \nseconds\nminutes\nhours\nLimits on the duration of bookings\nMaximum duration\t\nPeriods\t\nTimes\t\nseconds\nminutes\nhours\ndays\nweeks"
+  },
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728"
+}

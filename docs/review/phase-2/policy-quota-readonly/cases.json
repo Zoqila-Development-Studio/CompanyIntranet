@@ -1,0 +1,797 @@
+[
+  {
+    "name": "existing-overnight-clipped-75600",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 75600,
+    "seconds": true,
+    "owner": "admin",
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "existing-overnight-clipped-72000",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 72000,
+    "seconds": true,
+    "owner": "admin",
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "existing-overnight-count-3",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 3,
+    "owner": "admin",
+    "areaOnly": true,
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "existing-overnight-count-2",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 2,
+    "owner": "admin",
+    "areaOnly": true,
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "proposed-month-duration-exact",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 3600,
+    "bookings": [
+      {
+        "start": "2030-01-31 23:00",
+        "end": "2030-02-01 01:00"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "proposed-month-duration-over",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 3599,
+    "bookings": [
+      {
+        "start": "2030-01-31 23:00",
+        "end": "2030-02-01 01:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "proposed-year-duration-exact",
+    "kind": "quota",
+    "interval": "year",
+    "limit": 3600,
+    "bookings": [
+      {
+        "start": "2030-12-31 23:00",
+        "end": "2031-01-01 01:00"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "proposed-series-count-accumulates",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 1,
+    "bookings": [
+      {
+        "start": "2030-01-31 22:00",
+        "end": "2030-02-01 00:00"
+      },
+      {
+        "start": "2030-01-31 23:00",
+        "end": "2030-02-01 01:00",
+        "room": 2
+      }
+    ],
+    "expect": [
+      false,
+      true
+    ],
+    "owner": "quota-readonly-no-account"
+  },
+  {
+    "name": "spring-day-23h-exact",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 82800,
+    "bookings": [
+      {
+        "start": "2030-03-31 00:00",
+        "end": "2030-04-01 00:00"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true,
+    "zone": "Europe/London"
+  },
+  {
+    "name": "spring-day-23h-over",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 82799,
+    "bookings": [
+      {
+        "start": "2030-03-31 00:00",
+        "end": "2030-04-01 00:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true,
+    "zone": "Europe/London"
+  },
+  {
+    "name": "future-ongoing-proposal-clipped",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 3600,
+    "bookings": [
+      {
+        "startOffset": -3600,
+        "endOffset": 3600
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "future-ongoing-proposal-over",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 3590,
+    "bookings": [
+      {
+        "startOffset": -3600,
+        "endOffset": 3600
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "weekstarts-0",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "week",
+    "limit": 1,
+    "weekstarts": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "weekstarts-1",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "week",
+    "limit": 1,
+    "weekstarts": 1,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "existing-periods-excluded-from-time",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "seconds": true,
+    "limit": 3600,
+    "bookings": [
+      {
+        "start": "2030-01-15 13:00",
+        "end": "2030-01-15 14:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "existing-periods-included-in-count",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "limit": 1,
+    "bookings": [
+      {
+        "start": "2030-01-15 13:00",
+        "end": "2030-01-15 14:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "midnight-adjacent-excluded",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "limit": 1,
+    "bookings": [
+      {
+        "start": "2030-02-14 00:00",
+        "end": "2030-02-14 01:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "existing-type-exemption",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "limit": 1,
+    "ignoreTypes": [
+      "E"
+    ],
+    "bookings": [
+      {
+        "start": "2030-01-14 15:00",
+        "end": "2030-01-14 16:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "proposed-type-exemption",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-14 15:00",
+        "end": "2030-01-14 16:00",
+        "type": "E"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "ignoreTypes": [
+      "E"
+    ]
+  },
+  {
+    "name": "actual-query-exclude-periods",
+    "kind": "query",
+    "owner": "alice",
+    "start": "2030-01-15",
+    "end": "2030-01-16",
+    "excludePeriods": true,
+    "expectRows": 0
+  },
+  {
+    "name": "actual-query-include-periods",
+    "kind": "query",
+    "owner": "alice",
+    "start": "2030-01-15",
+    "end": "2030-01-16",
+    "excludePeriods": false,
+    "expectRows": 1
+  },
+  {
+    "name": "actual-query-ignore-entry",
+    "kind": "query",
+    "owner": "alice",
+    "start": "2030-01-14",
+    "end": "2030-01-15",
+    "ignoreEntry": 1,
+    "expectRows": 1
+  },
+  {
+    "name": "period-adjust-signed",
+    "kind": "adjust",
+    "periods": true
+  },
+  {
+    "name": "min-create-exact",
+    "kind": "policy",
+    "settings": {
+      "min_create_ahead_enabled": true,
+      "min_create_ahead_secs": 60
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "startOffset": 60,
+    "endOffset": 120
+  },
+  {
+    "name": "min-create-one-second-short",
+    "kind": "policy",
+    "settings": {
+      "min_create_ahead_enabled": true,
+      "min_create_ahead_secs": 60
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "startOffset": 59,
+    "endOffset": 120
+  },
+  {
+    "name": "min-create-negative-exact",
+    "kind": "policy",
+    "settings": {
+      "min_create_ahead_enabled": true,
+      "min_create_ahead_secs": -300
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "startOffset": -300,
+    "endOffset": 60
+  },
+  {
+    "name": "min-create-negative-over",
+    "kind": "policy",
+    "settings": {
+      "min_create_ahead_enabled": true,
+      "min_create_ahead_secs": -300
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "startOffset": -301,
+    "endOffset": 60
+  },
+  {
+    "name": "max-create-default-end",
+    "kind": "policy",
+    "settings": {
+      "max_create_ahead_enabled": true,
+      "max_create_ahead_secs": 3600
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "startOffset": 3599,
+    "endOffset": 3601
+  },
+  {
+    "name": "max-create-start-option",
+    "kind": "policy",
+    "settings": {
+      "max_create_ahead_enabled": true,
+      "max_create_ahead_secs": 3600,
+      "measure_max_to_start_time": true
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "startOffset": 3599,
+    "endOffset": 3601
+  },
+  {
+    "name": "min-delete-negative-exact",
+    "kind": "policy",
+    "settings": {
+      "min_delete_ahead_enabled": true,
+      "min_delete_ahead_secs": -300
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "delete": true,
+    "startOffset": -300,
+    "endOffset": 60
+  },
+  {
+    "name": "min-delete-negative-over",
+    "kind": "policy",
+    "settings": {
+      "min_delete_ahead_enabled": true,
+      "min_delete_ahead_secs": -300
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "delete": true,
+    "startOffset": -301,
+    "endOffset": 60
+  },
+  {
+    "name": "max-delete-default-end",
+    "kind": "policy",
+    "settings": {
+      "max_delete_ahead_enabled": true,
+      "max_delete_ahead_secs": 3600
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "delete": true,
+    "startOffset": 3599,
+    "endOffset": 3601
+  },
+  {
+    "name": "max-delete-start-option",
+    "kind": "policy",
+    "settings": {
+      "max_delete_ahead_enabled": true,
+      "max_delete_ahead_secs": 3600,
+      "measure_max_to_start_time": true
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "delete": true,
+    "startOffset": 3599,
+    "endOffset": 3601
+  },
+  {
+    "name": "admin-policy-notice",
+    "kind": "policy",
+    "settings": {
+      "min_create_ahead_enabled": true,
+      "min_create_ahead_secs": 60
+    },
+    "expectErrors": 0,
+    "expectNotices": 1,
+    "admin": true,
+    "startOffset": 59,
+    "endOffset": 120
+  },
+  {
+    "name": "admin-obeys-policy-error",
+    "kind": "policy",
+    "settings": {
+      "min_create_ahead_enabled": true,
+      "min_create_ahead_secs": 60
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "admin": true,
+    "adminObeys": true,
+    "startOffset": 59,
+    "endOffset": 120
+  },
+  {
+    "name": "approved-change-refused",
+    "kind": "policy",
+    "settings": {
+      "approval_enabled": true,
+      "approved_bookings_cannot_be_changed": true
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "delete": true,
+    "startOffset": 3600,
+    "endOffset": 7200
+  },
+  {
+    "name": "pending-change-permitted",
+    "kind": "policy",
+    "settings": {
+      "approval_enabled": true,
+      "approved_bookings_cannot_be_changed": true
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "delete": true,
+    "pending": true,
+    "startOffset": 3600,
+    "endOffset": 7200
+  },
+  {
+    "name": "duration-exact",
+    "kind": "policy",
+    "settings": {
+      "max_duration_enabled": true,
+      "max_duration_secs": 3600
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "start": "2030-01-01 09:00",
+    "end": "2030-01-01 10:00"
+  },
+  {
+    "name": "duration-one-second-over",
+    "kind": "policy",
+    "settings": {
+      "max_duration_enabled": true,
+      "max_duration_secs": 3600
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "start": "2030-01-01 09:00",
+    "end": "2030-01-01 10:00:01"
+  },
+  {
+    "name": "duration-type-exempt",
+    "kind": "policy",
+    "settings": {
+      "max_duration_enabled": true,
+      "max_duration_secs": 3600,
+      "exempt_types": {
+        "max_duration_secs": [
+          "E"
+        ]
+      }
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "type": "E",
+    "start": "2030-01-01 09:00",
+    "end": "2030-01-01 10:00:01"
+  },
+  {
+    "name": "period-duration-overnight-exact",
+    "kind": "policy",
+    "settings": {
+      "max_duration_enabled": true,
+      "max_duration_periods": 2
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "periods": true,
+    "start": "2030-01-01 12:07",
+    "end": "2030-01-02 12:01"
+  },
+  {
+    "name": "period-duration-overnight-over",
+    "kind": "policy",
+    "settings": {
+      "max_duration_enabled": true,
+      "max_duration_periods": 2
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "periods": true,
+    "start": "2030-01-01 12:07",
+    "end": "2030-01-02 12:02"
+  },
+  {
+    "name": "absolute-date-min-exact",
+    "kind": "policy",
+    "settings": {
+      "min_booking_date_enabled": true,
+      "min_booking_date": "2030-01-01"
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "start": "2030-01-01 00:00",
+    "end": "2030-01-01 01:00"
+  },
+  {
+    "name": "absolute-date-min-before",
+    "kind": "policy",
+    "settings": {
+      "min_booking_date_enabled": true,
+      "min_booking_date": "2030-01-01"
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "start": "2029-12-31 23:59:59",
+    "end": "2030-01-01 01:00"
+  },
+  {
+    "name": "absolute-date-max-exact",
+    "kind": "policy",
+    "settings": {
+      "max_booking_date_enabled": true,
+      "max_booking_date": "2030-01-01"
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "start": "2030-01-01 23:00",
+    "end": "2030-01-02 00:00"
+  },
+  {
+    "name": "absolute-date-max-after",
+    "kind": "policy",
+    "settings": {
+      "max_booking_date_enabled": true,
+      "max_booking_date": "2030-01-01"
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "start": "2030-01-01 23:00",
+    "end": "2030-01-02 00:00:01"
+  },
+  {
+    "name": "fixed-opening-already-open",
+    "kind": "policy",
+    "settings": {
+      "max_create_ahead_enabled": true,
+      "max_create_ahead_secs": 172800
+    },
+    "expectErrors": 0,
+    "expectNotices": 0,
+    "openingOffsetMinutes": -2,
+    "startOffset": 0,
+    "endOffset": 60
+  },
+  {
+    "name": "fixed-opening-not-yet-open",
+    "kind": "policy",
+    "settings": {
+      "max_create_ahead_enabled": true,
+      "max_create_ahead_secs": 172800
+    },
+    "expectErrors": 1,
+    "expectNotices": 0,
+    "openingOffsetMinutes": 2,
+    "startOffset": 0,
+    "endOffset": 60
+  },
+  {
+    "name": "area-global-distinction-False",
+    "kind": "quota",
+    "owner": "bob",
+    "interval": "month",
+    "limit": 2,
+    "areaOnly": false,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "area-global-distinction-True",
+    "kind": "quota",
+    "owner": "bob",
+    "interval": "month",
+    "limit": 2,
+    "areaOnly": true,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "zero-count-is-real-limit",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account"
+  },
+  {
+    "name": "zero-duration-is-real-limit",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "number-exemption-does-not-exempt-duration",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00",
+        "type": "E"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true,
+    "ignoreNumberTypes": [
+      "E"
+    ]
+  },
+  {
+    "name": "duration-exemption-does-not-exempt-count",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00",
+        "type": "E"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "ignoreLengthTypes": [
+      "E"
+    ]
+  }
+]

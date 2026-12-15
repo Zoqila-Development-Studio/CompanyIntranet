@@ -1,0 +1,86 @@
+{
+  "scope": "Static source digest; not production configuration or older-tag runtime evidence",
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "v1.12.2",
+  "reportedProductionTagCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "nativeInspectedCommit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+  "blocks": [
+    {
+      "function": "check_interval",
+      "identical": true,
+      "referenceSha256": "6958170d38ecef4b4977ba62fa02036de2f137ef84bd2c42383b3bef707a2236",
+      "reportedTagSha256": "6958170d38ecef4b4977ba62fa02036de2f137ef84bd2c42383b3bef707a2236"
+    },
+    {
+      "function": "adjust_ahead_seconds",
+      "identical": true,
+      "referenceSha256": "dfb2c8f4bf5812770fd6a3b8fc9928229a96b7fe72c488587c65a2ef745a16d6",
+      "reportedTagSha256": "dfb2c8f4bf5812770fd6a3b8fc9928229a96b7fe72c488587c65a2ef745a16d6"
+    },
+    {
+      "function": "get_entry_times_by_user",
+      "identical": true,
+      "referenceSha256": "fc17da87df74fd002b146268044ccd41b25e7b0c83377b2ed701403487f969aa",
+      "reportedTagSha256": "fc17da87df74fd002b146268044ccd41b25e7b0c83377b2ed701403487f969aa"
+    }
+  ],
+  "files": [
+    {
+      "path": "web/mrbs_sql.inc",
+      "referenceSha256": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+      "reportedTagExists": true,
+      "reportedTagSha256": "803c6e2ea90b9f923ebaac7e41de26a1f598c1f56d60e3957aa2f2fbf555bdb9",
+      "identical": false
+    },
+    {
+      "path": "web/functions.inc",
+      "referenceSha256": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+      "reportedTagExists": true,
+      "reportedTagSha256": "9c01801bc254ddbeeebc892d6769c63a20658a64e61bfeebbcbd907088624fc4",
+      "identical": false
+    },
+    {
+      "path": "web/systemdefaults.inc.php",
+      "referenceSha256": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+      "reportedTagExists": true,
+      "reportedTagSha256": "c40c8bc61362b9c825ac16ea2af708411c19dc3876f8850840e1ec046c54b304",
+      "identical": false
+    },
+    {
+      "path": "web/areadefaults.inc.php",
+      "referenceSha256": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6",
+      "reportedTagExists": true,
+      "reportedTagSha256": "ef35b46b25db312ae6c543fc2305b7710aa30d38a236efe461bac424fff6ade7",
+      "identical": false
+    },
+    {
+      "path": "web/edit_area.php",
+      "referenceSha256": "99371b35096cb8405329c5d40471eb62a0893bc01988670187c57b6c896f2eef",
+      "reportedTagExists": true,
+      "reportedTagSha256": "e157aeda0398c85ec46985ef3fb89b09d49abb55a29f3fd9acd7313ff90d9b60",
+      "identical": false
+    },
+    {
+      "path": "web/edit_area_handler.php",
+      "referenceSha256": "72debb05b6dab82ae9dc6f8b76fc33b58be3212e635d2f94cc5b17574a814611",
+      "reportedTagExists": true,
+      "reportedTagSha256": "2d8ad4120e257c3e8cd7377adc3790d4ac8d008992067c89d10cff90ea143f98",
+      "identical": false
+    },
+    {
+      "path": "web/edit_entry_handler.php",
+      "referenceSha256": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+      "reportedTagExists": true,
+      "reportedTagSha256": "0ef4591b06e5c185b95c119ccd5ca3f2a38006c420c0ac2d9c8dfaa5d4c715ab",
+      "identical": false
+    },
+    {
+      "path": "web/lib/MRBS/BookingLocks.php",
+      "referenceSha256": "081b13c9bdfa456f73400976bb4b9ac1968c4a02101358b66d544dc07013acbb",
+      "reportedTagExists": false,
+      "reportedTagSha256": null,
+      "identical": false
+    }
+  ],
+  "applicationDataWrites": 0
+}
