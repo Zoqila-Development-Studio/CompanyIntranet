@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: multiroom preview rolls back all reservations, audit records and mail
+ok 1 - multiroom preview rolls back all reservations, audit records and mail
+  ---
+  duration_ms: 184.9755
+  ...
+# Subtest: a conflict in one room rejects every room/date and reports the conflicting date
+ok 2 - a conflict in one room rejects every room/date and reports the conflicting date
+  ---
+  duration_ms: 53.2753
+  ...
+# Subtest: opposite-order simultaneous batches serialize without double booking
+ok 3 - opposite-order simultaneous batches serialize without double booking
+  ---
+  duration_ms: 47.917
+  ...
+# Subtest: room restrictions and room multiroom policy apply to every batch member
+ok 4 - room restrictions and room multiroom policy apply to every batch member
+  ---
+  duration_ms: 23.719
+  ...
+# Subtest: multiday reservations require explicit policy and validate every crossed date
+ok 5 - multiday reservations require explicit policy and validate every crossed date
+  ---
+  duration_ms: 37.9438
+  ...
+# Subtest: slot boundaries are relative to opening time and DST gaps reject a recurring series
+ok 6 - slot boundaries are relative to opening time and DST gaps reject a recurring series
+  ---
+  duration_ms: 22.3812
+  ...
+# Subtest: calendar date filters resolve each area midnight rather than the first room timezone
+ok 7 - calendar date filters resolve each area midnight rather than the first room timezone
+  ---
+  duration_ms: 47.759
+  ...
+# Subtest: bulk approval and owner cancellation apply every revision in one transaction
+ok 8 - bulk approval and owner cancellation apply every revision in one transaction
+  ---
+  duration_ms: 93.803
+  ...
+# Subtest: a stale revision or an unauthorised booking rolls back every earlier bulk change
+ok 9 - a stale revision or an unauthorised booking rolls back every earlier bulk change
+  ---
+  duration_ms: 85.7242
+  ...
+# Subtest: simultaneous opposite-order bulk decisions produce a single consistent winner
+ok 10 - simultaneous opposite-order bulk decisions produce a single consistent winner
+  ---
+  duration_ms: 76.09
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1200.5901

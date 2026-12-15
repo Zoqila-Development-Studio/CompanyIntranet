@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: off-grid series exceptions survive a moved occurrence and whole-series metadata edits after enabling rounding
+ok 1 - off-grid series exceptions survive a moved occurrence and whole-series metadata edits after enabling rounding
+  ---
+  duration_ms: 2702.1304
+  ...
+# Subtest: approval preserves held off-grid time after entry policy changes and competing rounded writes stay blocked
+ok 2 - approval preserves held off-grid time after entry policy changes and competing rounded writes stay blocked
+  ---
+  duration_ms: 105.3155
+  ...
+# Subtest: current group removal blocks manage imports and approval using the same editor JWT
+not ok 3 - current group removal blocks manage imports and approval using the same editor JWT
+  ---
+  duration_ms: 8.8966
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\slot-rounding-acceptance.cjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    (conn:1827, no: 1062, SQLState: 23000) Duplicate entry 'Independent rounding grant' for key 'name'
+    sql: INSERT INTO `groups`(id,name) VALUES(?,?) - parameters:['b247dcb1-f5c1-45d5-8603-986271f8bd7b','Independent rounding grant']
+  code: 'ER_DUP_ENTRY'
+  name: 'SqlError'
+  stack: |-
+    module.exports.createError (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\misc\errors.js:66:10)
+    PacketNodeEncoded.readError (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\io\packet.js:588:19)
+    Query.handleErrorPacket (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\cmd\parser.js:92:24)
+    Query.readResponsePacket (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\cmd\parser.js:70:21)
+    PacketInputStream.receivePacketBasic (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\io\packet-input-stream.js:85:9)
+    PacketInputStream.onData (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\io\packet-input-stream.js:135:20)
+    Socket.emit (node:events:524:28)
+    addChunk (node:internal/streams/readable:561:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    Readable.push (node:internal/streams/readable:392:5)
+    TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: calendar RRULE EXDATE and moved RECURRENCE-ID keep source keys after rounding and higher-sequence reconciliation
+ok 4 - calendar RRULE EXDATE and moved RECURRENCE-ID keep source keys after rounding and higher-sequence reconciliation
+  ---
+  duration_ms: 134.1197
+  ...
+# Subtest: unchanged historical calendar times stay exact while a changed occurrence alone follows the new entry grid
+ok 5 - unchanged historical calendar times stay exact while a changed occurrence alone follows the new entry grid
+  ---
+  duration_ms: 60.0816
+  ...
+# Subtest: simultaneous independent calendar UIDs rounding into the same slot write exactly one source and reservation
+ok 6 - simultaneous independent calendar UIDs rounding into the same slot write exactly one source and reservation
+  ---
+  duration_ms: 42.0669
+  ...
+# Subtest: simultaneous rounded edit and exact maintenance closure cannot overlap or lose the old booking
+ok 7 - simultaneous rounded edit and exact maintenance closure cannot overlap or lose the old booking
+  ---
+  duration_ms: 68.6049
+  ...
+# Subtest: simultaneous rounded recurring import and series edit are atomic across every date
+ok 8 - simultaneous rounded recurring import and series edit are atomic across every date
+  ---
+  duration_ms: 87.8419
+  ...
+# Subtest: MRBS historical import retains off-grid UTC timestamps and source IDs while enabling rounding for future entries
+ok 9 - MRBS historical import retains off-grid UTC timestamps and source IDs while enabling rounding for future entries
+  ---
+  duration_ms: 37.2197
+  ...
+# Subtest: an explicit repeated-hour offset remains the selected UTC fold for a recurring anchor
+ok 10 - an explicit repeated-hour offset remains the selected UTC fold for a recurring anchor
+  ---
+  duration_ms: 44.9821
+  ...
+# Subtest: rounding-induced conflicts roll back an entire batch while adjacent rounded entries remain legal
+ok 11 - rounding-induced conflicts roll back an entire batch while adjacent rounded entries remain legal
+  ---
+  duration_ms: 103.6955
+  ...
+# Subtest: one normalized conflict rejects every UID in a multi-event calendar without partial source identities
+ok 12 - one normalized conflict rejects every UID in a multi-event calendar without partial source identities
+  ---
+  duration_ms: 82.3346
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4798.1157

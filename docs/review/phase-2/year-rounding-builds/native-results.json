@@ -1,0 +1,20 @@
+[
+  {
+    "tree": "native",
+    "commit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+    "check": "typescript",
+    "exitCode": 0
+  },
+  {
+    "tree": "native",
+    "commit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+    "check": "models",
+    "exitCode": 0
+  },
+  {
+    "tree": "native",
+    "commit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+    "check": "vite",
+    "exitCode": 0
+  }
+]

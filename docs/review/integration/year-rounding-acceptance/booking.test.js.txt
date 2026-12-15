@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: simultaneous reservations cannot double-book; adjacency remains legal
+ok 1 - simultaneous reservations cannot double-book; adjacency remains legal
+  ---
+  duration_ms: 209.8172
+  ...
+# Subtest: recurring conflict rejection is atomic and lists the conflicting date
+ok 2 - recurring conflict rejection is atomic and lists the conflicting date
+  ---
+  duration_ms: 44.7662
+  ...
+# Subtest: two recurring series serialize against the same room
+ok 3 - two recurring series serialize against the same room
+  ---
+  duration_ms: 30.8429
+  ...
+# Subtest: maintenance and employee creation share the overlap invariant
+ok 4 - maintenance and employee creation share the overlap invariant
+  ---
+  duration_ms: 22.7664
+  ...
+# Subtest: edit conflict leaves the original booking intact and concurrent edits use revision
+ok 5 - edit conflict leaves the original booking intact and concurrent edits use revision
+  ---
+  duration_ms: 53.2053
+  ...
+# Subtest: private entries redact details, search and reports before filtering
+ok 6 - private entries redact details, search and reports before filtering
+  ---
+  duration_ms: 4560.746
+  ...
+# Subtest: restricted room access follows current group membership; editor role is not management
+ok 7 - restricted room access follows current group membership; editor role is not management
+  ---
+  duration_ms: 54.8945
+  ...
+# Subtest: room-scoped approvals require grants and reserve pending intervals
+ok 8 - room-scoped approvals require grants and reserve pending intervals
+  ---
+  duration_ms: 45.415
+  ...
+# Subtest: occurrence cancellation preserves remaining series and audit
+ok 9 - occurrence cancellation preserves remaining series and audit
+  ---
+  duration_ms: 44.7552
+  ...
+# Subtest: DST recurrence retains local wall time and supports exceptions
+ok 10 - DST recurrence retains local wall time and supports exceptions
+  ---
+  duration_ms: 6.2904
+  ...
+# Subtest: slots, periods, duration, custom fields and quotas enforce server policies
+ok 11 - slots, periods, duration, custom fields and quotas enforce server policies
+  ---
+  duration_ms: 93.62
+  ...
+# Subtest: inactive rooms keep history and reject new bookings
+ok 12 - inactive rooms keep history and reject new bookings
+  ---
+  duration_ms: 15.8035
+  ...
+# Subtest: MRBS dry run maps status bits and owners; reruns are idempotent
+ok 13 - MRBS dry run maps status bits and owners; reruns are idempotent
+  ---
+  duration_ms: 56.4633
+  ...
+# Subtest: area restrictions cannot be bypassed by a room-only grant
+ok 14 - area restrictions cannot be bypassed by a room-only grant
+  ---
+  duration_ms: 25.1197
+  ...
+# Subtest: global quotas serialize writes across different rooms
+ok 15 - global quotas serialize writes across different rooms
+  ---
+  duration_ms: 35.8367
+  ...
+# Subtest: concurrent identical imports remain idempotent
+ok 16 - concurrent identical imports remain idempotent
+  ---
+  duration_ms: 53.5022
+  ...
+# Subtest: mail delivery uses current permissions and privacy-safe calendar attachments
+ok 17 - mail delivery uses current permissions and privacy-safe calendar attachments
+  ---
+  duration_ms: 394.8861
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7224.0832

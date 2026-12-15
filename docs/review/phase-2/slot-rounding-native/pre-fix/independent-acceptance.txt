@@ -1,0 +1,91 @@
+TAP version 13
+# Subtest: off-grid series exceptions survive a moved occurrence and whole-series metadata edits after enabling rounding
+ok 1 - off-grid series exceptions survive a moved occurrence and whole-series metadata edits after enabling rounding
+  ---
+  duration_ms: 2809.3935
+  ...
+# Subtest: approval preserves held off-grid time after entry policy changes and competing rounded writes stay blocked
+ok 2 - approval preserves held off-grid time after entry policy changes and competing rounded writes stay blocked
+  ---
+  duration_ms: 96.7022
+  ...
+# Subtest: current group removal blocks manage imports and approval using the same editor JWT
+ok 3 - current group removal blocks manage imports and approval using the same editor JWT
+  ---
+  duration_ms: 182.0557
+  ...
+# Subtest: calendar RRULE EXDATE and moved RECURRENCE-ID keep source keys after rounding and higher-sequence reconciliation
+ok 4 - calendar RRULE EXDATE and moved RECURRENCE-ID keep source keys after rounding and higher-sequence reconciliation
+  ---
+  duration_ms: 130.1614
+  ...
+# Subtest: unchanged historical calendar times stay exact while a changed occurrence alone follows the new entry grid
+ok 5 - unchanged historical calendar times stay exact while a changed occurrence alone follows the new entry grid
+  ---
+  duration_ms: 57.3039
+  ...
+# Subtest: simultaneous independent calendar UIDs rounding into the same slot write exactly one source and reservation
+ok 6 - simultaneous independent calendar UIDs rounding into the same slot write exactly one source and reservation
+  ---
+  duration_ms: 41.9911
+  ...
+# Subtest: simultaneous rounded edit and exact maintenance closure cannot overlap or lose the old booking
+ok 7 - simultaneous rounded edit and exact maintenance closure cannot overlap or lose the old booking
+  ---
+  duration_ms: 74.6461
+  ...
+# Subtest: simultaneous rounded recurring import and series edit are atomic across every date
+ok 8 - simultaneous rounded recurring import and series edit are atomic across every date
+  ---
+  duration_ms: 98.2747
+  ...
+# Subtest: MRBS historical import retains off-grid UTC timestamps and source IDs while enabling rounding for future entries
+ok 9 - MRBS historical import retains off-grid UTC timestamps and source IDs while enabling rounding for future entries
+  ---
+  duration_ms: 45.8684
+  ...
+# Subtest: an explicit repeated-hour offset remains the selected UTC fold for a recurring anchor
+not ok 10 - an explicit repeated-hour offset remains the selected UTC fold for a recurring anchor
+  ---
+  duration_ms: 30.8318
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\slot-rounding-acceptance.cjs:146:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        {
+    +     end: '2030-10-27T01:40:00.000Z',
+    +     start: '2030-10-27T01:00:00.000Z'
+    -     end: '2030-10-27T00:40:00.000Z',
+    -     start: '2030-10-27T00:00:00.000Z'
+        }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      start: '2030-10-27T00:00:00.000Z'
+      end: '2030-10-27T00:40:00.000Z'
+  actual:
+    0:
+      start: '2030-10-27T01:00:00.000Z'
+      end: '2030-10-27T01:40:00.000Z'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\scripts\review\slot-rounding-acceptance.cjs:150:59)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4878.1301

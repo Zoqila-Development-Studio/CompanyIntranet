@@ -1,0 +1,76 @@
+{
+  "testedCommit": "b045c43ff0fbbbe3f4196b2165f1c5a59d287058",
+  "initialCandidateCommit": "cd54231431ef5253815fa384c2bb7e84db2049a0",
+  "backendRegistered": {
+    "tests": 207,
+    "pass": 207,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "independentAcceptance": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "exitCode": 0
+  },
+  "initialIndependentAcceptance": {
+    "tests": 10,
+    "pass": 9,
+    "fail": 1,
+    "exitCode": 1
+  },
+  "preliminaryFixedCandidate": {
+    "tests": 12,
+    "pass": 11,
+    "fail": 1,
+    "exitCode": 1,
+    "reason": "Acceptance fixture reused a unique group name; fixed owned harness to add UUID, then reran all12."
+  },
+  "database": {
+    "database": "company_intranet_slot_rounding_acceptance_test",
+    "port": 3317,
+    "version": "12.2.2-MariaDB",
+    "host": "127.0.0.1",
+    "query": "SELECT DATABASE(), @@port, VERSION()",
+    "productionRequests": 0
+  },
+  "cleanup": {
+    "commit": "b045c43ff0fbbbe3f4196b2165f1c5a59d287058",
+    "privateDatabase": "company_intranet_slot_rounding_acceptance_test",
+    "configurationRestored": true,
+    "restrictedAreas": 12,
+    "deactivatedActors": 3,
+    "productionRequests": 0,
+    "scriptSha256": "bd18c6fee81cfddcba0dfcfb308df95ce9483fbfaf19ed1bd60321b88244729d"
+  },
+  "pinnedReference": {
+    "release": "1.13.2",
+    "commit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+    "runtimeComparisons": "Existing resolution-write-source-results.json; no new upstream runtime in this acceptance batch",
+    "sha256": {
+      "web/edit_entry_handler.php": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+      "web/functions.inc": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790"
+    }
+  },
+  "independentScriptSha256": "bd18c6fee81cfddcba0dfcfb308df95ce9483fbfaf19ed1bd60321b88244729d",
+  "reviewedCandidateSha256": {
+    "backend/src/booking/batch.js": "95195b208ed37ea02c4d2ff84a5a9e0a737e2fac78b5151c5097314d320fae87",
+    "backend/src/booking/calendar-import.js": "0f8802eede3b6bf4317f88300ff783563bb14f275353af4e36bf4fb7d4e6e029",
+    "backend/src/booking/importer.js": "2b7b4fc387d8cf3d3f2ccfc9c3a0b7a0ec3b3f6a902c07bf5b7cc4da2c6cd4ed",
+    "backend/src/booking/resolution.js": "0732f056a9179db5c8ae68e39df427f14ffd7b39543e6233f3f41ddd8ad9d3ef",
+    "backend/src/booking/service.js": "57b71e2bfa1129a18099db5d6f3703eb9c88c7be1b9c311a349e9f2f95028e8b",
+    "backend/src/booking/slot-rounding.js": "25f46a70d41b3f890646a7a3dcb9d37edc90ecb2f30b111a4420829580e0baf5"
+  },
+  "productionRequests": 0,
+  "persistentServiceStarts": 0,
+  "serviceRestarts": 0,
+  "rateLimitChanges": 0,
+  "browserChecksThisBatch": 0,
+  "frontendBuildsThisBatch": 0,
+  "packagedUtc": "2026-12-15T07:33:44.005554+00:00"
+}

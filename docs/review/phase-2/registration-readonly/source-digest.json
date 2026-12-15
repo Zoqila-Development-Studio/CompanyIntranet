@@ -1,0 +1,71 @@
+{
+  "scope": "Static upstream version comparison, not deployed production evidence",
+  "reportedProductionTag": "v1.12.2",
+  "reportedProductionTagCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "referenceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "nativeInspectedCommit": "ae91cb261f280d9474da1ad8f2d780f9ff1af2c3",
+  "files": [
+    {
+      "path": "web/registration_handler.php",
+      "previousSha256": "09df6ac8e8f0d4937c7f7381b933b313feefe3fe4cebfed0c3ae17768e7ad137",
+      "pinnedSha256": "09df6ac8e8f0d4937c7f7381b933b313feefe3fe4cebfed0c3ae17768e7ad137",
+      "wholeFileIdentical": true
+    },
+    {
+      "path": "web/view_entry.php",
+      "previousSha256": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e",
+      "pinnedSha256": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e",
+      "wholeFileIdentical": true
+    },
+    {
+      "path": "web/js/view_entry.js.php",
+      "previousSha256": "31f69fbb7a2384b2f131de795d35bd93a65d5526f20c3a1a24790101e24e1a02",
+      "pinnedSha256": "4850a27dd6789ca56e0bdaa7e471cdd7aba7b40601bd169493c96651889bc32e",
+      "wholeFileIdentical": false
+    },
+    {
+      "path": "web/lib/MRBS/Auth/Auth.php",
+      "previousSha256": "d5de579c05959b687f17318d757ab4aba709cd10b1742d02e72c9855f5cae4ab",
+      "pinnedSha256": "36f7054d6ed918fdda488fb9974b1381c689d54ebd82d6400e8751c960bb2b03",
+      "wholeFileIdentical": false
+    },
+    {
+      "path": "web/lib/MRBS/Auth/AuthDb.php",
+      "previousSha256": "3bbdfe32194a25b2ba36e2b983afbae94746d3f5baaf826382289d024021ff91",
+      "pinnedSha256": "9aed18f2594300960f32c5b5f1a4513acb8bb218db6f1a9303e2ed732e6b606f",
+      "wholeFileIdentical": false
+    },
+    {
+      "path": "web/mrbs_auth.inc",
+      "previousSha256": "ebf719a192a853ed4ffc3de4f92a7d0667feee6a4d412b8d73dd61975cd7197c",
+      "pinnedSha256": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+      "wholeFileIdentical": false
+    },
+    {
+      "path": "web/mrbs_sql.inc",
+      "previousSha256": "803c6e2ea90b9f923ebaac7e41de26a1f598c1f56d60e3957aa2f2fbf555bdb9",
+      "pinnedSha256": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+      "wholeFileIdentical": false
+    },
+    {
+      "path": "web/edit_entry.php",
+      "previousSha256": "f1d3f04ebf6fc73c3ead754c386c2aa35018bdd051e61b67184726697bf954be",
+      "pinnedSha256": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e",
+      "wholeFileIdentical": false
+    },
+    {
+      "path": "web/lib/MRBS/Calendar/Map.php",
+      "previousSha256": "8e50688ece0c1097026cb9d222fc37a1059ddc797cf90fe0a527a04d4f771786",
+      "pinnedSha256": "12c241dbed889bff89593baba2caf5fccaf377a49cd8976df55cc4ea92f31d7f",
+      "wholeFileIdentical": false
+    }
+  ],
+  "registrationHelperBlockIdentical": true,
+  "registrationHelperBlockSha256": "6c0e8b01df91335efd5957570e1441d151be596995a52314397fff76b247d795",
+  "sourceFixtureCounts": {
+    "entries": 12,
+    "allowRegistration": 0,
+    "participants": 0
+  },
+  "applicationDataWrites": 0
+}

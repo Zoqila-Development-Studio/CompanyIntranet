@@ -1,0 +1,11 @@
+{
+  "commit": "cd54231431ef5253815fa384c2bb7e84db2049a0",
+  "exitCode": 1,
+  "command": [
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+    "--env-file=C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\slot-rounding-acceptance.env",
+    "--test",
+    "--test-concurrency=1",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\slot-rounding-acceptance.cjs"
+  ]
+}

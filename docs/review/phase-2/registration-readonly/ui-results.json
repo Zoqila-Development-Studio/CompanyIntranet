@@ -1,0 +1,279 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Administrator new booking has registration disabled, capacity default one and subordinate controls disabled",
+    "Allow registration enables limit and window enablers while disabled window quantities remain disabled",
+    "Turning off registrant limit disables the numeric field and offers unlimited registrations",
+    "Enabled zero-capacity registration limit is valid on the actual form",
+    "Opening quantity rejects negative values while closing quantity accepts negative values after event start",
+    "Period-mode registration form describes advance windows relative to 00:00 opening time",
+    "Standard employee cannot configure registration with enable_registration_users default false",
+    "admin baseline booking details omit registration section when allow_registration is false",
+    "standard baseline booking details omit registration section when allow_registration is false",
+    "Source configuration unchanged; forms were inspected and toggled without saving or registering"
+  ],
+  "observations": {
+    "defaultFields": [
+      {
+        "name": "allow_registration",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": false,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registrant_limit_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": true,
+        "disabled": true,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registrant_limit",
+        "type": "number",
+        "value": "1",
+        "checked": false,
+        "disabled": true,
+        "min": "0",
+        "max": null
+      },
+      {
+        "name": "registration_opens_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registration_opens_value",
+        "type": "number",
+        "value": "2",
+        "checked": false,
+        "disabled": true,
+        "min": "0",
+        "max": null
+      },
+      {
+        "name": "registration_opens_units",
+        "type": "select-one",
+        "value": "weeks",
+        "disabled": true,
+        "min": null,
+        "max": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      },
+      {
+        "name": "registration_closes_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": false,
+        "disabled": true,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registration_closes_value",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": true,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registration_closes_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": true,
+        "min": null,
+        "max": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      }
+    ],
+    "enabledFields": [
+      {
+        "name": "allow_registration",
+        "type": "checkbox",
+        "value": "on",
+        "checked": true,
+        "disabled": false,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registrant_limit_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": true,
+        "disabled": false,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registrant_limit",
+        "type": "number",
+        "value": "0",
+        "checked": false,
+        "disabled": false,
+        "min": "0",
+        "max": null
+      },
+      {
+        "name": "registration_opens_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": true,
+        "disabled": false,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registration_opens_value",
+        "type": "number",
+        "value": "14",
+        "checked": false,
+        "disabled": false,
+        "min": "0",
+        "max": null
+      },
+      {
+        "name": "registration_opens_units",
+        "type": "select-one",
+        "value": "weeks",
+        "disabled": false,
+        "min": null,
+        "max": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      },
+      {
+        "name": "registration_closes_enabled",
+        "type": "checkbox",
+        "value": "on",
+        "checked": true,
+        "disabled": false,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registration_closes_value",
+        "type": "number",
+        "value": "-1",
+        "checked": false,
+        "disabled": false,
+        "min": null,
+        "max": null
+      },
+      {
+        "name": "registration_closes_units",
+        "type": "select-one",
+        "value": "seconds",
+        "disabled": false,
+        "min": null,
+        "max": null,
+        "options": [
+          {
+            "value": "seconds",
+            "text": "seconds"
+          },
+          {
+            "value": "minutes",
+            "text": "minutes"
+          },
+          {
+            "value": "hours",
+            "text": "hours"
+          },
+          {
+            "value": "days",
+            "text": "days"
+          },
+          {
+            "value": "weeks",
+            "text": "weeks"
+          }
+        ]
+      }
+    ],
+    "periodText": "Allow registration\t\nSet event capacity\t\nEvent capacity\t\nRegistration opens\t\nseconds\nminutes\nhours\ndays\nweeks\nbefore 00:00\n\nRegistration closes\t\nseconds\nminutes\nhours\ndays\nweeks\nbefore 00:00",
+    "adminDetails": {
+      "title": "Meeting Room Booking System",
+      "registrationSections": 0
+    },
+    "standardDetails": {
+      "title": "Meeting Room Booking System",
+      "registrationSections": 0
+    }
+  },
+  "applicationDataWrites": 0,
+  "nativeVerification": false,
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728"
+}
