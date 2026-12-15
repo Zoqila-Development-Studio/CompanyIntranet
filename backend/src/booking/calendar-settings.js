@@ -20,6 +20,7 @@ const optionsSchema = z
       .default([])
       .transform((x) => [...new Set(x)].sort()),
     yearStartMonth: z.number().int().min(0).max(12).default(1),
+    maxSlotsForYearView: z.number().int().min(0).max(172800).default(4),
     showMiniCalendars: z.boolean().default(true),
     miniCalendarsAbove: z.boolean().default(false),
     showWeekNumbers: z.boolean().default(false),

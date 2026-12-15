@@ -92,6 +92,25 @@ export default function BookingCalendarSettings({
               </select>
             </label>
             <label className="grid gap-1 text-sm">
+              Year navigation slot limit
+              <Input
+                aria-label="Year navigation slot limit"
+                type="number"
+                min={0}
+                max={172800}
+                step={1}
+                value={draft.maxSlotsForYearView}
+                onChange={(e) =>
+                  set("maxSlotsForYearView", Number(e.target.value))
+                }
+              />
+              <span className="text-xs text-muted-foreground">
+                Show Year navigation when each room has at most this many daily
+                slots. Zero hides the shortcut; saved Year views remain
+                available.
+              </span>
+            </label>
+            <label className="grid gap-1 text-sm">
               Default site / area
               <select
                 aria-label="Default calendar area"

@@ -16,6 +16,7 @@ export const calendarDefaults = {
   weekStartsOn: 0,
   hiddenDays: [] as number[],
   yearStartMonth: 1,
+  maxSlotsForYearView: 4,
   showMiniCalendars: true,
   miniCalendarsAbove: false,
   showWeekNumbers: false,
