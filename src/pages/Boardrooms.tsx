@@ -1277,6 +1277,14 @@ export default function Boardrooms({
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                 />
               </label>
+            {formRoom?.policy.slotAlignment === "round" &&
+              !formRoom.policy.forceSlots &&
+              !formRoom.policy.periods?.length && (
+                <p className="text-sm text-muted-foreground">
+                  When times change, reservations round outwards to complete
+                  slots. Preview shows the reserved start and end.
+                </p>
+              )}
             {showAllDay && (
               <label className="flex items-center gap-2 text-sm font-medium">
                 <input
