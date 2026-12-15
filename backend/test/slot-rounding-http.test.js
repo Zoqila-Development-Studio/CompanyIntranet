@@ -121,14 +121,12 @@ before(async () => {
   app.use(express.json());
   app.use("/booking", require("../src/booking/routes").router);
   app.use((error, req, res, next) =>
-    res
-      .status(error.status || 500)
-      .json({
-        success: false,
-        message: error.message,
-        conflicts: error.conflicts,
-        issues: error.issues,
-      }),
+    res.status(error.status || 500).json({
+      success: false,
+      message: error.message,
+      conflicts: error.conflicts,
+      issues: error.issues,
+    }),
   );
   server = app.listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));
@@ -524,4 +522,48 @@ test("actual clock writes preserve explicit repeated-hour identity and use the n
   const saved = (await request("/reservations/" + response.data.ids[0])).data;
   assert.equal(saved.start, "2030-10-05T15:30:00.000Z");
   assert.equal(saved.end, "2030-10-05T16:10:00.000Z");
+});
+test("recurring previews and stored occurrences retain the explicit anchor fold", async () => {
+  for (const [offset, hour] of [
+    ["+01:00", "00"],
+    ["+00:00", "01"],
+  ]) {
+    const { room } = await fixture(
+      { open: "00:00", close: "04:00" },
+      "Europe/London",
+    );
+    const body = {
+      ...input(room),
+      start: "2030-10-27T01:07" + offset,
+      end: "2030-10-27T01:33" + offset,
+      recurrence: { frequency: "daily", count: 1 },
+    };
+    const expected = [
+      {
+        start: `2030-10-27T${hour}:00:00.000Z`,
+        end: `2030-10-27T${hour}:40:00.000Z`,
+      },
+    ];
+    const preview = await request("/preview", user, "POST", body);
+    assert.equal(preview.status, 200, preview.message);
+    assert.deepEqual(preview.data.occurrences, expected);
+    const created = await request("/reservations", user, "POST", body);
+    assert.equal(created.status, 200, created.message);
+    const saved = (await request("/reservations/" + created.data.ids[0])).data;
+    assert.equal(saved.start, expected[0].start);
+    assert.equal(saved.end, expected[0].end);
+    assert.equal(saved.series_start, expected[0].start);
+  }
+  const { room } = await fixture(
+    { open: "00:00", close: "04:00" },
+    "Europe/London",
+  );
+  const weekly = await request("/preview", user, "POST", {
+    ...input(room),
+    start: "2030-10-20T01:07+01:00",
+    end: "2030-10-20T01:33+01:00",
+    recurrence: { frequency: "weekly", count: 2 },
+  });
+  assert.equal(weekly.status, 200, weekly.message);
+  assert.equal(weekly.data.occurrences[1].start, "2030-10-27T00:00:00.000Z");
 });

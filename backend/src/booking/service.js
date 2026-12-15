@@ -561,7 +561,7 @@ function expand(input, zone, allowZero = false) {
     throw new BookingError(400, "Recurrence has no occurrences");
   return dates
     .map((d) => {
-      const value = DateTime.fromObject(
+      let value = DateTime.fromObject(
         {
           year: d.getUTCFullYear(),
           month: d.getUTCMonth() + 1,
@@ -573,6 +573,14 @@ function expand(input, zone, allowZero = false) {
         },
         { zone },
       );
+      // A floating recurrence date can map to two real instants when clocks
+      // repeat. Prefer the anchor's explicit offset if that fold exists;
+      // otherwise retain the sole area-local instant for the date.
+      value =
+        value
+          .getPossibleOffsets()
+          .find((candidate) => candidate.offset === start.offset) ||
+        value;
       if (value.hour !== d.getUTCHours() || value.minute !== d.getUTCMinutes())
         throw new BookingError(
           400,
