@@ -1,0 +1,73 @@
+{
+  "pdf": {
+    "pages": 1,
+    "width": 595.280029296875,
+    "height": 841.8900146484375,
+    "hasExpectedTitle": true,
+    "omitsHiddenNotes": true,
+    "omitsUnmatchedPrivateTitle": true
+  },
+  "client-all-pages.csv": {
+    "rowsIncludingHeader": 14,
+    "columns": [
+      "title",
+      "area_name",
+      "room_name",
+      "local_start",
+      "local_end",
+      "duration_minutes",
+      "period_count",
+      "timezone",
+      "type",
+      "status",
+      "owner_name",
+      "owner_email",
+      "private",
+      "confirmed"
+    ]
+  },
+  "client-filtered.csv": {
+    "rowsIncludingHeader": 2,
+    "columns": [
+      "title",
+      "area_name",
+      "room_name",
+      "local_start",
+      "local_end",
+      "duration_minutes",
+      "period_count",
+      "timezone",
+      "type",
+      "status",
+      "owner_name",
+      "owner_email",
+      "private",
+      "confirmed"
+    ]
+  },
+  "form-unfiltered.csv": {
+    "rowsIncludingHeader": 14,
+    "columns": [
+      "title",
+      "area_name",
+      "room_name",
+      "local_start",
+      "local_end",
+      "duration_minutes",
+      "period_count",
+      "timezone",
+      "type",
+      "status",
+      "owner_name",
+      "owner_email",
+      "notes",
+      "private",
+      "confirmed"
+    ]
+  },
+  "xlsx": {
+    "rowsIncludingHeader": 2,
+    "paperSize": 1,
+    "orientation": "landscape"
+  }
+}

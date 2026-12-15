@@ -1,0 +1,71 @@
+node-v22.12.0.exe : (node:35312) ExperimentalWarning: Type Stripping is an experimental feature and might change at
+any time
+At line:4 char:1
++ & '../node-runtime/node-v22.12.0.exe' --experimental-strip-types --te ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:35312) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:440) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: Backend generated model stays identical to the canonical frontend source
+ok 1 - Backend generated model stays identical to the canonical frontend source
+  ---
+  duration_ms: 777.8534
+  ...
+# Subtest: Missing reserved-name custom fields remain blank while explicit values remain searchable and exportable
+ok 2 - Missing reserved-name custom fields remain blank while explicit values remain searchable and exportable
+  ---
+  duration_ms: 12.9532
+  ...
+# Subtest: Smart search matches the six actual source cases and hidden original columns
+ok 3 - Smart search matches the six actual source cases and hidden original columns
+  ---
+  duration_ms: 5.2884
+  ...
+# Subtest: Normalization, literal syntax, empty negatives and quoted exclusions agree across runtimes
+ok 4 - Normalization, literal syntax, empty negatives and quoted exclusions agree across runtimes
+  ---
+  duration_ms: 1.1603
+  ...
+# Subtest: String collator, numeric/custom fields, UTC time and stable multisort match server results
+ok 5 - String collator, numeric/custom fields, UTC time and stable multisort match server results
+  ---
+  duration_ms: 1.1927
+  ...
+# Subtest: Sort cycles asc/desc/unsorted with optional stable multi-column ordering
+ok 6 - Sort cycles asc/desc/unsorted with optional stable multi-column ordering
+  ---
+  duration_ms: 0.3944
+  ...
+# Subtest: Column movement preserves IDs and rejects outside/drop values
+ok 7 - Column movement preserves IDs and rejects outside/drop values
+  ---
+  duration_ms: 0.3101
+  ...
+# Subtest: Optional owner preferences contain only layout; malformed and revoked columns cannot supply data
+ok 8 - Optional owner preferences contain only layout; malformed and revoked columns cannot supply data
+  ---
+  duration_ms: 0.8751
+  ...
+# Subtest: Table export parameters preserve original form scope while sending all matching-page presentation
+ok 9 - Table export parameters preserve original form scope while sending all matching-page presentation
+  ---
+  duration_ms: 0.6469
+  ...
+# Subtest: Copy protects formula cells and Print escapes stored markup in visible columns only
+ok 10 - Copy protects formula cells and Print escapes stored markup in visible columns only
+  ---
+  duration_ms: 1.0299
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1074.0267

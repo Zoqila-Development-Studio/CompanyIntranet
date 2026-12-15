@@ -1,0 +1,32 @@
+{
+  "testedCommit": "5c60c2dde5f03e306d808bf0e2a35db0fe6410ea",
+  "checks": [
+    "Detailed table defaults to25 with10/25/50/100/All and optional owner persistence off",
+    "First/previous/number/next/last paging and All use the complete authorised dataset",
+    "Smart search matches source word/phrase/exclusion/literal cases and native accent normalization",
+    "Hidden original columns remain searchable without being displayed",
+    "Actual header drag and keyboard move buttons reorder stable column identities",
+    "Heading sort cycles and Shift multi-sort expose accessible direction and priority",
+    "CSV on page2 includes all13 matching rows, current visible columns/order and formula protection",
+    "Filtered table CSV uses hidden-field search while omitting hidden output fields",
+    "Excel follows filtered/visible table data with independent Letter landscape settings",
+    "Actual PDF content and A4 portrait remain independent of Excel settings",
+    "Actual clipboard Copy uses the fresh filtered visible table records",
+    "Print opens escaped current-access HTML for all matching visible columns",
+    "Form CSV remains independent of local table search and visibility",
+    "Default report reload resets table search, layout, paging and manual sort like source stateSave=false",
+    "Opt-in owner layout restores preferences without storing rows, titles, search or credentials",
+    "Account switch isolates preferences and malformed owner storage safely resets",
+    "Denied browser preference storage reports failure without breaking authorised rows",
+    "Fresh export after same-session detail removal clears cached private content and private search matches",
+    "Auth-token changes discard a held private export before any file output",
+    "Ordinary Run report discards a held old-auth private response while clearing its own loading flag",
+    "Current group removal removes restricted report rows and all-page export content with the same JWT",
+    "Actual saved Dark Professional and company branding fit desktop/tablet/phone with table-contained scrolling",
+    "No uncaught browser exceptions"
+  ],
+  "errors": [],
+  "cleanup": true,
+  "minimumRemainingRequests": 544,
+  "scope": "Actual native AdminPanel reports, local MariaDB3317, API3203/SPA5203, synthetic owners/current grants; optional preferences only."
+}
