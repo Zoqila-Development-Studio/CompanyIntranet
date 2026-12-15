@@ -1,0 +1,1827 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "mode": "Pinned runtime source comparisons; native override implementation remains pending",
+  "checks": [
+    "Switching the global override on and off preserves stored area resolutions and actual reservation timestamps",
+    "Disabled override calendars use each stored clock resolution and the four named periods",
+    "Enabled override replaces all three clock resolutions and leaves period resolution unchanged",
+    "Period form defaults, All Day, administrator values and calendar labels remain unchanged",
+    "Disabling the override restores all original forms, calendars, administrator values and booking-edit values",
+    "Administrator area forms expose the forced clock resolution while SQL retains the original values",
+    "A divisible clock area has twenty-five twenty-minute rows and All Day ends at 16:20",
+    "Pinned nondivisible-area inconsistency is observed: calendar ends at 16:20 while the form offers twenty-seven units through 17:00",
+    "Pinned overnight inconsistency is observed: calendar ends at 01:40 while All Day in the form ends at 02:00",
+    "Ninety-minute clock defaults round to one hundred minutes at twenty-minute resolution",
+    "Pinned existing-edit defect is observed: an unchanged 09:00\u201310:30 booking is displayed as 09:00\u201309:20 after its old end disappears from the options",
+    "An indivisible global default day produces an MRBS configuration error before login"
+  ],
+  "observations": {
+    "off": {
+      "stored": {
+        "areas": [
+          [
+            "66",
+            "1800",
+            "0"
+          ],
+          [
+            "67",
+            "2700",
+            "0"
+          ],
+          [
+            "68",
+            "1800",
+            "1"
+          ],
+          [
+            "69",
+            "1800",
+            "0"
+          ]
+        ],
+        "bookingTimes": [
+          1900054800,
+          1900060200
+        ]
+      },
+      "forms": [
+        {
+          "label": "Clock30",
+          "start": {
+            "selected": "28800",
+            "options": [
+              {
+                "value": "28800",
+                "label": "08:00"
+              },
+              {
+                "value": "30600",
+                "label": "08:30"
+              },
+              {
+                "value": "32400",
+                "label": "09:00"
+              },
+              {
+                "value": "34200",
+                "label": "09:30"
+              },
+              {
+                "value": "36000",
+                "label": "10:00"
+              },
+              {
+                "value": "37800",
+                "label": "10:30"
+              },
+              {
+                "value": "39600",
+                "label": "11:00"
+              },
+              {
+                "value": "41400",
+                "label": "11:30"
+              },
+              {
+                "value": "43200",
+                "label": "12:00"
+              },
+              {
+                "value": "45000",
+                "label": "12:30"
+              },
+              {
+                "value": "46800",
+                "label": "13:00"
+              },
+              {
+                "value": "48600",
+                "label": "13:30"
+              },
+              {
+                "value": "50400",
+                "label": "14:00"
+              },
+              {
+                "value": "52200",
+                "label": "14:30"
+              },
+              {
+                "value": "54000",
+                "label": "15:00"
+              },
+              {
+                "value": "55800",
+                "label": "15:30"
+              },
+              {
+                "value": "57600",
+                "label": "16:00"
+              }
+            ]
+          },
+          "end": {
+            "selected": "34200",
+            "options": [
+              {
+                "value": "30600",
+                "label": "08:30\u00a0\u00a0(30 minutes)"
+              },
+              {
+                "value": "32400",
+                "label": "09:00\u00a0\u00a0(1 hour)"
+              },
+              {
+                "value": "34200",
+                "label": "09:30\u00a0\u00a0(1.5 hours)"
+              },
+              {
+                "value": "36000",
+                "label": "10:00\u00a0\u00a0(2 hours)"
+              },
+              {
+                "value": "37800",
+                "label": "10:30\u00a0\u00a0(2.5 hours)"
+              },
+              {
+                "value": "39600",
+                "label": "11:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "41400",
+                "label": "11:30\u00a0\u00a0(3.5 hours)"
+              },
+              {
+                "value": "43200",
+                "label": "12:00\u00a0\u00a0(4 hours)"
+              },
+              {
+                "value": "45000",
+                "label": "12:30\u00a0\u00a0(4.5 hours)"
+              },
+              {
+                "value": "46800",
+                "label": "13:00\u00a0\u00a0(5 hours)"
+              },
+              {
+                "value": "48600",
+                "label": "13:30\u00a0\u00a0(5.5 hours)"
+              },
+              {
+                "value": "50400",
+                "label": "14:00\u00a0\u00a0(6 hours)"
+              },
+              {
+                "value": "52200",
+                "label": "14:30\u00a0\u00a0(6.5 hours)"
+              },
+              {
+                "value": "54000",
+                "label": "15:00\u00a0\u00a0(7 hours)"
+              },
+              {
+                "value": "55800",
+                "label": "15:30\u00a0\u00a0(7.5 hours)"
+              },
+              {
+                "value": "57600",
+                "label": "16:00\u00a0\u00a0(8 hours)"
+              },
+              {
+                "value": "59400",
+                "label": "16:30\u00a0\u00a0(8.5 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "28800",
+            "end": "59400"
+          },
+          "calendar": {
+            "resolution": "1800",
+            "labels": [
+              "08:00",
+              "08:30",
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00"
+            ],
+            "rows": 17
+          },
+          "administratorResolution": "30"
+        },
+        {
+          "label": "Clock45",
+          "start": {
+            "selected": "28800",
+            "options": [
+              {
+                "value": "28800",
+                "label": "08:00"
+              },
+              {
+                "value": "31500",
+                "label": "08:45"
+              },
+              {
+                "value": "34200",
+                "label": "09:30"
+              },
+              {
+                "value": "36900",
+                "label": "10:15"
+              },
+              {
+                "value": "39600",
+                "label": "11:00"
+              },
+              {
+                "value": "42300",
+                "label": "11:45"
+              },
+              {
+                "value": "45000",
+                "label": "12:30"
+              },
+              {
+                "value": "47700",
+                "label": "13:15"
+              },
+              {
+                "value": "50400",
+                "label": "14:00"
+              },
+              {
+                "value": "53100",
+                "label": "14:45"
+              },
+              {
+                "value": "55800",
+                "label": "15:30"
+              },
+              {
+                "value": "58500",
+                "label": "16:15"
+              }
+            ]
+          },
+          "end": {
+            "selected": "34200",
+            "options": [
+              {
+                "value": "31500",
+                "label": "08:45\u00a0\u00a0(45 minutes)"
+              },
+              {
+                "value": "34200",
+                "label": "09:30\u00a0\u00a0(1.5 hours)"
+              },
+              {
+                "value": "36900",
+                "label": "10:15\u00a0\u00a0(2.25 hours)"
+              },
+              {
+                "value": "39600",
+                "label": "11:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "42300",
+                "label": "11:45\u00a0\u00a0(3.75 hours)"
+              },
+              {
+                "value": "45000",
+                "label": "12:30\u00a0\u00a0(4.5 hours)"
+              },
+              {
+                "value": "47700",
+                "label": "13:15\u00a0\u00a0(5.25 hours)"
+              },
+              {
+                "value": "50400",
+                "label": "14:00\u00a0\u00a0(6 hours)"
+              },
+              {
+                "value": "53100",
+                "label": "14:45\u00a0\u00a0(6.75 hours)"
+              },
+              {
+                "value": "55800",
+                "label": "15:30\u00a0\u00a0(7.5 hours)"
+              },
+              {
+                "value": "58500",
+                "label": "16:15\u00a0\u00a0(8.25 hours)"
+              },
+              {
+                "value": "61200",
+                "label": "17:00\u00a0\u00a0(9 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "28800",
+            "end": "61200"
+          },
+          "calendar": {
+            "resolution": "2700",
+            "labels": [
+              "08:00",
+              "08:45",
+              "09:30",
+              "10:15",
+              "11:00",
+              "11:45",
+              "12:30",
+              "13:15",
+              "14:00",
+              "14:45",
+              "15:30",
+              "16:15"
+            ],
+            "rows": 12
+          },
+          "administratorResolution": "45"
+        },
+        {
+          "label": "Periods",
+          "start": {
+            "selected": "43200",
+            "options": [
+              {
+                "value": "43200",
+                "label": "Assembly"
+              },
+              {
+                "value": "43260",
+                "label": "Workshop"
+              },
+              {
+                "value": "43320",
+                "label": "Review"
+              },
+              {
+                "value": "43380",
+                "label": "Wrap-up"
+              }
+            ]
+          },
+          "end": {
+            "selected": "43320",
+            "options": [
+              {
+                "value": "43200",
+                "label": "Assembly\u00a0\u00a0(1 period)"
+              },
+              {
+                "value": "43260",
+                "label": "Workshop\u00a0\u00a0(2 periods)"
+              },
+              {
+                "value": "43320",
+                "label": "Review\u00a0\u00a0(3 periods)"
+              },
+              {
+                "value": "43380",
+                "label": "Wrap-up\u00a0\u00a0(4 periods)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "43200",
+            "end": "43380"
+          },
+          "calendar": {
+            "resolution": "60",
+            "labels": [
+              "Assembly",
+              "Workshop",
+              "Review",
+              "Wrap-up"
+            ],
+            "rows": 4
+          },
+          "administratorResolution": "1"
+        },
+        {
+          "label": "Overnight",
+          "start": {
+            "selected": "75600",
+            "options": [
+              {
+                "value": "75600",
+                "label": "21:00"
+              },
+              {
+                "value": "77400",
+                "label": "21:30"
+              },
+              {
+                "value": "79200",
+                "label": "22:00"
+              },
+              {
+                "value": "81000",
+                "label": "22:30"
+              },
+              {
+                "value": "82800",
+                "label": "23:00"
+              },
+              {
+                "value": "84600",
+                "label": "23:30"
+              },
+              {
+                "value": "86400",
+                "label": "* 00:00"
+              },
+              {
+                "value": "88200",
+                "label": "* 00:30"
+              },
+              {
+                "value": "90000",
+                "label": "* 01:00"
+              },
+              {
+                "value": "91800",
+                "label": "* 01:30"
+              }
+            ]
+          },
+          "end": {
+            "selected": "81000",
+            "options": [
+              {
+                "value": "77400",
+                "label": "21:30\u00a0\u00a0(30 minutes)"
+              },
+              {
+                "value": "79200",
+                "label": "22:00\u00a0\u00a0(1 hour)"
+              },
+              {
+                "value": "81000",
+                "label": "22:30\u00a0\u00a0(1.5 hours)"
+              },
+              {
+                "value": "82800",
+                "label": "23:00\u00a0\u00a0(2 hours)"
+              },
+              {
+                "value": "84600",
+                "label": "23:30\u00a0\u00a0(2.5 hours)"
+              },
+              {
+                "value": "86400",
+                "label": "* 00:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "88200",
+                "label": "* 00:30\u00a0\u00a0(3.5 hours)"
+              },
+              {
+                "value": "90000",
+                "label": "* 01:00\u00a0\u00a0(4 hours)"
+              },
+              {
+                "value": "91800",
+                "label": "* 01:30\u00a0\u00a0(4.5 hours)"
+              },
+              {
+                "value": "93600",
+                "label": "* 02:00\u00a0\u00a0(5 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "75600",
+            "end": "93600"
+          },
+          "calendar": {
+            "resolution": "1800",
+            "labels": [
+              "21:00",
+              "21:30",
+              "22:00",
+              "22:30",
+              "23:00",
+              "23:30",
+              "* 00:00",
+              "* 00:30",
+              "* 01:00",
+              "* 01:30"
+            ],
+            "rows": 10
+          },
+          "administratorResolution": "30"
+        }
+      ],
+      "existingBookingForm": {
+        "start": "32400",
+        "end": "37800"
+      }
+    },
+    "on": {
+      "stored": {
+        "areas": [
+          [
+            "66",
+            "1800",
+            "0"
+          ],
+          [
+            "67",
+            "2700",
+            "0"
+          ],
+          [
+            "68",
+            "1800",
+            "1"
+          ],
+          [
+            "69",
+            "1800",
+            "0"
+          ]
+        ],
+        "bookingTimes": [
+          1900054800,
+          1900060200
+        ]
+      },
+      "forms": [
+        {
+          "label": "Clock30",
+          "start": {
+            "selected": "28800",
+            "options": [
+              {
+                "value": "28800",
+                "label": "08:00"
+              },
+              {
+                "value": "30000",
+                "label": "08:20"
+              },
+              {
+                "value": "31200",
+                "label": "08:40"
+              },
+              {
+                "value": "32400",
+                "label": "09:00"
+              },
+              {
+                "value": "33600",
+                "label": "09:20"
+              },
+              {
+                "value": "34800",
+                "label": "09:40"
+              },
+              {
+                "value": "36000",
+                "label": "10:00"
+              },
+              {
+                "value": "37200",
+                "label": "10:20"
+              },
+              {
+                "value": "38400",
+                "label": "10:40"
+              },
+              {
+                "value": "39600",
+                "label": "11:00"
+              },
+              {
+                "value": "40800",
+                "label": "11:20"
+              },
+              {
+                "value": "42000",
+                "label": "11:40"
+              },
+              {
+                "value": "43200",
+                "label": "12:00"
+              },
+              {
+                "value": "44400",
+                "label": "12:20"
+              },
+              {
+                "value": "45600",
+                "label": "12:40"
+              },
+              {
+                "value": "46800",
+                "label": "13:00"
+              },
+              {
+                "value": "48000",
+                "label": "13:20"
+              },
+              {
+                "value": "49200",
+                "label": "13:40"
+              },
+              {
+                "value": "50400",
+                "label": "14:00"
+              },
+              {
+                "value": "51600",
+                "label": "14:20"
+              },
+              {
+                "value": "52800",
+                "label": "14:40"
+              },
+              {
+                "value": "54000",
+                "label": "15:00"
+              },
+              {
+                "value": "55200",
+                "label": "15:20"
+              },
+              {
+                "value": "56400",
+                "label": "15:40"
+              },
+              {
+                "value": "57600",
+                "label": "16:00"
+              }
+            ]
+          },
+          "end": {
+            "selected": "34800",
+            "options": [
+              {
+                "value": "30000",
+                "label": "08:20\u00a0\u00a0(20 minutes)"
+              },
+              {
+                "value": "31200",
+                "label": "08:40\u00a0\u00a0(40 minutes)"
+              },
+              {
+                "value": "32400",
+                "label": "09:00\u00a0\u00a0(1 hour)"
+              },
+              {
+                "value": "33600",
+                "label": "09:20\u00a0\u00a0(1.333 hours)"
+              },
+              {
+                "value": "34800",
+                "label": "09:40\u00a0\u00a0(1.667 hours)"
+              },
+              {
+                "value": "36000",
+                "label": "10:00\u00a0\u00a0(2 hours)"
+              },
+              {
+                "value": "37200",
+                "label": "10:20\u00a0\u00a0(2.333 hours)"
+              },
+              {
+                "value": "38400",
+                "label": "10:40\u00a0\u00a0(2.667 hours)"
+              },
+              {
+                "value": "39600",
+                "label": "11:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "40800",
+                "label": "11:20\u00a0\u00a0(3.333 hours)"
+              },
+              {
+                "value": "42000",
+                "label": "11:40\u00a0\u00a0(3.667 hours)"
+              },
+              {
+                "value": "43200",
+                "label": "12:00\u00a0\u00a0(4 hours)"
+              },
+              {
+                "value": "44400",
+                "label": "12:20\u00a0\u00a0(4.333 hours)"
+              },
+              {
+                "value": "45600",
+                "label": "12:40\u00a0\u00a0(4.667 hours)"
+              },
+              {
+                "value": "46800",
+                "label": "13:00\u00a0\u00a0(5 hours)"
+              },
+              {
+                "value": "48000",
+                "label": "13:20\u00a0\u00a0(5.333 hours)"
+              },
+              {
+                "value": "49200",
+                "label": "13:40\u00a0\u00a0(5.667 hours)"
+              },
+              {
+                "value": "50400",
+                "label": "14:00\u00a0\u00a0(6 hours)"
+              },
+              {
+                "value": "51600",
+                "label": "14:20\u00a0\u00a0(6.333 hours)"
+              },
+              {
+                "value": "52800",
+                "label": "14:40\u00a0\u00a0(6.667 hours)"
+              },
+              {
+                "value": "54000",
+                "label": "15:00\u00a0\u00a0(7 hours)"
+              },
+              {
+                "value": "55200",
+                "label": "15:20\u00a0\u00a0(7.333 hours)"
+              },
+              {
+                "value": "56400",
+                "label": "15:40\u00a0\u00a0(7.667 hours)"
+              },
+              {
+                "value": "57600",
+                "label": "16:00\u00a0\u00a0(8 hours)"
+              },
+              {
+                "value": "58800",
+                "label": "16:20\u00a0\u00a0(8.333 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "28800",
+            "end": "58800"
+          },
+          "calendar": {
+            "resolution": "1200",
+            "labels": [
+              "08:00",
+              "08:20",
+              "08:40",
+              "09:00",
+              "09:20",
+              "09:40",
+              "10:00",
+              "10:20",
+              "10:40",
+              "11:00",
+              "11:20",
+              "11:40",
+              "12:00",
+              "12:20",
+              "12:40",
+              "13:00",
+              "13:20",
+              "13:40",
+              "14:00",
+              "14:20",
+              "14:40",
+              "15:00",
+              "15:20",
+              "15:40",
+              "16:00"
+            ],
+            "rows": 25
+          },
+          "administratorResolution": "20"
+        },
+        {
+          "label": "Clock45",
+          "start": {
+            "selected": "28800",
+            "options": [
+              {
+                "value": "28800",
+                "label": "08:00"
+              },
+              {
+                "value": "30000",
+                "label": "08:20"
+              },
+              {
+                "value": "31200",
+                "label": "08:40"
+              },
+              {
+                "value": "32400",
+                "label": "09:00"
+              },
+              {
+                "value": "33600",
+                "label": "09:20"
+              },
+              {
+                "value": "34800",
+                "label": "09:40"
+              },
+              {
+                "value": "36000",
+                "label": "10:00"
+              },
+              {
+                "value": "37200",
+                "label": "10:20"
+              },
+              {
+                "value": "38400",
+                "label": "10:40"
+              },
+              {
+                "value": "39600",
+                "label": "11:00"
+              },
+              {
+                "value": "40800",
+                "label": "11:20"
+              },
+              {
+                "value": "42000",
+                "label": "11:40"
+              },
+              {
+                "value": "43200",
+                "label": "12:00"
+              },
+              {
+                "value": "44400",
+                "label": "12:20"
+              },
+              {
+                "value": "45600",
+                "label": "12:40"
+              },
+              {
+                "value": "46800",
+                "label": "13:00"
+              },
+              {
+                "value": "48000",
+                "label": "13:20"
+              },
+              {
+                "value": "49200",
+                "label": "13:40"
+              },
+              {
+                "value": "50400",
+                "label": "14:00"
+              },
+              {
+                "value": "51600",
+                "label": "14:20"
+              },
+              {
+                "value": "52800",
+                "label": "14:40"
+              },
+              {
+                "value": "54000",
+                "label": "15:00"
+              },
+              {
+                "value": "55200",
+                "label": "15:20"
+              },
+              {
+                "value": "56400",
+                "label": "15:40"
+              },
+              {
+                "value": "57600",
+                "label": "16:00"
+              },
+              {
+                "value": "58800",
+                "label": "16:20"
+              },
+              {
+                "value": "60000",
+                "label": "16:40"
+              }
+            ]
+          },
+          "end": {
+            "selected": "34800",
+            "options": [
+              {
+                "value": "30000",
+                "label": "08:20\u00a0\u00a0(20 minutes)"
+              },
+              {
+                "value": "31200",
+                "label": "08:40\u00a0\u00a0(40 minutes)"
+              },
+              {
+                "value": "32400",
+                "label": "09:00\u00a0\u00a0(1 hour)"
+              },
+              {
+                "value": "33600",
+                "label": "09:20\u00a0\u00a0(1.333 hours)"
+              },
+              {
+                "value": "34800",
+                "label": "09:40\u00a0\u00a0(1.667 hours)"
+              },
+              {
+                "value": "36000",
+                "label": "10:00\u00a0\u00a0(2 hours)"
+              },
+              {
+                "value": "37200",
+                "label": "10:20\u00a0\u00a0(2.333 hours)"
+              },
+              {
+                "value": "38400",
+                "label": "10:40\u00a0\u00a0(2.667 hours)"
+              },
+              {
+                "value": "39600",
+                "label": "11:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "40800",
+                "label": "11:20\u00a0\u00a0(3.333 hours)"
+              },
+              {
+                "value": "42000",
+                "label": "11:40\u00a0\u00a0(3.667 hours)"
+              },
+              {
+                "value": "43200",
+                "label": "12:00\u00a0\u00a0(4 hours)"
+              },
+              {
+                "value": "44400",
+                "label": "12:20\u00a0\u00a0(4.333 hours)"
+              },
+              {
+                "value": "45600",
+                "label": "12:40\u00a0\u00a0(4.667 hours)"
+              },
+              {
+                "value": "46800",
+                "label": "13:00\u00a0\u00a0(5 hours)"
+              },
+              {
+                "value": "48000",
+                "label": "13:20\u00a0\u00a0(5.333 hours)"
+              },
+              {
+                "value": "49200",
+                "label": "13:40\u00a0\u00a0(5.667 hours)"
+              },
+              {
+                "value": "50400",
+                "label": "14:00\u00a0\u00a0(6 hours)"
+              },
+              {
+                "value": "51600",
+                "label": "14:20\u00a0\u00a0(6.333 hours)"
+              },
+              {
+                "value": "52800",
+                "label": "14:40\u00a0\u00a0(6.667 hours)"
+              },
+              {
+                "value": "54000",
+                "label": "15:00\u00a0\u00a0(7 hours)"
+              },
+              {
+                "value": "55200",
+                "label": "15:20\u00a0\u00a0(7.333 hours)"
+              },
+              {
+                "value": "56400",
+                "label": "15:40\u00a0\u00a0(7.667 hours)"
+              },
+              {
+                "value": "57600",
+                "label": "16:00\u00a0\u00a0(8 hours)"
+              },
+              {
+                "value": "58800",
+                "label": "16:20\u00a0\u00a0(8.333 hours)"
+              },
+              {
+                "value": "60000",
+                "label": "16:40\u00a0\u00a0(8.667 hours)"
+              },
+              {
+                "value": "61200",
+                "label": "17:00\u00a0\u00a0(9 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "28800",
+            "end": "61200"
+          },
+          "calendar": {
+            "resolution": "1200",
+            "labels": [
+              "08:00",
+              "08:20",
+              "08:40",
+              "09:00",
+              "09:20",
+              "09:40",
+              "10:00",
+              "10:20",
+              "10:40",
+              "11:00",
+              "11:20",
+              "11:40",
+              "12:00",
+              "12:20",
+              "12:40",
+              "13:00",
+              "13:20",
+              "13:40",
+              "14:00",
+              "14:20",
+              "14:40",
+              "15:00",
+              "15:20",
+              "15:40",
+              "16:00"
+            ],
+            "rows": 25
+          },
+          "administratorResolution": "20"
+        },
+        {
+          "label": "Periods",
+          "start": {
+            "selected": "43200",
+            "options": [
+              {
+                "value": "43200",
+                "label": "Assembly"
+              },
+              {
+                "value": "43260",
+                "label": "Workshop"
+              },
+              {
+                "value": "43320",
+                "label": "Review"
+              },
+              {
+                "value": "43380",
+                "label": "Wrap-up"
+              }
+            ]
+          },
+          "end": {
+            "selected": "43320",
+            "options": [
+              {
+                "value": "43200",
+                "label": "Assembly\u00a0\u00a0(1 period)"
+              },
+              {
+                "value": "43260",
+                "label": "Workshop\u00a0\u00a0(2 periods)"
+              },
+              {
+                "value": "43320",
+                "label": "Review\u00a0\u00a0(3 periods)"
+              },
+              {
+                "value": "43380",
+                "label": "Wrap-up\u00a0\u00a0(4 periods)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "43200",
+            "end": "43380"
+          },
+          "calendar": {
+            "resolution": "60",
+            "labels": [
+              "Assembly",
+              "Workshop",
+              "Review",
+              "Wrap-up"
+            ],
+            "rows": 4
+          },
+          "administratorResolution": "1"
+        },
+        {
+          "label": "Overnight",
+          "start": {
+            "selected": "75600",
+            "options": [
+              {
+                "value": "75600",
+                "label": "21:00"
+              },
+              {
+                "value": "76800",
+                "label": "21:20"
+              },
+              {
+                "value": "78000",
+                "label": "21:40"
+              },
+              {
+                "value": "79200",
+                "label": "22:00"
+              },
+              {
+                "value": "80400",
+                "label": "22:20"
+              },
+              {
+                "value": "81600",
+                "label": "22:40"
+              },
+              {
+                "value": "82800",
+                "label": "23:00"
+              },
+              {
+                "value": "84000",
+                "label": "23:20"
+              },
+              {
+                "value": "85200",
+                "label": "23:40"
+              },
+              {
+                "value": "86400",
+                "label": "* 00:00"
+              },
+              {
+                "value": "87600",
+                "label": "* 00:20"
+              },
+              {
+                "value": "88800",
+                "label": "* 00:40"
+              },
+              {
+                "value": "90000",
+                "label": "* 01:00"
+              },
+              {
+                "value": "91200",
+                "label": "* 01:20"
+              },
+              {
+                "value": "92400",
+                "label": "* 01:40"
+              }
+            ]
+          },
+          "end": {
+            "selected": "81600",
+            "options": [
+              {
+                "value": "76800",
+                "label": "21:20\u00a0\u00a0(20 minutes)"
+              },
+              {
+                "value": "78000",
+                "label": "21:40\u00a0\u00a0(40 minutes)"
+              },
+              {
+                "value": "79200",
+                "label": "22:00\u00a0\u00a0(1 hour)"
+              },
+              {
+                "value": "80400",
+                "label": "22:20\u00a0\u00a0(1.333 hours)"
+              },
+              {
+                "value": "81600",
+                "label": "22:40\u00a0\u00a0(1.667 hours)"
+              },
+              {
+                "value": "82800",
+                "label": "23:00\u00a0\u00a0(2 hours)"
+              },
+              {
+                "value": "84000",
+                "label": "23:20\u00a0\u00a0(2.333 hours)"
+              },
+              {
+                "value": "85200",
+                "label": "23:40\u00a0\u00a0(2.667 hours)"
+              },
+              {
+                "value": "86400",
+                "label": "* 00:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "87600",
+                "label": "* 00:20\u00a0\u00a0(3.333 hours)"
+              },
+              {
+                "value": "88800",
+                "label": "* 00:40\u00a0\u00a0(3.667 hours)"
+              },
+              {
+                "value": "90000",
+                "label": "* 01:00\u00a0\u00a0(4 hours)"
+              },
+              {
+                "value": "91200",
+                "label": "* 01:20\u00a0\u00a0(4.333 hours)"
+              },
+              {
+                "value": "92400",
+                "label": "* 01:40\u00a0\u00a0(4.667 hours)"
+              },
+              {
+                "value": "93600",
+                "label": "* 02:00\u00a0\u00a0(5 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "75600",
+            "end": "93600"
+          },
+          "calendar": {
+            "resolution": "1200",
+            "labels": [
+              "21:00",
+              "21:20",
+              "21:40",
+              "22:00",
+              "22:20",
+              "22:40",
+              "23:00",
+              "23:20",
+              "23:40",
+              "* 00:00",
+              "* 00:20",
+              "* 00:40",
+              "* 01:00",
+              "* 01:20"
+            ],
+            "rows": 14
+          },
+          "administratorResolution": "20"
+        }
+      ],
+      "existingBookingForm": {
+        "start": "32400",
+        "end": "33600"
+      }
+    },
+    "off-again": {
+      "stored": {
+        "areas": [
+          [
+            "66",
+            "1800",
+            "0"
+          ],
+          [
+            "67",
+            "2700",
+            "0"
+          ],
+          [
+            "68",
+            "1800",
+            "1"
+          ],
+          [
+            "69",
+            "1800",
+            "0"
+          ]
+        ],
+        "bookingTimes": [
+          1900054800,
+          1900060200
+        ]
+      },
+      "forms": [
+        {
+          "label": "Clock30",
+          "start": {
+            "selected": "28800",
+            "options": [
+              {
+                "value": "28800",
+                "label": "08:00"
+              },
+              {
+                "value": "30600",
+                "label": "08:30"
+              },
+              {
+                "value": "32400",
+                "label": "09:00"
+              },
+              {
+                "value": "34200",
+                "label": "09:30"
+              },
+              {
+                "value": "36000",
+                "label": "10:00"
+              },
+              {
+                "value": "37800",
+                "label": "10:30"
+              },
+              {
+                "value": "39600",
+                "label": "11:00"
+              },
+              {
+                "value": "41400",
+                "label": "11:30"
+              },
+              {
+                "value": "43200",
+                "label": "12:00"
+              },
+              {
+                "value": "45000",
+                "label": "12:30"
+              },
+              {
+                "value": "46800",
+                "label": "13:00"
+              },
+              {
+                "value": "48600",
+                "label": "13:30"
+              },
+              {
+                "value": "50400",
+                "label": "14:00"
+              },
+              {
+                "value": "52200",
+                "label": "14:30"
+              },
+              {
+                "value": "54000",
+                "label": "15:00"
+              },
+              {
+                "value": "55800",
+                "label": "15:30"
+              },
+              {
+                "value": "57600",
+                "label": "16:00"
+              }
+            ]
+          },
+          "end": {
+            "selected": "34200",
+            "options": [
+              {
+                "value": "30600",
+                "label": "08:30\u00a0\u00a0(30 minutes)"
+              },
+              {
+                "value": "32400",
+                "label": "09:00\u00a0\u00a0(1 hour)"
+              },
+              {
+                "value": "34200",
+                "label": "09:30\u00a0\u00a0(1.5 hours)"
+              },
+              {
+                "value": "36000",
+                "label": "10:00\u00a0\u00a0(2 hours)"
+              },
+              {
+                "value": "37800",
+                "label": "10:30\u00a0\u00a0(2.5 hours)"
+              },
+              {
+                "value": "39600",
+                "label": "11:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "41400",
+                "label": "11:30\u00a0\u00a0(3.5 hours)"
+              },
+              {
+                "value": "43200",
+                "label": "12:00\u00a0\u00a0(4 hours)"
+              },
+              {
+                "value": "45000",
+                "label": "12:30\u00a0\u00a0(4.5 hours)"
+              },
+              {
+                "value": "46800",
+                "label": "13:00\u00a0\u00a0(5 hours)"
+              },
+              {
+                "value": "48600",
+                "label": "13:30\u00a0\u00a0(5.5 hours)"
+              },
+              {
+                "value": "50400",
+                "label": "14:00\u00a0\u00a0(6 hours)"
+              },
+              {
+                "value": "52200",
+                "label": "14:30\u00a0\u00a0(6.5 hours)"
+              },
+              {
+                "value": "54000",
+                "label": "15:00\u00a0\u00a0(7 hours)"
+              },
+              {
+                "value": "55800",
+                "label": "15:30\u00a0\u00a0(7.5 hours)"
+              },
+              {
+                "value": "57600",
+                "label": "16:00\u00a0\u00a0(8 hours)"
+              },
+              {
+                "value": "59400",
+                "label": "16:30\u00a0\u00a0(8.5 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "28800",
+            "end": "59400"
+          },
+          "calendar": {
+            "resolution": "1800",
+            "labels": [
+              "08:00",
+              "08:30",
+              "09:00",
+              "09:30",
+              "10:00",
+              "10:30",
+              "11:00",
+              "11:30",
+              "12:00",
+              "12:30",
+              "13:00",
+              "13:30",
+              "14:00",
+              "14:30",
+              "15:00",
+              "15:30",
+              "16:00"
+            ],
+            "rows": 17
+          },
+          "administratorResolution": "30"
+        },
+        {
+          "label": "Clock45",
+          "start": {
+            "selected": "28800",
+            "options": [
+              {
+                "value": "28800",
+                "label": "08:00"
+              },
+              {
+                "value": "31500",
+                "label": "08:45"
+              },
+              {
+                "value": "34200",
+                "label": "09:30"
+              },
+              {
+                "value": "36900",
+                "label": "10:15"
+              },
+              {
+                "value": "39600",
+                "label": "11:00"
+              },
+              {
+                "value": "42300",
+                "label": "11:45"
+              },
+              {
+                "value": "45000",
+                "label": "12:30"
+              },
+              {
+                "value": "47700",
+                "label": "13:15"
+              },
+              {
+                "value": "50400",
+                "label": "14:00"
+              },
+              {
+                "value": "53100",
+                "label": "14:45"
+              },
+              {
+                "value": "55800",
+                "label": "15:30"
+              },
+              {
+                "value": "58500",
+                "label": "16:15"
+              }
+            ]
+          },
+          "end": {
+            "selected": "34200",
+            "options": [
+              {
+                "value": "31500",
+                "label": "08:45\u00a0\u00a0(45 minutes)"
+              },
+              {
+                "value": "34200",
+                "label": "09:30\u00a0\u00a0(1.5 hours)"
+              },
+              {
+                "value": "36900",
+                "label": "10:15\u00a0\u00a0(2.25 hours)"
+              },
+              {
+                "value": "39600",
+                "label": "11:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "42300",
+                "label": "11:45\u00a0\u00a0(3.75 hours)"
+              },
+              {
+                "value": "45000",
+                "label": "12:30\u00a0\u00a0(4.5 hours)"
+              },
+              {
+                "value": "47700",
+                "label": "13:15\u00a0\u00a0(5.25 hours)"
+              },
+              {
+                "value": "50400",
+                "label": "14:00\u00a0\u00a0(6 hours)"
+              },
+              {
+                "value": "53100",
+                "label": "14:45\u00a0\u00a0(6.75 hours)"
+              },
+              {
+                "value": "55800",
+                "label": "15:30\u00a0\u00a0(7.5 hours)"
+              },
+              {
+                "value": "58500",
+                "label": "16:15\u00a0\u00a0(8.25 hours)"
+              },
+              {
+                "value": "61200",
+                "label": "17:00\u00a0\u00a0(9 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "28800",
+            "end": "61200"
+          },
+          "calendar": {
+            "resolution": "2700",
+            "labels": [
+              "08:00",
+              "08:45",
+              "09:30",
+              "10:15",
+              "11:00",
+              "11:45",
+              "12:30",
+              "13:15",
+              "14:00",
+              "14:45",
+              "15:30",
+              "16:15"
+            ],
+            "rows": 12
+          },
+          "administratorResolution": "45"
+        },
+        {
+          "label": "Periods",
+          "start": {
+            "selected": "43200",
+            "options": [
+              {
+                "value": "43200",
+                "label": "Assembly"
+              },
+              {
+                "value": "43260",
+                "label": "Workshop"
+              },
+              {
+                "value": "43320",
+                "label": "Review"
+              },
+              {
+                "value": "43380",
+                "label": "Wrap-up"
+              }
+            ]
+          },
+          "end": {
+            "selected": "43320",
+            "options": [
+              {
+                "value": "43200",
+                "label": "Assembly\u00a0\u00a0(1 period)"
+              },
+              {
+                "value": "43260",
+                "label": "Workshop\u00a0\u00a0(2 periods)"
+              },
+              {
+                "value": "43320",
+                "label": "Review\u00a0\u00a0(3 periods)"
+              },
+              {
+                "value": "43380",
+                "label": "Wrap-up\u00a0\u00a0(4 periods)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "43200",
+            "end": "43380"
+          },
+          "calendar": {
+            "resolution": "60",
+            "labels": [
+              "Assembly",
+              "Workshop",
+              "Review",
+              "Wrap-up"
+            ],
+            "rows": 4
+          },
+          "administratorResolution": "1"
+        },
+        {
+          "label": "Overnight",
+          "start": {
+            "selected": "75600",
+            "options": [
+              {
+                "value": "75600",
+                "label": "21:00"
+              },
+              {
+                "value": "77400",
+                "label": "21:30"
+              },
+              {
+                "value": "79200",
+                "label": "22:00"
+              },
+              {
+                "value": "81000",
+                "label": "22:30"
+              },
+              {
+                "value": "82800",
+                "label": "23:00"
+              },
+              {
+                "value": "84600",
+                "label": "23:30"
+              },
+              {
+                "value": "86400",
+                "label": "* 00:00"
+              },
+              {
+                "value": "88200",
+                "label": "* 00:30"
+              },
+              {
+                "value": "90000",
+                "label": "* 01:00"
+              },
+              {
+                "value": "91800",
+                "label": "* 01:30"
+              }
+            ]
+          },
+          "end": {
+            "selected": "81000",
+            "options": [
+              {
+                "value": "77400",
+                "label": "21:30\u00a0\u00a0(30 minutes)"
+              },
+              {
+                "value": "79200",
+                "label": "22:00\u00a0\u00a0(1 hour)"
+              },
+              {
+                "value": "81000",
+                "label": "22:30\u00a0\u00a0(1.5 hours)"
+              },
+              {
+                "value": "82800",
+                "label": "23:00\u00a0\u00a0(2 hours)"
+              },
+              {
+                "value": "84600",
+                "label": "23:30\u00a0\u00a0(2.5 hours)"
+              },
+              {
+                "value": "86400",
+                "label": "* 00:00\u00a0\u00a0(3 hours)"
+              },
+              {
+                "value": "88200",
+                "label": "* 00:30\u00a0\u00a0(3.5 hours)"
+              },
+              {
+                "value": "90000",
+                "label": "* 01:00\u00a0\u00a0(4 hours)"
+              },
+              {
+                "value": "91800",
+                "label": "* 01:30\u00a0\u00a0(4.5 hours)"
+              },
+              {
+                "value": "93600",
+                "label": "* 02:00\u00a0\u00a0(5 hours)"
+              }
+            ]
+          },
+          "allDay": {
+            "start": "75600",
+            "end": "93600"
+          },
+          "calendar": {
+            "resolution": "1800",
+            "labels": [
+              "21:00",
+              "21:30",
+              "22:00",
+              "22:30",
+              "23:00",
+              "23:30",
+              "* 00:00",
+              "* 00:30",
+              "* 01:00",
+              "* 01:30"
+            ],
+            "rows": 10
+          },
+          "administratorResolution": "30"
+        }
+      ],
+      "existingBookingForm": {
+        "start": "32400",
+        "end": "37800"
+      }
+    }
+  },
+  "productionWrites": 0
+}
