@@ -41,6 +41,8 @@ import { Button } from "./ui/button";
 import { Calendar } from "./ui/calendar";
 import "./booking-calendar.css";
 import BookingTimetableFrame from "./BookingTimetableFrame";
+import BookingYearOccupancy from "./BookingYearOccupancy";
+import { yearViewNavigationAllowed } from "@/lib/booking-year";
 import {
   periodWindows,
   periodPosition,
@@ -1099,6 +1101,7 @@ export default function BookingCalendar(props: Props) {
   ).filter(
     (day) =>
       view === "day" ||
+      view === "year" ||
       !!search ||
       !options.hiddenDays.includes(day.weekday % 7),
   );
@@ -1122,7 +1125,9 @@ export default function BookingCalendar(props: Props) {
       }
     : undefined;
   const allDaysHidden =
-    options.hiddenDays.length === 7 && view !== "day" && !search;
+    options.hiddenDays.length === 7 &&
+    !["day", "year"].includes(view) &&
+    !search;
   const changeDay = (date: string) => {
     onDate(date);
     onView("day");
@@ -1266,17 +1271,27 @@ export default function BookingCalendar(props: Props) {
             )}
           </div>
           <div className="mrbs-view-tabs" aria-label="Calendar timescale">
-            {["day", "week", "month", "year"].map((value) => (
-              <Button
-                key={value}
-                size="sm"
-                variant={view === value ? "default" : "outline"}
-                aria-pressed={view === value}
-                onClick={() => onView(value)}
-              >
-                {value[0].toUpperCase() + value.slice(1)}
-              </Button>
-            ))}
+            {["day", "week", "month", "year"]
+              .filter(
+                (value) =>
+                  value !== "year" ||
+                  yearViewNavigationAllowed(
+                    visible,
+                    options.maxSlotsForYearView,
+                  ),
+              )
+              .map((value) => (
+                <Button
+                  key={value}
+                  className={value === "year" ? "mrbs-year-nav" : undefined}
+                  size="sm"
+                  variant={view === value ? "default" : "outline"}
+                  aria-pressed={view === value}
+                  onClick={() => onView(value)}
+                >
+                  {value[0].toUpperCase() + value.slice(1)}
+                </Button>
+              ))}
           </div>
         </div>
         {!!search && (
@@ -1385,61 +1400,23 @@ export default function BookingCalendar(props: Props) {
                     />
                   )
                 ) : (
-                  <div className="mrbs-year">
-                    {Array.from({ length: 12 }, (_, index) => {
-                      const month = yearStart.plus({ months: index });
-                      return (
-                        <section key={index}>
-                          <button
-                            className="font-semibold"
-                            type="button"
-                            onClick={() => {
-                              onDate(month.toISODate());
-                              onView("month");
-                            }}
-                          >
-                            {month.toFormat("MMMM")}
-                          </button>
-                          <div
-                            className="mrbs-year-days"
-                            style={{
-                              gridTemplateColumns: `repeat(${7 - options.hiddenDays.length},minmax(0,1fr))`,
-                            }}
-                          >
-                            {calendarDays(
-                              weekStart(month, options.weekStartsOn),
-                              42,
-                            )
-                              .filter(
-                                (day) =>
-                                  !options.hiddenDays.includes(day.weekday % 7),
-                              )
-                              .map((day) => {
-                                const count = group.reduce(
-                                  (sum, room) =>
-                                    sum +
-                                    windowBookings(rows, room, day.toISODate())
-                                      .length,
-                                  0,
-                                );
-                                return (
-                                  <button
-                                    key={day.toISODate()}
-                                    disabled={day.month !== month.month}
-                                    type="button"
-                                    className={count ? "mrbs-year-busy" : ""}
-                                    aria-label={`${day.toISODate()}, ${count} reservations`}
-                                    onClick={() => changeDay(day.toISODate())}
-                                  >
-                                    {day.day}
-                                  </button>
-                                );
-                              })}
-                          </div>
-                        </section>
-                      );
-                    })}
-                  </div>
+                  <BookingYearOccupancy
+                    rooms={group}
+                    rows={rows}
+                    start={yearStart}
+                    singleRoom={!!roomId}
+                    options={options}
+                    onDay={changeDay}
+                    onMonth={(date, room) => {
+                      onDate(date);
+                      if (room !== undefined) onRoom(room);
+                      onView("month");
+                    }}
+                    onRoom={(room) => {
+                      onRoom(room);
+                      onView("year");
+                    }}
+                  />
                 )}
               </section>
             ))}
