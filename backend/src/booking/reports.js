@@ -66,33 +66,7 @@ function ical(rows) {
   lines.push("END:VCALENDAR");
   return lines.map(foldLine).join("\r\n") + "\r\n";
 }
-const columns = [
-  "room_name",
-  "area_name",
-  "local_start",
-  "local_end",
-  "period_start",
-  "period_end",
-  "period_count",
-  "period_mode",
-  "period_clock_start",
-  "period_clock_end",
-  "timezone",
-  "start",
-  "end",
-  "title",
-  "type",
-  "status",
-  "owner_id",
-  "owner_name",
-  "owner_email",
-  "notes",
-];
-const csvCell = (value) => {
-  let text = String(value ?? "");
-  if (/^[\s]*[=+@-]|^[\t\r\n]/u.test(text)) text = "'" + text;
-  return '"' + text.replace(/"/g, '""') + '"';
-};
+const report = require("./report-options");
 async function calendarRows(conn, user, query) {
   const rows = await s.listBookings(conn, user, query),
     rooms = new Map();
@@ -112,89 +86,80 @@ async function calendarRows(conn, user, query) {
   }
   return rows;
 }
+const esc = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
 router.get("/reports", async (req, res, next) => {
   try {
-    const rows = await s.transaction((conn) =>
-      (req.query.format === "ical" ? calendarRows : s.listBookings)(
-        conn,
-        req.user,
-        { include_history: "true", ...req.query },
-      ),
-    );
-    const locale = String(req.query.locale || "en-ZA");
-    try {
-      new Intl.DateTimeFormat(locale);
-    } catch {
-      throw new s.BookingError(400, "Invalid report locale");
-    }
-    for (const row of rows) {
-      row.local_start = DateTime.fromISO(row.start)
-        .setZone(row.timezone)
-        .toISO();
-      row.local_end = DateTime.fromISO(row.end).setZone(row.timezone).toISO();
-      if (row.period_mode) {
-        row.local_start = `${row.period_start_date || ""} ${row.period_start || "Period boundary unavailable"}`;
-        row.local_end = `${row.period_end_date || ""} ${row.period_end || "Period boundary unavailable"}`;
-      }
-    }
-    const summary = Object.create(null);
-    for (const row of rows) {
-      if (["cancelled", "rejected"].includes(row.status)) continue;
-      const key = row.room_id;
-      summary[key] ??= {
-        room_id: row.room_id,
-        room_name: row.room_name,
-        area_name: row.area_name,
-        count: 0,
-        minutes: 0,
-        periods: 0,
-      };
-      summary[key].count++;
-      summary[key].minutes += row.period_mode
-        ? 0
-        : (Date.parse(row.end) - Date.parse(row.start)) / 60000;
-      summary[key].periods += row.period_count || 0;
-    }
-    const format = req.query.format || "json";
-    if (!["json", "ical", "csv", "xlsx", "pdf", "html"].includes(format))
-      throw new s.BookingError(400, "Unsupported report format");
-    if (format === "json")
-      return res.json({ success: true, data: { rows, summary } });
+    const config = report.options(req.query);
+    const data = await s.transaction(async (conn) => {
+      const rows = await (
+        config.format === "ical" ? calendarRows : s.listBookings
+      )(conn, req.user, { include_history: "true", ...req.query });
+      const rooms = new Map();
+      for (const row of rows)
+        if (row.period_mode && !rooms.has(row.room_id))
+          rooms.set(row.room_id, await s.room(conn, row.room_id));
+      return report.prepare(rows, config, req.query, rooms);
+    });
+    const { rows, summary, grouped_summary, exportRows } = data;
+    if (config.format === "json")
+      return res.json({
+        success: true,
+        data: {
+          rows,
+          summary,
+          grouped_summary,
+          presentation: {
+            output: config.output,
+            sortby: config.sortby,
+            sumby: config.sumby,
+            columns: config.columns,
+          },
+          report_rows: exportRows,
+        },
+      });
     res.set(
       "Content-Disposition",
-      `attachment; filename="boardroom-report.${format === "ical" ? "ics" : format}"`,
+      `attachment; filename="boardroom-report.${config.format === "ical" ? "ics" : config.format}"`,
     );
-    if (format === "ical") {
-      const content = ical(rows);
-      return res.type("text/calendar").send(content);
-    }
-    if (format === "csv")
+    if (config.format === "ical")
+      return res.type("text/calendar").send(ical(rows));
+    if (config.format === "csv")
       return res
-        .type("text/csv")
-        .send(
-          "\uFEFF" +
-            [
-              columns.map(csvCell).join(","),
-              ...rows.map((row) =>
-                columns.map((k) => csvCell(row[k])).join(","),
-              ),
-            ].join("\r\n"),
-        );
-    if (format === "xlsx") {
+        .set("Content-Type", `text/csv; charset=${config.charset}`)
+        .send(report.csv(exportRows, config));
+    if (config.format === "xlsx") {
       const workbook = new ExcelJS.Workbook();
-      const sheet = workbook.addWorksheet("Bookings");
-      sheet.columns = columns.map((k) => ({
-        header: k,
-        key: k,
-        width: k === "title" ? 40 : 25,
+      const sheet = workbook.addWorksheet(
+        config.output === "summary" ? "Summary" : "Bookings",
+      );
+      sheet.pageSetup = {
+        paperSize: { A3: 8, A4: 9, LETTER: 1, LEGAL: 5 }[config.paper],
+        orientation: config.orientation,
+        fitToPage: true,
+        fitToWidth: 1,
+        fitToHeight: 0,
+      };
+      sheet.columns = config.columns.map((key) => ({
+        header: key,
+        key,
+        width: key === "title" || key === "group" ? 40 : 25,
       }));
-      for (const row of rows)
+      for (const row of exportRows)
         sheet.addRow(
-          Object.fromEntries(columns.map((k) => [k, String(row[k] ?? "")])),
+          Object.fromEntries(
+            config.columns.map((key) => [key, report.cell(row, key)]),
+          ),
         );
       sheet.autoFilter = {
         from: { row: 1, column: 1 },
-        to: { row: 1, column: columns.length },
+        to: { row: 1, column: config.columns.length },
       };
       sheet.views = [{ state: "frozen", ySplit: 1 }];
       res.type(
@@ -203,66 +168,68 @@ router.get("/reports", async (req, res, next) => {
       await workbook.xlsx.write(res);
       return res.end();
     }
-    if (format === "pdf") {
+    if (config.format === "pdf") {
       res.type("application/pdf");
-      const doc = new PDFDocument({ margin: 40, size: "A4" });
+      const doc = new PDFDocument({
+        margin: 40,
+        size: config.paper,
+        layout: config.orientation,
+      });
       doc.pipe(res);
       doc.fontSize(20).text("Boardroom booking report");
-      for (const row of rows) {
-        const date = (value) =>
-          DateTime.fromISO(value)
-            .setZone(row.timezone)
-            .setLocale(locale)
-            .toLocaleString(DateTime.DATETIME_MED);
-        doc
-          .moveDown()
-          .fontSize(12)
-          .text(`${row.room_name} | ${row.title}`)
-          .fontSize(10)
-          .text(
-            row.period_mode
-              ? `${row.local_start} – ${row.local_end} (${row.timezone})`
-              : `${date(row.start)} – ${date(row.end)} (${row.timezone})`,
-          )
-          .text(`Status: ${row.status}`);
-        if (row.notes) doc.text(row.notes);
+      doc
+        .fontSize(10)
+        .text(
+          config.output === "summary"
+            ? `Summary by ${config.sumby}. Minutes and named periods are separate units.`
+            : "Detailed reservations. Dates use each area's timezone.",
+        );
+      for (const row of exportRows) {
+        doc.moveDown().fontSize(10);
+        for (const key of config.columns)
+          doc.text(`${key}: ${String(report.cell(row, key))}`);
       }
       doc.end();
       return;
     }
-    if (format === "html") {
-      const esc = (x) =>
-        String(x ?? "").replace(
-          /[&<>"']/g,
-          (c) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            })[c],
-        );
-      return res
-        .type("text/html")
-        .send(
-          '<!doctype html><html lang="en"><meta charset="utf-8"><title>Boardroom report</title><h1>Boardroom booking report</h1><table><thead><tr>' +
-            columns.map((x) => "<th>" + esc(x) + "</th>").join("") +
-            "</tr></thead><tbody>" +
-            rows
-              .map(
-                (row) =>
-                  "<tr>" +
-                  columns.map((k) => "<td>" + esc(row[k]) + "</td>").join("") +
-                  "</tr>",
-              )
-              .join("") +
-            "</tbody></table></html>",
-        );
-    }
-    throw new s.BookingError(400, "Unsupported report format");
-  } catch (e) {
-    next(e);
+    return res
+      .type("text/html")
+      .send(
+        '<!doctype html><html lang="' +
+          esc(config.locale) +
+          '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boardroom report</title><style>@page{size:' +
+          config.paper +
+          " " +
+          config.orientation +
+          ";margin:15mm}body{font:14px system-ui,sans-serif;color:#17202a;margin:24px}table{border-collapse:collapse;width:100%}caption{text-align:left;font-weight:600;padding:12px 0}th,td{text-align:left;vertical-align:top;border:1px solid #aab2bd;padding:8px;overflow-wrap:anywhere}thead{display:table-header-group}tr{break-inside:avoid}th{background:#edf0f3}@media screen{.scroll{overflow:auto}}@media print{button{display:none}}</style></head><body><h1>Boardroom booking report</h1><p>" +
+          (config.output === "summary"
+            ? "Summary by " +
+              esc(config.sumby) +
+              ". Minutes and named periods are separate units."
+            : "Detailed reservations. Dates use each area�s timezone.") +
+          '</p><button onclick="window.print()">Print report</button><div class="scroll"><table><caption>' +
+          (config.output === "summary"
+            ? "Grouped booking counts and reserved units"
+            : "Permitted reservations") +
+          "</caption><thead><tr>" +
+          config.columns
+            .map((key) => '<th scope="col">' + esc(key) + "</th>")
+            .join("") +
+          "</tr></thead><tbody>" +
+          exportRows
+            .map(
+              (row) =>
+                "<tr>" +
+                config.columns
+                  .map((key) => "<td>" + esc(report.cell(row, key)) + "</td>")
+                  .join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></div></body></html>",
+      );
+  } catch (error) {
+    next(error);
   }
 });
 module.exports = router;
