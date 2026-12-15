@@ -225,7 +225,7 @@ export default function BookingReports({
             <input
               type="date"
               required
-              className={input}
+              className={`${input} [color-scheme:light] dark:[color-scheme:dark]`}
               value={from}
               onChange={(event) => setFrom(event.target.value)}
             />
@@ -235,7 +235,7 @@ export default function BookingReports({
             <input
               type="date"
               required
-              className={input}
+              className={`${input} [color-scheme:light] dark:[color-scheme:dark]`}
               value={through}
               min={from}
               onChange={(event) => setThrough(event.target.value)}
