@@ -1,0 +1,19 @@
+Date: Tue, 15 Dec 2026 08:01:46 +0000
+From: Portal <portal@example.invalid>
+Cc: Admin <admin@example.invalid>
+Reply-To: Actor <actor@example.invalid>
+Message-ID: <2fZJLJ7UcIY3p0KW56jAam7I711aDvGUS1xYWGm5J9s@88ac2e6c0d6f>
+X-Mailer: PHPMailer 7.5.0 (https://github.com/PHPMailer/PHPMailer)
+Auto-Submitted: auto-generated
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_9c38f7b155a588924a390c80a4e0517a"; charset=utf-8
+To: Owner <owner@example.invalid>
+Subject: Plain notification
+
+--=_9c38f7b155a588924a390c80a4e0517a
+Content-ID: <MRBS-6b20f3ea06efd-747d78dc@MRBS>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+
+Plain synthetic content
+--=_9c38f7b155a588924a390c80a4e0517a--

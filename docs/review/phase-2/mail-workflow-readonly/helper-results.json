@@ -1,0 +1,166 @@
+{
+  "scope": "Actual pinned pure recipient/body/queue/iCalendar helpers; actor/auth/admin and clock-area metadata are explicit in-memory stubs, timezone lookup forces supported UTC fallback, no database connection, transport constructor throws, PHP transport/network/process functions disabled, no defaultincludes/init/shutdown flush",
+  "checks": [
+    "Declared default recipient switches make need_to_send_mail false despite on_new true",
+    "Each of five recipient classes independently enables need_to_send_mail helper",
+    "Actual address helper selects configured admin/area/room/booker and actor Reply-To for creation",
+    "Changed booking recipients include contacts of both old and new area/room",
+    "Approve/more-info/reject place booker in To and configured administrative recipients in Cc",
+    "Reminder actor From versus fixed From/actor Cc follows use_from_for_all_mail",
+    "book_admin_on_approval alone enables mail helper but approver helper still depends on admin_on_bookings",
+    "Source queues separate event-time snapshots and old/new changed titles without coalescing",
+    "Actual generated rejection/information-request bodies preserve decision notes",
+    "Private flag does not redact title from source subject/plain body/ICS; native per-recipient privacy must remain stricter",
+    "Actual clock attachments retain stable UID; reject uses CANCEL/CANCELLED and increments sequence",
+    "Information requests and reminders omit calendar attachments even when enabled",
+    "Actual MailQueue.add global disabled switch suppresses queue insertion",
+    "Actual notification helper abandons messages when To and Cc are empty",
+    "Disabling iCalendar uses localized action/company subject and no attachment",
+    "Actual HTML table-row helper escapes field values and formats old values",
+    "Actual working-time helper skips weekend, preserves sign and handles empty/all working weeks",
+    "Actual source working-time helper returns 23 hours across spring DST weekend; native must document its elapsed working-day policy",
+    "Actual recurring source notification coalesces created dates/exceptions into one mail with RRULE and EXDATE"
+  ],
+  "observations": {
+    "book": {
+      "from": "Portal <portal@example.invalid>",
+      "reply_to": "Actor Example <actor@example.invalid>",
+      "to": "Admin <admin@example.invalid>,Area Admin <area@example.invalid>,Room Admin <room@example.invalid>,Owner Example <owner@example.invalid>",
+      "cc": "CC <cc@example.invalid>"
+    },
+    "move": {
+      "from": "Portal <portal@example.invalid>",
+      "reply_to": "Actor Example <actor@example.invalid>",
+      "to": "Admin <admin@example.invalid>,Area Admin <area@example.invalid>,Old Area <old-area@example.invalid>,Room Admin <room@example.invalid>,Old Room <old-room@example.invalid>,Owner Example <owner@example.invalid>",
+      "cc": "CC <cc@example.invalid>"
+    },
+    "approve": {
+      "from": "Portal <portal@example.invalid>",
+      "reply_to": "Actor Example <actor@example.invalid>",
+      "to": "Owner Example <owner@example.invalid>",
+      "cc": "CC <cc@example.invalid>,Admin <admin@example.invalid>,Area Admin <area@example.invalid>,Room Admin <room@example.invalid>"
+    },
+    "more_info": {
+      "from": "Actor Example <actor@example.invalid>",
+      "reply_to": "Actor Example <actor@example.invalid>",
+      "to": "Owner Example <owner@example.invalid>",
+      "cc": "CC <cc@example.invalid>,Admin <admin@example.invalid>,Area Admin <area@example.invalid>,Room Admin <room@example.invalid>"
+    },
+    "reject": {
+      "from": "Portal <portal@example.invalid>",
+      "reply_to": "Actor Example <actor@example.invalid>",
+      "to": "Owner Example <owner@example.invalid>",
+      "cc": "CC <cc@example.invalid>,Admin <admin@example.invalid>,Area Admin <area@example.invalid>,Room Admin <room@example.invalid>"
+    },
+    "approvalSettingAlone": {
+      "from": "Portal <portal@example.invalid>",
+      "reply_to": "Actor Example <actor@example.invalid>",
+      "to": "",
+      "cc": "CC <cc@example.invalid>"
+    },
+    "queued": [
+      {
+        "addresses": {
+          "from": "Portal <portal@example.invalid>",
+          "reply_to": "Actor Example <actor@example.invalid>",
+          "to": "Owner Example <owner@example.invalid>",
+          "cc": ""
+        },
+        "subject": "Private source title A",
+        "text_body": "A new entry has been booked by Actor Example, here are the details:\r\n\r\nhttps://reference.example.invalid/view_entry.php?id=7\r\n\r\n\r\nBrief description: Private source title A\r\n",
+        "html_body": null,
+        "attachment": {
+          "content": "BEGIN:VCALENDAR\r\nPRODID:-//MRBS//NONSGML MRBS 1.13.2//EN\r\nVERSION:2.0\r\nCALSCALE:GREGORIAN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:probe-stable@example.invalid\r\nDTSTAMP:20261215T080145Z\r\nLAST-MODIFIED:20291231T220000Z\r\nDTSTART:20300114T070000Z\r\nDTEND:20300114T080000Z\r\nSUMMARY:Private source title A\r\nDESCRIPTION:Sensitive notes A\r\nLOCATION:Area One/Room One\r\nSEQUENCE:4\r\nSTATUS:CONFIRMED\r\nORGANIZER;CN=Calendar:mailto:calendar@example.invalid\r\nATTENDEE;CN=Owner Example;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION:mailto\r\n :owner@example.invalid\r\nX-MRBS-TYPE:Internal\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+          "name": "booking.ics",
+          "method": "REQUEST"
+        },
+        "charset": "utf-8"
+      },
+      {
+        "addresses": {
+          "from": "Portal <portal@example.invalid>",
+          "reply_to": "Actor Example <actor@example.invalid>",
+          "to": "Owner Example <owner@example.invalid>",
+          "cc": ""
+        },
+        "subject": "Private source title B",
+        "text_body": "An entry has been modified by Actor Example, here are the details:\r\n\r\nhttps://reference.example.invalid/view_entry.php?id=7\r\n\r\n\r\nBrief description: Private source title B (Private source title A)\r\n",
+        "html_body": null,
+        "attachment": {
+          "content": "BEGIN:VCALENDAR\r\nPRODID:-//MRBS//NONSGML MRBS 1.13.2//EN\r\nVERSION:2.0\r\nCALSCALE:GREGORIAN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:probe-stable@example.invalid\r\nDTSTAMP:20261215T080145Z\r\nLAST-MODIFIED:20291231T220000Z\r\nDTSTART:20300114T070000Z\r\nDTEND:20300114T080000Z\r\nSUMMARY:Private source title B\r\nDESCRIPTION:Sensitive notes A\r\nLOCATION:Area One/Room One\r\nSEQUENCE:4\r\nSTATUS:CONFIRMED\r\nORGANIZER;CN=Calendar:mailto:calendar@example.invalid\r\nATTENDEE;CN=Owner Example;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION:mailto\r\n :owner@example.invalid\r\nX-MRBS-TYPE:Internal\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+          "name": "booking.ics",
+          "method": "REQUEST"
+        },
+        "charset": "utf-8"
+      },
+      {
+        "addresses": {
+          "from": "Portal <portal@example.invalid>",
+          "reply_to": "Actor Example <actor@example.invalid>",
+          "to": "Owner Example <owner@example.invalid>",
+          "cc": ""
+        },
+        "subject": "Private source title B",
+        "text_body": "An entry has been rejected by Actor Example, here are the details:\r\n\r\nReason: Decision reason retained\r\n\r\n\r\nBrief description: Private source title B\r\n",
+        "html_body": null,
+        "attachment": {
+          "content": "BEGIN:VCALENDAR\r\nPRODID:-//MRBS//NONSGML MRBS 1.13.2//EN\r\nVERSION:2.0\r\nCALSCALE:GREGORIAN\r\nMETHOD:CANCEL\r\nBEGIN:VEVENT\r\nUID:probe-stable@example.invalid\r\nDTSTAMP:20261215T080145Z\r\nLAST-MODIFIED:20291231T220000Z\r\nDTSTART:20300114T070000Z\r\nDTEND:20300114T080000Z\r\nSUMMARY:Private source title B\r\nDESCRIPTION:Sensitive notes A\r\nLOCATION:Area One/Room One\r\nSEQUENCE:5\r\nSTATUS:CANCELLED\r\nORGANIZER;CN=Calendar:mailto:calendar@example.invalid\r\nATTENDEE;CN=Owner Example;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION:mailto\r\n :owner@example.invalid\r\nX-MRBS-TYPE:Internal\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+          "name": "booking.ics",
+          "method": "CANCEL"
+        },
+        "charset": "utf-8"
+      },
+      {
+        "addresses": {
+          "from": "Actor Example <actor@example.invalid>",
+          "reply_to": "Actor Example <actor@example.invalid>",
+          "to": "Owner Example <owner@example.invalid>",
+          "cc": ""
+        },
+        "subject": "Private source title B",
+        "text_body": "Actor Example requires more information about an entry; here are the details:\r\n\r\nInformation requested: Please add agenda\r\n\r\nhttps://reference.example.invalid/view_entry.php?id=7\r\n\r\n\r\nBrief description: Private source title B\r\n",
+        "html_body": null,
+        "attachment": null,
+        "charset": "utf-8"
+      },
+      {
+        "addresses": {
+          "from": "Actor Example <actor@example.invalid>",
+          "reply_to": "Actor Example <actor@example.invalid>",
+          "to": "Owner Example <owner@example.invalid>",
+          "cc": ""
+        },
+        "subject": "Private source title B",
+        "text_body": "Reminder - an entry is awaiting approval; here are the details:\r\n\r\nhttps://reference.example.invalid/view_entry.php?id=7\r\n\r\n\r\nBrief description: Private source title B\r\n",
+        "html_body": null,
+        "attachment": null,
+        "charset": "utf-8"
+      }
+    ],
+    "plainSubject": "Entry added for Reference Company MRBS",
+    "escapedTableRow": "<tr>\r\n<td>Label: </td>\r\n<td>&lt;new &amp; secret&gt;</td>\r\n<td> (old)</td>\r\n</tr>\r\n",
+    "springWorkingSeconds": 82800,
+    "seriesMail": {
+      "addresses": {
+        "from": "Portal <portal@example.invalid>",
+        "reply_to": "Actor Example <actor@example.invalid>",
+        "to": "Owner Example <owner@example.invalid>",
+        "cc": ""
+      },
+      "subject": "Private source title A",
+      "text_body": "A new entry has been booked by Actor Example, here are the details:\r\n\r\nhttps://reference.example.invalid/view_entry.php?id=7&series=1\r\n\r\n\r\nBrief description: Private source title A\r\n\r\n\r\nThe following dates were booked:\r\n\r\nMonday, January 14, 2030 at 9:00\u202fAM\r\nWednesday, January 16, 2030 at 9:00\u202fAM\r\n\r\n\r\nThe following dates could not be booked due to conflicts:\r\n\r\nTuesday, January 15, 2030 at 9:00\u202fAM\r\n",
+      "html_body": null,
+      "attachment": {
+        "content": "BEGIN:VCALENDAR\r\nPRODID:-//MRBS//NONSGML MRBS 1.13.2//EN\r\nVERSION:2.0\r\nCALSCALE:GREGORIAN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:probe-stable@example.invalid\r\nDTSTAMP:20261215T080145Z\r\nLAST-MODIFIED:20291231T220000Z\r\nDTSTART:20300114T070000Z\r\nDTEND:20300114T080000Z\r\nRRULE:FREQ=DAILY;UNTIL=20300116T070000Z\r\nEXDATE:20300115T070000Z\r\nSUMMARY:Private source title A\r\nDESCRIPTION:Sensitive notes A\r\nLOCATION:Area One/Room One\r\nSEQUENCE:4\r\nSTATUS:CONFIRMED\r\nORGANIZER;CN=Calendar:mailto:calendar@example.invalid\r\nATTENDEE;CN=Owner Example;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION:mailto\r\n :owner@example.invalid\r\nX-MRBS-TYPE:Internal\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "name": "booking.ics",
+        "method": "REQUEST"
+      },
+      "charset": "utf-8"
+    }
+  },
+  "mailQueueCleared": true,
+  "sentMessages": 0,
+  "applicationDataWrites": 0,
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728"
+}
