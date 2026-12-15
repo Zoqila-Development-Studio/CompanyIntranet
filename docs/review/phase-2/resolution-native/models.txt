@@ -1,0 +1,41 @@
+node-v22.12.0.exe : (node:25432) ExperimentalWarning: Type Stripping is an experimental feature and might change at
+any time
+At line:2 char:208
++ ... -final.txt; & '../node-runtime/node-v22.12.0.exe' --experimental-stri ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:25432) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:27688) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: clock thirty and forty-five minute source policies share calendar/form closing boundaries with raw values preserved
+ok 1 - clock thirty and forty-five minute source policies share calendar/form closing boundaries with raw values preserved
+  ---
+  duration_ms: 64.5019
+  ...
+# Subtest: overnight and exact midnight effective boundaries keep their explicit local day offsets
+ok 2 - overnight and exact midnight effective boundaries keep their explicit local day offsets
+  ---
+  duration_ms: 4.4739
+  ...
+# Subtest: explicit ranges remain exact and existing off-grid reservations remain within calendar data
+ok 3 - explicit ranges remain exact and existing off-grid reservations remain within calendar data
+  ---
+  duration_ms: 6.7293
+  ...
+# Subtest: effective local closing time survives DST while UTC duration reflects the relevant area timezone
+ok 4 - effective local closing time survives DST while UTC duration reflects the relevant area timezone
+  ---
+  duration_ms: 2.8568
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1431.5643

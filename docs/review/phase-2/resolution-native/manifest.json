@@ -1,0 +1,59 @@
+{
+  "upstream": {
+    "version": "1.13.2",
+    "commit": "87e8b90a77554915cf0386fae1abd343e01969b3"
+  },
+  "nativeFocusedAndModelsCommit": "9c71166c972daeb06c50b75bd455fb074b8e135b",
+  "nativeBrowserApiCommit": "915d0b8",
+  "nativeBrowserApiDifference": "The later single-operating-day guard from 9c71166 was not loaded in API 3193; it is covered by separate focused pure/backend tests. All browser clock slots were 20 minutes.",
+  "focusedApi": {
+    "groups": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "models": {
+    "groups": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browsers": [
+    {
+      "palette": "company",
+      "flows": 10,
+      "frames": 8,
+      "exitCode": 0,
+      "cleanup": {
+        "configurationRestored": true,
+        "restrictedOwnedAreas": 4,
+        "deactivatedOwnedActors": 2,
+        "productionWrites": 0
+      }
+    },
+    {
+      "palette": "dark",
+      "flows": 10,
+      "frames": 8,
+      "exitCode": 0,
+      "cleanup": {
+        "configurationRestored": true,
+        "restrictedOwnedAreas": 4,
+        "deactivatedOwnedActors": 2,
+        "productionWrites": 0
+      }
+    }
+  ],
+  "verificationSourceSha256": {
+    "scripts/review/resolution.mjs": "c2560ff07fe3796d68b9af870f337b54c1952a35a48c75e28e6a1bedeabdb85e",
+    "scripts/review/resolution-loop-setup.mjs": "771564ac0dec3558ae45a2b015aa9879389c4976f8647c78fac1948da6e22885",
+    "scripts/review/resolution-models.test.ts": "b138275588e3b73d96bd6a1db52a36fc50a59654d5112a67acc823a874864505",
+    "backend/test/resolution.test.js": "6084fd0d440587f57fb1959b7790bedc62b9b280a74da1ff0d9a233bfd7c9af4",
+    "backend/test/resolution-boundaries.test.js": "e00f87cee7b656df2157ab0deb8dec79d9a4467866f40e77fe23915ff0714633"
+  },
+  "productionRequests": 0,
+  "artifactCuration": {
+    "logs": "UTF-16 console logs converted to UTF-8 and LF without changing TAP or result content",
+    "harness": "Trailing whitespace removed after capture; original verified source hash retained above",
+    "originalHarnessSha256": "c2560ff07fe3796d68b9af870f337b54c1952a35a48c75e28e6a1bedeabdb85e",
+    "committedHarnessSha256": "7e61429701d6faf48ee817dc2022211d294c9a51cc19ab690c5019f760b2da49"
+  }
+}

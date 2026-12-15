@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Saved thirty-minute timetable is used before the administrator enables shared slots",
+    "Admin Boardroom controls save shared twenty-minute slots with keyboard-reachable control and confirmed status",
+    "Authorised rooms expose one effective schedule while raw thirty/forty-five-minute policies stay stored and periods remain excluded",
+    "Ninety-minute default rounds to one hundred minutes and All Day uses the same sixteen-twenty closing boundary",
+    "Existing off-grid interval remains visible and title-only save preserves exact confirmed start and end",
+    "Forty-five-minute saved area uses calendar-consistent final boundary in the form rather than the source form discrepancy",
+    "Overnight All Day crosses the area-local date boundary and ends at one-forty consistently",
+    "Named-period form retains three-unit defaults and four-unit All Day despite the shared clock override",
+    "Week timetable and tablet layout render the effective schedule without page overflow",
+    "Disabling the override restores saved schedule values without rewriting reservation timestamps"
+  ],
+  "errors": [],
+  "palette": "Dark Professional",
+  "productionRequests": 0
+}

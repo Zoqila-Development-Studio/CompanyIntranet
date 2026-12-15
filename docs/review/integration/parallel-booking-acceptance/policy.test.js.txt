@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: disabled and negative source limits preserve their exact values, including zero maximum deletion notice
+ok 1 - disabled and negative source limits preserve their exact values, including zero maximum deletion notice
+  ---
+  duration_ms: 62.8478
+  ...
+# Subtest: disabled limits permit explicitly allowed historical bookings and second-resolution recurrence retains seconds
+ok 2 - disabled limits permit explicitly allowed historical bookings and second-resolution recurrence retains seconds
+  ---
+  duration_ms: 99.7201
+  ...
+# Subtest: edit and cancel both enforce the old booking change window, including negative notice
+ok 3 - edit and cancel both enforce the old booking change window, including negative notice
+  ---
+  duration_ms: 57.8633
+  ...
+# Subtest: overnight hours are one operating day, and a full-day closing boundary accepts midnight
+ok 4 - overnight hours are one operating day, and a full-day closing boundary accepts midnight
+  ---
+  duration_ms: 37.18
+  ...
+# Subtest: maximum notice can be measured to start or end, independently of minimum notice
+ok 5 - maximum notice can be measured to start or end, independently of minimum notice
+  ---
+  duration_ms: 0.9437
+  ...
+# Subtest: a booker loses reminder authority when current room booking access is removed
+ok 6 - a booker loses reminder authority when current room booking access is removed
+  ---
+  duration_ms: 31.5662
+  ...
+# Subtest: required custom fields never accept inherited object properties
+ok 7 - required custom fields never accept inherited object properties
+  ---
+  duration_ms: 20.0498
+  ...
+# Subtest: repeat policy guards direct writes, previews and atomic multi-room batches
+ok 8 - repeat policy guards direct writes, previews and atomic multi-room batches
+  ---
+  duration_ms: 89.497
+  ...
+# Subtest: repeat policy uses explicit current room management rather than the editor role
+ok 9 - repeat policy uses explicit current room management rather than the editor role
+  ---
+  duration_ms: 44.8045
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1269.473
