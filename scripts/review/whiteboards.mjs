@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 const base = process.env.REVIEW_URL || "http://127.0.0.1:5186",
   api = process.env.REVIEW_API || "http://localhost:3186/api",
@@ -13,6 +15,29 @@ if (
 )
   throw Error("Keep review artifacts under this repository tmp directory");
 fs.mkdirSync(dir, { recursive: true });
+const browserTemp = path.resolve(dir, "browser-temp");
+fs.mkdirSync(browserTemp, { recursive: true });
+process.env.TEMP = browserTemp;
+process.env.TMP = browserTemp;
+const testedCommit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const evidence = {};
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const visibleElements = (scene) => scene.elements.filter((e) => !e.isDeleted);
+// Excalidraw's restore path canonicalizes empty bindings and clears the
+// transient freehand pointer. Compare every persistent element property.
+const persistentElements = (scene) => visibleElements(scene).map(({ lastCommittedPoint, ...element }) => ({ ...element, boundElements: element.boundElements || [] }));
+function assertDrawing(scene) {
+  for (const type of ["text", "rectangle", "ellipse", "arrow", "freedraw", "image"])
+    assert.ok(visibleElements(scene).some((e) => e.type === type), "Missing " + type);
+}
+function assertRoundTrip(scene, exported) {
+  assert.deepEqual(persistentElements(scene), persistentElements(exported));
+  for (const [id, file] of Object.entries(exported.files)) {
+    assert.equal(scene.files[id].dataURL, file.dataURL);
+    assert.equal(scene.files[id].mimeType, file.mimeType);
+  }
+  assertDrawing(scene);
+}
 if (
   !["localhost", "127.0.0.1"].includes(new URL(base).hostname) ||
   !["localhost", "127.0.0.1"].includes(new URL(api).hostname)
@@ -136,6 +161,28 @@ try {
   await saved(p);
   let original = await document(p, id);
   assert.ok(Object.keys(original.scene.files).length);
+  assertDrawing(original.scene);
+  evidence.created = { id, revision: original.revision, types: visibleElements(original.scene).map((e) => e.type) };
+  const deniedContext = await browser.newContext();
+  const deniedPage = await deniedContext.newPage();
+  watch(deniedPage);
+  await login(deniedPage, process.env.REVIEW_OTHER_EMAIL || "editor@company.com", process.env.REVIEW_OTHER_PASSWORD || "editor123");
+  const denial = await deniedPage.evaluate(async ({ api, id, files }) => {
+    const headers = { Authorization: "Bearer " + localStorage.getItem("auth_token") };
+    const list = await fetch(api + "/whiteboards", { headers }).then((r) => r.json());
+    const paths = ["/whiteboards/" + id, ...files.map((file) => "/whiteboards/" + id + "/files/" + file)];
+    const statuses = await Promise.all(paths.map(async (path) => ({ path, status: (await fetch(api + path, { headers })).status })));
+    return { listed: list.data.some((b) => b.id === id), statuses };
+  }, { api, id, files: Object.keys(original.scene.files) });
+  assert.equal(denial.listed, false);
+  for (const result of denial.statuses) assert.equal(result.status, 404);
+  await deniedPage.goto(base + "/whiteboards/" + id);
+  await deniedPage.getByRole("alert").filter({ hasText: "Whiteboard not found" }).waitFor();
+  assert.equal(await deniedPage.locator(".excalidraw").count(), 0);
+  await deniedPage.screenshot({ path: dir + "/second-account-denied.png" });
+  evidence.secondAccount = denial;
+  await deniedContext.close();
+  log("second signed-in account cannot list or open the board or download its image files");
   log(
     "text, shapes, arrow, freehand and validated image persist with confirmed autosave",
   );
@@ -165,6 +212,7 @@ try {
   const exported = JSON.parse(fs.readFileSync(drawingPath, "utf8"));
   assert.equal(exported.type, "excalidraw");
   assert.ok(Object.keys(exported.files).length);
+  assertRoundTrip((await document(p, id)).scene, exported);
   downloadPromise = p.waitForEvent("download");
   await p.getByRole("button", { name: "PNG", exact: true }).click();
   download = await downloadPromise;
@@ -184,6 +232,7 @@ try {
   await untilDocument(p, id, (d) =>
     d.scene.elements.some((e) => e.type === "image" && !e.isDeleted),
   );
+  assertRoundTrip((await document(p, id)).scene, exported);
   log("editor Excalidraw export/import round trip");
   await p.getByRole("button", { name: "My Whiteboards", exact: true }).click();
   await p
@@ -248,6 +297,7 @@ try {
   await p.getByLabel("Import Excalidraw drawing").setInputFiles(drawingPath);
   await p.getByTestId("toolbar-rectangle").waitFor();
   await saved(p);
+  assertRoundTrip((await document(p, p.url().split("/").pop())).scene, exported);
   log("library Excalidraw import creates an independent board");
   await p.goto(base + "/whiteboards/" + id);
   await p.getByTestId("toolbar-rectangle").waitFor();
@@ -293,7 +343,6 @@ try {
       : route.continue();
   await p.route("**/api/whiteboards/" + id, failureRoute);
   await p.getByLabel("Whiteboard title").fill("Retry saved " + runId);
-  await p.getByRole("button", { name: "Save", exact: true }).click();
   await p.locator('[data-save-status="failed"]').waitFor();
   assert.equal((await document(p, id)).title, "Tab A " + runId);
   await p.screenshot({ path: dir + "/save-failure.png" });
@@ -304,7 +353,7 @@ try {
     .click();
   await untilDocument(p, id, (d) => d.title === "Retry saved " + runId);
   await saved(p);
-  log("failed save never reports Saved; explicit retry succeeds");
+  log("failed autosave never reports Saved; explicit retry succeeds");
   let active = 0,
     maxActive = 0,
     writes = 0;
@@ -343,6 +392,7 @@ try {
     .getByRole("heading", { name: "Recovered offline " + runId, exact: true })
     .waitFor();
   await p.screenshot({ path: dir + "/library-desktop.png", fullPage: true });
+  const beforeReopen = await document(p, id);
   await p.getByRole("button", { name: /User menu/ }).click();
   await p.getByRole("menuitem", { name: "Log out", exact: true }).click();
   await p.waitForURL(base + "/");
@@ -358,6 +408,23 @@ try {
   await p.getByTestId("toolbar-rectangle").waitFor();
   await saved(p);
   const reopened = await document(p, id);
+  assert.equal(reopened.revision, beforeReopen.revision, "Reopening must not write an unchanged scene");
+  assert.deepEqual(reopened.scene, beforeReopen.scene);
+  assertDrawing(reopened.scene);
+  const fileId = visibleElements(reopened.scene).find((e) => e.type === "image").fileId;
+  const imageResponse = await p.request.get(api + "/whiteboards/" + id + "/files/" + fileId, {
+    headers: { Authorization: "Bearer " + await p.evaluate(() => localStorage.getItem("auth_token")) },
+  });
+  assert.equal(imageResponse.status(), 200);
+  assert.equal(hash(await imageResponse.body()), hash(fs.readFileSync("public/logo.png")));
+  const decoded = await p.evaluate(async (dataURL) => {
+    const bitmap = await createImageBitmap(await fetch(dataURL).then((r) => r.blob()));
+    const size = { width: bitmap.width, height: bitmap.height };
+    bitmap.close();
+    return size;
+  }, reopened.scene.files[fileId].dataURL);
+  assert.ok(decoded.width > 0 && decoded.height > 0);
+  evidence.reopened = { revision: reopened.revision, unchangedScene: true, imageSHA256: hash(await imageResponse.body()), decoded };
   assert.equal(reopened.title, "Recovered offline " + runId);
   assert.ok(
     reopened.scene.elements.some((e) => e.type === "image" && !e.isDeleted),
@@ -444,6 +511,9 @@ try {
     dir + "/browser-results.json",
     JSON.stringify(
       {
+        testedCommit,
+        completedAt: new Date().toISOString(),
+        evidence,
         checks,
         errors,
         externalRequests: external,
