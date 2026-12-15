@@ -1,0 +1,25 @@
+{
+  "commit": "8ec83c94c280792944b68a0cdb8bb1aebf11c097",
+  "tests": 15,
+  "passed": 15,
+  "failed": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "initialCommit": "5637d171d087311857f9206fa642c4809e712974",
+  "initialTests": 12,
+  "initialPassed": 11,
+  "initialFailed": 1,
+  "scriptSha256": "4a2013e072aec6d6356a417903678517d7b56e07435ada4f63fadc17821254da",
+  "initialScriptSha256": "d975b4ee5483c9ffa3513d90a549c6b9fb3edffa7ba0a427e6a57974f94d54c0",
+  "backendHashesUnchanged": true,
+  "cleanup": {
+    "originalPoliciesRestored": true,
+    "restrictedAreas": 19,
+    "deactivatedActors": 3,
+    "historyRetained": true,
+    "productionRequests": 0
+  },
+  "globalAppMiddlewareIncluded": false,
+  "actualBookingRouterAndVerifyTokenIncluded": true,
+  "productionRequests": 0
+}

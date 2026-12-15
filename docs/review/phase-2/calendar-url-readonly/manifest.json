@@ -1,0 +1,49 @@
+{
+  "httpCases": 35,
+  "actualStandardVarsHelperCases": 9,
+  "sourceConfigUnchanged": true,
+  "sourceConfigSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "runtimePinnedFiles": 7,
+  "files": [
+    {
+      "path": "context-probe.php",
+      "bytes": 1198,
+      "sha256": "b3b8f61d7da5b5fb3f093e82df3496ee269902fab1baca0cab524e0d7b2a500d"
+    },
+    {
+      "path": "fixture-context.json",
+      "bytes": 1384,
+      "sha256": "e695b964b6ce6e0651565ad1354af71b96c74af8ca9c8a0c34468decf68bbd33"
+    },
+    {
+      "path": "hidden-helper-results.json",
+      "bytes": 5887,
+      "sha256": "03459da255514d659e55635eddfa602311b8e4934e4c36d1b15df0b73ebc9553"
+    },
+    {
+      "path": "hidden-probe.php",
+      "bytes": 1599,
+      "sha256": "a38bc7efa3547ad423f2b5fa5ecafe5f6a48e9230bae15db29a443b2b3009561"
+    },
+    {
+      "path": "http-results.json",
+      "bytes": 24886,
+      "sha256": "4284ccea2776c2c83c56414410a1ca33127cb50956c546c6989ca0c35725cabd"
+    },
+    {
+      "path": "reproduce-hidden.py",
+      "bytes": 1425,
+      "sha256": "1375283161b61010f26ec682b074468f971c7919a7f2aef58e6886f43eb31894"
+    },
+    {
+      "path": "reproduce-http.py",
+      "bytes": 6018,
+      "sha256": "bdecc684bae13364ad79fd330f1844d98164efc3b285dcf49f092b778077840f"
+    },
+    {
+      "path": "source-digest.json",
+      "bytes": 2489,
+      "sha256": "3ed77bef7a0cfcf86be47c97833a8a23227f7a89853625ea55719f19d8a0dbfc"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedTagCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "files": [
+    {
+      "path": "web/standard_vars.inc.php",
+      "pinnedSha256": "73000abb7306effa7b9c9a399b7643969bbb46f6c9ce91ab0a0b9667ece9567a",
+      "reportedTagSha256": "73000abb7306effa7b9c9a399b7643969bbb46f6c9ce91ab0a0b9667ece9567a",
+      "identicalAcrossTags": true,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/index.php",
+      "pinnedSha256": "553e8aba3f9b406379b8f4ac463bafac66dd2f121f618250cf28aada3e1fb79a",
+      "reportedTagSha256": "413328e58d7d65cba3104aa7d70cbbe3163c26dcc5693757a20b408cec288726",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/functions.inc",
+      "pinnedSha256": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+      "reportedTagSha256": "9c01801bc254ddbeeebc892d6769c63a20658a64e61bfeebbcbd907088624fc4",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/grab_globals.inc.php",
+      "pinnedSha256": "a253809a1b7029e579d467d8d7450d11709d713862d4d0904c34418e0fefe758",
+      "reportedTagSha256": "c3031d046a50c87be8a4658e9508733566e731b5a5e2f72623c2e5c3b1f3ff50",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/mrbs_sql.inc",
+      "pinnedSha256": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+      "reportedTagSha256": "803c6e2ea90b9f923ebaac7e41de26a1f598c1f56d60e3957aa2f2fbf555bdb9",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/mrbs_auth.inc",
+      "pinnedSha256": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+      "reportedTagSha256": "ebf719a192a853ed4ffc3de4f92a7d0667feee6a4d412b8d73dd61975cd7197c",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/lib/MRBS/Calendar/CalendarFactory.php",
+      "pinnedSha256": "2b536f7e000733cc1c8ce3265edb7d576b37c16acf8865eadcc299051b441738",
+      "reportedTagSha256": "2b536f7e000733cc1c8ce3265edb7d576b37c16acf8865eadcc299051b441738",
+      "identicalAcrossTags": true,
+      "runtimeMatchesPinned": true
+    }
+  ],
+  "scope": "Static tag comparison and runtime pinned-byte checks, not an older runtime or current production verification"
+}

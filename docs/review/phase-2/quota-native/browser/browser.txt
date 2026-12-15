@@ -1,0 +1,9 @@
+(node:32596) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS Global quota save failure preserves the zero-limit draft and does not claim success or change server policy
+PASS Keyboard retry confirms persisted enabled zero count/time with independent count exemption
+PASS Area quota controls persist 90-second precision and propagate effective limits to its room
+PASS Employee preview shows the global zero-limit rejection without writing a reservation
+PASS Area duration preview rejects two minutes and accepts exactly 90 seconds after the global policy changes
+PASS Actual employee Save confirms the exact second-precision interval on the server
+PASS Saved dark theme and keyboard quota controls fit desktop and phone with a scrolling bounded dialog

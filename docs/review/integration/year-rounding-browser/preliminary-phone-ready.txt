@@ -1,0 +1,11 @@
+file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/year-rounding-loop-setup.mjs:19
+ if(!value.styles||value.overflow||!value.reserved||!value.mobileAgenda)throw Error('Combined canvas/Year screenshot contract failed: '+JSON.stringify(value));
+                                                                              ^
+
+Error: Combined canvas/Year screenshot contract failed: {"styles":true,"overflow":false,"reserved":1,"mobileAgenda":false}
+    at Module.setup (file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/year-rounding-loop-setup.mjs:19:79)
+    at async capture (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/scripts/screenshot-loop.mjs:94:5)
+    at async runPlaywright (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/scripts/screenshot-loop.mjs:54:7)
+    at async file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/scripts/screenshot-loop.mjs:31:1
+
+Node.js v22.12.0

@@ -1,0 +1,1322 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "cases": [
+    {
+      "case": {
+        "accept": "en-US",
+        "kind": "formats"
+      },
+      "preferences": [
+        "en-us",
+        "en"
+      ],
+      "locale": "en-US",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "UTC",
+      "formatted": {
+        "date": "Monday, January 14, 2030",
+        "time": "1:05 PM",
+        "date_and_time_report": "Monday, January 14, 2030 at 1:05 PM",
+        "view_month": "January 2030",
+        "view_week_day_month": "Jan 14",
+        "timezone": "UTC",
+        "week_number": "3"
+      },
+      "forced24": "13:05",
+      "forced12": "1:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "1",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "1",
+      "directCalendarOverrideWeek": 53,
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "en-GB",
+        "kind": "formats"
+      },
+      "preferences": [
+        "en-gb",
+        "en"
+      ],
+      "locale": "en-GB",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "UTC",
+      "formatted": {
+        "date": "Monday, 14 January 2030",
+        "time": "13:05",
+        "date_and_time_report": "Monday, 14 January 2030 at 13:05",
+        "view_month": "January 2030",
+        "view_week_day_month": "14 Jan",
+        "timezone": "UTC",
+        "week_number": "3"
+      },
+      "forced24": "13:05",
+      "forced12": "1:05 pm",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "53",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "53",
+      "directCalendarOverrideWeek": 53,
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "fr-FR",
+        "kind": "formats"
+      },
+      "preferences": [
+        "fr-fr",
+        "en"
+      ],
+      "locale": "fr-FR",
+      "webLang": "fr",
+      "room": "Salle",
+      "customLabel": "Projecteur français",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "CrÉer une nouvelle rÉservation",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "UTC",
+      "formatted": {
+        "date": "lundi 14 janvier 2030",
+        "time": "13:05",
+        "date_and_time_report": "lundi 14 janvier 2030 à 13:05",
+        "view_month": "janvier 2030",
+        "view_week_day_month": "14 janv.",
+        "timezone": "UTC",
+        "week_number": "3"
+      },
+      "forced24": "13:05",
+      "forced12": "1:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "53",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "53",
+      "directCalendarOverrideWeek": 53
+    },
+    {
+      "case": {
+        "accept": "de-DE",
+        "kind": "formats"
+      },
+      "preferences": [
+        "de-de",
+        "en"
+      ],
+      "locale": "de-DE",
+      "webLang": "de",
+      "room": "Raum",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Reservierung durchführen",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "UTC",
+      "formatted": {
+        "date": "Montag, 14. Januar 2030",
+        "time": "13:05",
+        "date_and_time_report": "Montag, 14. Januar 2030 um 13:05",
+        "view_month": "Januar 2030",
+        "view_week_day_month": "14. Jan.",
+        "timezone": "UTC",
+        "week_number": "3"
+      },
+      "forced24": "13:05",
+      "forced12": "1:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "53",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "53",
+      "directCalendarOverrideWeek": 53
+    },
+    {
+      "case": {
+        "accept": "he-IL",
+        "kind": "formats"
+      },
+      "preferences": [
+        "he-il",
+        "en"
+      ],
+      "locale": "he-IL",
+      "webLang": "he",
+      "room": "חדר",
+      "customLabel": "מקרן",
+      "missingLabel": "not_configured",
+      "rtl": true,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "UTC",
+      "formatted": {
+        "date": "יום שני, 14 בינואר 2030",
+        "time": "13:05",
+        "date_and_time_report": "יום שני, 14 בינואר 2030 בשעה 13:05",
+        "view_month": "ינואר 2030",
+        "view_week_day_month": "14 בינו׳",
+        "timezone": "UTC",
+        "week_number": "3"
+      },
+      "forced24": "13:05",
+      "forced12": "1:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "1",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "1",
+      "directCalendarOverrideWeek": 53
+    },
+    {
+      "case": {
+        "accept": "af-ZA",
+        "kind": "formats"
+      },
+      "preferences": [
+        "af-za",
+        "en"
+      ],
+      "locale": "en",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "UTC",
+      "formatted": {
+        "date": "Monday, January 14, 2030",
+        "time": "1:05 PM",
+        "date_and_time_report": "Monday, January 14, 2030 at 1:05 PM",
+        "view_month": "January 2030",
+        "view_week_day_month": "Jan 14",
+        "timezone": "UTC",
+        "week_number": "3"
+      },
+      "forced24": "13:05",
+      "forced12": "1:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "1",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "1",
+      "directCalendarOverrideWeek": 53,
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "ar-SA",
+        "kind": "formats"
+      },
+      "preferences": [
+        "ar-sa",
+        "en"
+      ],
+      "locale": "en",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "UTC",
+      "formatted": {
+        "date": "Monday, January 14, 2030",
+        "time": "1:05 PM",
+        "date_and_time_report": "Monday, January 14, 2030 at 1:05 PM",
+        "view_month": "January 2030",
+        "view_week_day_month": "Jan 14",
+        "timezone": "UTC",
+        "week_number": "3"
+      },
+      "forced24": "13:05",
+      "forced12": "1:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "1",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "1",
+      "directCalendarOverrideWeek": 53,
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "fr-FR,en-US;q=0.8",
+        "disableAutomatic": true,
+        "default": "en"
+      },
+      "preferences": [
+        "en"
+      ],
+      "locale": "en",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "fr-FR",
+        "override": "de-DE"
+      },
+      "preferences": [
+        "de-de",
+        "fr-fr",
+        "en"
+      ],
+      "locale": "de-DE",
+      "webLang": "de",
+      "room": "Raum",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Reservierung durchführen",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "fr-FR",
+        "override": "de-DE",
+        "cli": "he"
+      },
+      "preferences": [
+        "he",
+        "en"
+      ],
+      "locale": "he",
+      "webLang": "he",
+      "room": "חדר",
+      "customLabel": "מקרן",
+      "missingLabel": "not_configured",
+      "rtl": true,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "zz-ZZ,fr-CA;q=0.8,en;q=0.1"
+      },
+      "preferences": [
+        "zz-zz",
+        "fr-ca",
+        "en"
+      ],
+      "locale": "fr-CA",
+      "webLang": "fr",
+      "room": "Salle",
+      "customLabel": "Projecteur français",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "CrÉer une nouvelle rÉservation",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "no-NO"
+      },
+      "preferences": [
+        "nb-no",
+        "en"
+      ],
+      "locale": "nb-NO",
+      "webLang": "nb",
+      "room": "Rom",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Ny reservasjon",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "zh-TW"
+      },
+      "preferences": [
+        "zh-hant-tw",
+        "en"
+      ],
+      "locale": "zh-Hant-TW",
+      "webLang": "zh-Hant",
+      "room": "會議室/設備",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "en-US",
+        "kind": "formats",
+        "zone": "Africa/Johannesburg"
+      },
+      "preferences": [
+        "en-us",
+        "en"
+      ],
+      "locale": "en-US",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1894626300,
+      "zone": "Africa/Johannesburg",
+      "formatted": {
+        "date": "Monday, January 14, 2030",
+        "time": "3:05 PM",
+        "date_and_time_report": "Monday, January 14, 2030 at 3:05 PM",
+        "view_month": "January 2030",
+        "view_week_day_month": "Jan 14",
+        "timezone": "GMT+2",
+        "week_number": "3"
+      },
+      "forced24": "15:05",
+      "forced12": "3:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "1",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "1",
+      "directCalendarOverrideWeek": 53,
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "en-US",
+        "kind": "formats",
+        "zone": "Europe/London",
+        "instant": "2030-06-14T13:05:00Z"
+      },
+      "preferences": [
+        "en-us",
+        "en"
+      ],
+      "locale": "en-US",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "timestamp": 1907672700,
+      "zone": "Europe/London",
+      "formatted": {
+        "date": "Friday, June 14, 2030",
+        "time": "2:05 PM",
+        "date_and_time_report": "Friday, June 14, 2030 at 2:05 PM",
+        "view_month": "June 2030",
+        "view_week_day_month": "Jun 14",
+        "timezone": "GMT+1",
+        "week_number": "24"
+      },
+      "forced24": "14:05",
+      "forced12": "2:05 PM",
+      "forced24Ampm": false,
+      "nextDayClock": "* 01:05",
+      "forced12Ampm": true,
+      "normalWeekNumberBeforeOverride": "1",
+      "overrideFirstDay": 1,
+      "overrideWeekNumber": "1",
+      "directCalendarOverrideWeek": 53,
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "en-GB",
+        "kind": "dst",
+        "zone": "Europe/London",
+        "start": "2030-03-30T12:00:00Z",
+        "end": "2030-03-31T11:00:00Z",
+        "local": [
+          2030,
+          3,
+          31,
+          1,
+          30
+        ]
+      },
+      "preferences": [
+        "en-gb",
+        "en"
+      ],
+      "locale": "en-GB",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms",
+      "start": "2030-03-30 12:00 Z",
+      "end": "2030-03-31 12:00 +01:00",
+      "elapsed": 82800,
+      "crossDst": -3600,
+      "nominal": 86400,
+      "invalidLocal": true
+    },
+    {
+      "case": {
+        "accept": "en-GB",
+        "kind": "dst",
+        "zone": "Europe/London",
+        "start": "2030-10-26T11:00:00Z",
+        "end": "2030-10-27T12:00:00Z",
+        "local": [
+          2030,
+          10,
+          27,
+          1,
+          30
+        ]
+      },
+      "preferences": [
+        "en-gb",
+        "en"
+      ],
+      "locale": "en-GB",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms",
+      "start": "2030-10-26 12:00 +01:00",
+      "end": "2030-10-27 12:00 Z",
+      "elapsed": 90000,
+      "crossDst": 3600,
+      "nominal": 86400,
+      "invalidLocal": false
+    },
+    {
+      "case": {
+        "accept": "en-GB",
+        "kind": "dst",
+        "zone": "Australia/Lord_Howe",
+        "start": "2030-10-05T01:30:00Z",
+        "end": "2030-10-06T01:00:00Z",
+        "local": [
+          2030,
+          10,
+          6,
+          2,
+          15
+        ]
+      },
+      "preferences": [
+        "en-gb",
+        "en"
+      ],
+      "locale": "en-GB",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms",
+      "start": "2030-10-05 12:00 +10:30",
+      "end": "2030-10-06 12:00 +11:00",
+      "elapsed": 84600,
+      "crossDst": -1800,
+      "nominal": 86400,
+      "invalidLocal": true
+    },
+    {
+      "case": {
+        "accept": "he-IL",
+        "default": "fr",
+        "kind": "defaultFallback"
+      },
+      "preferences": [
+        "he-il",
+        "en"
+      ],
+      "locale": "he-IL",
+      "webLang": "he",
+      "room": "חדר",
+      "customLabel": "מקרן",
+      "missingLabel": "not_configured",
+      "rtl": true,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "CrÉer une nouvelle rÉservation",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "ca",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "ca",
+        "en"
+      ],
+      "locale": "ca",
+      "webLang": "ca",
+      "room": "Aula",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Crea una nova reserva",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "cs",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "cs",
+        "en"
+      ],
+      "locale": "cs",
+      "webLang": "cs",
+      "room": "Místnost",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "da",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "da",
+        "en"
+      ],
+      "locale": "da",
+      "webLang": "da",
+      "room": "Rum",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "de",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "de",
+        "en"
+      ],
+      "locale": "de",
+      "webLang": "de",
+      "room": "Raum",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Reservierung durchführen",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "el",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "el",
+        "en"
+      ],
+      "locale": "el",
+      "webLang": "el",
+      "room": "Αίθουσα",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "en",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "en"
+      ],
+      "locale": "en",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "es",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "es",
+        "en"
+      ],
+      "locale": "es",
+      "webLang": "es",
+      "room": "Sala",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Crear nueva reserva",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "eu",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "eu",
+        "en"
+      ],
+      "locale": "en",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "fi",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "fi",
+        "en"
+      ],
+      "locale": "fi",
+      "webLang": "fi",
+      "room": "Huone",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "fr",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "fr",
+        "en"
+      ],
+      "locale": "fr",
+      "webLang": "fr",
+      "room": "Salle",
+      "customLabel": "Projecteur français",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "CrÉer une nouvelle rÉservation",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "gl",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "gl",
+        "en"
+      ],
+      "locale": "gl",
+      "webLang": "gl",
+      "room": "Sala",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Crear unha nova reserva",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "he",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "he",
+        "en"
+      ],
+      "locale": "he",
+      "webLang": "he",
+      "room": "חדר",
+      "customLabel": "מקרן",
+      "missingLabel": "not_configured",
+      "rtl": true,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "hu",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "hu",
+        "en"
+      ],
+      "locale": "hu",
+      "webLang": "hu",
+      "room": "Hely",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "id",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "id",
+        "en"
+      ],
+      "locale": "id",
+      "webLang": "id",
+      "room": "Ruangan",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "it",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "it",
+        "en"
+      ],
+      "locale": "it",
+      "webLang": "it",
+      "room": "Sala",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Crea nuova prenotazione",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "ja",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "ja",
+        "en"
+      ],
+      "locale": "ja",
+      "webLang": "ja",
+      "room": "部屋",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "ko",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "ko",
+        "en"
+      ],
+      "locale": "ko",
+      "webLang": "ko",
+      "room": "회의실명",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "ms",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "ms",
+        "en"
+      ],
+      "locale": "ms",
+      "webLang": "ms",
+      "room": "Bilik",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 1,
+      "newBookingLabel": "buat tempahan baru",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "nb",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "nb",
+        "en"
+      ],
+      "locale": "nb",
+      "webLang": "nb",
+      "room": "Rom",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Ny reservasjon",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "nl",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "nl",
+        "en"
+      ],
+      "locale": "nl",
+      "webLang": "nl",
+      "room": "Ruimte",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Maak een nieuwe boeking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "pl",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "pl",
+        "en"
+      ],
+      "locale": "pl",
+      "webLang": "pl",
+      "room": "Pokój",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "pt",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "pt",
+        "en"
+      ],
+      "locale": "pt",
+      "webLang": "pt",
+      "room": "Sala",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "pt-br",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "pt-br",
+        "en"
+      ],
+      "locale": "pt-BR",
+      "webLang": "pt-BR",
+      "room": "Sala",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "ro",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "ro",
+        "en"
+      ],
+      "locale": "ro",
+      "webLang": "ro",
+      "room": "Sala",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "ru",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "ru",
+        "en"
+      ],
+      "locale": "ru",
+      "webLang": "ru",
+      "room": "Помещение",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Создать новое бронирование",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "sk",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "sk",
+        "en"
+      ],
+      "locale": "sk",
+      "webLang": "sk",
+      "room": "Zdroje",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "sl",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "sl",
+        "en"
+      ],
+      "locale": "sl",
+      "webLang": "sl",
+      "room": "Prostor",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "sr-latn-rs",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "sr-latn-rs",
+        "en"
+      ],
+      "locale": "sr-Latn-RS",
+      "webLang": "sr-Latn-RS",
+      "room": "Prostorija",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "sv",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "sv",
+        "en"
+      ],
+      "locale": "sv",
+      "webLang": "sv",
+      "room": "Rum",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Skapa ny bokning",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "th",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "th",
+        "en"
+      ],
+      "locale": "th",
+      "webLang": "th",
+      "room": "ห้อง",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "tr",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "tr",
+        "en"
+      ],
+      "locale": "tr",
+      "webLang": "tr",
+      "room": "Yer",
+      "customLabel": "extra",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": false,
+      "firstDay": 1,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;"
+    },
+    {
+      "case": {
+        "accept": "zh-hans",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "zh-hans",
+        "en"
+      ],
+      "locale": "en",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    },
+    {
+      "case": {
+        "accept": "zh-hant",
+        "kind": "languageInventory"
+      },
+      "preferences": [
+        "zh-hant",
+        "en"
+      ],
+      "locale": "en",
+      "webLang": "en",
+      "room": "Room",
+      "customLabel": "English projector",
+      "missingLabel": "not_configured",
+      "rtl": false,
+      "ampm": true,
+      "firstDay": 0,
+      "newBookingLabel": "Create a new booking",
+      "missingTag": "&lt;probe&gt;",
+      "sprintf": "Hello Ada",
+      "pluralOne": "1 room",
+      "pluralMany": "3 rooms"
+    }
+  ],
+  "checksPassed": 52,
+  "configSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "sourceConfigurationUnchanged": true,
+  "databaseConnections": 0
+}

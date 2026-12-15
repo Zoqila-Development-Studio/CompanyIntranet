@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: slot-entry policy is strictly validated and MRBS migration maps future entry rules without rewriting history
+ok 1 - slot-entry policy is strictly validated and MRBS migration maps future entry rules without rewriting history
+  ---
+  duration_ms: 2317.495
+  ...
+# Subtest: HTTP preview reserves nothing and returns the exact outward-rounded interval subsequently saved
+ok 2 - HTTP preview reserves nothing and returns the exact outward-rounded interval subsequently saved
+  ---
+  duration_ms: 239.9503
+  ...
+# Subtest: rounded zero duration becomes one slot; inverted, strict and legacy zero requests are rejected
+ok 3 - rounded zero duration becomes one slot; inverted, strict and legacy zero requests are rejected
+  ---
+  duration_ms: 151.7113
+  ...
+# Subtest: duration and opening-hour policy checks use rounded intervals before any write
+ok 4 - duration and opening-hour policy checks use rounded intervals before any write
+  ---
+  duration_ms: 48.2235
+  ...
+# Subtest: overlaps introduced by rounding reject atomically while adjacent rounded bookings remain allowed
+ok 5 - overlaps introduced by rounding reject atomically while adjacent rounded bookings remain allowed
+  ---
+  duration_ms: 84.1894
+  ...
+# Subtest: simultaneous different raw requests rounding into one slot yield exactly one reservation
+ok 6 - simultaneous different raw requests rounding into one slot yield exactly one reservation
+  ---
+  duration_ms: 28.2661
+  ...
+# Subtest: recurring previews and writes reject all dates on a rounded conflict, with no partial series
+ok 7 - recurring previews and writes reject all dates on a rounded conflict, with no partial series
+  ---
+  duration_ms: 81.1153
+  ...
+# Subtest: recurrence exceptions and canonical series anchors preserve the normalized local schedule
+ok 8 - recurrence exceptions and canonical series anchors preserve the normalized local schedule
+  ---
+  duration_ms: 35.1036
+  ...
+# Subtest: title-only edits preserve existing off-grid times and changed times use rounding
+ok 9 - title-only edits preserve existing off-grid times and changed times use rounding
+  ---
+  duration_ms: 100.3482
+  ...
+# Subtest: competing rounded edits retain room-locked atomicity and preserve the losing reservation
+ok 10 - competing rounded edits retain room-locked atomicity and preserve the losing reservation
+  ---
+  duration_ms: 96.5302
+  ...
+# Subtest: pending rounded bookings hold their exact approved interval and private viewers receive only Busy
+ok 11 - pending rounded bookings hold their exact approved interval and private viewers receive only Busy
+  ---
+  duration_ms: 102.5648
+  ...
+# Subtest: maintenance stays exact, named periods bypass clock rounding, and overnight times use the operating date
+ok 12 - maintenance stays exact, named periods bypass clock rounding, and overnight times use the operating date
+  ---
+  duration_ms: 99.7571
+  ...
+# Subtest: group removal takes effect on the next rounded booking request, with no editor-role administration
+ok 13 - group removal takes effect on the next rounded booking request, with no editor-role administration
+  ---
+  duration_ms: 71.725
+  ...
+# Subtest: calendar dry run and import round new intervals, retain UID idempotence, and reject normalized conflicts atomically
+ok 14 - calendar dry run and import round new intervals, retain UID idempotence, and reject normalized conflicts atomically
+  ---
+  duration_ms: 78.8258
+  ...
+# Subtest: simultaneous calendar imports and employee writes share the same rounded overlap invariant
+ok 15 - simultaneous calendar imports and employee writes share the same rounded overlap invariant
+  ---
+  duration_ms: 39.9844
+  ...
+# Subtest: actual clock writes preserve explicit repeated-hour identity and use the native non-hour transition grid
+ok 16 - actual clock writes preserve explicit repeated-hour identity and use the native non-hour transition grid
+  ---
+  duration_ms: 83.9893
+  ...
+# Subtest: recurring previews and stored occurrences retain the explicit anchor fold
+ok 17 - recurring previews and stored occurrences retain the explicit anchor fold
+  ---
+  duration_ms: 122.7177
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4808.4026

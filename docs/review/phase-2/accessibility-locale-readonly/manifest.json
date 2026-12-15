@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "path": "helper-probe.php",
+      "sha256": "a101699c488d9e2627b625abe8fa244ed781fea2e09ee285ac5bb63316b18326",
+      "bytes": 4178
+    },
+    {
+      "path": "helper-results.json",
+      "sha256": "04990c26c0762dedf0d04a9fade10ace49dfab6e546a76dddd3f4c3f23c615d2",
+      "bytes": 33437
+    },
+    {
+      "path": "http-results.json",
+      "sha256": "f0ea989b3154e3edd97a4023ba634a0bf7d635bf40e1b6a42ebbc106c19c50f5",
+      "bytes": 6118
+    },
+    {
+      "path": "reproduce-digest.py",
+      "sha256": "46163efe2d40a25e553e3930c1d19f55443e9bf11ca4f5a78a5ca382fa64fc4b",
+      "bytes": 2179
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "bd9b0fcf6fc4e79833dcf4d967d779b2757933698e4d2a02e136d7209af00b28",
+      "bytes": 5771
+    },
+    {
+      "path": "source-digest.json",
+      "sha256": "4667e3e5f561660741a2f8273de12363941841cc56e18b7f2b557422605fd54b",
+      "bytes": 4980
+    }
+  ],
+  "scope": "Read-only source helpers and public HTTP; no browser workflow or native verification claim",
+  "helperCases": 52,
+  "httpCases": 5,
+  "staticFiles": 13,
+  "runtimePinnedFileChecks": 12,
+  "sourceConfigurationUnchanged": true
+}

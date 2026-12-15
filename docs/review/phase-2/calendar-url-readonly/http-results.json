@@ -1,0 +1,965 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "scope": "Actual anonymous read-only HTTP GET refresh contexts; no browser or source/native record/settings writes",
+  "caseCount": 35,
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "sourceConfigurationUnchanged": true,
+  "cases": [
+    {
+      "name": "default-context",
+      "query": {},
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 1,
+        "pageDate": "2026-12-15",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room C"
+      ],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "d494ad509ad76fbb800381cfb27314f0a9dbbdd9ae9f1b2e64e9aef478e82da8",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "date-components-only",
+      "query": {
+        "year": 2030,
+        "month": 1,
+        "day": 14
+      },
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 1,
+        "pageDate": "2030-01-14",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "Monday, January 14, 2030",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room C"
+      ],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "203bf35fc53e3b7582bdf7e864bf7665920d973c79566f2051ddbbaf5ea4e888",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "explicit-date",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "6db6dd8f915802ec972403e9ec82e6ccebfb4b1bb67ea5f8590917af981f7429",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "page-date-wins",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0,
+        "page_date": "2030-02-16"
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-02-16",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "February 10 - 16, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [],
+      "innerSha256": "d238a537692614999000d7e79f37e9f10179b3efdef81b530e2981d6036ff248",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "empty-page-date-keeps-trio",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0,
+        "page_date": ""
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "6db6dd8f915802ec972403e9ec82e6ccebfb4b1bb67ea5f8590917af981f7429",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "malformed-page-date-keeps-trio",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0,
+        "page_date": "not-a-date"
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "6db6dd8f915802ec972403e9ec82e6ccebfb4b1bb67ea5f8590917af981f7429",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "partial-page-date-keeps-trio",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0,
+        "page_date": "2030-02"
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "6db6dd8f915802ec972403e9ec82e6ccebfb4b1bb67ea5f8590917af981f7429",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "overflow-page-date-normalizes",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0,
+        "page_date": "2030-02-31"
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-03-03",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "March 3 - 9, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [],
+      "innerSha256": "f1aaa728d8df07b0f11ba4f941cff129b4789ad71b16f28dcd547257645360f1",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "unpadded-page-date-accepted",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0,
+        "page_date": "2030-2-3"
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-02-03",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "February 3 - 9, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [],
+      "innerSha256": "1762ab34a218fd65ee8495c85c5d6e7a2cc8553f86b92dc940c19c6e2c9a6c47",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "partial-day",
+      "query": {
+        "day": 14
+      },
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 1,
+        "pageDate": "2026-12-15",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room C"
+      ],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "d494ad509ad76fbb800381cfb27314f0a9dbbdd9ae9f1b2e64e9aef478e82da8",
+      "serverDate": "Tue, 15 Dec 2026 08:29:29 GMT"
+    },
+    {
+      "name": "partial-month-year",
+      "query": {
+        "month": 1,
+        "year": 2030
+      },
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 1,
+        "pageDate": "2026-12-15",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room C"
+      ],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "d494ad509ad76fbb800381cfb27314f0a9dbbdd9ae9f1b2e64e9aef478e82da8",
+      "serverDate": "Tue, 15 Dec 2026 08:29:30 GMT"
+    },
+    {
+      "name": "zero-day",
+      "query": {
+        "year": 2030,
+        "month": 1,
+        "day": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 1,
+        "pageDate": "2026-12-15",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room C"
+      ],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "d494ad509ad76fbb800381cfb27314f0a9dbbdd9ae9f1b2e64e9aef478e82da8",
+      "serverDate": "Tue, 15 Dec 2026 08:29:30 GMT"
+    },
+    {
+      "name": "zero-year",
+      "query": {
+        "year": 0,
+        "month": 1,
+        "day": 14
+      },
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 1,
+        "pageDate": "2026-12-15",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room C"
+      ],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "d494ad509ad76fbb800381cfb27314f0a9dbbdd9ae9f1b2e64e9aef478e82da8",
+      "serverDate": "Tue, 15 Dec 2026 08:29:30 GMT"
+    },
+    {
+      "name": "overflow-trio-normalizes",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 13,
+        "day": 33,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2031-02-02",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "February 2 - 8, 2031",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [],
+      "innerSha256": "f782a34988470578f5593c7167dfd6becfe48f429079660f7930e864b8d407ec",
+      "serverDate": "Tue, 15 Dec 2026 08:29:30 GMT"
+    },
+    {
+      "name": "valid-page-date-no-trio",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": "",
+        "month": "",
+        "day": "",
+        "view_all": 0,
+        "page_date": "2031-03-04"
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2031-03-04",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "March 2 - 8, 2031",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [],
+      "innerSha256": "d65df907d546143d8d330d098839b9e6a84e3bfd942a6a9e43f05cbb71651fe8",
+      "serverDate": "Tue, 15 Dec 2026 08:29:31 GMT"
+    },
+    {
+      "name": "negative-room-all",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": -1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 1,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room A",
+        "Room B"
+      ],
+      "knownPublicBookings": [
+        "Team Standup",
+        "Board Meeting"
+      ],
+      "innerSha256": "805c12efc779a4e969cad16088938cfa6a9c14cbef24defaa8bd242d08807b91",
+      "serverDate": "Tue, 15 Dec 2026 08:29:31 GMT"
+    },
+    {
+      "name": "explicit-all",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 1
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 1,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room A",
+        "Room B"
+      ],
+      "knownPublicBookings": [
+        "Team Standup",
+        "Board Meeting"
+      ],
+      "innerSha256": "805c12efc779a4e969cad16088938cfa6a9c14cbef24defaa8bd242d08807b91",
+      "serverDate": "Tue, 15 Dec 2026 08:29:31 GMT"
+    },
+    {
+      "name": "nonbinary-all",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 2
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 2,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room A",
+        "Room B"
+      ],
+      "knownPublicBookings": [
+        "Team Standup",
+        "Board Meeting"
+      ],
+      "innerSha256": "6b7a3fdb3e3b75e6aca0c35cc4d96582e738e01fd3ccb6ec229bbdc8b4aee444",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "negative-all",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": -1
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": -1,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room A",
+        "Room B"
+      ],
+      "knownPublicBookings": [
+        "Team Standup",
+        "Board Meeting"
+      ],
+      "innerSha256": "13f05eef2cd45a315661ec2f030c661c3f6e83202e134ed3115f7283f5141b00",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "text-all-coerces-zero",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": "true"
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "6db6dd8f915802ec972403e9ec82e6ccebfb4b1bb67ea5f8590917af981f7429",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "numeric-prefix-room",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": "1xyz",
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "6db6dd8f915802ec972403e9ec82e6ccebfb4b1bb67ea5f8590917af981f7429",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "zero-area-room-fall-back",
+      "query": {
+        "view": "week",
+        "area": 0,
+        "room": 0,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "b0a2d7e4a28b7e92bf2360d5b6f9ccedef21e9e40b09f9cc5730faeef13dd9f1",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "room-without-area-keeps-default-area",
+      "query": {
+        "view": "week",
+        "area": "",
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 2,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "0ff8df15383b69213f514d604cb3eec4da098b593140ab93c786708b80406035",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "mismatched-area-room",
+      "query": {
+        "view": "week",
+        "area": 2,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 2,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "0ff8df15383b69213f514d604cb3eec4da098b593140ab93c786708b80406035",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "one-room-suppresses-all",
+      "query": {
+        "view": "week",
+        "area": 2,
+        "room": 3,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 1
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "b0a2d7e4a28b7e92bf2360d5b6f9ccedef21e9e40b09f9cc5730faeef13dd9f1",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "negative-room-after-one-room-suppression",
+      "query": {
+        "view": "week",
+        "area": 2,
+        "room": -3,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 1,
+        "pageDate": "2030-01-14",
+        "area": 2,
+        "room": 3
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room C"
+      ],
+      "knownPublicBookings": [
+        "Training"
+      ],
+      "innerSha256": "f34fb288692ddb0b38b3601f1bde014c76cb07b619fd295d8f30df7caa0d9024",
+      "serverDate": "Tue, 15 Dec 2026 08:29:32 GMT"
+    },
+    {
+      "name": "unknown-room",
+      "query": {
+        "view": "week",
+        "area": 1,
+        "room": 999999,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 999999
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": true,
+      "roomLabels": [],
+      "knownPublicBookings": [],
+      "innerSha256": "21d5ba3ed081530f75adc27682a77ddd82bb783c8ff999503c7a2749e7d65d33",
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "unknown-area",
+      "query": {
+        "view": "week",
+        "area": 999999,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 999999,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "53b078464ea9b3e4ca7183dc8514b9e43a1392f54cda6e081438f2e12547e391",
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "negative-area",
+      "query": {
+        "view": "week",
+        "area": -1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "week",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": -1,
+        "room": 1
+      },
+      "heading": "January 13 - 19, 2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "269e3520ec31f754d4ea39b6bcefd2e61c02a2233cd52060ed1c5ff6b9b8d5c6",
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "day-ignores-selected-room",
+      "query": {
+        "view": "day",
+        "area": 1,
+        "room": 3,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 3
+      },
+      "heading": "Monday, January 14, 2030",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room A",
+        "Room B"
+      ],
+      "knownPublicBookings": [
+        "Team Standup",
+        "Board Meeting"
+      ],
+      "innerSha256": "0c971f958784a0d0d9cf82a840a7e363a657589cfd5aace39941663ba32c5866",
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "year-direct",
+      "query": {
+        "view": "year",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": {
+        "view": "year",
+        "view_all": 0,
+        "pageDate": "2030-01-14",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "2030",
+      "emptySchedule": false,
+      "roomLabels": [],
+      "knownPublicBookings": [
+        "Team Standup"
+      ],
+      "innerSha256": "648cdf3f2f30f347190b4080a87257334a61d978b36d01db7460b6b0fb10cfa2",
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "invalid-view",
+      "query": {
+        "view": "fortnight",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": null,
+      "json": false,
+      "invalidDateNotice": false,
+      "invalidViewError": true,
+      "responseSha256": "9c229971dba800d07ea911445e936c2d8ab7036a736acbdf663e2f9b6f267575",
+      "responseBytes": 6626,
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "empty-view",
+      "query": {
+        "view": "",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": null,
+      "json": false,
+      "invalidDateNotice": false,
+      "invalidViewError": true,
+      "responseSha256": "4138faf3ae969965c922906127c607b7a28f9522cbf34e09e0de4e3f41f4a50b",
+      "responseBytes": 6572,
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "wrong-case-view",
+      "query": {
+        "view": "Day",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0
+      },
+      "status": 200,
+      "context": null,
+      "json": false,
+      "invalidDateNotice": false,
+      "invalidViewError": true,
+      "responseSha256": "96de019283afcd38e54e3223e41319a3914564a299db47256fe3f690dffd3492",
+      "responseBytes": 6590,
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    },
+    {
+      "name": "kiosk-present-overrides-date-view",
+      "query": {
+        "view": "month",
+        "area": 1,
+        "room": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 14,
+        "view_all": 0,
+        "page_date": "2030-02-16",
+        "kiosk": "room"
+      },
+      "status": 200,
+      "context": {
+        "view": "day",
+        "view_all": 0,
+        "pageDate": "2026-12-15",
+        "area": 1,
+        "room": 1
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "emptySchedule": false,
+      "roomLabels": [
+        "Room A"
+      ],
+      "knownPublicBookings": [],
+      "innerSha256": "1998d23464ff5ef87697493efbfef8857c61b9a31feac51757ced0388ea9da9a",
+      "serverDate": "Tue, 15 Dec 2026 08:29:33 GMT"
+    }
+  ]
+}

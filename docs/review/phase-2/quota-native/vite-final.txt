@@ -1,0 +1,22 @@
+Creating pages directory: C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\quota-parity\src\tempobook
+vite v6.2.3 building for production...
+transforming...
+Routes generated at 2026-12-15T08:03:01.063Z: 0
+WARNING: Empty routes array generated
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 2617 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.48 kB │ gzip:   0.31 kB
+dist/assets/Boardrooms-BcL33v3L.css     13.05 kB │ gzip:   3.04 kB
+dist/assets/index-CvzPlllc.css          62.80 kB │ gzip:  11.63 kB
+dist/assets/Boardrooms-zcArBBjN.js     297.98 kB │ gzip:  86.99 kB
+dist/assets/index-CFs43Q2U.js        1,558.44 kB │ gzip: 463.52 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 16.43s

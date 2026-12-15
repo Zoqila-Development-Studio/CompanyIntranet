@@ -1,0 +1,1069 @@
+[
+  {
+    "name": "original-existing-overnight-clipped-75600",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 75600,
+    "seconds": true,
+    "owner": "admin",
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "original-existing-overnight-clipped-72000",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 72000,
+    "seconds": true,
+    "owner": "admin",
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "original-existing-overnight-count-3",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 3,
+    "owner": "admin",
+    "areaOnly": true,
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "original-existing-overnight-count-2",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 2,
+    "owner": "admin",
+    "areaOnly": true,
+    "bookings": [
+      {
+        "start": "2030-02-16 11:00",
+        "end": "2030-02-16 12:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "original-proposed-month-duration-exact",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 3600,
+    "bookings": [
+      {
+        "start": "2030-01-31 23:00",
+        "end": "2030-02-01 01:00"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "original-proposed-month-duration-over",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 3599,
+    "bookings": [
+      {
+        "start": "2030-01-31 23:00",
+        "end": "2030-02-01 01:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "original-proposed-year-duration-exact",
+    "kind": "quota",
+    "interval": "year",
+    "limit": 3600,
+    "bookings": [
+      {
+        "start": "2030-12-31 23:00",
+        "end": "2031-01-01 01:00"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "original-proposed-series-count-accumulates",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 1,
+    "bookings": [
+      {
+        "start": "2030-01-31 22:00",
+        "end": "2030-02-01 00:00"
+      },
+      {
+        "start": "2030-01-31 23:00",
+        "end": "2030-02-01 01:00",
+        "room": 2
+      }
+    ],
+    "expect": [
+      false,
+      true
+    ],
+    "owner": "quota-readonly-no-account"
+  },
+  {
+    "name": "original-spring-day-23h-exact",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 82800,
+    "bookings": [
+      {
+        "start": "2030-03-31 00:00",
+        "end": "2030-04-01 00:00"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true,
+    "zone": "Europe/London"
+  },
+  {
+    "name": "original-spring-day-23h-over",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 82799,
+    "bookings": [
+      {
+        "start": "2030-03-31 00:00",
+        "end": "2030-04-01 00:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true,
+    "zone": "Europe/London"
+  },
+  {
+    "name": "original-future-ongoing-proposal-clipped",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 3600,
+    "bookings": [
+      {
+        "startOffset": -3600,
+        "endOffset": 3600
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "original-future-ongoing-proposal-over",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 3590,
+    "bookings": [
+      {
+        "startOffset": -3600,
+        "endOffset": 3600
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "original-weekstarts-0",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "week",
+    "limit": 1,
+    "weekstarts": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "original-weekstarts-1",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "week",
+    "limit": 1,
+    "weekstarts": 1,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "original-existing-periods-excluded-from-time",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "seconds": true,
+    "limit": 3600,
+    "bookings": [
+      {
+        "start": "2030-01-15 13:00",
+        "end": "2030-01-15 14:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "original-existing-periods-included-in-count",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "limit": 1,
+    "bookings": [
+      {
+        "start": "2030-01-15 13:00",
+        "end": "2030-01-15 14:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "original-midnight-adjacent-excluded",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "limit": 1,
+    "bookings": [
+      {
+        "start": "2030-02-14 00:00",
+        "end": "2030-02-14 01:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "original-existing-type-exemption",
+    "kind": "quota",
+    "owner": "alice",
+    "interval": "day",
+    "limit": 1,
+    "ignoreTypes": [
+      "E"
+    ],
+    "bookings": [
+      {
+        "start": "2030-01-14 15:00",
+        "end": "2030-01-14 16:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "original-proposed-type-exemption",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-14 15:00",
+        "end": "2030-01-14 16:00",
+        "type": "E"
+      }
+    ],
+    "expect": [
+      false
+    ],
+    "owner": "quota-readonly-no-account",
+    "ignoreTypes": [
+      "E"
+    ]
+  },
+  {
+    "name": "original-area-global-distinction-False",
+    "kind": "quota",
+    "owner": "bob",
+    "interval": "month",
+    "limit": 2,
+    "areaOnly": false,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ]
+  },
+  {
+    "name": "original-area-global-distinction-True",
+    "kind": "quota",
+    "owner": "bob",
+    "interval": "month",
+    "limit": 2,
+    "areaOnly": true,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      false
+    ]
+  },
+  {
+    "name": "original-zero-count-is-real-limit",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account"
+  },
+  {
+    "name": "original-zero-duration-is-real-limit",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true
+  },
+  {
+    "name": "original-number-exemption-does-not-exempt-duration",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00",
+        "type": "E"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "seconds": true,
+    "ignoreNumberTypes": [
+      "E"
+    ]
+  },
+  {
+    "name": "original-duration-exemption-does-not-exempt-count",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00",
+        "type": "E"
+      }
+    ],
+    "expect": [
+      true
+    ],
+    "owner": "quota-readonly-no-account",
+    "ignoreLengthTypes": [
+      "E"
+    ]
+  },
+  {
+    "name": "civil-Europe-London-day",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-27 00:00",
+        "end": "2030-10-28 00:00"
+      }
+    ],
+    "zone": "Europe/London",
+    "seconds": true
+  },
+  {
+    "name": "civil-Europe-London-week",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-27 00:00",
+        "end": "2030-10-28 00:00"
+      }
+    ],
+    "zone": "Europe/London",
+    "seconds": true
+  },
+  {
+    "name": "civil-Europe-London-month",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-27 00:00",
+        "end": "2030-10-28 00:00"
+      }
+    ],
+    "zone": "Europe/London",
+    "seconds": true
+  },
+  {
+    "name": "civil-Europe-London-year",
+    "kind": "quota",
+    "interval": "year",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-27 00:00",
+        "end": "2030-10-28 00:00"
+      }
+    ],
+    "zone": "Europe/London",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-day",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-06 00:00",
+        "end": "2030-10-07 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-week",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-06 00:00",
+        "end": "2030-10-07 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-month",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-06 00:00",
+        "end": "2030-10-07 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-year",
+    "kind": "quota",
+    "interval": "year",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-10-06 00:00",
+        "end": "2030-10-07 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-day",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-04-07 00:00",
+        "end": "2030-04-08 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-week",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-04-07 00:00",
+        "end": "2030-04-08 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-month",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-04-07 00:00",
+        "end": "2030-04-08 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Australia-Lord_Howe-year",
+    "kind": "quota",
+    "interval": "year",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-04-07 00:00",
+        "end": "2030-04-08 00:00"
+      }
+    ],
+    "zone": "Australia/Lord_Howe",
+    "seconds": true
+  },
+  {
+    "name": "civil-Africa-Johannesburg-day",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-12-31 23:00",
+        "end": "2031-01-02 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "seconds": true
+  },
+  {
+    "name": "civil-Africa-Johannesburg-week",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-12-31 23:00",
+        "end": "2031-01-02 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "seconds": true
+  },
+  {
+    "name": "civil-Africa-Johannesburg-month",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-12-31 23:00",
+        "end": "2031-01-02 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "seconds": true
+  },
+  {
+    "name": "civil-Africa-Johannesburg-year",
+    "kind": "quota",
+    "interval": "year",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-12-31 23:00",
+        "end": "2031-01-02 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "seconds": true
+  },
+  {
+    "name": "all-seven-weekstarts-0",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-20 23:59:59",
+        "end": "2030-01-28 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "weekstarts": 0,
+    "seconds": false
+  },
+  {
+    "name": "all-seven-weekstarts-1",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-20 23:59:59",
+        "end": "2030-01-28 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "weekstarts": 1,
+    "seconds": false
+  },
+  {
+    "name": "all-seven-weekstarts-2",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-20 23:59:59",
+        "end": "2030-01-28 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "weekstarts": 2,
+    "seconds": false
+  },
+  {
+    "name": "all-seven-weekstarts-3",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-20 23:59:59",
+        "end": "2030-01-28 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "weekstarts": 3,
+    "seconds": false
+  },
+  {
+    "name": "all-seven-weekstarts-4",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-20 23:59:59",
+        "end": "2030-01-28 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "weekstarts": 4,
+    "seconds": false
+  },
+  {
+    "name": "all-seven-weekstarts-5",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-20 23:59:59",
+        "end": "2030-01-28 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "weekstarts": 5,
+    "seconds": false
+  },
+  {
+    "name": "all-seven-weekstarts-6",
+    "kind": "quota",
+    "interval": "week",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-20 23:59:59",
+        "end": "2030-01-28 00:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "weekstarts": 6,
+    "seconds": false
+  },
+  {
+    "name": "existing-ongoing-future-False",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 10000000000,
+    "owner": "admin",
+    "bookings": [
+      {
+        "start": "2030-02-15 15:00",
+        "end": "2030-02-15 16:00"
+      }
+    ],
+    "seconds": false,
+    "now": "2030-02-15T12:00:00Z"
+  },
+  {
+    "name": "history-only-future-False",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-02-14 09:00",
+        "end": "2030-02-15 12:00"
+      }
+    ],
+    "seconds": false,
+    "now": "2030-02-15T12:00:00Z"
+  },
+  {
+    "name": "existing-ongoing-future-True",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 10000000000,
+    "owner": "admin",
+    "bookings": [
+      {
+        "start": "2030-02-15 15:00",
+        "end": "2030-02-15 16:00"
+      }
+    ],
+    "seconds": true,
+    "now": "2030-02-15T12:00:00Z"
+  },
+  {
+    "name": "history-only-future-True",
+    "kind": "quota",
+    "interval": "future",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-02-14 09:00",
+        "end": "2030-02-15 12:00"
+      }
+    ],
+    "seconds": true,
+    "now": "2030-02-15T12:00:00Z"
+  },
+  {
+    "name": "global-owner-mixed-area-UTC-False",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "bob",
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "zone": "UTC",
+    "seconds": false
+  },
+  {
+    "name": "global-owner-mixed-area-Africa-Johannesburg-False",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "bob",
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "seconds": false
+  },
+  {
+    "name": "global-owner-mixed-area-America-New_York-False",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "bob",
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "zone": "America/New_York",
+    "seconds": false
+  },
+  {
+    "name": "ignore-existing-entry-False",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "alice",
+    "bookings": [
+      {
+        "start": "2030-01-14 16:00",
+        "end": "2030-01-14 17:00"
+      }
+    ],
+    "ignoreEntry": 1,
+    "seconds": false
+  },
+  {
+    "name": "independent-existing-exemptions-False",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "alice",
+    "bookings": [
+      {
+        "start": "2030-01-14 16:00",
+        "end": "2030-01-14 17:00"
+      }
+    ],
+    "ignoreNumberTypes": [
+      "E"
+    ],
+    "ignoreLengthTypes": [
+      "I"
+    ],
+    "seconds": false
+  },
+  {
+    "name": "global-owner-mixed-area-UTC-True",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "bob",
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "zone": "UTC",
+    "seconds": true
+  },
+  {
+    "name": "global-owner-mixed-area-Africa-Johannesburg-True",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "bob",
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "zone": "Africa/Johannesburg",
+    "seconds": true
+  },
+  {
+    "name": "global-owner-mixed-area-America-New_York-True",
+    "kind": "quota",
+    "interval": "month",
+    "limit": 10000000000,
+    "owner": "bob",
+    "bookings": [
+      {
+        "start": "2030-01-20 09:00",
+        "end": "2030-01-20 10:00"
+      }
+    ],
+    "zone": "America/New_York",
+    "seconds": true
+  },
+  {
+    "name": "ignore-existing-entry-True",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "alice",
+    "bookings": [
+      {
+        "start": "2030-01-14 16:00",
+        "end": "2030-01-14 17:00"
+      }
+    ],
+    "ignoreEntry": 1,
+    "seconds": true
+  },
+  {
+    "name": "independent-existing-exemptions-True",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "alice",
+    "bookings": [
+      {
+        "start": "2030-01-14 16:00",
+        "end": "2030-01-14 17:00"
+      }
+    ],
+    "ignoreNumberTypes": [
+      "E"
+    ],
+    "ignoreLengthTypes": [
+      "I"
+    ],
+    "seconds": true
+  },
+  {
+    "name": "series-multiday-prefix",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-30 22:00",
+        "end": "2030-02-01 01:00"
+      },
+      {
+        "start": "2030-01-31 23:00",
+        "end": "2030-02-02 00:00",
+        "room": 2
+      }
+    ],
+    "seconds": true
+  },
+  {
+    "name": "second-exact-adjacent",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 10000000000,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-14 23:59:59",
+        "end": "2030-01-15 00:00:00"
+      },
+      {
+        "start": "2030-01-15 00:00:00",
+        "end": "2030-01-15 00:00:01"
+      }
+    ],
+    "seconds": true
+  },
+  {
+    "name": "period-clock-duration-intentional-difference",
+    "kind": "quota",
+    "interval": "day",
+    "limit": 0,
+    "owner": "quota-readonly-no-account",
+    "bookings": [
+      {
+        "start": "2030-01-15 12:01",
+        "end": "2030-01-15 12:02",
+        "room": 4
+      }
+    ],
+    "seconds": true,
+    "periods": true,
+    "expectedDifference": "Native excludes named-period proposal coordinates from clock-duration quotas; source helper adds raw ordinal seconds despite clock-only UI"
+  }
+]
