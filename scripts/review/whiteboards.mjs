@@ -307,9 +307,14 @@ try {
   await tab2.goto(base + "/whiteboards/" + id);
   await tab2.getByTestId("toolbar-rectangle").waitFor();
   await saved(tab2);
+  const sharedIds = new Set(visibleElements((await document(p, id)).scene).map((e) => e.id));
+  await p.bringToFront();
+  await stroke(p, "rectangle", 700, 740, 100, 60);
   await p.getByLabel("Whiteboard title").fill("Tab A " + runId);
-  await untilDocument(p, id, (d) => d.title === "Tab A " + runId);
+  const tabA = await untilDocument(p, id, (d) => d.title === "Tab A " + runId && visibleElements(d.scene).length === sharedIds.size + 1);
   await saved(p);
+  await tab2.bringToFront();
+  await stroke(tab2, "ellipse", 850, 740, 100, 60);
   await tab2.getByLabel("Whiteboard title").fill("Tab B unsaved " + runId);
   await tab2.locator('[data-save-status="conflict"]').waitFor();
   assert.equal((await document(p, id)).title, "Tab A " + runId);
@@ -322,12 +327,17 @@ try {
   );
   await tab2.getByTestId("toolbar-rectangle").waitFor();
   await saved(tab2);
-  assert.ok(
-    (await document(tab2, tab2.url().split("/").pop())).scene.elements.some(
-      (e) => e.type === "image" && !e.isDeleted,
-    ),
-  );
-  log("two-tab revision conflict preserves work as separate board");
+  const tabB = await document(tab2, tab2.url().split("/").pop());
+  assert.equal(tabB.title, "Tab B unsaved " + runId + " (recovered copy)");
+  assertDrawing(tabB.scene);
+  const tabAChanges = visibleElements(tabA.scene).filter((e) => !sharedIds.has(e.id));
+  const tabBChanges = visibleElements(tabB.scene).filter((e) => !sharedIds.has(e.id));
+  assert.deepEqual(tabAChanges.map((e) => e.type), ["rectangle"]);
+  assert.deepEqual(tabBChanges.map((e) => e.type), ["ellipse"]);
+  assert.notEqual(tabAChanges[0].id, tabBChanges[0].id);
+  assert.deepEqual(persistentElements((await document(p, id)).scene), persistentElements(tabA.scene));
+  evidence.conflict = { original: id, recovered: tabB.id, originalTitle: tabA.title, recoveredTitle: tabB.title, originalAddedElement: tabAChanges[0].id, recoveredAddedElement: tabBChanges[0].id };
+  log("two-tab drawing/title conflict preserves each tab's distinct work in separate boards");
   await tab2.close();
   await p.bringToFront();
   const failureRoute = async (route) =>
