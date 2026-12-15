@@ -4,6 +4,7 @@ import { BookingNoticeEditor } from "./BookingNotice";
 import BookingCalendarSettings from "./BookingCalendarSettings";
 import BookingPeriodPolicy from "./BookingPeriodPolicy";
 import BookingSlotPolicy from "./BookingSlotPolicy";
+import BookingQuotaPolicy from "./BookingQuotaPolicy";
 import BookingPeriodRemap, {
   type PeriodRemapApproval,
 } from "./BookingPeriodRemap";
@@ -60,6 +61,18 @@ export default function BookingAdmin({
   const [advanced, setAdvanced] = useState("{}"),
     [globalPolicy, setGlobalPolicy] = useState("{}"),
     [policyChanges, setPolicyChanges] = useState<Record<string, unknown>>({});
+  const [globalSaving, setGlobalSaving] = useState(false);
+  const [globalMessage, setGlobalMessage] = useState("");
+  const globalDraft = (() => {
+    try {
+      const value = JSON.parse(globalPolicy);
+      return value && typeof value === "object" && !Array.isArray(value)
+        ? value
+        : null;
+    } catch {
+      return null;
+    }
+  })();
   const openRequest = useRef(0);
   const [fieldsLoading, setFieldsLoading] = useState(false);
   const [periodRemap, setPeriodRemap] = useState<PeriodRemapApproval | null>(
@@ -416,26 +429,51 @@ export default function BookingAdmin({
             preventSimultaneous prevents one employee reserving multiple rooms
             at the same time.
           </p>
+          {globalDraft && (
+            <BookingQuotaPolicy
+              policy={globalDraft}
+              onChange={(key, value) => {
+                setGlobalPolicy(
+                  JSON.stringify({ ...globalDraft, [key]: value }, null, 2),
+                );
+                setGlobalMessage("");
+              }}
+            />
+          )}
           <Textarea
+            className="mt-3"
             aria-label="Global booking policy"
             rows={7}
             value={globalPolicy}
-            onChange={(e) => setGlobalPolicy(e.target.value)}
+            onChange={(e) => {
+              setGlobalPolicy(e.target.value);
+              setGlobalMessage("");
+            }}
           />
           <Button
             className="mt-3"
-            onClick={() => {
+            disabled={globalSaving}
+            onClick={async () => {
+              setGlobalSaving(true);
+              setGlobalMessage("");
+              setError("");
               try {
-                api("/global-policy", "PUT", JSON.parse(globalPolicy)).catch(
-                  (e) => setError(e.message),
-                );
+                await api("/global-policy", "PUT", JSON.parse(globalPolicy));
+                setGlobalMessage("Global booking policy saved");
               } catch (e) {
                 setError(e.message);
+              } finally {
+                setGlobalSaving(false);
               }
             }}
           >
-            Save global policy
+            {globalSaving ? "Saving?" : "Save global policy"}
           </Button>
+          {globalMessage && (
+            <p role="status" className="mt-2 text-sm">
+              {globalMessage}
+            </p>
+          )}
         </details>
       )}
       {admin && (
@@ -1033,6 +1071,10 @@ export default function BookingAdmin({
                       </span>
                     </label>
                   )}
+                  <BookingQuotaPolicy
+                    policy={periodPolicy}
+                    onChange={changePolicy}
+                  />
                   <details className="rounded border p-3">
                     <summary className="cursor-pointer text-sm font-medium">
                       Advanced booking policies
@@ -1042,9 +1084,10 @@ export default function BookingAdmin({
                       start/end clock mappings), types, holidays (YYYY-MM-DD),
                       weekdays (0–6), quotas by day/week/month/year/future
                       (count/minutes), customFields (key/label/required/hidden),
-                      exemptTypes, reminderIntervalMinutes and workingDays.
-                      Changed controls above take precedence; unchanged values
-                      retain inheritance.
+                      exemptTypes, quotaCountExemptTypes,
+                      quotaDurationExemptTypes, reminderIntervalMinutes and
+                      workingDays. Changed controls above take precedence;
+                      unchanged values retain inheritance.
                     </p>
                     <Textarea
                       aria-label="Advanced booking policies"

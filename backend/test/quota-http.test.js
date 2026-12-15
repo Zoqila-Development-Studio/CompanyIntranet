@@ -407,6 +407,78 @@ test("future quotas count existing ongoing reservations and clip elapsed time", 
   await policy(area, { quotas: { future: { minutes: 65 } } });
   await create(body);
 });
+test("global interval boundaries use the proposal area's timezone across rooms in different zones", async () => {
+  const west = await fixture({}, "America/New_York"),
+    east = await fixture();
+  await create(
+    input(west.room, "2030-03-18T19:30-04:00", "2030-03-18T20:30-04:00"),
+  );
+  await globalPolicy({ quotas: { day: { count: 1 } } });
+  quotaError(
+    await request(
+      "/preview",
+      user,
+      "POST",
+      input(east.room, "2030-03-19T03:00", "2030-03-19T03:30"),
+    ),
+  );
+  assert.equal(await count(east.room), 0);
+});
+test("actual spring and fall civil-day quotas use elapsed 23/25 hour durations without charging adjacent days", async () => {
+  for (const [start, end, minutes] of [
+    ["2030-03-31T00:00+00:00", "2030-04-01T00:00+01:00", 1380],
+    ["2030-10-27T00:00+01:00", "2030-10-28T00:00+00:00", 1500],
+  ]) {
+    const { area, room } = await fixture(
+      { quotas: { day: { minutes: minutes - 1 / 60 } } },
+      "Europe/London",
+    );
+    quotaError(
+      await request("/preview", user, "POST", input(room, start, end)),
+    );
+    await policy(area, { quotas: { day: { minutes } } });
+    await create(input(room, start, end));
+  }
+});
+test("rejected and maintenance history are excluded, and deactivating an area excludes its active reservations", async () => {
+  const first = await fixture({ approvals: true }),
+    second = await fixture();
+  const [pending] = await create(input(first.room));
+  const rejected = await request(
+    "/reservations/" + pending + "/reject",
+    admin,
+    "POST",
+    { revision: 1, reason: "Local review" },
+  );
+  assert.equal(rejected.status, 200, rejected.message);
+  const [maintenance] = await create(
+    input(first.room, "2030-03-18T11:00", "2030-03-18T12:00"),
+  );
+  const changed = await request(
+    "/reservations/" + maintenance,
+    admin,
+    "PUT",
+    input(first.room, "2030-03-18T11:00", "2030-03-18T12:00", {
+      kind: "maintenance",
+      revision: 1,
+    }),
+  );
+  assert.equal(changed.status, 200, changed.message);
+  const retained = (
+    await query("SELECT owner_id,kind FROM booking_reservations WHERE id=?", [
+      changed.data.ids[0],
+    ])
+  )[0];
+  assert.equal(retained.owner_id, user.id);
+  assert.equal(retained.kind, "maintenance");
+  await globalPolicy({ quotas: { day: { count: 1 } } });
+  await create(input(second.room));
+  const third = await fixture();
+  await query("UPDATE booking_areas SET active=FALSE WHERE id=?", [
+    second.area,
+  ]);
+  await create(input(third.room));
+});
 test("global count includes named periods; clock duration excludes both untimed and mapped period coordinates", async () => {
   for (const periods of [
     [{ name: "Session" }],
