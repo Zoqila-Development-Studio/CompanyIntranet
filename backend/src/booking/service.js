@@ -6,6 +6,7 @@ const { pool } = require("../database/connection");
 const roomFields = require("./room-field-values");
 const periods = require("./periods");
 const resolution = require("./resolution");
+const quotaIntervals = require("./quota-intervals");
 const { alignmentMode, roundRange } = require("./slot-rounding");
 
 class BookingError extends Error {
@@ -164,14 +165,25 @@ const policySchema = z
     types: z.array(z.string().min(1).max(40)).min(1).max(30).optional(),
     invalidTypes: z.array(z.string()).optional(),
     exemptTypes: z.array(z.string()).optional(),
+    quotaCountExemptTypes: z.array(z.string().max(40)).max(30).optional(),
+    quotaDurationExemptTypes: z.array(z.string().max(40)).max(30).optional(),
     holidays: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).optional(),
     weekdays: z.array(z.number().int().min(0).max(6)).min(1).optional(),
     quotas: z
       .record(
         z.enum(["day", "week", "month", "year", "future"]),
         z.object({
-          count: z.number().int().min(1).optional(),
-          minutes: z.number().int().min(1).optional(),
+          count: z.number().int().min(0).max(2147483647).optional(),
+          minutes: z
+            .number()
+            .min(0)
+            .max(2147483647 / 60)
+            .refine(
+              (value) =>
+                Math.abs(value * 60 - Math.round(value * 60)) < 0.000001,
+              "Use a whole number of seconds",
+            )
+            .optional(),
         }),
       )
       .optional(),
@@ -579,8 +591,7 @@ function expand(input, zone, allowZero = false) {
       value =
         value
           .getPossibleOffsets()
-          .find((candidate) => candidate.offset === start.offset) ||
-        value;
+          .find((candidate) => candidate.offset === start.offset) || value;
       if (value.hour !== d.getUTCHours() || value.minute !== d.getUTCMinutes())
         throw new BookingError(
           400,
@@ -863,41 +874,75 @@ async function quotas(
   exclude,
   global = false,
 ) {
-  if (input.kind === "maintenance" || r.policy.exemptTypes.includes(input.type))
-    return;
-  for (const [interval, limit] of Object.entries(r.policy.quotas))
-    for (const o of occurrences) {
-      const date = DateTime.fromMillis(o.start, { zone: r.timezone });
-      const start =
-        interval === "future" ? Date.now() : date.startOf(interval).toMillis();
-      const end =
-        interval === "future"
-          ? 8640000000000000
-          : date.endOf(interval).toMillis();
-      const existing = await conn.query(
-        `SELECT b.* FROM booking_reservations b JOIN booking_rooms r ON r.id=b.room_id WHERE ${global ? "" : "r.area_id=? AND "}b.owner_id=? AND b.status IN ('approved','pending') AND b.start_utc_ms>=? AND b.start_utc_ms<=?`,
-        [...(global ? [] : [r.area_id]), user.id, start, end],
+  if (input.kind === "maintenance") return;
+  const settings = await schedulingOptions(conn);
+  const now = Date.now();
+  const countExempt =
+    r.policy.quotaCountExemptTypes ?? r.policy.exemptTypes ?? [];
+  const durationExempt =
+    r.policy.quotaDurationExemptTypes ?? r.policy.exemptTypes ?? [];
+  const proposed = occurrences.map((entry) => ({
+    ...entry,
+    type: input.type,
+    period: !!r.policy.periods?.length,
+  }));
+  for (const [interval, limit] of Object.entries(r.policy.quotas)) {
+    const checkCount =
+      limit.count !== undefined && !countExempt.includes(input.type);
+    const checkDuration =
+      limit.minutes !== undefined &&
+      !r.policy.periods?.length &&
+      !durationExempt.includes(input.type);
+    if (!checkCount && !checkDuration) continue;
+    const windows = quotaIntervals.windows(
+      occurrences,
+      interval,
+      r.timezone,
+      settings.weekStartsOn ?? 0,
+      now,
+    );
+    if (!windows.length) continue;
+    const existing = await conn.query(
+      `SELECT b.id,b.start_utc_ms,b.end_utc_ms,b.type,r.policy room_policy,a.policy area_policy
+       FROM booking_reservations b JOIN booking_rooms r ON r.id=b.room_id JOIN booking_areas a ON a.id=r.area_id
+       WHERE ${global ? "" : "r.area_id=? AND "}b.owner_id=? AND b.kind='booking'
+       AND b.status IN ('approved','pending') AND r.active=TRUE AND a.active=TRUE
+       AND b.start_utc_ms<? AND b.end_utc_ms>?`,
+      [
+        ...(global ? [] : [r.area_id]),
+        user.id,
+        windows.at(-1).end,
+        windows[0].start,
+      ],
+    );
+    const excluded = new Set(exclude);
+    const entries = existing
+      .filter((entry) => !excluded.has(entry.id))
+      .map((entry) => ({
+        start: Number(entry.start_utc_ms),
+        end: Number(entry.end_utc_ms),
+        type: entry.type,
+        period: !!{ ...json(entry.area_policy), ...json(entry.room_policy) }
+          .periods?.length,
+      }))
+      .concat(proposed);
+    for (const window of windows) {
+      const { count, milliseconds } = quotaIntervals.usage(
+        entries,
+        window,
+        countExempt,
+        durationExempt,
       );
-      const filtered = existing.filter((b) => !exclude.includes(b.id));
-      const proposed = occurrences.filter(
-        (x) => x.start >= start && x.start <= end,
-      );
-      const count = filtered.length + proposed.length,
-        minutes =
-          filtered.reduce(
-            (s, b) =>
-              s + (Number(b.end_utc_ms) - Number(b.start_utc_ms)) / 60000,
-            0,
-          ) + proposed.reduce((s, b) => s + (b.end - b.start) / 60000, 0);
       if (
-        (limit.count && count > limit.count) ||
-        (limit.minutes && minutes > limit.minutes)
+        (checkCount && count > limit.count) ||
+        (checkDuration && milliseconds > Math.round(limit.minutes * 60000))
       )
         throw new BookingError(
           409,
           `${interval} ${global ? "global" : "area"} booking quota exceeded`,
         );
     }
+  }
 }
 async function listRooms(conn, user) {
   const fieldConfiguration = await roomFields.configuration(conn);
@@ -1312,7 +1357,23 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
       await quotas(
         conn,
         user,
-        { ...r, policy: { ...r.policy, quotas: globalPolicy.quotas || {} } },
+        {
+          ...r,
+          policy: {
+            ...r.policy,
+            quotas: globalPolicy.quotas || {},
+            quotaCountExemptTypes:
+              globalPolicy.quotaCountExemptTypes ??
+              globalPolicy.exemptTypes ??
+              r.policy.quotaCountExemptTypes ??
+              r.policy.exemptTypes,
+            quotaDurationExemptTypes:
+              globalPolicy.quotaDurationExemptTypes ??
+              globalPolicy.exemptTypes ??
+              r.policy.quotaDurationExemptTypes ??
+              r.policy.exemptTypes,
+          },
+        },
         input,
         occurrences,
         exclude,
