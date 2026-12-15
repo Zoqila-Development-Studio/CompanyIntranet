@@ -331,18 +331,13 @@ test("notes-only preserved series edits account for each materialized occurrence
       recurrence: { frequency: "daily", count: 2 },
     }),
   );
-  let second = (await request("/reservations/" + ids[1])).data;
-  const converted = await request(
-    "/reservations/" + ids[1],
-    user,
-    "PUT",
-    input(room, second.start, second.end, {
-      type: "Internal",
-      revision: second.revision,
-      preserve_schedule: true,
-    }),
+  // Imported/materialized series may retain per-date types. Ordinary single
+  // occurrence edits intentionally detach their replacement, so seed this
+  // historical cohort explicitly rather than claiming that workflow creates it.
+  await query(
+    "UPDATE booking_reservations SET type='Internal',revision=revision+1 WHERE id=?",
+    [ids[1]],
   );
-  assert.equal(converted.status, 200, converted.message);
   const first = (await request("/reservations/" + ids[0])).data;
   const body = input(room, first.start, first.end, {
     type: "External",
