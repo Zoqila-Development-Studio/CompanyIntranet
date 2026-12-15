@@ -20,10 +20,11 @@ function effectivePolicy(policy, settings = {}) {
     !Number.isSafeInteger(slot) ||
     slot < 1 ||
     duration < savedSlot ||
-    count < 1
+    count < 1 ||
+    count * slot > 86400
   )
     throw new RangeError(
-      "The saved opening, closing and slot length must contain a complete slot before applying the shared resolution",
+      "The saved opening, closing and slot length must produce a complete slot within a single operating day before applying the shared resolution",
     );
   const end = start + count * slot;
   const clock = end % 86400;
