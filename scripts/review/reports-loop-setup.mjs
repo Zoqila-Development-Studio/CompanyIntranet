@@ -9,6 +9,19 @@ if (!fixturePath.startsWith(path.resolve("tmp") + path.sep))
 const fixture = JSON.parse(fs.readFileSync(fixturePath));
 export async function setup(page, context, { phase }) {
   if (phase === "beforeNavigate") {
+    if (!page.__reportHttpObserver) {
+      page.__reportHttpObserver = true;
+      page.on("response", (response) => {
+        if (response.status() >= 400)
+          fs.appendFileSync(
+            "tmp/reports-browser/http-errors.jsonl",
+            JSON.stringify({
+              path: new URL(response.url()).pathname,
+              status: response.status(),
+            }) + "\n",
+          );
+      });
+    }
     await page.goto("http://127.0.0.1:5194/tmp/reports-auth.html");
     await page.evaluate(
       (token) => localStorage.setItem("auth_token", token),

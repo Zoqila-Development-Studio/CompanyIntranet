@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: availability is separate from detail access for direct reads and search
+ok 1 - availability is separate from detail access for direct reads and search
+  ---
+  duration_ms: 1635.2769
+  ...
+# Subtest: a live group detail grant enables details, and removal revokes it on the same JWT
+ok 2 - a live group detail grant enables details, and removal revokes it on the same JWT
+  ---
+  duration_ms: 237.1656
+  ...
+# Subtest: JSON, CSV, XLSX, PDF, HTML and ICS reports redact details and carry area-local time
+ok 3 - JSON, CSV, XLSX, PDF, HTML and ICS reports redact details and carry area-local time
+  ---
+  duration_ms: 1562.6553
+  ...
+# Subtest: private-safe room device pairing is single-use, room-scoped and revocable
+ok 4 - private-safe room device pairing is single-use, room-scoped and revocable
+  ---
+  duration_ms: 436.3732
+  ...
+# Subtest: maintenance closures show Closed on a paired display and cancellation restores availability
+ok 5 - maintenance closures show Closed on a paired display and cancellation restores availability
+  ---
+  duration_ms: 430.3128
+  ...
+# Subtest: paired displays include the next future reservation and remain Closed when a room is deactivated
+ok 6 - paired displays include the next future reservation and remain Closed when a room is deactivated
+  ---
+  duration_ms: 215.032
+  ...
+# Subtest: availability omits superseded revisions while authorised reports and history retain them
+ok 7 - availability omits superseded revisions while authorised reports and history retain them
+  ---
+  duration_ms: 461.478
+  ...
+# Subtest: CSV neutralises formula/control prefixes and XLSX retains them as literal strings
+ok 8 - CSV neutralises formula/control prefixes and XLSX retains them as literal strings
+  ---
+  duration_ms: 638.1504
+  ...
+# Subtest: future availability review and historical retention are enforced through HTTP
+ok 9 - future availability review and historical retention are enforced through HTTP
+  ---
+  duration_ms: 269.4222
+  ...
+# Subtest: report summaries clip clock and multi-day named units, retain full detail and aggregate each group/room
+ok 10 - report summaries clip clock and multi-day named units, retain full detail and aggregate each group/room
+  ---
+  duration_ms: 827.1504
+  ...
+# Subtest: advanced filters use visible substring fields, exact multiple types and explicit booleans
+ok 11 - advanced filters use visible substring fields, exact multiple types and explicit booleans
+  ---
+  duration_ms: 412.108
+  ...
+# Subtest: availability-only readers cannot filter or group by hidden private, organiser or custom values
+ok 12 - availability-only readers cannot filter or group by hidden private, organiser or custom values
+  ---
+  duration_ms: 1461.5074
+  ...
+# Subtest: CSV selectable encoding, separator, BOM, rows and literal protection round trip
+ok 13 - CSV selectable encoding, separator, BOM, rows and literal protection round trip
+  ---
+  duration_ms: 288.8067
+  ...
+# Subtest: summary XLSX retains numeric totals, selected order, paper and landscape
+ok 14 - summary XLSX retains numeric totals, selected order, paper and landscape
+  ---
+  duration_ms: 1127.2509
+  ...
+# Subtest: printable HTML escapes content and PDF applies selected presentation
+ok 15 - printable HTML escapes content and PDF applies selected presentation
+  ---
+  duration_ms: 126.0495
+  ...
+# Subtest: unsupported selectors, internal fields, invalid locale and summary calendar exports fail explicitly
+ok 16 - unsupported selectors, internal fields, invalid locale and summary calendar exports fail explicitly
+  ---
+  duration_ms: 149.0343
+  ...
+# Subtest: direct reports never include unauthorised rooms; group removal takes effect for every format and summary
+ok 17 - direct reports never include unauthorised rooms; group removal takes effect for every format and summary
+  ---
+  duration_ms: 843.4866
+  ...
+# Subtest: summary clipping uses actual elapsed UTC time across a DST transition
+ok 18 - summary clipping uses actual elapsed UTC time across a DST transition
+  ---
+  duration_ms: 1.1297
+  ...
+# Subtest: Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+ok 19 - Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+  ---
+  duration_ms: 10.588
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93429.4476

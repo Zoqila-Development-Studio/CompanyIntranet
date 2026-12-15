@@ -239,6 +239,12 @@ try {
       document.documentElement.classList.contains("dark"),
     ),
   );
+  assert.equal(
+    await page
+      .getByLabel("First date", { exact: true })
+      .evaluate((input) => getComputedStyle(input).colorScheme),
+    "dark",
+  );
   pass(
     "Dark Professional palette retains labelled controls and summary readability",
   );
