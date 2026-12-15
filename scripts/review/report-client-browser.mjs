@@ -679,7 +679,11 @@ try {
     second.token,
   );
   release();
-  await page.waitForTimeout(300);
+  await page.waitForFunction(
+    () =>
+      !document.querySelector('button[aria-label="Export table csv"]')
+        ?.disabled,
+  );
   assert.equal(downloads.length, before);
   await page.unroute("**/api/booking/reports?**");
   pass(
