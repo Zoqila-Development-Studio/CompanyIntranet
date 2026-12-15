@@ -4,16 +4,27 @@ import { Download, RefreshCw } from "lucide-react";
 import { Button } from "./ui/button";
 import {
   bookingRequest,
-  downloadBookingReport,
+  bookingBase,
   type BookingRoom,
 } from "@/lib/booking-api";
+import { getAuthToken } from "@/lib/api";
+import BookingReportTable, {
+  type ReportFileSettings,
+} from "./BookingReportTable";
+import {
+  reportClipboard,
+  reportPrintDocument,
+  reportTableQuery,
+  reportTableRows,
+  type ReportTableState,
+} from "@/lib/booking-report-table";
 
 type Metric = { count: number; minutes: number; periods: number };
 type Report = {
   rows: Record<string, any>[];
   summary: Record<string, Metric>;
   report_rows: Record<string, any>[];
-  presentation: { columns: string[]; output: string };
+  presentation: { columns: string[]; output: string; sortby?: string };
   grouped_summary: {
     rooms: {
       id: string;
@@ -66,9 +77,11 @@ const metric = (value: Metric | undefined) =>
 export default function BookingReports({
   rooms,
   query,
+  ownerId = "",
 }: {
   rooms: BookingRoom[];
   query: () => URLSearchParams;
+  ownerId?: string;
 }) {
   const base = query();
   const scope = new URLSearchParams();
@@ -82,11 +95,12 @@ export default function BookingReports({
         room.permissions.availability,
         room.permissions.details,
         room.permissions.manage,
+        room.policy.customFields?.map((field) => [field.key, field.hidden]),
       ])
       .sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
   );
   const latestScope = useRef("");
-  latestScope.current = scopeKey + ":" + accessKey;
+  latestScope.current = ownerId + ":" + scopeKey + ":" + accessKey;
   const [from, setFrom] = useState(
     () =>
       base.get("start_date") || DateTime.local().startOf("month").toISODate()!,
@@ -113,6 +127,12 @@ export default function BookingReports({
   const [loading, setLoading] = useState(false),
     [exporting, setExporting] = useState("");
   const sequence = useRef(0);
+  const [completed, setCompleted] = useState<{
+      query: string;
+      scope: string;
+      request: number;
+    } | null>(null),
+    [tableNotice, setTableNotice] = useState("");
   const definitions = useMemo(() => {
     const found = new Map<string, string>();
     for (const room of rooms)
@@ -133,7 +153,10 @@ export default function BookingReports({
     setResult(null);
     setError("");
     setLoading(false);
-  }, [scopeKey, accessKey]);
+    setExporting("");
+    setCompleted(null);
+    setTableNotice("");
+  }, [scopeKey, accessKey, ownerId]);
   useEffect(
     () => () => {
       sequence.current++;
@@ -177,13 +200,21 @@ export default function BookingReports({
     setLoading(true);
     setError("");
     setResult(null);
+    setTableNotice("");
     try {
-      const data = await bookingRequest<Report>("/reports?" + reportQuery());
+      const params = reportQuery();
+      const data = await bookingRequest<Report>("/reports?" + params);
       if (
         current === sequence.current &&
         requestedScope === latestScope.current
-      )
+      ) {
         setResult(data);
+        setCompleted({
+          query: params.toString(),
+          scope: requestedScope,
+          request: current,
+        });
+      }
     } catch (e) {
       if (
         current === sequence.current &&
@@ -201,14 +232,119 @@ export default function BookingReports({
     }
   }
   async function download(format: string) {
+    const requestedScope = latestScope.current,
+      current = sequence.current,
+      auth = getAuthToken();
+    const guard = () =>
+      requestedScope === latestScope.current &&
+      current === sequence.current &&
+      auth === getAuthToken();
     setExporting(format);
     setError("");
     try {
-      await downloadBookingReport(reportQuery(), format);
+      await downloadFile(reportQuery(), format, guard, auth);
     } catch (e) {
-      setError(e.message);
+      if (guard()) setError(e.message);
     } finally {
-      setExporting("");
+      if (guard()) setExporting("");
+    }
+  }
+  async function downloadFile(
+    params: URLSearchParams,
+    format: string,
+    guard: () => boolean,
+    auth: string | null,
+  ) {
+    params.set("format", format);
+    params.set("locale", navigator.language);
+    const response = await fetch(bookingBase + "/reports?" + params, {
+      headers: { Authorization: "Bearer " + auth },
+    });
+    if (!response.ok)
+      throw Error("Report export failed. Retry to recheck access.");
+    const blob = await response.blob();
+    if (!guard()) return;
+    const url = URL.createObjectURL(blob),
+      anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download =
+      "boardroom-report." + (format === "ical" ? "ics" : format);
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  async function exportTable(
+    format: string,
+    state: ReportTableState,
+    search: string,
+    file: ReportFileSettings,
+  ) {
+    if (!completed || completed.scope !== latestScope.current) return;
+    const requestedScope = latestScope.current,
+      current = sequence.current,
+      auth = getAuthToken();
+    const guard = () =>
+      requestedScope === latestScope.current &&
+      current === sequence.current &&
+      auth === getAuthToken();
+    const popup = format === "print" ? window.open("", "_blank") : null;
+    setExporting("table-" + format);
+    setError("");
+    setTableNotice("");
+    try {
+      if (format === "print" && !popup)
+        throw Error("Allow a report window to print, then retry.");
+      const params = new URLSearchParams(completed.query);
+      const fresh = await bookingRequest<Report>("/reports?" + params);
+      if (!guard()) {
+        popup?.close();
+        return;
+      }
+      setResult(fresh);
+      const visible = state.columns.filter(
+        (column) =>
+          state.visible.includes(column) &&
+          fresh.presentation.columns.includes(column),
+      );
+      if (!visible.length)
+        throw Error(
+          "No permitted report columns remain. Run the report again.",
+        );
+      const matching = reportTableRows(
+        fresh.report_rows,
+        fresh.presentation.columns,
+        search,
+        state.order,
+        navigator.language,
+      );
+      if (format === "copy") {
+        await navigator.clipboard.writeText(reportClipboard(matching, visible));
+        if (guard())
+          setTableNotice(`Copied ${matching.length} matching report records.`);
+      } else if (format === "print") {
+        if (!guard()) {
+          popup?.close();
+          return;
+        }
+        popup.document.open();
+        popup.document.write(reportPrintDocument(matching, visible));
+        popup.document.close();
+        popup.focus();
+        popup.print();
+      } else {
+        const table = reportTableQuery(params, { ...state, visible }, search);
+        table.set("csv_charset", "utf-8");
+        table.set("csv_bom", "false");
+        table.set("csv_separator", ",");
+        table.set("csv_rows", /^Win/i.test(navigator.platform) ? "crlf" : "lf");
+        table.set("paper", file.paper);
+        table.set("orientation", file.orientation);
+        await downloadFile(table, format, guard, auth);
+      }
+    } catch (e) {
+      popup?.close();
+      if (guard()) setError(e.message);
+    } finally {
+      if (guard()) setExporting("");
     }
   }
   const field = (key: string, title: string) => (
@@ -545,26 +681,39 @@ export default function BookingReports({
           Loading authorised report records…
         </p>
       )}
-      {result && (
+      {tableNotice && (
+        <p role="status" className="text-sm">
+          {tableNotice}
+        </p>
+      )}
+      {result && completed?.scope === latestScope.current && (
         <div aria-live="polite">
           <p className="mb-2 text-sm text-muted-foreground">
             Results show the last completed report. Run the report again after
             changing its settings.
           </p>
           <p className="mb-3 text-sm text-muted-foreground">
-            {result.rows.length} matching records. Active totals:{" "}
+            {result.rows.length} report records. Active report totals:{" "}
             {metric(result.grouped_summary.totals)}. Cancelled and rejected
             records remain in detailed history and are excluded from active
             summaries.
           </p>
-          <div className="overflow-auto rounded-md border">
-            <table className="w-full border-collapse text-left text-sm">
-              <caption className="sr-only">
-                {result.presentation.output === "summary"
-                  ? "Grouped booking summary by room"
-                  : "Detailed booking report"}
-              </caption>
-              {result.presentation.output === "summary" ? (
+          {result.presentation.output === "detail" ? (
+            <BookingReportTable
+              key={completed.request}
+              rows={result.report_rows}
+              columns={result.presentation.columns}
+              sortby={result.presentation.sortby || sortby}
+              ownerId={ownerId}
+              exporting={!!exporting}
+              onExport={exportTable}
+            />
+          ) : (
+            <div className="overflow-auto rounded-md border">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">
+                  Grouped booking summary by room
+                </caption>
                 <>
                   <thead>
                     <tr>
@@ -616,43 +765,9 @@ export default function BookingReports({
                     </tr>
                   </tfoot>
                 </>
-              ) : (
-                <>
-                  <thead>
-                    <tr>
-                      {result.presentation.columns.map((key) => (
-                        <th
-                          scope="col"
-                          key={key}
-                          className="border-b bg-muted p-3 capitalize"
-                        >
-                          {label(key)}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {result.report_rows.map((row, index) => (
-                      <tr key={row.id || index}>
-                        {result.presentation.columns.map((key) => (
-                          <td
-                            key={key}
-                            className="max-w-80 whitespace-pre-wrap break-words border-b p-3"
-                          >
-                            {String(
-                              key.startsWith("fields.")
-                                ? (row.fields?.[key.slice(7)] ?? "")
-                                : (row[key] ?? ""),
-                            )}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </>
-              )}
-            </table>
-          </div>
+              </table>
+            </div>
+          )}
           {!result.rows.length && (
             <p className="mt-3 text-sm">
               No bookings match the current scope and filters.

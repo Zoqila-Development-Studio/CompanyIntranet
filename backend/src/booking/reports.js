@@ -67,6 +67,7 @@ function ical(rows) {
   return lines.map(foldLine).join("\r\n") + "\r\n";
 }
 const report = require("./report-options");
+const reportTable = require("./report-table");
 async function calendarRows(conn, user, query) {
   const rows = await s.listBookings(conn, user, query),
     rooms = new Map();
@@ -97,6 +98,7 @@ const esc = (value) =>
 router.get("/reports", async (req, res, next) => {
   try {
     const config = report.options(req.query);
+    const table = reportTable.options(req.query, config);
     const data = await s.transaction(async (conn) => {
       const rows = await (
         config.format === "ical" ? calendarRows : s.listBookings
@@ -105,8 +107,13 @@ router.get("/reports", async (req, res, next) => {
       for (const row of rows)
         if (row.period_mode && !rooms.has(row.room_id))
           rooms.set(row.room_id, await s.room(conn, row.room_id));
-      return report.prepare(rows, config, req.query, rooms);
+      return reportTable.apply(
+        report.prepare(rows, config, req.query, rooms),
+        table,
+        config,
+      );
     });
+    if (table) config.columns = table.columns;
     const { rows, summary, grouped_summary, exportRows } = data;
     if (config.format === "json")
       return res.json({
@@ -122,6 +129,7 @@ router.get("/reports", async (req, res, next) => {
             columns: config.columns,
           },
           report_rows: exportRows,
+          ...(data.table ? { table: data.table } : {}),
         },
       });
     res.set(
