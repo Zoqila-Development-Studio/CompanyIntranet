@@ -266,6 +266,26 @@ export default function BookingCalendarSettings({
               final unit of the day cap the initial range.
             </span>
           </label>
+          <fieldset className="mt-4 rounded-md border p-3 text-sm">
+            <legend className="px-1 font-medium">Shared clock slots</legend>
+            <label className="flex items-start gap-2">
+              <input
+                type="checkbox"
+                checked={draft.forceResolution ?? false}
+                onChange={(event) =>
+                  set("forceResolution", event.target.checked)
+                }
+              />
+              Use the new-area slot length in all existing clock-based rooms
+            </label>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Uses {draft.newAreaPolicy.slotMinutes ?? 30}-minute slots from the
+              defaults below. Named periods keep their units. Saved area and
+              room settings are retained and return when this is switched off.
+              Complete slots determine the final closing boundary; existing
+              reservations keep their confirmed times.
+            </p>
+          </fieldset>
           <BookingNewAreaDefaults
             key={draft.revision}
             policy={draft.newAreaPolicy}

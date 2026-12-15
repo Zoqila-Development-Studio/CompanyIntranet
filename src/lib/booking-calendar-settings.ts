@@ -24,6 +24,7 @@ export const calendarDefaults = {
   showTimeline: true,
   defaultTimesAlongTop: false,
   defaultDurationPeriods: 1,
+  forceResolution: false,
   newAreaPolicy: {} as Record<string, any>,
   showSlotEndTime: false,
   rowLabelsBothSides: false,

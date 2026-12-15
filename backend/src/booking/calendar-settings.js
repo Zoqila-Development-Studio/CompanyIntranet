@@ -28,6 +28,7 @@ const optionsSchema = z
     showTimeline: z.boolean().default(true),
     defaultTimesAlongTop: z.boolean().default(false),
     defaultDurationPeriods: z.number().int().min(1).max(21900).default(1),
+    forceResolution: z.boolean().default(false),
     newAreaPolicy: s.policySchema
       .default({})
       .refine(
@@ -151,12 +152,32 @@ router.put(
       req.body,
     );
     const saved = await s.transaction(async (conn) => {
+      // Validation-affecting settings and room writers share this first lock.
+      await conn.query(
+        "SELECT id FROM booking_global_policy WHERE id=1 FOR UPDATE",
+      );
       const current = await configuration(conn, true);
       if (current.revision !== revision)
         throw new s.BookingError(
           409,
           "Calendar settings changed. Reload before saving; your draft is still available.",
         );
+      if (options.forceResolution) {
+        s.effectivePolicy({ ...s.defaults, ...options.newAreaPolicy }, options);
+        const areas = await conn.query(
+          "SELECT id,policy FROM booking_areas ORDER BY id",
+        );
+        for (const area of areas) {
+          const policy = { ...s.defaults, ...s.json(area.policy) };
+          s.effectivePolicy(policy, options);
+          const rooms = await conn.query(
+            "SELECT policy FROM booking_rooms WHERE area_id=? ORDER BY id",
+            [area.id],
+          );
+          for (const room of rooms)
+            s.effectivePolicy({ ...policy, ...s.json(room.policy) }, options);
+        }
+      }
       if (options.defaultAreaId) {
         const rows = await conn.query(
           "SELECT id FROM booking_areas WHERE id=?",

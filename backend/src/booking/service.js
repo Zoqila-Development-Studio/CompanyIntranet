@@ -5,6 +5,7 @@ const { z } = require("zod");
 const { pool } = require("../database/connection");
 const roomFields = require("./room-field-values");
 const periods = require("./periods");
+const resolution = require("./resolution");
 
 class BookingError extends Error {
   constructor(status, message, extra = {}) {
@@ -309,6 +310,22 @@ async function transaction(fn) {
     conn.release();
   }
 }
+async function schedulingOptions(conn) {
+  const [row] = await conn.query(
+    "SELECT payload FROM booking_calendar_settings WHERE id=1",
+  );
+  return row ? json(row.payload) : {};
+}
+function effectivePolicy(policy, settings) {
+  try {
+    return resolution.effectivePolicy(policy, settings);
+  } catch (error) {
+    throw new BookingError(400, error.message);
+  }
+}
+async function resolvePolicy(conn, policy) {
+  return effectivePolicy(policy, await schedulingOptions(conn));
+}
 async function room(conn, id, lock = false) {
   if (lock) {
     // All writers, including approvals, grants and device provisioning, use
@@ -326,15 +343,25 @@ async function room(conn, id, lock = false) {
     ]);
   }
   const rows = await conn.query(
-    `SELECT r.*, a.name area_name, a.site, a.timezone, a.active area_active, a.restricted area_restricted, a.policy area_policy, a.admin_emails area_admin_emails FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id WHERE r.id=?${lock ? " FOR UPDATE" : ""}`,
+    `SELECT r.*, a.name area_name, a.site, a.timezone, a.active area_active, a.restricted area_restricted, a.policy area_policy, a.admin_emails area_admin_emails, cs.payload calendar_payload FROM booking_rooms r JOIN booking_areas a ON a.id=r.area_id LEFT JOIN booking_calendar_settings cs ON cs.id=1 WHERE r.id=?${lock ? " FOR UPDATE" : ""}`,
     [id],
   );
   if (!rows.length) throw new BookingError(404, "Room not found");
-  const r = rows[0];
+  const { calendar_payload, ...r } = rows[0];
+  const configured = { ...defaults, ...json(r.area_policy), ...json(r.policy) };
+  const settings = calendar_payload ? json(calendar_payload) : {};
   return {
     ...r,
     room_policy: json(r.policy),
-    policy: { ...defaults, ...json(r.area_policy), ...json(r.policy) },
+    policy: effectivePolicy(configured, settings),
+    resolution_override:
+      settings.forceResolution && !configured.periods.length
+        ? {
+            slotMinutes: settings.newAreaPolicy?.slotMinutes ?? 30,
+            savedSlotMinutes: configured.slotMinutes,
+            savedClose: configured.close,
+          }
+        : null,
     equipment: json(r.equipment),
     admin_emails: json(r.admin_emails || "[]"),
     area_admin_emails: json(r.area_admin_emails || "[]"),
@@ -653,6 +680,16 @@ function policyCheck(input, occurrences, r, manager) {
     )
       throw new BookingError(400, `${f.label} is required`);
 }
+function preservedScheduleRoom(r) {
+  if (!r.resolution_override) return r;
+  const policy = {
+    ...r.policy,
+    slotMinutes: r.resolution_override.savedSlotMinutes,
+    close: r.resolution_override.savedClose,
+  };
+  delete policy._closingDayOffset;
+  return { ...r, policy };
+}
 function operatingWindow(instant, r) {
   const local = DateTime.fromMillis(instant, { zone: r.timezone }),
     date = local.toISODate();
@@ -670,7 +707,9 @@ function operatingWindow(instant, r) {
       zone: r.timezone,
     }),
     end = DateTime.fromISO(date + "T" + r.policy.close, { zone: r.timezone });
-  if (end <= start) end = end.plus({ days: 1 });
+  if (r.policy._closingDayOffset !== undefined)
+    end = end.plus({ days: r.policy._closingDayOffset });
+  else if (end <= start) end = end.plus({ days: 1 });
   if (local < start && end.toISODate() !== start.toISODate()) {
     start = start.minus({ days: 1 });
     end = end.minus({ days: 1 });
@@ -1138,7 +1177,7 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
           fields,
         };
         // Reuse current policy validation without expanding or replacing the source recurrence.
-        policyCheck(next, [occurrences[i]], r, p.manage);
+        policyCheck(next, [occurrences[i]], preservedScheduleRoom(r), p.manage);
         if (r.policy.privateOverride === "private" || r.policy.privateMandatory)
           next.private = true;
         if (r.policy.privateOverride === "public") next.private = false;
@@ -1201,7 +1240,20 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
     const occurrences = expand(input, r.timezone);
     if (!occurrences.length)
       throw new BookingError(400, "No occurrences remain after exceptions");
-    policyCheck(input, occurrences, r, p.manage);
+    const previousTimes = new Set(
+      previous.map((row) => `${row.start_utc_ms}/${row.end_utc_ms}`),
+    );
+    const sameSchedule =
+      previous.length === occurrences.length &&
+      occurrences.every((occurrence) =>
+        previousTimes.has(`${occurrence.start}/${occurrence.end}`),
+      );
+    policyCheck(
+      input,
+      occurrences,
+      sameSchedule ? preservedScheduleRoom(r) : r,
+      p.manage,
+    );
     const exclude = previous.map((x) => x.id),
       overlaps = await conflicts(conn, r, occurrences, exclude);
     if (overlaps.length)
@@ -1558,6 +1610,9 @@ module.exports = {
   bookingSchema,
   transaction,
   room,
+  schedulingOptions,
+  effectivePolicy,
+  resolvePolicy,
   permissions,
   requirePermission,
   audit,

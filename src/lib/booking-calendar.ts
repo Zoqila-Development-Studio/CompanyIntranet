@@ -17,7 +17,9 @@ export function roomWindow(room: BookingRoom, date: string) {
     close = room.policy.close || "19:00";
   const start = DateTime.fromISO(date + "T" + open, { zone: room.timezone });
   let end = DateTime.fromISO(date + "T" + close, { zone: room.timezone });
-  if (end <= start) end = end.plus({ days: 1 });
+  if (room.policy._closingDayOffset !== undefined)
+    end = end.plus({ days: room.policy._closingDayOffset });
+  else if (end <= start) end = end.plus({ days: 1 });
   const periods = periodWindows(room, date);
   return {
     start: periods.length

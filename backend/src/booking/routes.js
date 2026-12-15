@@ -464,6 +464,13 @@ for (const type of ["areas", "rooms"])
             if (!DateTime.now().setZone(zone).isValid)
               throw new s.BookingError(400, "Invalid IANA timezone");
             if (!site) throw new s.BookingError(400, "Site required");
+            await s.resolvePolicy(conn, {
+              ...s.defaults,
+              ...supplied(
+                "policy",
+                old[0] ? s.json(old[0].policy) : data.policy,
+              ),
+            });
             if (method === "put") {
               const rooms = await conn.query(
                 "SELECT id FROM booking_rooms WHERE area_id=? ORDER BY id FOR UPDATE",
@@ -478,11 +485,11 @@ for (const type of ["areas", "rooms"])
                     {
                       ...previous,
                       timezone: zone,
-                      policy: {
+                      policy: await s.resolvePolicy(conn, {
                         ...s.defaults,
                         ...supplied("policy", s.json(old[0].policy)),
                         ...previous.room_policy,
-                      },
+                      }),
                     },
                     remap,
                   ),
@@ -594,11 +601,11 @@ for (const type of ["areas", "rooms"])
                     ...r,
                     area_id: destination,
                     timezone: target[0].timezone,
-                    policy: {
+                    policy: await s.resolvePolicy(conn, {
                       ...s.defaults,
                       ...s.json(target[0].policy),
                       ...supplied("policy", r.room_policy),
-                    },
+                    }),
                   },
                   remap,
                 ),
@@ -651,6 +658,15 @@ for (const type of ["areas", "rooms"])
               if (req.user.role !== "admin")
                 throw new s.BookingError(403, "Administrator required");
               if (!data.area_id) throw new s.BookingError(400, "Area required");
+              const [parent] = await conn.query(
+                "SELECT policy FROM booking_areas WHERE id=?",
+                [destination],
+              );
+              await s.resolvePolicy(conn, {
+                ...s.defaults,
+                ...s.json(parent.policy),
+                ...data.policy,
+              });
               await ensureName();
               const customFields = roomFields.update(
                 await roomFields.configuration(conn),

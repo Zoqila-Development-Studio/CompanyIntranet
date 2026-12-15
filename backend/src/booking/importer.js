@@ -476,6 +476,9 @@ async function dryRun(conn, user, input) {
           hidden: true,
         })),
       );
+      // Retain source timestamps and raw settings; validate against the current
+      // scheduling override under the same locks used by import apply.
+      await s.resolvePolicy(conn, { ...s.defaults, ...policy });
     } catch (e) {
       errors.push({ area: a.id, error: e.message });
       continue;

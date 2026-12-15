@@ -987,6 +987,9 @@ export default function Boardrooms({
                   {selected.equipment.join(" · ") || "No equipment listed"}
                 </span>
                 <span>{isActive(selected) ? "Active" : "Inactive"}</span>
+                {selected.resolution_override && (
+                  <span>Shared {selected.resolution_override.slotMinutes}-minute slots</span>
+                )}
                 {selected.description && (
                   <p className="min-w-0 basis-full whitespace-pre-wrap break-words text-foreground">
                     {selected.description}

@@ -74,6 +74,11 @@ export interface RoomFieldConfiguration {
   definitions: RoomFieldDefinition[];
 }
 export interface BookingRoom {
+  resolution_override?: {
+    slotMinutes: number;
+    savedSlotMinutes: number;
+    savedClose: string;
+  } | null;
   id: string;
   area_id: string;
   name: string;

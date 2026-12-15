@@ -387,11 +387,11 @@ for (const type of ["areas", "rooms"])
             {
               ...before,
               timezone,
-              policy: {
+              policy: await s.resolvePolicy(conn, {
                 ...s.defaults,
                 ...target.policy,
                 ...before.room_policy,
-              },
+              }),
             },
           ]);
         }
@@ -423,11 +423,11 @@ for (const type of ["areas", "rooms"])
             ...before,
             area_id: destination,
             timezone: areas[0].timezone,
-            policy: {
+            policy: await s.resolvePolicy(conn, {
               ...s.defaults,
               ...s.json(areas[0].policy),
               ...target.policy,
-            },
+            }),
           },
         ]);
       }
