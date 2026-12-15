@@ -75,6 +75,18 @@ export default function BookingReports({
   for (const key of ["room", "area", "search", "status"])
     if (base.get(key)) scope.set(key, base.get(key)!);
   const scopeKey = scope.toString();
+  const accessKey = JSON.stringify(
+    rooms
+      .map((room) => [
+        room.id,
+        room.permissions.availability,
+        room.permissions.details,
+        room.permissions.manage,
+      ])
+      .sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
+  );
+  const latestScope = useRef("");
+  latestScope.current = scopeKey + ":" + accessKey;
   const [from, setFrom] = useState(
     () =>
       base.get("start_date") || DateTime.local().startOf("month").toISODate()!,
@@ -121,7 +133,7 @@ export default function BookingReports({
     setResult(null);
     setError("");
     setLoading(false);
-  }, [scopeKey]);
+  }, [scopeKey, accessKey]);
   useEffect(
     () => () => {
       sequence.current++;
@@ -161,19 +173,31 @@ export default function BookingReports({
   }
   async function run() {
     const current = ++sequence.current;
+    const requestedScope = latestScope.current;
     setLoading(true);
     setError("");
     setResult(null);
     try {
       const data = await bookingRequest<Report>("/reports?" + reportQuery());
-      if (current === sequence.current) setResult(data);
+      if (
+        current === sequence.current &&
+        requestedScope === latestScope.current
+      )
+        setResult(data);
     } catch (e) {
-      if (current === sequence.current) {
+      if (
+        current === sequence.current &&
+        requestedScope === latestScope.current
+      ) {
         setError(e.message);
         setResult(null);
       }
     } finally {
-      if (current === sequence.current) setLoading(false);
+      if (
+        current === sequence.current &&
+        requestedScope === latestScope.current
+      )
+        setLoading(false);
     }
   }
   async function download(format: string) {

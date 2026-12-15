@@ -6,13 +6,13 @@ import {
   Plus,
   RefreshCw,
   Settings,
-  Download,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 import WorkspaceShell from "@/components/WorkspaceShell";
 import BookingAdmin from "@/components/BookingAdmin";
 import BookingRegister from "@/components/BookingRegister";
+import BookingReports from "@/components/BookingReports";
 import BookingNotice from "@/components/BookingNotice";
 import BookingCalendar from "@/components/BookingCalendar";
 import BookingPeriodFields from "@/components/BookingPeriodFields";
@@ -40,7 +40,6 @@ import { useAuth } from "@/contexts/AuthContext";
 import {
   bookingRequest as api,
   bookingBase,
-  downloadBookingReport,
   type BookingRoom,
   type Reservation,
 } from "@/lib/booking-api";
@@ -845,7 +844,7 @@ export default function Boardrooms({
                   ))}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-xs font-medium">
+              {tab !== "reports" && <><label className="flex flex-col gap-1 text-xs font-medium">
                 Date
                 <Input
                   aria-label="Calendar date"
@@ -874,11 +873,11 @@ export default function Boardrooms({
                     </option>
                   ))}
                 </select>
-              </label>
+              </label></>}
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Refresh availability"
+                aria-label={tab === "reports" ? "Refresh rooms" : "Refresh availability"}
                 onClick={load}
               >
                 <RefreshCw className={busy ? "animate-spin" : ""} size={16} />
@@ -901,7 +900,7 @@ export default function Boardrooms({
             )}
             {tab !== "calendar" && (
               <div className="mb-4 flex flex-wrap items-center gap-3">
-                {tab !== "calendar" && (
+                {tab !== "calendar" && tab !== "reports" && (
                   <>
                     <div className="flex items-center gap-2">
                       <Button
@@ -1011,39 +1010,8 @@ export default function Boardrooms({
                 )}
               </div>
             )}
-            {tab === "reports" && (
-              <div className="mb-5 flex flex-wrap gap-2 rounded-lg border bg-card p-4">
-                <label className="text-sm">
-                  Status{" "}
-                  <select
-                    className={select}
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                  >
-                    <option value="">All</option>
-                  {["approved", "pending", "cancelled", "rejected"].map((x) => (
-                        <option key={x}>{x}</option>
-                  ))}
-                  </select>
-                </label>
-                {["csv", "xlsx", "pdf", "html", "ical"].map((format) => (
-                  <Button
-                    key={format}
-                    variant="outline"
-                    onClick={() =>
-                      downloadBookingReport(query(), format).catch((e) =>
-                        setError(e.message),
-                      )
-                    }
-                  >
-                    <Download size={15} className="mr-2" />
-                    {format.toUpperCase()}
-                  </Button>
-                ))}
-                <Button variant="outline" onClick={() => window.print()}>
-                  Print
-                </Button>
-              </div>
+            {tab === "reports" && calendarReady && (
+              <BookingReports rooms={visibleRooms} query={query} />
             )}
             {!viewReady && !dataError && (
               <p role="status" className="mb-3 text-sm">
@@ -1139,37 +1107,9 @@ export default function Boardrooms({
                       )}
                     </div>
                   ))}
-                  <p className="mb-4 text-sm">
-                    {
-                      activeRows.filter(
-                        (x) => !["cancelled", "rejected"].includes(x.status),
-                      ).length
-                    }{" "}
-                    active reservations ·{" "}
-                    {new Intl.NumberFormat(navigator.language, {
-                      maximumFractionDigits: 2,
-                    }).format(
-                      activeRows
-                        .filter(
-                          (x) => !["cancelled", "rejected"].includes(x.status),
-                        )
-                        .reduce(
-                          (sum, x) =>
-                            sum +
-                          (x.period_mode
-                            ? 0
-                            : (Date.parse(x.end) - Date.parse(x.start)) /
-                              60000),
-                          0,
-                        ),
-                    )}{" "}
-                    reserved minutes
-                  {activeRows.some((row) => row.period_mode) &&
-                    ` · ${activeRows.filter((row) => !["cancelled", "rejected"].includes(row.status)).reduce((sum, row) => sum + (row.period_count || 0), 0)} reserved periods`}
-                  </p>
                 </>
               )}
-              {tab !== "calendar" ? (
+              {tab === "reports" ? null : tab !== "calendar" ? (
                 <BookingRegister
                   rows={activeRows}
                   rooms={rooms}
