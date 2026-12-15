@@ -447,7 +447,7 @@ try {
       .count(),
   );
   pass(
-    "An above-threshold clock room suppresses Year navigation while its direct Year view still renders real occupancy",
+    "An above-threshold clock room suppresses Year navigation while its selected Year view still renders real occupancy",
   );
   await page.goto(base + "/admin?section=boardroom&view=rooms");
   await page
