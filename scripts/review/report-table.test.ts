@@ -7,6 +7,7 @@ import {
   moveReportColumn,
   readReportLayout,
   reportClipboard,
+  reportCell,
   reportLayoutKey,
   reportPrintDocument,
   reportTableQuery,
@@ -69,6 +70,30 @@ test("Backend generated model stays identical to the canonical frontend source",
     "scripts/review/sync-report-table.mjs",
     "--check",
   ]);
+});
+test("Missing reserved-name custom fields remain blank while explicit values remain searchable and exportable", () => {
+  const missing = { fields: {} };
+  const provided = {
+    fields: { constructor: "Room constructor", toString: "Typed value" },
+  };
+  for (const key of ["constructor", "toString"]) {
+    assert.equal(reportCell(missing, "fields." + key), "");
+    assert.equal(server.reportCell(missing, "fields." + key), "");
+    assert.equal(reportCell(provided, "fields." + key), provided.fields[key]);
+    assert.equal(
+      server.reportCell(provided, "fields." + key),
+      provided.fields[key],
+    );
+  }
+  assert.equal(
+    reportTableRows([missing], ["fields.constructor"], "function", []).length,
+    0,
+  );
+  assert.equal(
+    reportTableRows([provided], ["fields.constructor"], "Room constructor", [])
+      .length,
+    1,
+  );
 });
 test("Smart search matches the six actual source cases and hidden original columns", () => {
   for (const [search, expected] of [

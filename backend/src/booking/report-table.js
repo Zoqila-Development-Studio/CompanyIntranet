@@ -7,7 +7,10 @@ exports.reportSearchTerms = reportSearchTerms;
 exports.reportTableRows = reportTableRows;
 exports.reportPageSizes = [10, 25, 50, 100, -1];
 const reportCell = (row, column) => column.startsWith("fields.")
-    ? (row.fields?.[column.slice(7)] ?? "")
+    ? row.fields &&
+        Object.prototype.hasOwnProperty.call(row.fields, column.slice(7))
+        ? (row.fields[column.slice(7)] ?? "")
+        : ""
     : (row[column] ?? "");
 exports.reportCell = reportCell;
 const normalize = (value) => String(value ?? "")

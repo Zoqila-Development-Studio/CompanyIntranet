@@ -185,6 +185,25 @@ after(async () => {
     ]);
   await pool.end();
 });
+test("Reserved-name custom columns and filters require own values rather than inherited functions", () => {
+  const missing = { fields: {} },
+    provided = {
+      fields: { constructor: "Booked constructor", toString: "Explicit text" },
+    };
+  for (const key of ["constructor", "toString"]) {
+    assert.equal(report.cell(missing, "fields." + key), "");
+    assert.equal(table.reportCell(missing, "fields." + key), "");
+    assert.equal(report.cell(provided, "fields." + key), provided.fields[key]);
+    const config = report.options({
+      fields: JSON.stringify({ [key]: "function" }),
+    });
+    assert.equal(report.filterRows([missing], config).length, 0);
+    const found = report.options({
+      fields: JSON.stringify({ [key]: provided.fields[key] }),
+    });
+    assert.equal(report.filterRows([provided], found).length, 1);
+  }
+});
 test("Strict table inputs reject unknown/internal columns, duplicate/oversized orders, summary and calendar misuse", () => {
   const config = report.options({ columns });
   assert.equal(table.options({}, config), null);

@@ -9,7 +9,10 @@ export type ReportTableState = {
 export const reportPageSizes = [10, 25, 50, 100, -1];
 export const reportCell = (row: ReportRow, column: string): unknown =>
   column.startsWith("fields.")
-    ? (row.fields?.[column.slice(7)] ?? "")
+    ? row.fields &&
+      Object.prototype.hasOwnProperty.call(row.fields, column.slice(7))
+      ? (row.fields[column.slice(7)] ?? "")
+      : ""
     : (row[column] ?? "");
 const normalize = (value: unknown) =>
   String(value ?? "")

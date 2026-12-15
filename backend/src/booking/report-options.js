@@ -193,7 +193,9 @@ function filterRows(rows, config) {
     for (const [key, filter] of Object.entries(config.fields))
       if (
         filter &&
-        (row.fields?.[key] === undefined || !contains(row.fields[key], filter))
+        (!row.fields ||
+          !Object.hasOwn(row.fields, key) ||
+          !contains(row.fields[key], filter))
       )
         return false;
     return true;
@@ -356,7 +358,9 @@ function prepare(rows, config, query, roomMap = new Map()) {
 }
 function cell(row, key) {
   return key.startsWith("fields.")
-    ? (row.fields?.[key.slice(7)] ?? "")
+    ? row.fields && Object.hasOwn(row.fields, key.slice(7))
+      ? (row.fields[key.slice(7)] ?? "")
+      : ""
     : (row[key] ?? "");
 }
 function csvCell(value) {
