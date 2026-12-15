@@ -1820,7 +1820,8 @@ export default function Boardrooms({
                         <p key={i}>
                         {formRoom?.policy.periods?.length
                           ? `${DateTime.fromISO(x.start, { zone: formRoom.timezone }).toISODate()} · ${periodRangeLabel(formRoom, DateTime.fromISO(x.start, { zone: formRoom.timezone }).toISODate(), Date.parse(x.start), Date.parse(x.end))}`
-                          : local(x.start, formRoom?.timezone || zone)}
+                          : local(x.start, formRoom?.timezone || zone) +
+                            " – " + local(x.end, formRoom?.timezone || zone)}
                         </p>
                       ))}
                     </>

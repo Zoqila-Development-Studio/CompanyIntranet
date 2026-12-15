@@ -97,6 +97,7 @@ function areaPolicy(a, types, customFields) {
       );
     })(),
     slotMinutes: Number(a.resolution || 1800) / 60,
+    slotAlignment: "round",
     timesAlongTop: !!Number(a.times_along_top),
     defaultDurationMinutes: Number(a.default_duration || 3600) / 60,
     defaultAllDay: !!Number(a.default_duration_all_day),

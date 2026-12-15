@@ -366,6 +366,16 @@ async function importCalendar(user, input, apply = false) {
         });
       for (const item of event.occurrences) {
         if (["skip", "metadata"].includes(action)) continue;
+        // Source identities and historical reservations remain exact. Only
+        // new or changed calendar intervals follow the room's entry policy.
+        const unchanged = rows.some(
+          (row) =>
+            row.recurrence_key === item.key &&
+            Number(row.start_utc_ms) === item.start &&
+            Number(row.end_utc_ms) === item.end,
+        );
+        if (!unchanged && action !== "cancel")
+          Object.assign(item, s.normalizeBookingRange(item, room));
         const mapped = item.organiser ? input.owners?.[item.organiser] : null;
         const owner = item.organiser
           ? accounts.find(

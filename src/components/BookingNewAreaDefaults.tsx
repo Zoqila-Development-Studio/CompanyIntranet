@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import BookingPeriodPolicy from "./BookingPeriodPolicy";
+import BookingSlotPolicy from "./BookingSlotPolicy";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
@@ -82,6 +83,7 @@ export default function BookingNewAreaDefaults({
           />
           Default new bookings to All day when room policy allows
         </label>
+        <BookingSlotPolicy policy={policy} onChange={onChange} />
         <BookingPeriodPolicy
           periods={policy.periods || []}
           onChange={(value) => change("periods", value)}

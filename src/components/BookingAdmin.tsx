@@ -3,6 +3,7 @@ import BookingRoomFieldSettings, { RoomFieldsForm } from "./BookingRoomFields";
 import { BookingNoticeEditor } from "./BookingNotice";
 import BookingCalendarSettings from "./BookingCalendarSettings";
 import BookingPeriodPolicy from "./BookingPeriodPolicy";
+import BookingSlotPolicy from "./BookingSlotPolicy";
 import BookingPeriodRemap, {
   type PeriodRemapApproval,
 } from "./BookingPeriodRemap";
@@ -908,10 +909,16 @@ export default function BookingAdmin({
                     />
                     Open 24 hours
                   </label>
+                  <BookingSlotPolicy
+                    policy={periodPolicy}
+                    onChange={(policy) => {
+                      changePolicy("forceSlots", policy.forceSlots);
+                      changePolicy("slotAlignment", policy.slotAlignment);
+                    }}
+                  />
                   <div className="grid gap-3 sm:grid-cols-2">
                     {[
                       ["approvals", "Require room approval"],
-                      ["forceSlots", "Require slot boundaries"],
                       ["defaultAllDay", "Default bookings to All day"],
                       ["allowOwnChanges", "Allow owners to edit/cancel"],
                       ["privateDefault", "Private by default"],

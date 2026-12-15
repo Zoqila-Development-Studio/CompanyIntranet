@@ -2,6 +2,10 @@ import { DateTime } from "luxon";
 import type { BookingRoom, Reservation } from "./booking-api";
 import { periodWindows } from "./booking-periods.ts";
 
+export const usesSlotBoundaries = (room: BookingRoom) =>
+  !!room.policy.forceSlots ||
+  ["round", "strict"].includes(room.policy.slotAlignment);
+
 export const weekStart = (date: DateTime, first = 0) =>
   date.startOf("day").minus({ days: ((date.weekday % 7) - first + 7) % 7 });
 export const clockSeconds = (value: string) =>
@@ -96,10 +100,10 @@ export function slotInGap(
     Math.round((room.policy.slotMinutes || 30) * 60000),
   );
   const origin = roomWindow(room, date).start.toMillis();
-  const first = room.policy.forceSlots
+  const first = usesSlotBoundaries(room)
     ? origin + Math.ceil((gap.start - origin) / slot) * slot
     : gap.start;
-  if (first >= gap.end || (room.policy.forceSlots && first + slot > gap.end))
+  if (first >= gap.end || (usesSlotBoundaries(room) && first + slot > gap.end))
     return null;
   const desired =
     gap.start + Math.max(0, Math.min(1, fraction)) * (gap.end - gap.start);
@@ -108,7 +112,7 @@ export function slotInGap(
     first,
     Math.min(last, origin + Math.floor((desired - origin) / slot) * slot),
   );
-  if (room.policy.forceSlots)
+  if (usesSlotBoundaries(room))
     start = origin + Math.floor((start - origin) / slot) * slot;
   return { start, end: Math.min(start + slot, gap.end) };
 }
@@ -280,7 +284,7 @@ export function resizedInterval(
     Math.round((room.policy.slotMinutes || 30) * 60000),
   );
   const minimum =
-    room.policy.forceSlots && !room.policy.periods?.length ? slot : 1000;
+    usesSlotBoundaries(room) && !room.policy.periods?.length ? slot : 1000;
   const neighbours = windowBookings(rows, room, date).filter(
     (r) => r.id !== row.id,
   );
@@ -317,7 +321,7 @@ export function resizedInterval(
       end: edge === "end" ? value : end,
     };
   }
-  if (room.policy.forceSlots) {
+  if (usesSlotBoundaries(room)) {
     lower = origin + Math.ceil((lower - origin) / slot) * slot;
     upper = origin + Math.floor((upper - origin) / slot) * slot;
   }

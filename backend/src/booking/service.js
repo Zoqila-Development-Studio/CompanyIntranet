@@ -6,6 +6,7 @@ const { pool } = require("../database/connection");
 const roomFields = require("./room-field-values");
 const periods = require("./periods");
 const resolution = require("./resolution");
+const { alignmentMode, roundRange } = require("./slot-rounding");
 
 class BookingError extends Error {
   constructor(status, message, extra = {}) {
@@ -20,6 +21,7 @@ const defaults = {
   close: "19:00",
   slotMinutes: 30,
   forceSlots: false,
+  slotAlignment: "free",
   timesAlongTop: false,
   defaultDurationMinutes: 60,
   defaultAllDay: false,
@@ -81,6 +83,7 @@ const policySchema = z
       )
       .optional(),
     forceSlots: z.boolean().optional(),
+    slotAlignment: z.enum(["free", "round", "strict"]).optional(),
     timesAlongTop: z.boolean().optional(),
     defaultDurationMinutes: z
       .number()
@@ -448,11 +451,12 @@ function fromLocal(value, zone) {
     );
   return t.setZone(zone);
 }
-function expand(input, zone) {
+function expand(input, zone, allowZero = false) {
   const start = fromLocal(input.start, zone),
     end = fromLocal(input.end, zone),
     duration = end.toMillis() - start.toMillis();
-  if (duration <= 0) throw new BookingError(400, "End must be after start");
+  if (duration < 0 || (!allowZero && duration === 0))
+    throw new BookingError(400, "End must be after start");
   if (duration > 366 * 86400000)
     throw new BookingError(400, "A reservation may span at most 366 days");
   if (!input.recurrence)
@@ -657,7 +661,7 @@ function policyCheck(input, occurrences, r, manager) {
     }
     const slot = Math.round(p.slotMinutes * 60);
     if (
-      p.forceSlots &&
+      alignmentMode(p) === "strict" &&
       !p.periods.length &&
       ((o.start - firstWindow.start.toMillis()) % (slot * 1000) ||
         (o.end - lastWindow.start.toMillis()) % (slot * 1000) ||
@@ -715,6 +719,17 @@ function operatingWindow(instant, r) {
     end = end.minus({ days: 1 });
   }
   return { start, end };
+}
+function roundsBookings(r) {
+  return !r.policy.periods.length && alignmentMode(r.policy) === "round";
+}
+function normalizeBookingRange(occurrence, r) {
+  if (!roundsBookings(r)) return occurrence;
+  try {
+    return roundRange(occurrence, r, operatingWindow);
+  } catch (error) {
+    throw new BookingError(400, error.message);
+  }
 }
 function redacted(row, p, user, r) {
   const own = row.owner_id === user.id,
@@ -1237,7 +1252,9 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
         preserved_schedule: true,
       };
     }
-    const occurrences = expand(input, r.timezone);
+    const rounding = input.kind !== "maintenance" && roundsBookings(r);
+    let scheduleInput = input;
+    let occurrences = expand(input, r.timezone, rounding);
     if (!occurrences.length)
       throw new BookingError(400, "No occurrences remain after exceptions");
     const previousTimes = new Set(
@@ -1248,6 +1265,26 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
       occurrences.every((occurrence) =>
         previousTimes.has(`${occurrence.start}/${occurrence.end}`),
       );
+    if (!sameSchedule && rounding) {
+      // Normalize the anchor before expansion so a saved series reopens with
+      // the actual reserved boundaries. Reapply the room's operating-day
+      // origin to each occurrence, including dates with timezone transitions.
+      const anchor = normalizeBookingRange(
+        {
+          start: fromLocal(input.start, r.timezone).toMillis(),
+          end: fromLocal(input.end, r.timezone).toMillis(),
+        },
+        r,
+      );
+      scheduleInput = {
+        ...input,
+        start: new Date(anchor.start).toISOString(),
+        end: new Date(anchor.end).toISOString(),
+      };
+      occurrences = expand(scheduleInput, r.timezone).map((occurrence) =>
+        normalizeBookingRange(occurrence, r),
+      );
+    }
     policyCheck(
       input,
       occurrences,
@@ -1305,8 +1342,8 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
           JSON.stringify({
             ...input.recurrence,
             anchor: {
-              start: fromLocal(input.start, r.timezone).toUTC().toISO(),
-              end: fromLocal(input.end, r.timezone).toUTC().toISO(),
+              start: fromLocal(scheduleInput.start, r.timezone).toUTC().toISO(),
+              end: fromLocal(scheduleInput.end, r.timezone).toUTC().toISO(),
             },
           }),
         ],
@@ -1620,6 +1657,8 @@ module.exports = {
   expand,
   policyCheck,
   operatingWindow,
+  roundsBookings,
+  normalizeBookingRange,
   withinChangeWindow,
   redacted,
   canRemind,
