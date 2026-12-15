@@ -1,0 +1,134 @@
+{
+  "check-exits.json": {
+    "bytes": 1169,
+    "sha256": "6924dcc4612e68a13ef18ff8c75747bf50e91a686ff5e624bd95d94bfde4e04d"
+  },
+  "identities.json": {
+    "bytes": 5364,
+    "sha256": "b635e00d00ee945f33414b8de2d0f181b7f8c79923c67c840513e8752b784896"
+  },
+  "install-before.txt": {
+    "bytes": 718,
+    "sha256": "c06cbab297f82eb327b1de628a93c7ab4877b8fc0ae9f27c265e2641e3133dc8"
+  },
+  "integration-api.txt": {
+    "bytes": 40259,
+    "sha256": "003171a73a499f8b2e8352d72b4fc2b519b30b088299e108238cf8e5caa9a3de"
+  },
+  "integration-build.txt": {
+    "bytes": 11351,
+    "sha256": "b8ad67330b70cbcd2beaf0d8799ec30715f48301fabb718dfaa81322d3c3f328"
+  },
+  "integration-calendar-after-editor.png": {
+    "bytes": 76227,
+    "sha256": "325902b5b258791ed66c86bfb2b7c2d5dbb98c5d2158633ba01790e10d410689"
+  },
+  "integration-calendar.json": {
+    "bytes": 1640,
+    "sha256": "a2b54013c74a05636251f6bb1953be5495a343134222a1a6dcf8cb4360de8b2e"
+  },
+  "integration-dashboard-mobile.png": {
+    "bytes": 48057,
+    "sha256": "bdd27ed93c0480afb9844022c752cf37e07c658e2a841b57da39499cddba6ec9"
+  },
+  "integration-http-images.json": {
+    "bytes": 302,
+    "sha256": "4d2f516c8b475b0d92d2b7723dd7da4d49dc3c0d351c79b5eec7495e14958955"
+  },
+  "integration-models.txt": {
+    "bytes": 2641,
+    "sha256": "8d7f9d5f6319b1f7922ceaf22e9334ebe4bedc62c7559425cbc672eae70168d7"
+  },
+  "integration-navigation.json": {
+    "bytes": 1092,
+    "sha256": "6c8c6d58c5740e009406410cf54b3ca3c75faaf241a81c08e1dff81c8111e9cd"
+  },
+  "integration-typescript.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integration-whiteboards.json": {
+    "bytes": 2622,
+    "sha256": "058ac7d96a9b6810e6f2452c60524e28e81fad7498f8629590f5e749ee92d6a6"
+  },
+  "integration-workspace.json": {
+    "bytes": 1000,
+    "sha256": "4152998dc55dbfc8bec3d4554070d757d48b5b25adf4a9ba70840f0b8d79941e"
+  },
+  "playwright-1.png": {
+    "bytes": 95496,
+    "sha256": "2eb17fa3923c85ecb161fe12c84b43436334d9ae116ff82c849a506199cd5dfc"
+  },
+  "playwright-2.png": {
+    "bytes": 95496,
+    "sha256": "2eb17fa3923c85ecb161fe12c84b43436334d9ae116ff82c849a506199cd5dfc"
+  },
+  "puppeteer-1.png": {
+    "bytes": 84146,
+    "sha256": "11095e2e04626b8123837843b5a6be52a49b81ec4a022b085d77d589b7f41e32"
+  },
+  "puppeteer-2.png": {
+    "bytes": 84146,
+    "sha256": "11095e2e04626b8123837843b5a6be52a49b81ec4a022b085d77d589b7f41e32"
+  },
+  "README.md": {
+    "bytes": 7508,
+    "sha256": "31520e7889d22dff20e16f3899523880b97be99a5c69b6ae54368d5cc96603ca"
+  },
+  "reopen-after.json": {
+    "bytes": 112,
+    "sha256": "063a82ac9fd90b352e06ec4752f88be6025c2d29f199dd3f4400cd7b31f74aa1"
+  },
+  "reopen-before.json": {
+    "bytes": 217,
+    "sha256": "ef6889d53bc0d0b68a7c8d36d2991f79849d3dca2a5c93f5747568025585ab92"
+  },
+  "standalone-account-denied.png": {
+    "bytes": 14018,
+    "sha256": "3bb840765bf237ce92f6bf50e0dff408a1772b62a15f4ebf2f63ff462a2719bb"
+  },
+  "standalone-api.txt": {
+    "bytes": 1922,
+    "sha256": "841e96912943d02fc6db00346be5b5eb2557f536b0d6438e970ea760814aa67f"
+  },
+  "standalone-autosave-failed.png": {
+    "bytes": 104660,
+    "sha256": "439629a399ca555a2665ea4a1efda5a897bfbfaadfa198252424e0590f34dda5"
+  },
+  "standalone-backend-install.txt": {
+    "bytes": 27,
+    "sha256": "158b288bfa0dd7513fe6f65689f929e984c2c3740c6ea930778424c0492b79ee"
+  },
+  "standalone-browser.json": {
+    "bytes": 2622,
+    "sha256": "6821c793e4210d3b27407f61b7df2b1a6f262e2d7a1a9d0665a833fa0273d6f7"
+  },
+  "standalone-build.txt": {
+    "bytes": 11078,
+    "sha256": "2a4f26373ba319c349ca16c71d2c5756ce41a7aacf29db02e97e0c27c81a4147"
+  },
+  "standalone-conflict.png": {
+    "bytes": 107540,
+    "sha256": "5a0c274ca8cb3dc4e040e3039d414ebe82ef99e75f7a651601f0c3adcb1f68ff"
+  },
+  "standalone-edge.png": {
+    "bytes": 81855,
+    "sha256": "12507004c22a5d8781973da67ae270a06db87fdf1a4515b3cd05b6042763c691"
+  },
+  "standalone-install.txt": {
+    "bytes": 898,
+    "sha256": "e3a2ecd4f1c02427b8df2bffad9a2f4cdd4aa5099db142feed297980c75a19be"
+  },
+  "standalone-typescript.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "visual-results.json": {
+    "bytes": 1410,
+    "sha256": "3e9f733d48d8ceb794b51e6e7ef443fd29668323c60f4c0c16e8635d2c092feb"
+  },
+  "watcher-recovery.json": {
+    "bytes": 215,
+    "sha256": "5ee319a46369d3d416a18569f97b5b73172ae30198a4587128584efb543d28b4"
+  }
+}

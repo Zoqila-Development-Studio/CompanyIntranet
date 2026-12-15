@@ -1,0 +1,75 @@
+{
+  "testedCommit": "6b61223340b9c7fc233f9974d21e1c07b4cd506f",
+  "completedAt": "2026-12-15T06:54:51.247Z",
+  "evidence": {
+    "created": {
+      "id": "9d92d4b3-2921-4c5e-82ba-a0a0e734d3df",
+      "revision": 3,
+      "types": [
+        "rectangle",
+        "text",
+        "arrow",
+        "ellipse",
+        "freedraw",
+        "image"
+      ]
+    },
+    "secondAccount": {
+      "listed": false,
+      "statuses": [
+        {
+          "path": "/whiteboards/9d92d4b3-2921-4c5e-82ba-a0a0e734d3df",
+          "status": 404
+        },
+        {
+          "path": "/whiteboards/9d92d4b3-2921-4c5e-82ba-a0a0e734d3df/files/1bf4de6840fac26cc4dbdb7e72cc02ea54f5e70e",
+          "status": 404
+        }
+      ]
+    },
+    "conflict": {
+      "original": "9d92d4b3-2921-4c5e-82ba-a0a0e734d3df",
+      "recovered": "d3cc3196-d593-4584-9e99-5d804014692c",
+      "originalTitle": "Tab A 1797317591296",
+      "recoveredTitle": "Tab B unsaved 1797317591296 (recovered copy)",
+      "originalAddedElement": "4kLBu2zxMFf8yi0oTR-Ni",
+      "recoveredAddedElement": "q5SByRps_BQiK4eavbUwr"
+    },
+    "reopened": {
+      "revision": 14,
+      "unchangedScene": true,
+      "imageSHA256": "bf5463a50d508dc8a6d834c319695631a09a92e362b710efb9a00772dbc06cee",
+      "decoded": {
+        "width": 1415,
+        "height": 1112
+      }
+    }
+  },
+  "checks": [
+    "profile and main library navigation",
+    "second signed-in account cannot list or open the board or download its image files",
+    "text, shapes, arrow, freehand and validated image persist with confirmed autosave",
+    "undo and redo",
+    "desktop pan and zoom",
+    "editable Excalidraw and PNG exports",
+    "editor Excalidraw export/import round trip",
+    "revision-checked rename in library",
+    "duplication and confirmed deletion with keep option",
+    "library Excalidraw import creates an independent board",
+    "two-tab drawing/title conflict preserves each tab's distinct work in separate boards",
+    "failed autosave never reports Saved; explicit retry succeeds",
+    "edits during a slow save serialize and persist the latest snapshot",
+    "offline save failure recovers automatically when online",
+    "sign out and reopen text/shapes/image in a fresh Microsoft Edge browser",
+    "tablet touch freehand and full-height layout without horizontal overflow",
+    "no uncaught page errors or external editor asset/storage requests"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "originalBoard": "9d92d4b3-2921-4c5e-82ba-a0a0e734d3df",
+  "browsers": [
+    "Chromium",
+    "Microsoft Edge"
+  ],
+  "tablet": "1024x1366 synthetic touch; no physical stylus"
+}

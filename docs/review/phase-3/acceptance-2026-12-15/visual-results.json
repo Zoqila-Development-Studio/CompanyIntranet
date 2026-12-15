@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "frames": [
+    {
+      "engine": "playwright",
+      "index": 1,
+      "blank": false,
+      "screenshot": "playwright-1.png",
+      "sha256": "2eb17fa3923c85ecb161fe12c84b43436334d9ae116ff82c849a506199cd5dfc"
+    },
+    {
+      "engine": "playwright",
+      "index": 2,
+      "blank": false,
+      "screenshot": "playwright-2.png",
+      "sha256": "2eb17fa3923c85ecb161fe12c84b43436334d9ae116ff82c849a506199cd5dfc"
+    },
+    {
+      "engine": "puppeteer",
+      "index": 1,
+      "blank": false,
+      "screenshot": "puppeteer-1.png",
+      "sha256": "11095e2e04626b8123837843b5a6be52a49b81ec4a022b085d77d589b7f41e32"
+    },
+    {
+      "engine": "puppeteer",
+      "index": 2,
+      "blank": false,
+      "screenshot": "puppeteer-2.png",
+      "sha256": "11095e2e04626b8123837843b5a6be52a49b81ec4a022b085d77d589b7f41e32"
+    }
+  ],
+  "uncaughtPageErrors": [],
+  "consoleWarnings": [
+    {
+      "engine": "puppeteer",
+      "text": "Permissions policy violation: unload is not allowed in this document."
+    },
+    {
+      "engine": "puppeteer",
+      "text": "Permissions policy violation: unload is not allowed in this document."
+    }
+  ],
+  "warningAssessment": "Chromium permission-policy messages for disabled unload handlers; no uncaught exception or failed feature workflow.",
+  "profilesAndHAR": "Retained privately under the temporary worktree; not included in evidence."
+}

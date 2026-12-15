@@ -1,0 +1,14 @@
+node.exe : npm warn deprecated sliced@1.0.1: Unsupported
+At line:1 char:1
++ & "C:\Users\tiaan\AppData\Local\Programs\nodejs\node-v24.18.0-win-x64 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn deprec....1: Unsupported:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security
+vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be
+purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.
+For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+
+added 530 packages in 4m

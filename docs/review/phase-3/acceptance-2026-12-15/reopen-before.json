@@ -1,0 +1,13 @@
+{
+  "id": "61006599-5b4c-413f-b94f-5a203873c912",
+  "beforeRevision": 2,
+  "afterRevision": 3,
+  "changes": [
+    {
+      "element": 0,
+      "key": "boundElements",
+      "before": null,
+      "after": []
+    }
+  ]
+}

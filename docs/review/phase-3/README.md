@@ -2,6 +2,8 @@
 
 Branch: feat/phase-3-profile-whiteboards, based on the Phase 1 interface. Independent of Phase 2: no booking routes, schema or packages are required. Nothing was merged into Com-6. The user-authorized Phase 1/Whiteboards production deployment completed on 2026-12-14; see [the deployment result](production-deployment.md).
 
+Latest: [15 December acceptance pass](acceptance-2026-12-15/README.md). Clean locked installs, standalone and combined production-browser acceptance pass after fixing phantom shape-reopen revisions and the frontend install lock. The combined checkpoint pins booking `b7074f2`; later booking work needs its own final integration qualification. These acceptance fixes are not deployed.
+
 ## Behaviour
 
 Whiteboard in Resources and My Whiteboards in the profile and user menu open `/whiteboards`. The personal library lists boards by latest server edit and supports create, open, revision-checked rename, independent duplication and confirmed deletion. The editor at `/whiteboards/:id` provides a full-height Excalidraw 0.18.0 canvas, editable title, library back action, visible save state, explicit Save and Ctrl/Cmd+S. Drawing, shapes, arrows, text, validated images, pan, zoom and undo/redo use the embedded editor.
