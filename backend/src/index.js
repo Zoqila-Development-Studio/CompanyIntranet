@@ -80,6 +80,9 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // API Routes
+app.use('/api/booking', require('./booking/routes').router);
+app.use('/boardroom-assets', express.static(path.join(__dirname, '../public/boardroom')));
+app.get('/boardroom-display/:room', (req, res) => res.sendFile(path.join(__dirname, '../public/boardroom/index.html')));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/groups', groupsRoutes);

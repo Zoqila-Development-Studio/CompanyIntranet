@@ -1,0 +1,6 @@
+{
+  "adminFreshHeader": "rgb(74, 82, 66)",
+  "userOverrideHeader": "rgb(25, 50, 74)",
+  "adminAfterUserLogoutHeader": "rgb(74, 82, 66)",
+  "match": true
+}

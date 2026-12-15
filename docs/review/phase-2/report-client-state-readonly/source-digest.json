@@ -1,0 +1,42 @@
+{
+  "scope": "Static version digest only; not deployed production qualification",
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "v1.12.2",
+  "reportedProductionTagCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "nativeInspectedCommit": "d8595c5c0466c2089a1dcf294bd3c92097934390",
+  "files": [
+    {
+      "path": "web/js/datatables.js.php",
+      "reportedTagSha256": "cff3c47e40daac513d324906c2beae2a08efa44cf45aa40b92bb9f506a725e28",
+      "referenceSha256": "eb8a60d506287e157043c0801eb7e039a8d0615b0c82d98b2bb52764e43ab81e",
+      "identical": false
+    },
+    {
+      "path": "web/js/report.js.php",
+      "reportedTagSha256": "3da27041158e9fbe2d86e98269aafcb764508a4bcf488816b680519bb66bba95",
+      "referenceSha256": "e7317a2f6df6d2daadb5155c60f99b2f804ebf650f05ff5cce8869e02cd65b65",
+      "identical": false
+    },
+    {
+      "path": "web/report.php",
+      "reportedTagSha256": "5cd23b97bd06edd3dbdf11d18b82d8c86b83884612f4417c75b96a734514b304",
+      "referenceSha256": "f91b7658037b264aa278b3776d5ba94e149fb7ea7f6a274137f3392dd2dc1484",
+      "identical": false
+    },
+    {
+      "path": "web/systemdefaults.inc.php",
+      "reportedTagSha256": "c40c8bc61362b9c825ac16ea2af708411c19dc3876f8850840e1ec046c54b304",
+      "referenceSha256": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+      "identical": false
+    },
+    {
+      "path": "web/jquery/datatables/datatables.js",
+      "reportedTagSha256": "13b5ea5ba8fd1da1a5e2559a5ecc77907720685849e1ef02d33b188481c73f48",
+      "referenceSha256": "d9785a02b6d8cfd20a0ff29b1abd5b6f48710f5b12dac438087e4a392db7fa7e",
+      "identical": false
+    }
+  ],
+  "pinnedLibraries": "DataTables 3.1.6, Buttons 4.1.4, ColReorder 3.1.2, FixedColumns 6.1.2, pdfmake 0.3.11, JSZip 3.10.1",
+  "reportedTagLibraries": "DataTables 1.13.6, Buttons 2.4.1, ColReorder 1.7.0, FixedColumns 4.3.0, pdfmake 0.2.7, JSZip 3.10.1",
+  "applicationDataWrites": 0
+}

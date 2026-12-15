@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Monthly creation defaults to last-day behaviour",
+    "Preview includes clamped February and April dates",
+    "Saved server records match the preview",
+    "Cancelled clamped occurrence becomes an explicit skip date",
+    "Clearing the skip restores the occurrence through atomic whole-series save",
+    "Explicit skip mode previews and saves RFC-style dates",
+    "Saved overflow choice reopens correctly",
+    "New yearly preview resets to the default and recovers leap day",
+    "Desktop and tablet editor fit viewport"
+  ],
+  "errors": []
+}

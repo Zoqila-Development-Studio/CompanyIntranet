@@ -1,0 +1,82 @@
+[
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "index": 1,
+    "screenshot": "booking-defaults-loop-1440-playwright-1.png",
+    "blank": false
+  },
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "index": 2,
+    "screenshot": "booking-defaults-loop-1440-playwright-2.png",
+    "blank": false
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "index": 1,
+    "screenshot": "booking-defaults-loop-1440-puppeteer-1.png",
+    "blank": false
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "index": 2,
+    "screenshot": "booking-defaults-loop-1440-puppeteer-2.png",
+    "blank": false
+  },
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "index": 1,
+    "screenshot": "booking-defaults-loop-820-playwright-1.png",
+    "blank": false
+  },
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "index": 2,
+    "screenshot": "booking-defaults-loop-820-playwright-2.png",
+    "blank": false
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "index": 1,
+    "screenshot": "booking-defaults-loop-820-puppeteer-1.png",
+    "blank": false
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "index": 2,
+    "screenshot": "booking-defaults-loop-820-puppeteer-2.png",
+    "blank": false
+  }
+]

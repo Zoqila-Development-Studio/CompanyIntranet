@@ -1,0 +1,153 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "scope": "Actual pure pinned PHP helper execution only; process-local settings, no defaultincludes, authentication, database or handler writes; not role or HTTP end-to-end evidence",
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "cases": {
+    "boundaries": [
+      {
+        "name": "clock-relative",
+        "zone": "Africa/Johannesburg",
+        "periods": false,
+        "clockOpening": null,
+        "periodOpening": "00:00",
+        "start": "2030-03-18T10:15:00+02:00",
+        "advanceSeconds": 86400,
+        "boundary": "2030-03-17T10:15:00+02:00",
+        "elapsedSeconds": 86400
+      },
+      {
+        "name": "clock-fixed-whole-day",
+        "zone": "Africa/Johannesburg",
+        "periods": false,
+        "clockOpening": "07:00",
+        "periodOpening": "00:00",
+        "start": "2030-03-18T10:15:00+02:00",
+        "advanceSeconds": 86400,
+        "boundary": "2030-03-17T07:00:00+02:00",
+        "elapsedSeconds": 98100
+      },
+      {
+        "name": "clock-fixed-non-whole-day",
+        "zone": "Africa/Johannesburg",
+        "periods": false,
+        "clockOpening": "07:00",
+        "periodOpening": "00:00",
+        "start": "2030-03-18T10:15:00+02:00",
+        "advanceSeconds": 3600,
+        "boundary": "2030-03-18T09:15:00+02:00",
+        "elapsedSeconds": 3600
+      },
+      {
+        "name": "close-after-start",
+        "zone": "Africa/Johannesburg",
+        "periods": false,
+        "clockOpening": null,
+        "periodOpening": "00:00",
+        "start": "2030-03-18T10:15:00+02:00",
+        "advanceSeconds": -1800,
+        "boundary": "2030-03-18T10:45:00+02:00",
+        "elapsedSeconds": -1800
+      },
+      {
+        "name": "period-default-midnight",
+        "zone": "Africa/Johannesburg",
+        "periods": true,
+        "clockOpening": null,
+        "periodOpening": "00:00",
+        "start": "2030-03-18T12:03:00+02:00",
+        "advanceSeconds": 86400,
+        "boundary": "2030-03-17T00:00:00+02:00",
+        "elapsedSeconds": 129780
+      },
+      {
+        "name": "period-custom-opening",
+        "zone": "Africa/Johannesburg",
+        "periods": true,
+        "clockOpening": null,
+        "periodOpening": "07:30",
+        "start": "2030-03-18T12:03:00+02:00",
+        "advanceSeconds": 86400,
+        "boundary": "2030-03-17T07:30:00+02:00",
+        "elapsedSeconds": 102780
+      },
+      {
+        "name": "spring-local-day",
+        "zone": "Europe/London",
+        "periods": false,
+        "clockOpening": null,
+        "periodOpening": "00:00",
+        "start": "2030-04-01T09:00:00+01:00",
+        "advanceSeconds": 172800,
+        "boundary": "2030-03-30T09:00:00+00:00",
+        "elapsedSeconds": 169200
+      },
+      {
+        "name": "autumn-local-day",
+        "zone": "Europe/London",
+        "periods": false,
+        "clockOpening": null,
+        "periodOpening": "00:00",
+        "start": "2030-10-28T09:00:00+00:00",
+        "advanceSeconds": 172800,
+        "boundary": "2030-10-26T09:00:00+01:00",
+        "elapsedSeconds": 176400
+      },
+      {
+        "name": "half-hour-local-day",
+        "zone": "Australia/Lord_Howe",
+        "periods": false,
+        "clockOpening": null,
+        "periodOpening": "00:00",
+        "start": "2030-10-07T09:00:00+11:00",
+        "advanceSeconds": 172800,
+        "boundary": "2030-10-05T09:00:00+10:30",
+        "elapsedSeconds": 171000
+      }
+    ],
+    "windows": [
+      {
+        "name": "at-equal-open-close-start",
+        "open": true,
+        "cancellationClosed": false
+      },
+      {
+        "name": "one-second-before-opening",
+        "open": false,
+        "cancellationClosed": false
+      },
+      {
+        "name": "one-second-after-closing",
+        "open": false,
+        "cancellationClosed": true
+      },
+      {
+        "name": "past-event-no-window",
+        "open": true,
+        "cancellationClosed": true
+      },
+      {
+        "name": "at-start-without-window",
+        "open": true,
+        "cancellationClosed": false
+      },
+      {
+        "name": "past-start-negative-close-still-open",
+        "open": true,
+        "cancellationClosed": false
+      },
+      {
+        "name": "period-today-cancel-until-next-midnight",
+        "open": true,
+        "cancellationClosed": false
+      },
+      {
+        "name": "period-yesterday-cancellation-closed",
+        "open": true,
+        "cancellationClosed": true
+      }
+    ]
+  },
+  "count": 17,
+  "writes": 0,
+  "nativeVerification": false
+}

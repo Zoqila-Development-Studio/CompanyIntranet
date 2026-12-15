@@ -1,0 +1,28 @@
+{
+  "commit": "c6883ccf21779aee54289612684b4f346751d425",
+  "mainReportFlows": 14,
+  "navigationFlows": 15,
+  "workspaceFlows": 15,
+  "totalFlows": 44,
+  "uncaughtPageErrors": 0,
+  "mainNonLoopbackRequestOrigins": [],
+  "mainCleanup": {
+    "restrictedOwnedAreas": 1,
+    "deactivatedOwnedActors": 3,
+    "configurationChanged": false,
+    "productionWrites": 0
+  },
+  "workspaceCleanup": {
+    "restrictedOwnedAreas": 1,
+    "removedOwnedResourceCategories": 2,
+    "removedOwnedBookingMembership": true,
+    "productionWrites": 0
+  },
+  "sourceSha256": {
+    "scripts/review/parallel-admin.mjs": "e17282e1cc2bf1c21901ec34b1d44aea8ebdb2e65657dff0fd40942807999023",
+    "parallel-navigation.mjs": "791a9089f7da9ee9e442abe3f8aca515a6eabf9f27ba97799e599eea60a546db",
+    "parallel-workspace.mjs": "b49b5dbb18744b2d06625c8003e5403ad86d03a57d091706ee76d4ee3dd27801"
+  },
+  "productionWrites": 0,
+  "featureCutover": false
+}

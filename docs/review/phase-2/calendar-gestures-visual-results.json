@@ -1,0 +1,144 @@
+{
+  "frames": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "engine": "playwright",
+      "index": 1,
+      "blank": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "engine": "playwright",
+      "index": 2,
+      "blank": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "engine": "puppeteer",
+      "index": 1,
+      "blank": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "engine": "puppeteer",
+      "index": 2,
+      "blank": false
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "engine": "playwright",
+      "index": 1,
+      "blank": false
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "engine": "playwright",
+      "index": 2,
+      "blank": false
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "engine": "puppeteer",
+      "index": 1,
+      "blank": false
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "engine": "puppeteer",
+      "index": 2,
+      "blank": false
+    }
+  ],
+  "checks": [
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    },
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    },
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    },
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    },
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    },
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    },
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    },
+    {
+      "contrast": 9.507298644880667,
+      "opacity": 1,
+      "focus": true,
+      "outline": "solid",
+      "overflow": false,
+      "background": "222.222222 47.368421% 11.176471%"
+    }
+  ],
+  "theme": "Persisted Dark Professional on seeded local user; original values restored",
+  "errors": []
+}

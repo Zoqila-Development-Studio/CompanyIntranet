@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Large history preview renders ten records per page without omitting total counts",
+    "Next page exposes the remaining history and repeat anchor",
+    "Edited choices survive changing pages and can be restored",
+    "Re-preview validates choices across every page without applying any settings"
+  ],
+  "errors": [],
+  "settingsWrites": 0,
+  "productionRequests": 0
+}

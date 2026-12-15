@@ -1,0 +1,17 @@
+✔ source-style Sunday weeks preserve calendar dates across year boundaries (45.6542ms)
+✔ free intervals merge blocking reservations, allow adjacency and ignore cancelled history (4.371ms)
+✔ overnight reservations after midnight belong to the preceding operating day (2.3204ms)
+✔ DST dates use local opening times and real elapsed ranges (3.5342ms)
+✔ closed dates never offer a free-booking target; precise slot snapping stays within gaps (2.0578ms)
+✔ drag rectangles select complete slots in either direction across bookable rooms (12.3944ms)
+✔ week rectangles create daily wall-time occurrences and obey current repeat permission (13.0837ms)
+✔ time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency (2.0536ms)
+✔ overnight and DST edge changes retain actual instants and disallow joined or period-mode edges (2.5523ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 384.2383

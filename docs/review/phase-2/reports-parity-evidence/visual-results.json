@@ -1,0 +1,198 @@
+{
+  "sourceCommit": "7ac2795e853a916e3aabaec6b9afe3d792deeb54",
+  "scope": "Isolated report component using real native auth/booking APIs, directly applied company and Dark Professional palettes; main SPA and persisted preference qualification are separate.",
+  "frames": [
+    {
+      "theme": "company",
+      "viewport": "1440x1000",
+      "engine": "playwright",
+      "repeat": 1,
+      "blank": false,
+      "file": "company-1440x1000-playwright-1.png"
+    },
+    {
+      "theme": "company",
+      "viewport": "1440x1000",
+      "engine": "playwright",
+      "repeat": 2,
+      "blank": false,
+      "file": "company-1440x1000-playwright-2.png"
+    },
+    {
+      "theme": "company",
+      "viewport": "1440x1000",
+      "engine": "puppeteer",
+      "repeat": 1,
+      "blank": false,
+      "file": "company-1440x1000-puppeteer-1.png"
+    },
+    {
+      "theme": "company",
+      "viewport": "1440x1000",
+      "engine": "puppeteer",
+      "repeat": 2,
+      "blank": false,
+      "file": "company-1440x1000-puppeteer-2.png"
+    },
+    {
+      "theme": "company",
+      "viewport": "820x1180",
+      "engine": "playwright",
+      "repeat": 1,
+      "blank": false,
+      "file": "company-820x1180-playwright-1.png"
+    },
+    {
+      "theme": "company",
+      "viewport": "820x1180",
+      "engine": "playwright",
+      "repeat": 2,
+      "blank": false,
+      "file": "company-820x1180-playwright-2.png"
+    },
+    {
+      "theme": "company",
+      "viewport": "820x1180",
+      "engine": "puppeteer",
+      "repeat": 1,
+      "blank": false,
+      "file": "company-820x1180-puppeteer-1.png"
+    },
+    {
+      "theme": "company",
+      "viewport": "820x1180",
+      "engine": "puppeteer",
+      "repeat": 2,
+      "blank": false,
+      "file": "company-820x1180-puppeteer-2.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "1440x1000",
+      "engine": "playwright",
+      "repeat": 1,
+      "blank": false,
+      "file": "dark-1440x1000-playwright-1.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "1440x1000",
+      "engine": "playwright",
+      "repeat": 2,
+      "blank": false,
+      "file": "dark-1440x1000-playwright-2.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "1440x1000",
+      "engine": "puppeteer",
+      "repeat": 1,
+      "blank": false,
+      "file": "dark-1440x1000-puppeteer-1.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "1440x1000",
+      "engine": "puppeteer",
+      "repeat": 2,
+      "blank": false,
+      "file": "dark-1440x1000-puppeteer-2.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "820x1180",
+      "engine": "playwright",
+      "repeat": 1,
+      "blank": false,
+      "file": "dark-820x1180-playwright-1.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "820x1180",
+      "engine": "playwright",
+      "repeat": 2,
+      "blank": false,
+      "file": "dark-820x1180-playwright-2.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "820x1180",
+      "engine": "puppeteer",
+      "repeat": 1,
+      "blank": false,
+      "file": "dark-820x1180-puppeteer-1.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "820x1180",
+      "engine": "puppeteer",
+      "repeat": 2,
+      "blank": false,
+      "file": "dark-820x1180-puppeteer-2.png"
+    }
+  ],
+  "runs": [
+    {
+      "theme": "company",
+      "viewport": "1440x1000",
+      "repeatsPerEngine": 2,
+      "consoleNoise": [
+        {
+          "time": "2026-12-15T06:48:47.192Z",
+          "engine": "puppeteer",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "note": "The generic Puppeteer404 is attributed to the harness favicon; focused follow-up fixes inline icon and verifies zero console/HTTP errors. See favicon-check.json; attribution explicitly marked as inference."
+    },
+    {
+      "theme": "company",
+      "viewport": "820x1180",
+      "repeatsPerEngine": 2,
+      "consoleNoise": [
+        {
+          "time": "2026-12-15T06:48:58.563Z",
+          "engine": "puppeteer",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "note": "The generic Puppeteer404 is attributed to the harness favicon; focused follow-up fixes inline icon and verifies zero console/HTTP errors. See favicon-check.json; attribution explicitly marked as inference."
+    },
+    {
+      "theme": "dark",
+      "viewport": "1440x1000",
+      "repeatsPerEngine": 2,
+      "consoleNoise": [
+        {
+          "time": "2026-12-15T06:49:13.235Z",
+          "engine": "puppeteer",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "note": "The generic Puppeteer404 is attributed to the harness favicon; focused follow-up fixes inline icon and verifies zero console/HTTP errors. See favicon-check.json; attribution explicitly marked as inference."
+    },
+    {
+      "theme": "dark",
+      "viewport": "820x1180",
+      "repeatsPerEngine": 2,
+      "consoleNoise": [
+        {
+          "time": "2026-12-15T06:51:29.550Z",
+          "engine": "puppeteer",
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "note": "The generic Puppeteer404 is attributed to the harness favicon; focused follow-up fixes inline icon and verifies zero console/HTTP errors. See favicon-check.json; attribution explicitly marked as inference."
+    }
+  ],
+  "sourceSha256": {
+    "backend/src/booking/reports.js": "26e3910196da1c066548555e272b4c9fd9a02a17d3da7f77da07b2d970dd4d9e",
+    "backend/src/booking/report-options.js": "b2d45ecfc52b5524ec21feb3ca5dbe8e199e117d214ceacf6ecf5c858c329093",
+    "backend/test/reports-advanced.test.js": "0450e6d2d69d9c6238133ccb629af4f24ddf02bacdb67e6a8d768bca778246a9",
+    "src/components/BookingReports.tsx": "675ad7427b22467da2be9880211da4384b355a1b7aa4d1723a4fd2a4791e8b80"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "freshness": {
+    "checks": [
+      "Changing room hides the prior schedule immediately while the new response is delayed",
+      "Only the selected room appears after its delayed response completes",
+      "A late manual-refresh response cannot overwrite a newer room selection",
+      "A failed selection shows an explicit unknown state with neither stale entries nor an empty-availability claim",
+      "Retry loads the current empty room and confirms its empty schedule",
+      "Desktop/mobile fit and no uncaught browser errors"
+    ],
+    "errors": []
+  },
+  "register": {
+    "checks": [
+      "Register pagination at 25 rows",
+      "Confirmed atomic cancellation of 25 selected bookings",
+      "Changed selections are removed after refresh",
+      "Organiser search respects detail visibility",
+      "Availability viewers cannot see organiser or title",
+      "Standard employee can select only owned bookings",
+      "Editor role alone cannot perform bulk actions",
+      "Explicit room approver can bulk approve private queue",
+      "Revoked approver fails using the same session",
+      "Tablet register keeps page width within viewport"
+    ],
+    "errors": []
+  }
+}

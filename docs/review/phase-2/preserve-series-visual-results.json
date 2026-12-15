@@ -1,0 +1,14 @@
+{
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "engines": {
+    "playwright": 2,
+    "puppeteer": 2
+  },
+  "blankPages": 0,
+  "pageOrConsoleErrors": [],
+  "initialHarnessFailure": "First Puppeteer loop timed out because the setup used Playwright argument placement for waitForFunction. Fixed the setup and reran both engines successfully.",
+  "inspection": "Desktop/tablet editor and repeated Puppeteer/Playwright captures inspected."
+}

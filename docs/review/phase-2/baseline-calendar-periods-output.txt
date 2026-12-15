@@ -1,0 +1,16 @@
+PASS Period Day displays named equal-sized units and a Period axis without clock or slot-end labels
+PASS Untimed periods have equal row heights and no meaningless clock timeline
+PASS Clicking a period preselects that named start and the same inclusive end period
+PASS A one-period reservation occupies exactly one period row
+PASS Day period rectangle includes both rooms and the entire first-through-last period selection
+PASS Single-room Week keeps one row per named period and one column per visible date
+PASS Week period rectangle seeds daily recurrence through the last date with inclusive named endpoints
+PASS Vertical period edge resizing includes the final named period and persists exactly two units
+PASS Horizontal period Day transposes named units into headers and rooms into rows
+PASS Horizontal period resizing persists three complete units with the same inclusive-end semantics
+PASS Untimed period details omit calendar export controls because no actual clock mapping exists
+PASS Associative period clock mappings retain named uniform cells instead of switching to elapsed-time geometry
+PASS Mapped period iCalendar export splits three noncontiguous clock periods into three actual timed events
+PASS Single-room Month renders named period ranges rather than nominal noon-minute timestamps
+Original source configuration restored exactly
+Only owned source period fixtures removed

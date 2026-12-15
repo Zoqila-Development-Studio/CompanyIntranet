@@ -1,0 +1,12 @@
+PASS Global default_duration_periods applies three inclusive units in an existing period area
+PASS A default duration reaching beyond the period day clamps to its last unit
+PASS Explicit dragged endpoints retain their single unit instead of adopting the default duration
+PASS Existing clock areas use their stored ninety-minute duration rather than the configured new-area default
+PASS Clock All Day selects the full operating day, disables time selectors and restores the previous range when cleared
+PASS Period All Day includes every named unit and restores the previous inclusive range
+PASS Stored default All Day also applies to period areas; its cleared initial values are recorded
+PASS Pinned duration clamp mixes seconds and period counts: a three-unit default with a two-unit limit becomes one; All Day is hidden
+PASS The configured scheduling mode becomes the default only for newly created areas
+PASS New-area creation copies configured clock duration and All Day preference as well as scheduling mode
+Original source configuration restored exactly
+Only owned source defaults fixtures removed

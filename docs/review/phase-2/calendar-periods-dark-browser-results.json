@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "Day uses four uniform named units and authorised room columns without a fictitious clock timeline",
+    "One-period spans have one-unit geometry and private reservations reveal Busy and period names only",
+    "Clicking free space opens named date/period controls with an inclusive same-period end",
+    "Named form selection saves both complete units through conflict preview and confirmed UTC persistence",
+    "A period rectangle creates the complete selected units in both rooms atomically",
+    "Period edge resizing snaps to whole units and stops at the adjacent private reservation",
+    "Keyboard resizing adjusts one named unit despite unrelated forced clock-slot settings",
+    "A failed period save retains the confirmed reservation and a deliberate retry succeeds",
+    "Pending period writes disable duplicate controls and keep confirmed geometry until server acknowledgement",
+    "Changing period orientation during a selection cancels stale coordinates without opening a replacement form",
+    "Horizontal periods and repeated end labels retain names even when clock slot-end labels are enabled",
+    "Horizontal free-range creation uses the same inclusive period boundaries and server write path",
+    "Left/Right keyboard resizing follows horizontal named units with a visible focus indicator",
+    "A Week rectangle seeds three daily occurrences at the same named periods on each local date",
+    "Month cells display named booking ranges without nominal noon-minute clock labels",
+    "All-room Week keeps the room/date matrix while period reservations retain their named ranges",
+    "Untimed period bookings save and reopen with named boundaries rather than invented clock times",
+    "Untimed calendar export reports the missing clock mapping instead of generating misleading timed events",
+    "A paired untimed wall display remains visibly unverified and never claims Available",
+    "Admin Panel exposes structured period setup and clock mapping changes preserve saved logical reservations",
+    "Tablet calendars stay contained and mobile agenda entries use readable named ranges",
+    "No uncaught browser errors"
+  ],
+  "errors": [],
+  "palette": "Dark Professional",
+  "productionRequests": 0
+}

@@ -1,0 +1,31 @@
+{
+  "source": "61aedcf2ec5fcc042272b438770687c62902a718",
+  "phase1": "99bed941161555dd1b4f96f5b8e95e8b6d75a0a2",
+  "phase2": "9be89917332b9382725c18a07721a3e3300eddde",
+  "phase3": "a0e43c500dc9f3fa78b31e0a2163eecf64326bfc",
+  "minimumNode": "22.12.0",
+  "backendTests": 129,
+  "bookingTests": 120,
+  "whiteboardTests": 7,
+  "authAndGroupTests": 2,
+  "frontendFlows": {
+    "navigation": 15,
+    "workspace": 13,
+    "whiteboards": 16,
+    "grid": 18,
+    "gestures": 18
+  },
+  "typeScript": "passed separately",
+  "viteBuild": "passed separately",
+  "nativeRuntimeSourceMatches": {
+    "src/components/BookingCalendar.tsx": "5be952986fcac6c6bae20cc2de950e66e28484b8",
+    "src/components/booking-calendar.css": "15e396cfe29f55212e632009ba5c82fe0854563c",
+    "src/lib/booking-calendar.ts": "37aa64809a4c59a518cc192628a0e61083bff860",
+    "src/pages/Boardrooms.tsx": "7124d8d9cca96fca48fe1d56c233b634c0640016",
+    "src/components/BookingAdmin.tsx": "b03729b9a32eb4c5c309fc65186ddec1ee4b88ec",
+    "backend/src/booking/service.js": "e6960903e9c336e1db747d0dff3f1cd2577f9f46",
+    "backend/src/routes/groups.js": "5541d2db6749a94976dc3c9e50a0ff4276bd64e6"
+  },
+  "bookingProductionDeployment": false,
+  "parityGatePassed": false
+}

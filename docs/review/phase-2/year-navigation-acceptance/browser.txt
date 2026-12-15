@@ -1,0 +1,12 @@
+PASS Selected four-period room offers Year despite high-slot rooms in its area and another area
+PASS Above-threshold selected room hides optional Year in outer selector and calendar navigation
+PASS All rooms in a mixed-slot area do not offer Year when one room exceeds the threshold
+PASS Zero threshold hides optional Year even for an eligible four-period room
+PASS Current Year selection remains visible and renders after its optional navigation is disabled
+PASS Configured Year above the threshold survives reload while its shortcut stays hidden
+PASS Owner-persisted Year/date/room override defaults after reload despite zero threshold
+PASS Phone retains saved Year in its compact agenda without offering a Year shortcut or page overflow
+PASS Phone hides optional Year in the outer native select when a different timescale is active
+PASS My Bookings retains all timescales, status filtering and date navigation independently of Year availability limits
+PASS Effective next-day closing extends the Year query through January2 and includes the final December31 operating tail
+PASS No uncaught exceptions in the integrated workspace

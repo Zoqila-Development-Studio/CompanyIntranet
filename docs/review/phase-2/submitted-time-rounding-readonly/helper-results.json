@@ -1,0 +1,130 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "scope": "Actual pinned pure PHP helper execution without defaultincludes/session/database calls; not handler/import end-to-end qualification",
+  "cases": [
+    {
+      "name": "standard",
+      "zone": "Africa/Johannesburg",
+      "slotSeconds": 1200,
+      "anchor": "2030-03-18T08:00:00+02:00",
+      "start": "2030-03-18T09:07:00+02:00",
+      "end": "2030-03-18T09:33:00+02:00",
+      "roundedStart": "2030-03-18T09:00:00+02:00",
+      "roundedEnd": "2030-03-18T09:40:00+02:00",
+      "crossDstSeconds": 0
+    },
+    {
+      "name": "phase-offset",
+      "zone": "Africa/Johannesburg",
+      "slotSeconds": 1200,
+      "anchor": "2030-03-18T08:10:00+02:00",
+      "start": "2030-03-18T09:07:00+02:00",
+      "end": "2030-03-18T09:33:00+02:00",
+      "roundedStart": "2030-03-18T08:50:00+02:00",
+      "roundedEnd": "2030-03-18T09:50:00+02:00",
+      "crossDstSeconds": 0
+    },
+    {
+      "name": "before-open",
+      "zone": "Africa/Johannesburg",
+      "slotSeconds": 1200,
+      "anchor": "2030-03-18T07:00:00+02:00",
+      "start": "2030-03-18T06:57:00+02:00",
+      "end": "2030-03-18T06:57:00+02:00",
+      "roundedStart": "2030-03-18T06:54:00+02:00",
+      "roundedEnd": "2030-03-18T07:14:00+02:00",
+      "crossDstSeconds": 0
+    },
+    {
+      "name": "overnight-end-own-civil-anchor",
+      "zone": "Africa/Johannesburg",
+      "slotSeconds": 1200,
+      "anchor": "2030-03-19T21:00:00+02:00",
+      "start": "2030-03-19T01:07:00+02:00",
+      "end": "2030-03-19T01:07:00+02:00",
+      "roundedStart": "2030-03-19T00:54:00+02:00",
+      "roundedEnd": "2030-03-19T01:14:00+02:00",
+      "crossDstSeconds": 0
+    },
+    {
+      "name": "overnight-end-prior-operating-anchor",
+      "zone": "Africa/Johannesburg",
+      "slotSeconds": 1200,
+      "anchor": "2030-03-18T21:00:00+02:00",
+      "start": "2030-03-19T01:07:00+02:00",
+      "end": "2030-03-19T01:07:00+02:00",
+      "roundedStart": "2030-03-19T01:00:00+02:00",
+      "roundedEnd": "2030-03-19T01:20:00+02:00",
+      "crossDstSeconds": 0
+    },
+    {
+      "name": "spring-forward",
+      "zone": "Europe/London",
+      "slotSeconds": 1200,
+      "anchor": "2030-03-31T00:00:00+00:00",
+      "start": "2030-03-31T00:47:00+00:00",
+      "end": "2030-03-31T02:07:00+01:00",
+      "roundedStart": "2030-03-31T00:40:00+00:00",
+      "roundedEnd": "2030-03-31T02:20:00+01:00",
+      "crossDstSeconds": -3600
+    },
+    {
+      "name": "autumn-first-fold",
+      "zone": "Europe/London",
+      "slotSeconds": 1200,
+      "anchor": "2030-10-27T00:00:00+01:00",
+      "start": "2030-10-27T01:07:00+01:00",
+      "end": "2030-10-27T01:33:00+01:00",
+      "roundedStart": "2030-10-27T01:00:00+01:00",
+      "roundedEnd": "2030-10-27T01:40:00+01:00",
+      "crossDstSeconds": 0
+    },
+    {
+      "name": "autumn-second-fold",
+      "zone": "Europe/London",
+      "slotSeconds": 1200,
+      "anchor": "2030-10-27T00:00:00+01:00",
+      "start": "2030-10-27T01:07:00+00:00",
+      "end": "2030-10-27T01:33:00+00:00",
+      "roundedStart": "2030-10-27T01:40:00+01:00",
+      "roundedEnd": "2030-10-27T02:00:00+00:00",
+      "crossDstSeconds": 3600
+    },
+    {
+      "name": "half-hour-DST",
+      "zone": "Australia/Lord_Howe",
+      "slotSeconds": 1200,
+      "anchor": "2030-10-06T00:00:00+10:30",
+      "start": "2030-10-06T02:37:00+11:00",
+      "end": "2030-10-06T03:03:00+11:00",
+      "roundedStart": "2030-10-06T02:30:00+11:00",
+      "roundedEnd": "2030-10-06T03:20:00+11:00",
+      "crossDstSeconds": -1800
+    },
+    {
+      "name": "aligned-zero",
+      "zone": "Africa/Johannesburg",
+      "slotSeconds": 1200,
+      "anchor": "2030-03-18T08:00:00+02:00",
+      "start": "2030-03-18T09:20:00+02:00",
+      "end": "2030-03-18T09:20:00+02:00",
+      "roundedStart": "2030-03-18T09:20:00+02:00",
+      "roundedEnd": "2030-03-18T09:20:00+02:00",
+      "crossDstSeconds": 0
+    },
+    {
+      "name": "period-coordinate",
+      "zone": "Africa/Johannesburg",
+      "slotSeconds": 60,
+      "anchor": "2030-03-18T12:00:00+02:00",
+      "start": "2030-03-18T12:01:00+02:00",
+      "end": "2030-03-18T12:01:00+02:00",
+      "roundedStart": "2030-03-18T12:01:00+02:00",
+      "roundedEnd": "2030-03-18T12:01:00+02:00",
+      "crossDstSeconds": 0
+    }
+  ],
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "writes": 0,
+  "nativeVerification": false
+}

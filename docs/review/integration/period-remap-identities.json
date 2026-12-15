@@ -1,0 +1,18 @@
+{
+  "bookingCoreCommit": "2cd94bb",
+  "bookingStylingCommit": "072944c",
+  "integrationCoreRuntime": "91bbe3f",
+  "integrationStylingRuntime": "c3d7e320f5a9602c482cda1b108029c946162c67",
+  "phase1": "99bed94",
+  "whiteboards": "a0e43c5",
+  "node": "22.12.0",
+  "backendGroups": 164,
+  "calendarModels": 18,
+  "browserFlows": {
+    "remap": 7,
+    "navigation": 15,
+    "workspace": 14
+  },
+  "productionWrites": 0,
+  "parityGatePassed": false
+}

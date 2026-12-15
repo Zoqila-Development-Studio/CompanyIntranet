@@ -1,0 +1,250 @@
+PASS Switching the global override on and off preserves stored area resolutions and actual reservation timestamps
+PASS Disabled override calendars use each stored clock resolution and the four named periods
+PASS Enabled override replaces all three clock resolutions and leaves period resolution unchanged
+PASS Period form defaults, All Day, administrator values and calendar labels remain unchanged
+PASS Disabling the override restores all original forms, calendars, administrator values and booking-edit values
+PASS Administrator area forms expose the forced clock resolution while SQL retains the original values
+PASS A divisible clock area has twenty-five twenty-minute rows and All Day ends at 16:20
+PASS Pinned nondivisible-area inconsistency is observed: calendar ends at 16:20 while the form offers twenty-seven units through 17:00
+PASS Pinned overnight inconsistency is observed: calendar ends at 01:40 while All Day in the form ends at 02:00
+PASS Ninety-minute clock defaults round to one hundred minutes at twenty-minute resolution
+PASS Pinned existing-edit defect is observed: an unchanged 09:00–10:30 booking is displayed as 09:00–09:20 after its old end disappears from the options
+PASS An indivisible global default day produces an MRBS configuration error before login
+{
+  "off": [
+    {
+      "label": "Clock30",
+      "startCount": 17,
+      "start": "28800",
+      "lastStart": {
+        "value": "57600",
+        "label": "16:00"
+      },
+      "end": "34200",
+      "lastEnd": {
+        "value": "59400",
+        "label": "16:30  (8.5 hours)"
+      },
+      "allDay": {
+        "start": "28800",
+        "end": "59400"
+      },
+      "administratorResolution": "30"
+    },
+    {
+      "label": "Clock45",
+      "startCount": 12,
+      "start": "28800",
+      "lastStart": {
+        "value": "58500",
+        "label": "16:15"
+      },
+      "end": "34200",
+      "lastEnd": {
+        "value": "61200",
+        "label": "17:00  (9 hours)"
+      },
+      "allDay": {
+        "start": "28800",
+        "end": "61200"
+      },
+      "administratorResolution": "45"
+    },
+    {
+      "label": "Periods",
+      "startCount": 4,
+      "start": "43200",
+      "lastStart": {
+        "value": "43380",
+        "label": "Wrap-up"
+      },
+      "end": "43320",
+      "lastEnd": {
+        "value": "43380",
+        "label": "Wrap-up  (4 periods)"
+      },
+      "allDay": {
+        "start": "43200",
+        "end": "43380"
+      },
+      "administratorResolution": "1"
+    },
+    {
+      "label": "Overnight",
+      "startCount": 10,
+      "start": "75600",
+      "lastStart": {
+        "value": "91800",
+        "label": "* 01:30"
+      },
+      "end": "81000",
+      "lastEnd": {
+        "value": "93600",
+        "label": "* 02:00  (5 hours)"
+      },
+      "allDay": {
+        "start": "75600",
+        "end": "93600"
+      },
+      "administratorResolution": "30"
+    }
+  ],
+  "on": [
+    {
+      "label": "Clock30",
+      "startCount": 25,
+      "start": "28800",
+      "lastStart": {
+        "value": "57600",
+        "label": "16:00"
+      },
+      "end": "34800",
+      "lastEnd": {
+        "value": "58800",
+        "label": "16:20  (8.333 hours)"
+      },
+      "allDay": {
+        "start": "28800",
+        "end": "58800"
+      },
+      "administratorResolution": "20"
+    },
+    {
+      "label": "Clock45",
+      "startCount": 27,
+      "start": "28800",
+      "lastStart": {
+        "value": "60000",
+        "label": "16:40"
+      },
+      "end": "34800",
+      "lastEnd": {
+        "value": "61200",
+        "label": "17:00  (9 hours)"
+      },
+      "allDay": {
+        "start": "28800",
+        "end": "61200"
+      },
+      "administratorResolution": "20"
+    },
+    {
+      "label": "Periods",
+      "startCount": 4,
+      "start": "43200",
+      "lastStart": {
+        "value": "43380",
+        "label": "Wrap-up"
+      },
+      "end": "43320",
+      "lastEnd": {
+        "value": "43380",
+        "label": "Wrap-up  (4 periods)"
+      },
+      "allDay": {
+        "start": "43200",
+        "end": "43380"
+      },
+      "administratorResolution": "1"
+    },
+    {
+      "label": "Overnight",
+      "startCount": 15,
+      "start": "75600",
+      "lastStart": {
+        "value": "92400",
+        "label": "* 01:40"
+      },
+      "end": "81600",
+      "lastEnd": {
+        "value": "93600",
+        "label": "* 02:00  (5 hours)"
+      },
+      "allDay": {
+        "start": "75600",
+        "end": "93600"
+      },
+      "administratorResolution": "20"
+    }
+  ],
+  "off-again": [
+    {
+      "label": "Clock30",
+      "startCount": 17,
+      "start": "28800",
+      "lastStart": {
+        "value": "57600",
+        "label": "16:00"
+      },
+      "end": "34200",
+      "lastEnd": {
+        "value": "59400",
+        "label": "16:30  (8.5 hours)"
+      },
+      "allDay": {
+        "start": "28800",
+        "end": "59400"
+      },
+      "administratorResolution": "30"
+    },
+    {
+      "label": "Clock45",
+      "startCount": 12,
+      "start": "28800",
+      "lastStart": {
+        "value": "58500",
+        "label": "16:15"
+      },
+      "end": "34200",
+      "lastEnd": {
+        "value": "61200",
+        "label": "17:00  (9 hours)"
+      },
+      "allDay": {
+        "start": "28800",
+        "end": "61200"
+      },
+      "administratorResolution": "45"
+    },
+    {
+      "label": "Periods",
+      "startCount": 4,
+      "start": "43200",
+      "lastStart": {
+        "value": "43380",
+        "label": "Wrap-up"
+      },
+      "end": "43320",
+      "lastEnd": {
+        "value": "43380",
+        "label": "Wrap-up  (4 periods)"
+      },
+      "allDay": {
+        "start": "43200",
+        "end": "43380"
+      },
+      "administratorResolution": "1"
+    },
+    {
+      "label": "Overnight",
+      "startCount": 10,
+      "start": "75600",
+      "lastStart": {
+        "value": "91800",
+        "label": "* 01:30"
+      },
+      "end": "81000",
+      "lastEnd": {
+        "value": "93600",
+        "label": "* 02:00  (5 hours)"
+      },
+      "allDay": {
+        "start": "75600",
+        "end": "93600"
+      },
+      "administratorResolution": "30"
+    }
+  ]
+}
+Original source configuration restored exactly
+Only owned resolution fixtures removed

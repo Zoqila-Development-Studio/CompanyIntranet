@@ -1,0 +1,43 @@
+....FF......................F.................                           [100%]
+================================== FAILURES ===================================
+_ TestApproveEntryAccess.test_non_admin_cannot_request_more_info_on_others_booking _
+
+self = <test_approve_access.TestApproveEntryAccess object at 0x000001FDD84A5A90>
+alice = <helpers.Client object at 0x000001FDD84668B0>
+
+    def test_non_admin_cannot_request_more_info_on_others_booking(self, alice):
+      response = post_action(alice, {"action": "more_info", "id": BOB_BOOKING_ID, "note": "CI"})
+>     assert response.status_code == 200
+E     assert 302 == 200
+E      +  where 302 = <Response [302]>.status_code
+
+tmp\phase-review\mrbs\test\ci\test_approve_access.py:15: AssertionError
+__ TestApproveEntryAccess.test_non_admin_cannot_remind_about_others_booking ___
+
+self = <test_approve_access.TestApproveEntryAccess object at 0x000001FDD84A5D10>
+alice = <helpers.Client object at 0x000001FDD84667A0>
+
+    def test_non_admin_cannot_remind_about_others_booking(self, alice):
+      response = post_action(alice, {"action": "remind", "id": BOB_BOOKING_ID})
+>     assert response.status_code == 200
+E     assert 302 == 200
+E      +  where 302 = <Response [302]>.status_code
+
+tmp\phase-review\mrbs\test\ci\test_approve_access.py:20: AssertionError
+__________________ TestReport.test_csv_guards_formula_values __________________
+
+self = <test_report.TestReport object at 0x000001FDD8520DD0>
+admin = <helpers.Client object at 0x000001FDD855F8F0>
+
+    def test_csv_guards_formula_values(self, admin):
+      # A booking name starting with '=' must be prefixed so that spreadsheets don't evaluate it
+      text = self.report(admin, output_format="1")
+>     assert "'=1+1 Formula Check" in text
+E     assert "'=1+1 Formula Check" in '"Brief description","Area","Room","Start time","End time","Duration","Full Description","Type","Created by","Confirma...iods","Booked by period","External","alice (Alice Example)","Confirmed","Friday, December 11, 2026 at 11:19\u202fAM"\n'
+
+tmp\phase-review\mrbs\test\ci\test_report.py:38: AssertionError
+=========================== short test summary info ===========================
+FAILED tmp/phase-review/mrbs/test/ci/test_approve_access.py::TestApproveEntryAccess::test_non_admin_cannot_request_more_info_on_others_booking
+FAILED tmp/phase-review/mrbs/test/ci/test_approve_access.py::TestApproveEntryAccess::test_non_admin_cannot_remind_about_others_booking
+FAILED tmp/phase-review/mrbs/test/ci/test_report.py::TestReport::test_csv_guards_formula_values
+3 failed, 43 passed in 39.78s

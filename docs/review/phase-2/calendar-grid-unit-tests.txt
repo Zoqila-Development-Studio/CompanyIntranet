@@ -1,0 +1,13 @@
+✔ source-style Sunday weeks preserve calendar dates across year boundaries (49.4639ms)
+✔ free intervals merge blocking reservations, allow adjacency and ignore cancelled history (6.0654ms)
+✔ overnight reservations after midnight belong to the preceding operating day (2.9284ms)
+✔ DST dates use local opening times and real elapsed ranges (4.1484ms)
+✔ closed dates never offer a free-booking target; precise slot snapping stays within gaps (2.5822ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 466.3728

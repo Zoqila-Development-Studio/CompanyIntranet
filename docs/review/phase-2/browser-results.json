@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "checks": [
+    "employee availability desktop/mobile",
+    "booking form and conflict preview",
+    "create and My Bookings",
+    "no mobile overflow",
+    "admin wall display preview",
+    "tablet pairing portrait/landscape",
+    "private titles omitted",
+    "offline never Available",
+    "automatic reconnect",
+    "paired reload without staff session",
+    "revocation returns pairing screen"
+  ]
+}

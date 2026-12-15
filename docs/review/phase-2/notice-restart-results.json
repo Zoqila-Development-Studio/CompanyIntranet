@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "A saved calendar notice survives an actual Express process stop and restart",
+    "Original isolated-review notice restored afterwards"
+  ],
+  "productionWrites": 0
+}

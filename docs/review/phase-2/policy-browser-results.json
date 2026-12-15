@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "No-limit controls persist null policies",
+    "Negative notice and fractional-minute slots persist",
+    "24-hour toggle saves both opening and closing",
+    "Maximum advance edge setting persists",
+    "Standard employee can save a 30-second-slot reservation",
+    "Editing preserves stored seconds",
+    "Calendar hides old revisions; My Bookings retains filtered history",
+    "Tablet view shows seconds and has no overflow"
+  ],
+  "errors": []
+}

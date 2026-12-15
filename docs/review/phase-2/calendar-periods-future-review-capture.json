@@ -1,0 +1,8 @@
+{
+  "view": "Admin Panel Boardroom area future reservations",
+  "scrollTarget": "Future reservation review",
+  "periodRangesVisible": true,
+  "nominalClockLabelsVisible": false,
+  "bookingWrites": 0,
+  "productionRequests": 0
+}

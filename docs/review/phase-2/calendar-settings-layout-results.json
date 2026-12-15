@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Calendar settings controls fit labels and viewport at 1440 \u00d7 1050",
+    "Calendar settings controls fit labels and viewport at 820 \u00d7 1180",
+    "Calendar settings controls fit labels and viewport at 390 \u00d7 844"
+  ],
+  "errors": [],
+  "bookingWrites": 0,
+  "productionRequests": 0
+}

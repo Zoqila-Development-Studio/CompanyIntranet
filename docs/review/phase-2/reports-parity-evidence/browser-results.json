@@ -1,0 +1,20 @@
+{
+  "scope": "Isolated BookingReports component; Admin Panel integration is a separate lead-session check",
+  "checks": [
+    "Report controls mount using authorised room metadata and application components",
+    "Inclusive one-day report shows all three real API reservations",
+    "Title cross-tab includes two permitted rooms and active count/minute totals",
+    "Creator grouping uses the authenticated stable owner",
+    "Type grouping separates the configured booking types",
+    "Case-insensitive title filter updates grouped totals",
+    "Privacy and permitted custom-field filters combine on the server",
+    "Downloaded summary CSV uses selected UTF-16BE, separator and BOM",
+    "Company-palette desktop report is readable with internally scrolling cross-tab",
+    "Tablet controls stack and table does not overflow the document",
+    "Dark Professional palette retains labelled controls and summary readability",
+    "Failed report discloses error, clears stale results and retry recovers",
+    "Native date controls remain keyboard reachable",
+    "No uncaught browser exceptions"
+  ],
+  "errors": []
+}

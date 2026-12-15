@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Calendar file preview shows recurrence",
+    "Confirmed calendar apply",
+    "Repeated UID and sequence skipped",
+    "Tablet import layout has no overflow",
+    "Tablet paired live status",
+    "Offline unverified and reconnect",
+    "Credential persists reload",
+    "Revocation returns pairing"
+  ],
+  "errors": []
+}

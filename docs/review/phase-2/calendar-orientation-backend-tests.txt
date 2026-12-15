@@ -1,0 +1,660 @@
+TAP version 13
+# Subtest: approval information requests and owner responses are private, revisioned and room-scoped
+ok 1 - approval information requests and owner responses are private, revisioned and room-scoped
+  ---
+  duration_ms: 1318.8915
+  ...
+# Subtest: reminder eligibility counts working days and the API rejects premature reminders
+ok 2 - reminder eligibility counts working days and the API rejects premature reminders
+  ---
+  duration_ms: 159.3504
+  ...
+# Subtest: approved-immutable policy protects owner cancellation, while a manager retains control
+ok 3 - approved-immutable policy protects owner cancellation, while a manager retains control
+  ---
+  duration_ms: 93.6686
+  ...
+# Subtest: simultaneous same-second sign-ins create independent sessions for the same stable user
+ok 4 - simultaneous same-second sign-ins create independent sessions for the same stable user
+  ---
+  duration_ms: 871.543
+  ...
+# Subtest: multiroom preview rolls back all reservations, audit records and mail
+ok 5 - multiroom preview rolls back all reservations, audit records and mail
+  ---
+  duration_ms: 198.4914
+  ...
+# Subtest: a conflict in one room rejects every room/date and reports the conflicting date
+ok 6 - a conflict in one room rejects every room/date and reports the conflicting date
+  ---
+  duration_ms: 56.3393
+  ...
+# Subtest: opposite-order simultaneous batches serialize without double booking
+ok 7 - opposite-order simultaneous batches serialize without double booking
+  ---
+  duration_ms: 43.0582
+  ...
+# Subtest: room restrictions and room multiroom policy apply to every batch member
+ok 8 - room restrictions and room multiroom policy apply to every batch member
+  ---
+  duration_ms: 23.3942
+  ...
+# Subtest: multiday reservations require explicit policy and validate every crossed date
+ok 9 - multiday reservations require explicit policy and validate every crossed date
+  ---
+  duration_ms: 37.519
+  ...
+# Subtest: slot boundaries are relative to opening time and DST gaps reject a recurring series
+ok 10 - slot boundaries are relative to opening time and DST gaps reject a recurring series
+  ---
+  duration_ms: 34.4527
+  ...
+# Subtest: calendar date filters resolve each area midnight rather than the first room timezone
+ok 11 - calendar date filters resolve each area midnight rather than the first room timezone
+  ---
+  duration_ms: 570.5722
+  ...
+# Subtest: bulk approval and owner cancellation apply every revision in one transaction
+ok 12 - bulk approval and owner cancellation apply every revision in one transaction
+  ---
+  duration_ms: 126.2143
+  ...
+# Subtest: a stale revision or an unauthorised booking rolls back every earlier bulk change
+ok 13 - a stale revision or an unauthorised booking rolls back every earlier bulk change
+  ---
+  duration_ms: 105.6409
+  ...
+# Subtest: simultaneous opposite-order bulk decisions produce a single consistent winner
+ok 14 - simultaneous opposite-order bulk decisions produce a single consistent winner
+  ---
+  duration_ms: 100.2392
+  ...
+# Subtest: availability is separate from detail access for direct reads and search
+ok 15 - availability is separate from detail access for direct reads and search
+  ---
+  duration_ms: 1955.2744
+  ...
+# Subtest: a live group detail grant enables details, and removal revokes it on the same JWT
+ok 16 - a live group detail grant enables details, and removal revokes it on the same JWT
+  ---
+  duration_ms: 89.981
+  ...
+# Subtest: JSON, CSV, XLSX, PDF, HTML and ICS reports redact details and carry area-local time
+ok 17 - JSON, CSV, XLSX, PDF, HTML and ICS reports redact details and carry area-local time
+  ---
+  duration_ms: 4882.2602
+  ...
+# Subtest: private-safe room device pairing is single-use, room-scoped and revocable
+ok 18 - private-safe room device pairing is single-use, room-scoped and revocable
+  ---
+  duration_ms: 317.9365
+  ...
+# Subtest: maintenance closures show Closed on a paired display and cancellation restores availability
+ok 19 - maintenance closures show Closed on a paired display and cancellation restores availability
+  ---
+  duration_ms: 220.5701
+  ...
+# Subtest: paired displays include the next future reservation and remain Closed when a room is deactivated
+ok 20 - paired displays include the next future reservation and remain Closed when a room is deactivated
+  ---
+  duration_ms: 213.0714
+  ...
+# Subtest: availability omits superseded revisions while authorised reports and history retain them
+ok 21 - availability omits superseded revisions while authorised reports and history retain them
+  ---
+  duration_ms: 1344.2557
+  ...
+# Subtest: CSV neutralises formula/control prefixes and XLSX retains them as literal strings
+ok 22 - CSV neutralises formula/control prefixes and XLSX retains them as literal strings
+  ---
+  duration_ms: 3865.6754
+  ...
+# Subtest: future availability review and historical retention are enforced through HTTP
+ok 23 - future availability review and historical retention are enforced through HTTP
+  ---
+  duration_ms: 165.7432
+  ...
+# Subtest: simultaneous reservations cannot double-book; adjacency remains legal
+ok 24 - simultaneous reservations cannot double-book; adjacency remains legal
+  ---
+  duration_ms: 297.5945
+  ...
+# Subtest: recurring conflict rejection is atomic and lists the conflicting date
+ok 25 - recurring conflict rejection is atomic and lists the conflicting date
+  ---
+  duration_ms: 89.8153
+  ...
+# Subtest: two recurring series serialize against the same room
+ok 26 - two recurring series serialize against the same room
+  ---
+  duration_ms: 53.0887
+  ...
+# Subtest: maintenance and employee creation share the overlap invariant
+ok 27 - maintenance and employee creation share the overlap invariant
+  ---
+  duration_ms: 72.5786
+  ...
+# Subtest: edit conflict leaves the original booking intact and concurrent edits use revision
+ok 28 - edit conflict leaves the original booking intact and concurrent edits use revision
+  ---
+  duration_ms: 203.1456
+  ...
+# Subtest: private entries redact details, search and reports before filtering
+ok 29 - private entries redact details, search and reports before filtering
+  ---
+  duration_ms: 2907.1954
+  ...
+# Subtest: restricted room access follows current group membership; editor role is not management
+ok 30 - restricted room access follows current group membership; editor role is not management
+  ---
+  duration_ms: 511.0775
+  ...
+# Subtest: room-scoped approvals require grants and reserve pending intervals
+ok 31 - room-scoped approvals require grants and reserve pending intervals
+  ---
+  duration_ms: 167.4858
+  ...
+# Subtest: occurrence cancellation preserves remaining series and audit
+ok 32 - occurrence cancellation preserves remaining series and audit
+  ---
+  duration_ms: 86.3862
+  ...
+# Subtest: DST recurrence retains local wall time and supports exceptions
+ok 33 - DST recurrence retains local wall time and supports exceptions
+  ---
+  duration_ms: 3.5437
+  ...
+# Subtest: slots, periods, duration, custom fields and quotas enforce server policies
+ok 34 - slots, periods, duration, custom fields and quotas enforce server policies
+  ---
+  duration_ms: 499.1952
+  ...
+# Subtest: inactive rooms keep history and reject new bookings
+ok 35 - inactive rooms keep history and reject new bookings
+  ---
+  duration_ms: 113.8338
+  ...
+# Subtest: MRBS dry run maps status bits and owners; reruns are idempotent
+ok 36 - MRBS dry run maps status bits and owners; reruns are idempotent
+  ---
+  duration_ms: 36.1603
+  ...
+# Subtest: area restrictions cannot be bypassed by a room-only grant
+ok 37 - area restrictions cannot be bypassed by a room-only grant
+  ---
+  duration_ms: 7.9729
+  ...
+# Subtest: global quotas serialize writes across different rooms
+ok 38 - global quotas serialize writes across different rooms
+  ---
+  duration_ms: 17.8621
+  ...
+# Subtest: concurrent identical imports remain idempotent
+ok 39 - concurrent identical imports remain idempotent
+  ---
+  duration_ms: 35.6982
+  ...
+# Subtest: mail delivery uses current permissions and privacy-safe calendar attachments
+ok 40 - mail delivery uses current permissions and privacy-safe calendar attachments
+  ---
+  duration_ms: 222.0124
+  ...
+# Subtest: calendar defaults are explicit and settings require administrators with atomic revision/audit checks
+ok 41 - calendar defaults are explicit and settings require administrators with atomic revision/audit checks
+  ---
+  duration_ms: 2486.409
+  ...
+# Subtest: restricted defaults and remembered choices resolve current group membership without exposing revoked identifiers
+ok 42 - restricted defaults and remembered choices resolve current group membership without exposing revoked identifiers
+  ---
+  duration_ms: 167.7693
+  ...
+# Subtest: calendar selections are owner-scoped for employees and administrators and survive independent sessions
+ok 43 - calendar selections are owner-scoped for employees and administrators and survive independent sessions
+  ---
+  duration_ms: 150.2629
+  ...
+# Subtest: invalid settings and selections preserve all persisted configuration and audit data
+ok 44 - invalid settings and selections preserve all persisted configuration and audit data
+  ---
+  duration_ms: 159.5292
+  ...
+# Subtest: malformed data written through legacy preferences is ignored before querying room identifiers
+ok 45 - malformed data written through legacy preferences is ignored before querying room identifiers
+  ---
+  duration_ms: 82.6074
+  ...
+# Subtest: disabled remembering prevents reads/writes while reset only clears the authenticated user
+ok 46 - disabled remembering prevents reads/writes while reset only clears the authenticated user
+  ---
+  duration_ms: 117.377
+  ...
+# Subtest: plain, gzip, ZIP and bounded bzip2 decode without extracting files
+ok 47 - plain, gzip, ZIP and bounded bzip2 decode without extracting files
+  ---
+  duration_ms: 317.3017
+  ...
+# Subtest: a ZIP with a forged zero size is rejected before an unbounded inflate
+ok 48 - a ZIP with a forged zero size is rejected before an unbounded inflate
+  ---
+  duration_ms: 96.264
+  ...
+# Subtest: recurrence, UTC exclusions, overrides and DST produce the correct reserved instants
+ok 49 - recurrence, UTC exclusions, overrides and DST produce the correct reserved instants
+  ---
+  duration_ms: 25.4583
+  ...
+# Subtest: dry run and apply require explicit management; group removal takes effect immediately
+ok 50 - dry run and apply require explicit management; group removal takes effect immediately
+  ---
+  duration_ms: 60.88
+  ...
+# Subtest: UID/SEQUENCE reconciliation is idempotent and rejects changed same-sequence files
+ok 51 - UID/SEQUENCE reconciliation is idempotent and rejects changed same-sequence files
+  ---
+  duration_ms: 206.7132
+  ...
+# Subtest: conflicting calendar series are rejected atomically with dates
+ok 52 - conflicting calendar series are rejected atomically with dates
+  ---
+  duration_ms: 122.3819
+  ...
+# Subtest: concurrent calendar imports and native bookings cannot overlap
+ok 53 - concurrent calendar imports and native bookings cannot overlap
+  ---
+  duration_ms: 112.2297
+  ...
+# Subtest: native edits are preserved until a manager explicitly confirms source replacement
+ok 54 - native edits are preserved until a manager explicitly confirms source replacement
+  ---
+  duration_ms: 204.7989
+  ...
+# Subtest: unmatched owners prevent any writes and private imports remain Busy to other users
+ok 55 - unmatched owners prevent any writes and private imports remain Busy to other users
+  ---
+  duration_ms: 2592.5184
+  ...
+# Subtest: URL imports require an explicit host grant and refuse redirects
+ok 56 - URL imports require an explicit host grant and refuse redirects
+  ---
+  duration_ms: 203.2242
+  ...
+# Subtest: tablet status expires monotonically at server validity even with a different device date
+ok 57 - tablet status expires monotonically at server validity even with a different device date
+  ---
+  duration_ms: 75.5739
+  ...
+# Subtest: a response arriving after the offline event cannot restore Available
+ok 58 - a response arriving after the offline event cannot restore Available
+  ---
+  duration_ms: 4.7197
+  ...
+# Subtest: cached and non-advancing verification responses are stale until a fresh response arrives
+ok 59 - cached and non-advancing verification responses are stale until a fresh response arrives
+  ---
+  duration_ms: 15.1424
+  ...
+# Subtest: returning to a suspended display clears availability before the next fetch completes
+ok 60 - returning to a suspended display clears availability before the next fetch completes
+  ---
+  duration_ms: 12.6368
+  ...
+# Subtest: group membership rejects malformed/missing references without SQL failures and preserves valid administrator-only operations
+ok 61 - group membership rejects malformed/missing references without SQL failures and preserves valid administrator-only operations
+  ---
+  duration_ms: 1380.6212
+  ...
+# Subtest: default employee resource lists hide inactive rooms and areas; explicit history and current managers retain authorised resources
+ok 62 - default employee resource lists hide inactive rooms and areas; explicit history and current managers retain authorised resources
+  ---
+  duration_ms: 3805.87
+  ...
+# Subtest: inactive schedules disappear from default calendars for every role while My Bookings, reports and details retain history
+ok 63 - inactive schedules disappear from default calendars for every role while My Bookings, reports and details retain history
+  ---
+  duration_ms: 2568.8615
+  ...
+# Subtest: including inactive history cannot bypass current group restrictions or reveal private titles in reports
+ok 64 - including inactive history cannot bypass current group restrictions or reveal private titles in reports
+  ---
+  duration_ms: 2559.5398
+  ...
+# Subtest: inactivity rejects single, recurring, preview and multiroom creation even for administrators without removing history
+ok 65 - inactivity rejects single, recurring, preview and multiroom creation even for administrators without removing history
+  ---
+  duration_ms: 335.3965
+  ...
+# Subtest: future review includes every active reservation beyond one year, in area time, and denies other employees
+ok 66 - future review includes every active reservation beyond one year, in area time, and denies other employees
+  ---
+  duration_ms: 1250.256
+  ...
+# Subtest: room moves require administrator authority and complete future review, preserve UTC/series IDs, and apply destination grants
+ok 67 - room moves require administrator authority and complete future review, preserve UTC/series IDs, and apply destination grants
+  ---
+  duration_ms: 1534.6481
+  ...
+# Subtest: area changes require all future rooms to be reviewed and reject a stale list after a new reservation
+ok 68 - area changes require all future rooms to be reviewed and reject a stale list after a new reservation
+  ---
+  duration_ms: 554.5227
+  ...
+# Subtest: room names must be unique within their destination area, including concurrent creates and moves
+ok 69 - room names must be unique within their destination area, including concurrent creates and moves
+  ---
+  duration_ms: 282.2072
+  ...
+# Subtest: deletion retains any booking history and requires an explicit confirmation for an eligible empty room
+ok 70 - deletion retains any booking history and requires an explicit confirmation for an eligible empty room
+  ---
+  duration_ms: 1037.4586
+  ...
+# Subtest: simultaneous empty-room deletion and booking creation leave no orphan or lost reservation
+ok 71 - simultaneous empty-room deletion and booking creation leave no orphan or lost reservation
+  ---
+  duration_ms: 202.7047
+  ...
+# Subtest: simultaneous area deletion and room creation resolve without a foreign-key server error
+ok 72 - simultaneous area deletion and room creation resolve without a foreign-key server error
+  ---
+  duration_ms: 115.5379
+  ...
+# Subtest: a simultaneous room move and booking either rechecks destination access or demands a new future review
+ok 73 - a simultaneous room move and booking either rechecks destination access or demands a new future review
+  ---
+  duration_ms: 296.1356
+  ...
+# Subtest: approval and metadata contention follows global-area-room lock order
+ok 74 - approval and metadata contention follows global-area-room lock order
+  ---
+  duration_ms: 279.7627
+  ...
+# Subtest: calendar orientation belongs to the area, inherits on current rooms and remains administrator-only
+ok 75 - calendar orientation belongs to the area, inherits on current rooms and remains administrator-only
+  ---
+  duration_ms: 6160.1389
+  ...
+# Subtest: new-area orientation defaults preserve existing areas and explicit choices
+ok 76 - new-area orientation defaults preserve existing areas and explicit choices
+  ---
+  duration_ms: 1023.9141
+  ...
+# Subtest: room descriptions and area/room contacts persist and remain visible only within current availability access
+ok 77 - room descriptions and area/room contacts persist and remain visible only within current availability access
+  ---
+  duration_ms: 2144.7
+  ...
+# Subtest: area and room sort keys order the authorised lists before names, with stable ties
+ok 78 - area and room sort keys order the authorised lists before names, with stable ties
+  ---
+  duration_ms: 1357.7238
+  ...
+# Subtest: omitted metadata survives updates; invalid contacts and oversized descriptions reject the complete change
+ok 79 - omitted metadata survives updates; invalid contacts and oversized descriptions reject the complete change
+  ---
+  duration_ms: 1125.7
+  ...
+# Subtest: MRBS metadata dry run validates and maps contacts/order/description and repeated apply retains source identity
+ok 80 - MRBS metadata dry run validates and maps contacts/order/description and repeated apply retains source identity
+  ---
+  duration_ms: 1108.0421
+  ...
+# Subtest: root export envelopes reject omitted data and unexpected account/table fields
+ok 81 - root export envelopes reject omitted data and unexpected account/table fields
+  ---
+  duration_ms: 11.3756
+  ...
+# Subtest: repeating the additive metadata migration preserves existing rooms, contacts and recurring reservations
+ok 82 - repeating the additive metadata migration preserves existing rooms, contacts and recurring reservations
+  ---
+  duration_ms: 667.5199
+  ...
+# Subtest: MRBS area settings and relative monthly exceptions map to native policy/rules
+ok 83 - MRBS area settings and relative monthly exceptions map to native policy/rules
+  ---
+  duration_ms: 168.0681
+  ...
+# Subtest: data-only source import preserves custom fields/UTC/source IDs and reruns do not duplicate
+ok 84 - data-only source import preserves custom fields/UTC/source IDs and reruns do not duplicate
+  ---
+  duration_ms: 150.7534
+  ...
+# Subtest: missing owners and period exports report explicit blockers without writing
+ok 85 - missing owners and period exports report explicit blockers without writing
+  ---
+  duration_ms: 7.6995
+  ...
+# Subtest: source validation rejects duplicate IDs and prototype-shaped identities before mapping or writes
+ok 86 - source validation rejects duplicate IDs and prototype-shaped identities before mapping or writes
+  ---
+  duration_ms: 58.0758
+  ...
+# Subtest: export envelopes reject unsupported tables, ambiguous aliases, malformed rows and truncated source namespaces
+ok 87 - export envelopes reject unsupported tables, ambiguous aliases, malformed rows and truncated source namespaces
+  ---
+  duration_ms: 15.9549
+  ...
+# Subtest: dry run reports invalid metadata, text and timestamps instead of leaving database failures for apply
+ok 88 - dry run reports invalid metadata, text and timestamps instead of leaving database failures for apply
+  ---
+  duration_ms: 92.995
+  ...
+# Subtest: series references must resolve to the same room and owner mapping never uses inherited keys
+ok 89 - series references must resolve to the same room and owner mapping never uses inherited keys
+  ---
+  duration_ms: 18.0636
+  ...
+# Subtest: overlap sweep catches nested and unordered intervals while retaining exact adjacency
+ok 90 - overlap sweep catches nested and unordered intervals while retaining exact adjacency
+  ---
+  duration_ms: 17.338
+  ...
+# Subtest: numeric flags in JSON string exports retain disabled values instead of treating zero as true
+ok 91 - numeric flags in JSON string exports retain disabled values instead of treating zero as true
+  ---
+  duration_ms: 6.0309
+  ...
+# Subtest: MRBS month-31 materialized dates reconcile with the original rule including short months
+ok 92 - MRBS month-31 materialized dates reconcile with the original rule including short months
+  ---
+  duration_ms: 6.1198
+  ...
+# Subtest: notice date windows use inclusive area-local dates, open bounds and DST
+ok 93 - notice date windows use inclusive area-local dates, open bounds and DST
+  ---
+  duration_ms: 255.2879
+  ...
+# Subtest: plain text stays text and optional markup strips attributes, unsafe schemes and network-loading elements
+ok 94 - plain text stays text and optional markup strips attributes, unsafe schemes and network-loading elements
+  ---
+  duration_ms: 9.8884
+  ...
+# Subtest: notice management is administrator-only and current group membership controls area display
+ok 95 - notice management is administrator-only and current group membership controls area display
+  ---
+  duration_ms: 2171.3412
+  ...
+# Subtest: concurrent notice changes use revisions and audit exactly the accepted write; invalid dates/tags are rejected
+ok 96 - concurrent notice changes use revisions and audit exactly the accepted write; invalid dates/tags are rejected
+  ---
+  duration_ms: 114.5384
+  ...
+# Subtest: disabled and negative source limits preserve their exact values, including zero maximum deletion notice
+ok 97 - disabled and negative source limits preserve their exact values, including zero maximum deletion notice
+  ---
+  duration_ms: 42.8752
+  ...
+# Subtest: disabled limits permit explicitly allowed historical bookings and second-resolution recurrence retains seconds
+ok 98 - disabled limits permit explicitly allowed historical bookings and second-resolution recurrence retains seconds
+  ---
+  duration_ms: 261.1555
+  ...
+# Subtest: edit and cancel both enforce the old booking change window, including negative notice
+ok 99 - edit and cancel both enforce the old booking change window, including negative notice
+  ---
+  duration_ms: 45.0014
+  ...
+# Subtest: overnight hours are one operating day, and a full-day closing boundary accepts midnight
+ok 100 - overnight hours are one operating day, and a full-day closing boundary accepts midnight
+  ---
+  duration_ms: 116.9617
+  ...
+# Subtest: maximum notice can be measured to start or end, independently of minimum notice
+ok 101 - maximum notice can be measured to start or end, independently of minimum notice
+  ---
+  duration_ms: 0.8612
+  ...
+# Subtest: a booker loses reminder authority when current room booking access is removed
+ok 102 - a booker loses reminder authority when current room booking access is removed
+  ---
+  duration_ms: 51.8782
+  ...
+# Subtest: required custom fields never accept inherited object properties
+ok 103 - required custom fields never accept inherited object properties
+  ---
+  duration_ms: 113.8371
+  ...
+# Subtest: repeat policy guards direct writes, previews and atomic multi-room batches
+ok 104 - repeat policy guards direct writes, previews and atomic multi-room batches
+  ---
+  duration_ms: 83.0639
+  ...
+# Subtest: repeat policy uses explicit current room management rather than the editor role
+ok 105 - repeat policy uses explicit current room management rather than the editor role
+  ---
+  duration_ms: 124.7156
+  ...
+# Subtest: Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+ok 106 - Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+  ---
+  duration_ms: 79.8044
+  ...
+# Subtest: typed room fields preserve false, zero, nullable values, exact integers/decimals and escaped text through current room access
+ok 107 - typed room fields preserve false, zero, nullable values, exact integers/decimals and escaped text through current room access
+  ---
+  duration_ms: 2839.6997
+  ...
+# Subtest: definition changes require admin/cohort revisions, reject incompatible data atomically and retain retired history
+ok 108 - definition changes require admin/cohort revisions, reject incompatible data atomically and retain retired history
+  ---
+  duration_ms: 1582.3495
+  ...
+# Subtest: invalid field values/definitions leave existing metadata intact and reject prototype or precision loss
+ok 109 - invalid field values/definitions leave existing metadata intact and reject prototype or precision loss
+  ---
+  duration_ms: 3733.122
+  ...
+# Subtest: a concurrent constraint change and room write commits one consistent outcome
+ok 110 - a concurrent constraint change and room write commits one consistent outcome
+  ---
+  duration_ms: 2091.2355
+  ...
+# Subtest: date, SQL time and datetime metadata retain local values, defaults and decimal precision
+ok 111 - date, SQL time and datetime metadata retain local values, defaults and decimal precision
+  ---
+  duration_ms: 2917.2998
+  ...
+# Subtest: MRBS custom room columns dry-run without writes, apply exactly, reject unmapped data and replay without replacing native edits
+ok 112 - MRBS custom room columns dry-run without writes, apply exactly, reject unmapped data and replay without replacing native edits
+  ---
+  duration_ms: 1254.832
+  ...
+# Subtest: a recurring request cannot overlap its own occurrences, while adjacent full days remain valid
+ok 113 - a recurring request cannot overlap its own occurrences, while adjacent full days remain valid
+  ---
+  duration_ms: 305.8074
+  ...
+# Subtest: whole-series approval rejects overlaps even in pre-existing source data
+ok 114 - whole-series approval rejects overlaps even in pre-existing source data
+  ---
+  duration_ms: 18.6647
+  ...
+# Subtest: reading an owned imported exception cannot disclose another owner through raw series metadata
+ok 115 - reading an owned imported exception cannot disclose another owner through raw series metadata
+  ---
+  duration_ms: 267.6601
+  ...
+# Subtest: owning one imported occurrence does not grant editing or cancellation of other owners in its series
+ok 116 - owning one imported occurrence does not grant editing or cancellation of other owners in its series
+  ---
+  duration_ms: 137.1825
+  ...
+# Subtest: title-only edits preserve imported recurrence exceptions, UTC instants, per-date notes, custom metadata and registration references
+ok 117 - title-only edits preserve imported recurrence exceptions, UTC instants, per-date notes, custom metadata and registration references
+  ---
+  duration_ms: 407.1881
+  ...
+# Subtest: series cohort revisions reject a stale tab after a different occurrence changes
+ok 118 - series cohort revisions reject a stale tab after a different occurrence changes
+  ---
+  duration_ms: 206.0756
+  ...
+# Subtest: series metadata changes still recheck room policies, approvals and current group membership
+ok 119 - series metadata changes still recheck room policies, approvals and current group membership
+  ---
+  duration_ms: 399.068
+  ...
+# Subtest: two simultaneous series detail writes cannot overwrite each other through different occurrences
+ok 120 - two simultaneous series detail writes cannot overwrite each other through different occurrences
+  ---
+  duration_ms: 141.8669
+  ...
+# Subtest: a details-only series edit preserves UTC reservations after the area's timezone changes
+ok 121 - a details-only series edit preserves UTC reservations after the area's timezone changes
+  ---
+  duration_ms: 147.3305
+  ...
+# Subtest: owning a maintenance closure does not bypass a removed management grant
+ok 122 - owning a maintenance closure does not bypass a removed management grant
+  ---
+  duration_ms: 95.339
+  ...
+# Subtest: a native series retains its original start and duration when the first date is excluded
+ok 123 - a native series retains its original start and duration when the first date is excluded
+  ---
+  duration_ms: 356.6381
+  ...
+# Subtest: calendar UID updates replace the canonical series anchor rather than keeping cancelled source dates
+ok 124 - calendar UID updates replace the canonical series anchor rather than keeping cancelled source dates
+  ---
+  duration_ms: 235.8656
+  ...
+# Subtest: monthly absolute and all supported forward/backward weekday ordinals retain their calendar meaning
+ok 125 - monthly absolute and all supported forward/backward weekday ordinals retain their calendar meaning
+  ---
+  duration_ms: 13.9425
+  ...
+# Subtest: MRBS monthly absolute dates use the final day of short months and recover the chosen day afterwards
+ok 126 - MRBS monthly absolute dates use the final day of short months and recover the chosen day afterwards
+  ---
+  duration_ms: 2.2649
+  ...
+# Subtest: MRBS yearly leap-day repeats use February 28 in other years and recover leap day
+ok 127 - MRBS yearly leap-day repeats use February 28 in other years and recover leap day
+  ---
+  duration_ms: 1.3749
+  ...
+# Subtest: recurrence rejects impossible dates and constraints from a different pattern
+ok 128 - recurrence rejects impossible dates and constraints from a different pattern
+  ---
+  duration_ms: 6.3185
+  ...
+# Subtest: a clamped February reservation participates in atomic series conflict checks
+ok 129 - a clamped February reservation participates in atomic series conflict checks
+  ---
+  duration_ms: 19.1455
+  ...
+# Subtest: existing native RFC-style series reopen and edit in skip mode without adding short-month reservations
+ok 130 - existing native RFC-style series reopen and edit in skip mode without adding short-month reservations
+  ---
+  duration_ms: 43.3349
+  ...
+1..130
+# tests 130
+# suites 0
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 138673.0981

@@ -1,0 +1,20 @@
+(node:22096) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS Day view compares the six permitted rooms in a banded time grid
+PASS Two compact mini calendars and alternating time-slot bands match the installed layout
+PASS Booking blocks span their actual start/end times across slots
+PASS Private calendar entries remain Busy without meeting details
+PASS Desktop timetable scrolls within its own region without page overflow
+PASS Keyboard selection of free space opens the clicked room/date and configured default duration
+PASS A timetable-created booking saves through the existing API and refreshes availability
+PASS Filtered search never presents missing reservations as bookable free space
+PASS Clicking a room heading opens its Sunday-first week timetable
+PASS All Rooms Week compares rooms down the side and seven days across
+PASS Single-room Month uses a Sunday-first calendar with shaded outside-month cells
+PASS All Rooms Month uses the installed room-by-date matrix
+PASS Year navigation retains all twelve months and links back to day availability
+PASS Compact Previous/Today/Next navigation preserves the selected view and room filters
+PASS Tablet timetable remains inside the viewport with horizontal calendar scrolling
+PASS Narrow screens use a readable agenda with reachable filters and no horizontal page overflow
+PASS Clearing and re-entering the calendar date preserves validation and recovers without a crash or false availability
+PASS No uncaught browser errors

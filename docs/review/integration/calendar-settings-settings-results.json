@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "Configured view, room, area-local date, Monday week and hidden weekends load before availability",
+    "Locale-compatible week numbers, mini calendars, timezone and current-time line render without overflow",
+    "Hidden direct dates advance safely and previous navigation uses the configured visible week",
+    "Month calendars omit hidden day columns and include locale-correct week numbers",
+    "Fiscal year views begin in the preceding configured year and keep a complete twelve-month range",
+    "A fresh browser context and independent login restore only that owner\u2019s saved room, view and date",
+    "Administrator display changes take effect without replacing an employee\u2019s remembered selection",
+    "An unrelated editor account starts from defaults and gains no booking administration from its role",
+    "Concurrent administrator settings changes reject stale saves and preserve the unsaved draft",
+    "Confirmed settings reload discards only the reviewed display draft",
+    "Range preview includes hidden dates and rejects a private hidden-day conflict without disclosing its details",
+    "A valid visible rectangle creates the complete daily series through its final date, including the hidden middle day",
+    "Mini calendars move above on a tall tablet while a narrow phone keeps the compact agenda",
+    "Failed preference writes retain the current view and confirmed data; refresh retries the latest choice",
+    "Configured automatic refresh renders a new reservation even when the response takes longer than the refresh interval",
+    "All seven hidden days show an explicit empty display; Day view still opens the selected date without a navigation loop",
+    "Disabling remembered choices immediately hides them and a new visit uses administrator defaults",
+    "No uncaught browser errors"
+  ],
+  "errors": [],
+  "productionRequests": 0
+}

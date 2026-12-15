@@ -1,0 +1,85 @@
+{
+  "repository": "https://github.com/meeting-room-booking-system/mrbs-code",
+  "commit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "version": "1.13.2",
+  "productionVersion": "1.12.2",
+  "productionSettings": null,
+  "sources": [
+    {
+      "path": "web/areadefaults.inc.php",
+      "sha256": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6"
+    },
+    {
+      "path": "web/systemdefaults.inc.php",
+      "sha256": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b"
+    },
+    {
+      "path": "web/config.inc.php-sample",
+      "sha256": "2ef54abe8e57d7792e1bc2b485d6ea51e7692ce6684b867988d7f603727fbca8"
+    },
+    {
+      "path": "AUTHENTICATION.md",
+      "sha256": "6444d4db20cd1c24039c6c81b869bfa53aae9f4cb76d3aaa81d62fd42ebce5d7"
+    },
+    {
+      "path": "tables.my.sql",
+      "sha256": "bf7ae9cc17e5fef08d88f73e7401f54536398c6451cb992ca073610fa3ca23c3"
+    },
+    {
+      "path": "NEWS.md",
+      "sha256": "f33bb553043fbdd2ba44577e97557d396c3d29cea6bc63e4fb65610e5029883a"
+    },
+    {
+      "path": "web/edit_entry_handler.php",
+      "sha256": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8"
+    },
+    {
+      "path": "web/approve_entry_handler.php",
+      "sha256": "00d5df0a70395e4a1298cb2ff50dffa4b1ee49c704425d5ae4913db17b0fc33f"
+    },
+    {
+      "path": "web/report.php",
+      "sha256": "f91b7658037b264aa278b3776d5ba94e149fb7ea7f6a274137f3392dd2dc1484"
+    },
+    {
+      "path": "web/import.php",
+      "sha256": "b19f4a59f8454993551a516677c94f0caedb35945efeda9ac9bfe6d5eb570e49"
+    },
+    {
+      "path": "web/search.php",
+      "sha256": "0229cbd8d8cb3856b8423fbcb891a7e808d4e1b89c9c1cc6906ae8fdaec68131"
+    },
+    {
+      "path": "web/view_entry.php",
+      "sha256": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e"
+    },
+    {
+      "path": "web/js/kiosk.js.php",
+      "sha256": "bc04db58385abf51829c3116fda15705fade1c69c1f50e11ab774a2368b5b633"
+    }
+  ],
+  "productionVersionEvidence": {
+    "source": "http://boardroom.darlingromery.com/help.php",
+    "observed": "2026-12-11",
+    "method": "Read-only unauthenticated HTTP Help page",
+    "sha256": "5ac09747d33eb643313ea3014164a91c48bf5296901ca8dba4829500463629aa",
+    "upstreamTag": "v1.12.2",
+    "upstreamCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+    "caveat": "Reported version only; current source checksum and settings are not established."
+  },
+  "archivedDeployment": {
+    "version": "1.11.6",
+    "exportDate": "2026-08-03",
+    "applicationSha256": "ca40f3d9cffd48499a3180adcff44eef4b51a8be77abf17875943a89ce0e365b",
+    "sqlSha256": "532b931ef3b171bd6f930323a59c352aab934d9179d184e1fe743d37eb947bb8",
+    "checksumFileMatches": true,
+    "source": "Google Drive boardroom-migration folder",
+    "counts": {
+      "areas": 1,
+      "rooms": 6,
+      "bookings": 1256,
+      "series": 16
+    },
+    "settingsAreCurrent": false
+  }
+}

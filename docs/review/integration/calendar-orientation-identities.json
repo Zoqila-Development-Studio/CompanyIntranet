@@ -1,0 +1,15 @@
+{
+  "bookingRuntimeCommit": "142f3b4",
+  "integrationRuntimeCommit": "742f202dede91be6d1ec25ae614b715f7bb18f97",
+  "phase1": "99bed94",
+  "whiteboards": "a0e43c5",
+  "node": "22.12.0",
+  "backendChecks": 137,
+  "browserChecks": {
+    "orientation": 21,
+    "navigation": 15,
+    "workspace": 14
+  },
+  "productionWrites": 0,
+  "parityGatePassed": false
+}

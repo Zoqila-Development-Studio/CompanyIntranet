@@ -1,0 +1,8 @@
+{
+  "database": "company_intranet_parallel_acceptance_test",
+  "port": 3317,
+  "version": "12.2.2-MariaDB",
+  "host": "127.0.0.1",
+  "query": "SELECT DATABASE(), @@port, VERSION()",
+  "productionRequests": 0
+}

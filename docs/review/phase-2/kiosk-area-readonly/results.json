@@ -1,0 +1,298 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "sourceVersion": "1.13.2",
+  "checks": [
+    "Current enabled local source menu permits administrator kiosk setup with Room as default",
+    "Area selection toggles visible area control and hides room control",
+    "Session-only area entry logs staff out, forces Day, locks selection and displays both existing area rooms",
+    "Actual area QR SVG and target point to ordinary credential-free employee Day URL",
+    "Kiosk hides date arrows, view controls, mini-calendars and ordinary menu chrome",
+    "Locked source kiosk redirects unrelated report navigation back to stored kiosk URL",
+    "Source kiosk query can change to another public area; session pinning is not a room-scoped native device grant",
+    "Kiosk ignores requested historical date and non-Day view",
+    "Pointer interaction opens exit confirmation; Cancel keeps kiosk session",
+    "Unanswered source exit confirmation dismisses after configured ten seconds",
+    "Exit confirmation reaches password-gated exit form without staff login",
+    "Incorrect exit password preserves kiosk session",
+    "Correct local exit password removes kiosk session mode and returns ordinary calendar",
+    "Actual Room mode displays only selected Room A in portrait viewport",
+    "Same-browser reload retains session-only kiosk pin without employee login",
+    "Inactive exit-password page returns to kiosk after configured ten seconds",
+    "Ordinary source employee cannot provision kiosk via direct setup URL",
+    "Public direct kiosk query renders layout but does not establish session resource lock",
+    "Actual generated refresh JavaScript carries 300-second kiosk rate and metered-network exemption",
+    "Source configuration unchanged; all mutations were isolated browser authentication/kiosk session state only"
+  ],
+  "observations": {
+    "entryFields": [
+      {
+        "tag": "INPUT",
+        "name": "MAX_FILE_SIZE",
+        "type": "hidden",
+        "value": "2097152",
+        "checked": false,
+        "visible": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "mode",
+        "type": "radio",
+        "value": "area",
+        "checked": false,
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "mode",
+        "type": "radio",
+        "value": "room",
+        "checked": true,
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "name": "area",
+        "type": "select-one",
+        "value": "1",
+        "visible": false,
+        "options": [
+          {
+            "value": "2",
+            "text": "Annex"
+          },
+          {
+            "value": "1",
+            "text": "Main Building"
+          },
+          {
+            "value": "3",
+            "text": "Periods Wing"
+          }
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "name": "room",
+        "type": "select-one",
+        "value": "1",
+        "visible": true,
+        "options": [
+          {
+            "value": "3",
+            "text": "Room C"
+          },
+          {
+            "value": "1",
+            "text": "Room A"
+          },
+          {
+            "value": "2",
+            "text": "Room B"
+          },
+          {
+            "value": "4",
+            "text": "Room D"
+          }
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "name": "back_button",
+        "type": "submit",
+        "value": "Back",
+        "checked": false,
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "enter_button",
+        "type": "submit",
+        "value": "Enter",
+        "checked": false,
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "return_url",
+        "type": "hidden",
+        "value": "http://127.0.0.1:8187/admin.php",
+        "checked": false,
+        "visible": false
+      }
+    ],
+    "area": {
+      "url": "http://127.0.0.1:8187/index.php?kiosk=area&area=1&room=1",
+      "bodyData": {
+        "view": "day",
+        "area": "1",
+        "room": "1",
+        "pageDate": "2026-12-15",
+        "isAdmin": "false",
+        "kiosk": "area"
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "rooms": [
+        "Room A20",
+        "Room B6"
+      ],
+      "areaSelectDisabled": true,
+      "qr": {
+        "present": true,
+        "target": "http://127.0.0.1:8187/index.php?view=day&page_date=2026-12-15&area=1&room=1"
+      },
+      "mainMenus": [
+        "none"
+      ],
+      "miniVisible": false,
+      "arrowVisible": false,
+      "yearViewVisible": false,
+      "bookingCount": 0,
+      "slotRows": 24
+    },
+    "cookieMetadata": [
+      {
+        "name": "KEY_MRBS_SESSID",
+        "httpOnly": true,
+        "secure": false,
+        "path": "/",
+        "expires": 1799910861.102809
+      },
+      {
+        "name": "MRBS_SESSID",
+        "httpOnly": true,
+        "secure": false,
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "tamperedResource": {
+      "url": "http://127.0.0.1:8187/index.php?kiosk=area&area=2&room=3",
+      "bodyData": {
+        "view": "day",
+        "area": "2",
+        "room": "3",
+        "pageDate": "2026-12-15",
+        "isAdmin": "false",
+        "kiosk": "area"
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "rooms": [
+        "Room C30"
+      ],
+      "areaSelectDisabled": true,
+      "qr": {
+        "present": true,
+        "target": "http://127.0.0.1:8187/index.php?view=day&page_date=2026-12-15&area=2&room=3"
+      },
+      "mainMenus": [
+        "none"
+      ],
+      "miniVisible": false,
+      "arrowVisible": false,
+      "yearViewVisible": false,
+      "bookingCount": 0,
+      "slotRows": 24
+    },
+    "ignoredDate": {
+      "url": "http://127.0.0.1:8187/index.php?kiosk=area&area=1&room=1&view=month&year=2030&month=1&day=14",
+      "bodyData": {
+        "view": "day",
+        "area": "1",
+        "room": "1",
+        "pageDate": "2026-12-15",
+        "isAdmin": "false",
+        "kiosk": "area"
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "rooms": [
+        "Room A20",
+        "Room B6"
+      ],
+      "areaSelectDisabled": true,
+      "qr": {
+        "present": true,
+        "target": "http://127.0.0.1:8187/index.php?view=day&page_date=2026-12-15&area=1&room=1"
+      },
+      "mainMenus": [
+        "none"
+      ],
+      "miniVisible": false,
+      "arrowVisible": false,
+      "yearViewVisible": false,
+      "bookingCount": 0,
+      "slotRows": 24
+    },
+    "exitPasswordAutocomplete": null,
+    "room": {
+      "url": "http://127.0.0.1:8187/index.php?kiosk=room&area=1&room=1",
+      "bodyData": {
+        "view": "day",
+        "area": "1",
+        "room": "1",
+        "pageDate": "2026-12-15",
+        "isAdmin": "false",
+        "kiosk": "room"
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "rooms": [
+        "Room A20"
+      ],
+      "areaSelectDisabled": true,
+      "qr": {
+        "present": true,
+        "target": "http://127.0.0.1:8187/index.php?view=day&page_date=2026-12-15&area=1&room=1"
+      },
+      "mainMenus": [
+        "none"
+      ],
+      "miniVisible": false,
+      "arrowVisible": false,
+      "yearViewVisible": false,
+      "bookingCount": 0,
+      "slotRows": 24
+    },
+    "directPublic": {
+      "url": "http://127.0.0.1:8187/index.php?kiosk=room&area=1&room=1",
+      "bodyData": {
+        "view": "day",
+        "area": "1",
+        "room": "1",
+        "pageDate": "2026-12-15",
+        "isAdmin": "false",
+        "kiosk": "room"
+      },
+      "heading": "Tuesday, December 15, 2026",
+      "rooms": [
+        "Room A20"
+      ],
+      "areaSelectDisabled": false,
+      "qr": {
+        "present": true,
+        "target": "http://127.0.0.1:8187/index.php?view=day&page_date=2026-12-15&area=1&room=1"
+      },
+      "mainMenus": [
+        "none"
+      ],
+      "miniVisible": false,
+      "arrowVisible": false,
+      "yearViewVisible": false,
+      "bookingCount": 0,
+      "slotRows": 24
+    },
+    "refreshScript": {
+      "kiosk300": true,
+      "kioskMeteredExemption": true,
+      "queryKiosk": true,
+      "noTimelineKiosk": true
+    }
+  },
+  "applicationDataWrites": 0,
+  "sessionOnlyChanges": true,
+  "nativeVerification": false,
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "rows": [
+    "KIOSK-01"
+  ],
+  "nativeInspectedCommit": "7058eb540ca753dcd76b426a4d099a6ec73c32b0",
+  "noCurrentBusyOrPrivateFixture": true
+}

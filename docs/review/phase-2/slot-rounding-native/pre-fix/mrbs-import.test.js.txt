@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: MRBS area settings and relative monthly exceptions map to native policy/rules
+ok 1 - MRBS area settings and relative monthly exceptions map to native policy/rules
+  ---
+  duration_ms: 82.4387
+  ...
+# Subtest: data-only source import preserves custom fields/UTC/source IDs and reruns do not duplicate
+ok 2 - data-only source import preserves custom fields/UTC/source IDs and reruns do not duplicate
+  ---
+  duration_ms: 65.0985
+  ...
+# Subtest: missing owners and period exports report explicit blockers without writing
+ok 3 - missing owners and period exports report explicit blockers without writing
+  ---
+  duration_ms: 7.9513
+  ...
+# Subtest: source validation rejects duplicate IDs and prototype-shaped identities before mapping or writes
+ok 4 - source validation rejects duplicate IDs and prototype-shaped identities before mapping or writes
+  ---
+  duration_ms: 33.5553
+  ...
+# Subtest: export envelopes reject unsupported tables, ambiguous aliases, malformed rows and truncated source namespaces
+ok 5 - export envelopes reject unsupported tables, ambiguous aliases, malformed rows and truncated source namespaces
+  ---
+  duration_ms: 9.2996
+  ...
+# Subtest: dry run reports invalid metadata, text and timestamps instead of leaving database failures for apply
+ok 6 - dry run reports invalid metadata, text and timestamps instead of leaving database failures for apply
+  ---
+  duration_ms: 63.1761
+  ...
+# Subtest: series references must resolve to the same room and owner mapping never uses inherited keys
+ok 7 - series references must resolve to the same room and owner mapping never uses inherited keys
+  ---
+  duration_ms: 17.2116
+  ...
+# Subtest: overlap sweep catches nested and unordered intervals while retaining exact adjacency
+ok 8 - overlap sweep catches nested and unordered intervals while retaining exact adjacency
+  ---
+  duration_ms: 15.3022
+  ...
+# Subtest: numeric flags in JSON string exports retain disabled values instead of treating zero as true
+ok 9 - numeric flags in JSON string exports retain disabled values instead of treating zero as true
+  ---
+  duration_ms: 8.7469
+  ...
+# Subtest: MRBS month-31 materialized dates reconcile with the original rule including short months
+ok 10 - MRBS month-31 materialized dates reconcile with the original rule including short months
+  ---
+  duration_ms: 3.9013
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1149.2882

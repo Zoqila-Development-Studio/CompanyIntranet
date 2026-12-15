@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Overnight day queries include reservations beginning after midnight in the final operating day",
+    "After-midnight blocks occupy the correct position in the preceding operating-day timetable",
+    "Pointer selection snaps to a valid next-day slot without crossing the closing time",
+    "Search retains out-of-hours history and never treats a filtered response as free availability",
+    "Pending public requests retain an explicit question-mark label alongside their lighter type colour",
+    "Private recurring/pending entries expose only Busy and time, without recurrence or approval markers",
+    "Pending and Busy labels retain AA contrast under a dark card surface",
+    "No uncaught browser errors"
+  ],
+  "errors": [],
+  "darkPendingContrast": 11.150638381584804,
+  "darkBusyContrast": 14.279714117174585,
+  "darkSurfaceQualification": "Temporary browser CSS tokens; saved user palette persistence is verified separately in Phase 1"
+}

@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Plain text is rendered literally by default",
+    "Inclusive current area-local display dates",
+    "Safe formatting preview and persisted employee notice",
+    "Unsafe markup cannot execute or load remote images",
+    "Notice links can receive keyboard focus",
+    "Desktop and tablet layouts fit viewport",
+    "Stale administrator revision preserves unsaved text",
+    "Save failure preserves text and explicit retry succeeds",
+    "Editor role cannot edit the global notice",
+    "Future and expired windows hide the notice",
+    "Empty text removes the notice"
+  ],
+  "errors": [],
+  "externalRequests": []
+}

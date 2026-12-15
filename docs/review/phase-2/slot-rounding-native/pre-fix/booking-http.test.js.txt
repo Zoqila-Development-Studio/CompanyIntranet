@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: availability is separate from detail access for direct reads and search
+ok 1 - availability is separate from detail access for direct reads and search
+  ---
+  duration_ms: 357.1449
+  ...
+# Subtest: a live group detail grant enables details, and removal revokes it on the same JWT
+ok 2 - a live group detail grant enables details, and removal revokes it on the same JWT
+  ---
+  duration_ms: 58.3576
+  ...
+# Subtest: JSON, CSV, XLSX, PDF, HTML and ICS reports redact details and carry area-local time
+ok 3 - JSON, CSV, XLSX, PDF, HTML and ICS reports redact details and carry area-local time
+  ---
+  duration_ms: 1763.2248
+  ...
+# Subtest: private-safe room device pairing is single-use, room-scoped and revocable
+ok 4 - private-safe room device pairing is single-use, room-scoped and revocable
+  ---
+  duration_ms: 135.2331
+  ...
+# Subtest: maintenance closures show Closed on a paired display and cancellation restores availability
+ok 5 - maintenance closures show Closed on a paired display and cancellation restores availability
+  ---
+  duration_ms: 128.5441
+  ...
+# Subtest: paired displays include the next future reservation and remain Closed when a room is deactivated
+ok 6 - paired displays include the next future reservation and remain Closed when a room is deactivated
+  ---
+  duration_ms: 109.737
+  ...
+# Subtest: availability omits superseded revisions while authorised reports and history retain them
+ok 7 - availability omits superseded revisions while authorised reports and history retain them
+  ---
+  duration_ms: 139.2148
+  ...
+# Subtest: CSV neutralises formula/control prefixes and XLSX retains them as literal strings
+ok 8 - CSV neutralises formula/control prefixes and XLSX retains them as literal strings
+  ---
+  duration_ms: 513.7339
+  ...
+# Subtest: future availability review and historical retention are enforced through HTTP
+ok 9 - future availability review and historical retention are enforced through HTTP
+  ---
+  duration_ms: 75.6541
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6606.0694

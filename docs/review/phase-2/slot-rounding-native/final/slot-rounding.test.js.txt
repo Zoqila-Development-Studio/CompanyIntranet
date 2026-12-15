@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: alignment modes preserve existing free entry and explicit legacy strict policy
+ok 1 - alignment modes preserve existing free entry and explicit legacy strict policy
+  ---
+  duration_ms: 1.5477
+  ...
+# Subtest: outward rounding follows the configured opening phase without mutating the original interval
+ok 2 - outward rounding follows the configured opening phase without mutating the original interval
+  ---
+  duration_ms: 43.0134
+  ...
+# Subtest: aligned intervals remain exact and an aligned zero duration becomes one whole slot
+ok 3 - aligned intervals remain exact and an aligned zero duration becomes one whole slot
+  ---
+  duration_ms: 2.6348
+  ...
+# Subtest: whole-second and sub-minute slots retain their exact UTC boundaries
+ok 4 - whole-second and sub-minute slots retain their exact UTC boundaries
+  ---
+  duration_ms: 1.1802
+  ...
+# Subtest: overnight post-midnight ranges use the previous operating date
+ok 5 - overnight post-midnight ranges use the previous operating date
+  ---
+  duration_ms: 3.7684
+  ...
+# Subtest: repeated local hours keep the requested UTC fold instead of silently switching offsets
+ok 6 - repeated local hours keep the requested UTC fold instead of silently switching offsets
+  ---
+  duration_ms: 2.6229
+  ...
+# Subtest: inverted or invalid timestamps are rejected before quantization
+ok 7 - inverted or invalid timestamps are rejected before quantization
+  ---
+  duration_ms: 0.8725
+  ...
+# Subtest: spring and non-hour DST transitions follow the same elapsed UTC slots as the native calendar
+ok 8 - spring and non-hour DST transitions follow the same elapsed UTC slots as the native calendar
+  ---
+  duration_ms: 2.0702
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 534.4001

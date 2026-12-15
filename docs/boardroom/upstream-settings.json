@@ -1,0 +1,2087 @@
+[
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 34,
+    "default": "$enable_periods = FALSE;  // Default value for new areas"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 50,
+    "default": "$resolution = (30 * 60);  // DEFAULT VALUE FOR NEW AREAS"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 55,
+    "default": "$force_resolution = FALSE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 59,
+    "default": "$default_duration = (60 * 60);  // DEFAULT VALUE FOR NEW AREAS"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 64,
+    "default": "$default_duration_all_day = FALSE;  // DEFAULT VALUE FOR NEW AREAS"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 79,
+    "default": "$morningstarts         = 7;   // must be integer in range 0-23"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 80,
+    "default": "$morningstarts_minutes = 0;   // must be integer in range 0-59"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 83,
+    "default": "$eveningends           = 18;  // must be integer in range 0-23"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 84,
+    "default": "$eveningends_minutes   = 30;   // must be integer in range 0-59"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 121,
+    "default": "$periods[] = \"Period 1\";"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 122,
+    "default": "$periods[] = \"Period 2\";"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 163,
+    "default": "$min_create_ahead_enabled = FALSE;    // set to TRUE to enforce a minimum advance booking time"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 164,
+    "default": "$max_create_ahead_enabled = FALSE;    // set to TRUE to enforce a maximum advance booking time"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 167,
+    "default": "$min_delete_ahead_enabled = FALSE;    // set to TRUE to enforce a minimum advance booking time"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 168,
+    "default": "$max_delete_ahead_enabled = FALSE;    // set to TRUE to enforce a maximum advance booking time"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 180,
+    "default": "$min_create_ahead_secs = 0;           // (seconds) cannot book in the past"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 181,
+    "default": "$max_create_ahead_secs = 60*60*24*7;  // (seconds) no more than one week ahead"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 184,
+    "default": "$min_delete_ahead_secs = 0;           // (seconds) cannot book in the past"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 185,
+    "default": "$max_delete_ahead_secs = 60*60*24*7;  // (seconds) no more than one week ahead"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 201,
+    "default": "$max_duration_enabled = FALSE; // Set to TRUE if you want to enforce a maximum duration"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 202,
+    "default": "$max_duration_secs = 60*60*2;  // (seconds) - when using \"times\""
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 203,
+    "default": "$max_duration_periods = 2;     // (periods) - when using \"periods\""
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 213,
+    "default": "$max_per_interval_area_enabled['day']    = FALSE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 214,
+    "default": "$max_per_interval_area['day'] = 1;      // max 1 bookings per day in an area"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 216,
+    "default": "$max_per_interval_area_enabled['week']   = FALSE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 217,
+    "default": "$max_per_interval_area['week'] = 5;     // max 5 bookings per week in an area"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 219,
+    "default": "$max_per_interval_area_enabled['month']  = FALSE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 220,
+    "default": "$max_per_interval_area['month'] = 10;   // max 10 bookings per month in an area"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 222,
+    "default": "$max_per_interval_area_enabled['year']   = FALSE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 223,
+    "default": "$max_per_interval_area['year'] = 50;    // max 50 bookings per year in an area"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 225,
+    "default": "$max_per_interval_area_enabled['future'] = FALSE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 226,
+    "default": "$max_per_interval_area['future'] = 100; // max 100 bookings in the future in an area"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 235,
+    "default": "$max_secs_per_interval_area_enabled['day']    = false;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 236,
+    "default": "$max_secs_per_interval_area['day'] = 60*60*2;      // max 2 hours per day in total"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 238,
+    "default": "$max_secs_per_interval_area_enabled['week']   = false;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 239,
+    "default": "$max_secs_per_interval_area['week'] = 60*60*10;    // max 10 hours per week in total"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 241,
+    "default": "$max_secs_per_interval_area_enabled['month']  = false;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 242,
+    "default": "$max_secs_per_interval_area['month'] = 60*60*25;   // max 25 hours per month in total"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 244,
+    "default": "$max_secs_per_interval_area_enabled['year']   = false;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 245,
+    "default": "$max_secs_per_interval_area['year'] = 60*60*100;   // max 100 hours per year in total"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 247,
+    "default": "$max_secs_per_interval_area_enabled['future'] = false;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 248,
+    "default": "$max_secs_per_interval_area['future'] = 60*60*100; // max 100 hours in the future in total"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 259,
+    "default": "$times_along_top = false;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 275,
+    "default": "$private_enabled = FALSE;  // DEFAULT VALUE FOR NEW AREAS"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 279,
+    "default": "$private_mandatory = FALSE;  // DEFAULT VALUE FOR NEW AREAS"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 284,
+    "default": "$private_default = FALSE;  // DEFAULT VALUE FOR NEW AREAS"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 289,
+    "default": "$private_override = \"none\";  // DEFAULT VALUE FOR NEW AREAS"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 307,
+    "default": "$approval_enabled = FALSE;  // Set to TRUE to enable booking approval"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 311,
+    "default": "$reminders_enabled = TRUE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 319,
+    "default": "$confirmation_enabled = TRUE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 324,
+    "default": "$confirmed_default = TRUE;"
+  },
+  {
+    "source": "web/areadefaults.inc.php",
+    "line": 333,
+    "default": "$default_type = \"I\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 28,
+    "default": "$debug = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 34,
+    "default": "$debug_opcache_reset = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 41,
+    "default": "$logger_settings['channel_name'] = 'MRBS';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 44,
+    "default": "$logger_settings['mail']['enabled'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 47,
+    "default": "$logger_settings['mail']['from'] = 'logging@your.org';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 50,
+    "default": "$logger_settings['mail']['to'] = 'logging@your.org';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 53,
+    "default": "$logger_settings['mail']['level'] = \\Psr\\Log\\LogLevel::ERROR;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 56,
+    "default": "$logger_settings['stream']['browser'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 59,
+    "default": "$logger_settings['stream']['console'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 91,
+    "default": "$zoneinfo_update = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 95,
+    "default": "$zoneinfo_outlook_compatible = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 101,
+    "default": "$zoneinfo_expiry = 60*60*24*7;    // 7 days"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 108,
+    "default": "$dbsys = \"mysql\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 113,
+    "default": "$db_host = \"localhost\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 118,
+    "default": "$db_database = \"mrbs\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 124,
+    "default": "$db_login = \"mrbs\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 126,
+    "default": "$db_password = 'mrbs-password';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 129,
+    "default": "$db_tbl_prefix = \"mrbs_\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 136,
+    "default": "$db_persist = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 139,
+    "default": "$db_retries = 2;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 141,
+    "default": "$db_delay = 750; // milliseconds"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 152,
+    "default": "$db_options['mysql']['ssl_ca'] = null;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 155,
+    "default": "$db_options['mysql']['ssl_capath'] = null;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 158,
+    "default": "$db_options['mysql']['ssl_cert'] = null;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 162,
+    "default": "$db_options['mysql']['ssl_cipher'] = null;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 165,
+    "default": "$db_options['mysql']['ssl_key'] = null;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 168,
+    "default": "$db_options['mysql']['ssl_verify_server_cert'] = null;  // boolean"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 193,
+    "default": "$ini_directives = [];"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 203,
+    "default": "$multisite = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 204,
+    "default": "$default_site = '';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 206,
+    "default": "$mrbs_admin = \"Your Administrator\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 207,
+    "default": "$mrbs_admin_email = \"admin_email@your.org\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 218,
+    "default": "$mrbs_company = \"Your Company\";   // This line must always be uncommented ($mrbs_company is used in various places)"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 262,
+    "default": "$theme = \"default\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 315,
+    "default": "$ignore_gaps_between_periods = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 331,
+    "default": "$max_per_interval_global_enabled['day']    = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 332,
+    "default": "$max_per_interval_global['day'] = 1;      // max 1 booking per day in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 334,
+    "default": "$max_per_interval_global_enabled['week']   = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 335,
+    "default": "$max_per_interval_global['week'] = 5;     // max 5 bookings per week in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 337,
+    "default": "$max_per_interval_global_enabled['month']  = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 338,
+    "default": "$max_per_interval_global['month'] = 10;   // max 10 bookings per month in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 340,
+    "default": "$max_per_interval_global_enabled['year']   = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 341,
+    "default": "$max_per_interval_global['year'] = 50;    // max 50 bookings per year in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 343,
+    "default": "$max_per_interval_global_enabled['future'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 344,
+    "default": "$max_per_interval_global['future'] = 100; // max 100 bookings in the future in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 353,
+    "default": "$max_secs_per_interval_global_enabled['day']    = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 354,
+    "default": "$max_secs_per_interval_global['day'] = 60*60*2;      // max 2 hours per day in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 356,
+    "default": "$max_secs_per_interval_global_enabled['week']   = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 357,
+    "default": "$max_secs_per_interval_global['week'] = 60*60*10;    // max 10 hours per week in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 359,
+    "default": "$max_secs_per_interval_global_enabled['month']  = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 360,
+    "default": "$max_secs_per_interval_global['month'] = 60*60*25;   // max 25 hours per month in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 362,
+    "default": "$max_secs_per_interval_global_enabled['year']   = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 363,
+    "default": "$max_secs_per_interval_global['year'] = 60*60*100;   // max 100 hours per year in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 365,
+    "default": "$max_secs_per_interval_global_enabled['future'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 366,
+    "default": "$max_secs_per_interval_global['future'] = 60*60*100; // max 100 hours in the future in total"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 374,
+    "default": "$max_booking_date_enabled = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 375,
+    "default": "$max_booking_date = \"2012-07-23\";  // Must be a string in the format \"yyyy-mm-dd\""
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 383,
+    "default": "$min_booking_date_enabled = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 384,
+    "default": "$min_booking_date = \"2012-04-23\";  // Must be a string in the format \"yyyy-mm-dd\""
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 390,
+    "default": "$approved_bookings_cannot_be_changed = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 394,
+    "default": "$prevent_simultaneous_bookings = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 397,
+    "default": "$max_simultaneous_bookings = 1;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 403,
+    "default": "$simultaneous_ignore_other_areas = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 406,
+    "default": "$prevent_invalid_types = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 411,
+    "default": "$invalid_types_days = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 418,
+    "default": "$periods_booking_opens = '00:00';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 432,
+    "default": "$measure_max_to_start_time = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 435,
+    "default": "$prevent_booking_on_holidays = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 438,
+    "default": "$prevent_booking_on_weekends = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 441,
+    "default": "$exempt_types['max_create_ahead'] = []; // Exempt from checks on the maximum time ahead for creating bookings"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 442,
+    "default": "$exempt_types['max_duration_periods'] = []; // Exempt from checks on the maximum duration in periods mode"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 443,
+    "default": "$exempt_types['max_duration_secs'] = []; // Exempt from checks on the maximum duration in times mode"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 444,
+    "default": "$exempt_types['max_length'] = []; // Exempt from checks on the total length of bookings"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 445,
+    "default": "$exempt_types['max_number'] = []; // Exempt from checks on the total number of bookings"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 460,
+    "default": "$max_slots_for_year_view = 4;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 463,
+    "default": "$weekstarts = 0;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 467,
+    "default": "$year_start = 1;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 470,
+    "default": "$weekdays = array(1, 2, 3, 4, 5);"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 473,
+    "default": "$style_weekends = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 481,
+    "default": "$holidays = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 490,
+    "default": "$hidden_days = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 493,
+    "default": "$display_timezone = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 496,
+    "default": "$autoscroll = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 499,
+    "default": "$search[\"count\"] = 20;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 504,
+    "default": "$refresh_rate = 0;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 508,
+    "default": "$ajax_refresh_rate = 10;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 514,
+    "default": "$prefetch_refresh_rate = 30;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 517,
+    "default": "$kiosk_refresh_rate = 300; // 5 minutes"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 520,
+    "default": "$kiosk_mode_enabled = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 523,
+    "default": "$kiosk_default_mode = 'room';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 527,
+    "default": "$kiosk_QR_code = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 530,
+    "default": "$kiosk_exit_dialog_timeout = 10; // seconds"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 533,
+    "default": "$kiosk_exit_page_timeout = 10; // seconds"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 539,
+    "default": "$monthly_view_entries_details = \"both\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 546,
+    "default": "$view_week_number = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 551,
+    "default": "$mincals_week_numbers = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 555,
+    "default": "$display_mincals = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 560,
+    "default": "$display_mincals_above = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 564,
+    "default": "$show_slot_endtime = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 569,
+    "default": "$row_labels_both_sides = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 573,
+    "default": "$column_labels_both_ends = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 576,
+    "default": "$show_timeline = true;  // normal mode"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 577,
+    "default": "$show_timeline_kiosk = false;  // kiosk mode"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 584,
+    "default": "$show_registration_level = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 588,
+    "default": "$default_view = \"day\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 592,
+    "default": "$default_view_all = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 596,
+    "default": "$always_offer_view_all = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 602,
+    "default": "$default_room = 0;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 608,
+    "default": "$clipped_month = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 613,
+    "default": "$month_cell_scrolling = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 619,
+    "default": "$max_content_length = 20;  // characters"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 623,
+    "default": "$text_input_max = 70;  // characters"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 638,
+    "default": "$autocomplete_length_breaks = array(25, 250, 2500);"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 642,
+    "default": "$excel_default_orientation = 'portrait';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 649,
+    "default": "$excel_default_paper = 'A4';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 653,
+    "default": "$pdf_default_orientation = 'portrait';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 657,
+    "default": "$pdf_default_paper = 'A4';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 661,
+    "default": "$state_save = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 670,
+    "default": "$state_duration = 0;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 673,
+    "default": "$sort_users_by_last_name = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 679,
+    "default": "$view_all_always_go_to_day_view = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 724,
+    "default": "$datetime_formats['date'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 732,
+    "default": "$datetime_formats['datepicker'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 737,
+    "default": "$datetime_formats['date_and_time'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 743,
+    "default": "$datetime_formats['date_and_time_help'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 749,
+    "default": "$datetime_formats['date_and_time_report'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 755,
+    "default": "$datetime_formats['date_holiday'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 761,
+    "default": "$datetime_formats['date_search'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 767,
+    "default": "$datetime_formats['day_name'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 772,
+    "default": "$datetime_formats['day_name_edit'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 777,
+    "default": "$datetime_formats['month_name_year_view'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 784,
+    "default": "$datetime_formats['range_datetime'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 790,
+    "default": "$datetime_formats['time'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 796,
+    "default": "$datetime_formats['timezone'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 801,
+    "default": "$datetime_formats['view_day'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 807,
+    "default": "$datetime_formats['view_month'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 813,
+    "default": "$datetime_formats['view_week_day_month'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 819,
+    "default": "$datetime_formats['view_week_day_date_month'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 827,
+    "default": "$datetime_formats['view_week'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 833,
+    "default": "$datetime_formats['week_number'] = array("
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 840,
+    "default": "$force_strftime = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 869,
+    "default": "$default_duration_periods = 1; // Number of periods"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 872,
+    "default": "$max_rep_entrys = 365 + 1;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 875,
+    "default": "$default_report_days = 60;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 879,
+    "default": "$include_registered_by = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 882,
+    "default": "$include_registrant_username = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 884,
+    "default": "$show_plus_link = false;   // Change to true to always show the (+) link as in"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 896,
+    "default": "$get_display_names_all_at_once = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 900,
+    "default": "$message_allowed_tags = [];"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 913,
+    "default": "$is_private_field['entry.name'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 914,
+    "default": "$is_private_field['entry.description'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 915,
+    "default": "$is_private_field['entry.create_by'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 916,
+    "default": "$is_private_field['entry.modified_by'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 931,
+    "default": "$reminder_interval = 60*60*24*2;  // 2 working days"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 934,
+    "default": "$working_days = array(1,2,3,4,5);  // Mon-Fri"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 994,
+    "default": "$datalist_options = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1011,
+    "default": "$is_mandatory_field = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1025,
+    "default": "$is_mandatory_field['users.display_name'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1047,
+    "default": "$enable_registration = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1051,
+    "default": "$enable_registration_users = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1054,
+    "default": "$allow_registration_default = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1056,
+    "default": "$registrant_limit_enabled_default = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1058,
+    "default": "$registrant_limit_default = 1;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1060,
+    "default": "$registration_opens_enabled_default = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1062,
+    "default": "$registration_opens_default = 60*60*24*14; // 2 weeks"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1064,
+    "default": "$registration_closes_enabled_default = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1066,
+    "default": "$registration_closes_default = 0;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1073,
+    "default": "$skip_default = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1088,
+    "default": "$edit_entry_field_order = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1094,
+    "default": "$report_search_field_order = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1098,
+    "default": "$report_presentation_field_order = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1108,
+    "default": "$auth[\"type\"] = \"db\"; // How to validate the user/password. One of"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1113,
+    "default": "$auth[\"session\"] = \"php\"; // How to get and keep the user ID. One of"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1121,
+    "default": "$auth[\"session_cookie\"][\"secret\"] = \"This isn't a very good secret!\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1123,
+    "default": "$auth[\"session_cookie\"][\"session_expire_time\"] = (60*60*24*30); // 30 days"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1127,
+    "default": "$auth[\"session_cookie\"][\"include_ip\"] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1130,
+    "default": "$auth[\"session_cookie\"][\"hash_algorithm\"] = 'sha512';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1142,
+    "default": "$auth['session_php']['use_internal_php_handler'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1146,
+    "default": "$auth[\"session_php\"][\"session_name\"] = 'MRBS_SESSID';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1155,
+    "default": "$auth[\"session_php\"][\"session_expire_time\"] = (60*60*24*30); // 30 days"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1164,
+    "default": "$auth[\"session_php\"][\"inactivity_expire_time\"] = 0; // seconds"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1170,
+    "default": "$auth[\"session_php\"][\"user_refresh_interval\"] = 24*3600;  // seconds"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1177,
+    "default": "$auth[\"session_php\"][\"store_key_in_cookie\"] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1185,
+    "default": "$cookie_samesite_lax = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1202,
+    "default": "$auth[\"admin\"][] = \"127.0.0.1\";     // localhost IP address. Useful with IP sessions."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1203,
+    "default": "$auth[\"admin\"][] = \"administrator\"; // A username from the user list. Useful"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1212,
+    "default": "$auth[\"user\"][\"administrator\"] = \"secret\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1213,
+    "default": "$auth[\"user\"][\"alice\"] = \"a\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1214,
+    "default": "$auth[\"user\"][\"bob\"] = \"b\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1217,
+    "default": "$auth[\"realm\"]  = \"mrbs\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1224,
+    "default": "$auth[\"auth_basic\"][\"passwd_file\"] = \"/etc/httpd/htpasswd\"; // Location of the password file"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1227,
+    "default": "$auth[\"prog\"]   = \"\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1228,
+    "default": "$auth[\"params\"] = \"\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1234,
+    "default": "$max_level = 2;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1236,
+    "default": "$min_user_viewing_level = 2;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1238,
+    "default": "$min_user_editing_level = 2;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1240,
+    "default": "$min_booking_admin_level = 2;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1253,
+    "default": "$auth['cas']['host']    = 'cas.example.com';  // Full hostname of your CAS Server"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1254,
+    "default": "$auth['cas']['port']    = 443;  // CAS server port (integer). Normally for a https server it's 443"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1255,
+    "default": "$auth['cas']['context'] = '/cas';  // Context of the CAS Server"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1268,
+    "default": "$auth['cas']['ca_cert_path'] = '/path/to/cachain.pem';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1273,
+    "default": "$auth['cas']['no_server_validation'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1283,
+    "default": "$auth['cas']['debug']   = false;  // Set to true to enable debug output. Disable for production."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1291,
+    "default": "$auth['db']['protected_fields'] = array('level', 'name', 'display_name');"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1293,
+    "default": "$auth['db']['reset_key_expiry'] = 60*60*24; // seconds"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1298,
+    "default": "$auth['db']['prevent_deletion_of_users_in_bookings'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1300,
+    "default": "$auth['db']['unique_email'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1307,
+    "default": "$auth['db_ext']['db_system'] = 'mysql';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1312,
+    "default": "$auth['db_ext']['db_host'] = 'localhost';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1316,
+    "default": "$auth['db_ext']['db_username'] = 'authuser';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1317,
+    "default": "$auth['db_ext']['db_password'] = 'authpass';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1318,
+    "default": "$auth['db_ext']['db_name'] = 'authdb';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1319,
+    "default": "$auth['db_ext']['db_table'] = 'users';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1320,
+    "default": "$auth['db_ext']['column_name_username'] = 'name';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1321,
+    "default": "$auth['db_ext']['column_name_display_name'] = 'display_name';  // optional"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1322,
+    "default": "$auth['db_ext']['column_name_password'] = 'password';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1323,
+    "default": "$auth['db_ext']['column_name_email'] = 'email';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1328,
+    "default": "$auth['db_ext']['password_format'] = 'md5';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1353,
+    "default": "$ldap_v3 = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1357,
+    "default": "$ldap_tls = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1400,
+    "default": "$ldap_filter_user_attr = \"memberuid\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1417,
+    "default": "$ldap_get_user_email = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1420,
+    "default": "$ldap_email_attrib = 'mail';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1424,
+    "default": "$ldap_name_attrib = 'cn';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1434,
+    "default": "$ldap_group_member_attrib = 'memberof';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1439,
+    "default": "$ldap_unbind_between_attempts = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1445,
+    "default": "$ldap_suppress_invalid_credentials = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1448,
+    "default": "$ldap_debug = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1452,
+    "default": "$ldap_debug_attributes = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1457,
+    "default": "$imap_host = \"imap-server-name\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1459,
+    "default": "$imap_port = \"143\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1462,
+    "default": "$auth[\"imap_php\"][\"hostname\"] = \"localhost\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1481,
+    "default": "$pop3_host = \"pop3-server-name\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1483,
+    "default": "$pop3_port = \"110\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1486,
+    "default": "$auth['smtp']['server'] = 'myserver.example.org';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1490,
+    "default": "$auth['joomla']['rel_path'] = '..';   // Path to the Joomla! installation relative to MRBS."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1503,
+    "default": "$auth['joomla']['admin_access_levels'] = array(); // Can either be a single integer, or an array of integers."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1506,
+    "default": "$auth['joomla']['user_access_levels'] = array(); // Can either be a single integer, or an array of integers."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1511,
+    "default": "$auth['saml']['ssp_path'] = '/opt/simplesamlphp';  // must be an absolute and not a relative path"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1512,
+    "default": "$auth['saml']['authsource'] = 'default-sp';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1513,
+    "default": "$auth['saml']['attr']['username'] = 'sAMAccountName';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1514,
+    "default": "$auth['saml']['attr']['mail'] = 'mail';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1515,
+    "default": "$auth['saml']['attr']['givenName'] = 'givenname';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1516,
+    "default": "$auth['saml']['attr']['surname'] = 'sn';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1521,
+    "default": "$auth['saml']['admin']['memberOf'] = ['CN=Domain Admins,CN=Users,DC=example,DC=com'];"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1526,
+    "default": "$auth['saml']['disable_mrbs_session_init'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1538,
+    "default": "$auth['wix']['site_url'] = \"https://example.com/\";  // The URL of your WIX site"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1541,
+    "default": "$auth['wix']['mrbs_api_key'] = \"\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1544,
+    "default": "$auth['wix']['mrbs_api_key_secret_name'] = \"MRBS_API_key\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1550,
+    "default": "$auth['wix']['admin_badge'] = \"MRBS Admin\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1554,
+    "default": "$auth['wix']['display_name_property'] = 'name';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1560,
+    "default": "$auth['wix']['limit'] = 500;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1564,
+    "default": "$auth['wix']['debug'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1567,
+    "default": "$auth['wordpress']['rel_path'] = '..';   // Path to the WordPress installation relative to MRBS."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1577,
+    "default": "$auth['wordpress']['admin_roles'] = 'administrator';  // can also be an array, eg = array('administrator', 'mrbs_admin');"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1580,
+    "default": "$auth['wordpress']['user_roles'] = array('subscriber', 'contributor', 'author', 'editor', 'administrator');"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1584,
+    "default": "$auth['wordpress']['blacklisted_roles'] = array();"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1591,
+    "default": "$domain_name = 'example.com';  // Set to your domain name"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1608,
+    "default": "$auth['allow_local_part_email'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1611,
+    "default": "$auth['allow_anonymous_booking'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1615,
+    "default": "$auth['only_admin_can_book'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1625,
+    "default": "$auth['only_admin_can_book_before'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1629,
+    "default": "$auth['only_admin_can_book_repeat'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1633,
+    "default": "$auth['only_admin_can_book_multiday'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1638,
+    "default": "$auth['only_admin_can_select_multiroom'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1642,
+    "default": "$auth['only_admin_can_copy_others_entries'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1648,
+    "default": "$auth['only_admin_can_see_other_users'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1652,
+    "default": "$auth['show_registrant_names'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1657,
+    "default": "$auth['show_registrant_names_in_calendar'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1662,
+    "default": "$auth['show_registrant_names_in_public_calendar'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1665,
+    "default": "$auth['users_can_register_others'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1668,
+    "default": "$auth['users_can_delete_others_registrations'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1672,
+    "default": "$auth['admin_can_only_book_for_self'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1675,
+    "default": "$auth['admin_must_obey_policies'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1678,
+    "default": "$auth['admin_only_types'] = array();  // eg array('E');"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1682,
+    "default": "$auth['deny_public_access'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1686,
+    "default": "$auth['force_private_for_guests'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1690,
+    "default": "$auth['show_bulk_delete'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1696,
+    "default": "$auth['allow_custom_html'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1702,
+    "default": "$allow_cli = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1707,
+    "default": "$auth['log_credentials'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1718,
+    "default": "$mail_settings['from'] = 'admin_email@your.org';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1724,
+    "default": "$mail_settings['use_from_for_all_mail'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1728,
+    "default": "$mail_settings['use_reply_to'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1736,
+    "default": "$mail_settings['organizer'] = 'mrbs@your.org';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1740,
+    "default": "$mail_settings['recipients'] = 'admin_email@your.org';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1744,
+    "default": "$mail_settings['cc'] = '';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1749,
+    "default": "$mail_settings['treat_cc_as_to'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1760,
+    "default": "$mail_settings['admin_on_bookings']      = false;  // the addresses defined by $mail_settings['recipients'] below"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1761,
+    "default": "$mail_settings['area_admin_on_bookings'] = false;  // the area administrator"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1762,
+    "default": "$mail_settings['room_admin_on_bookings'] = false;  // the room administrator"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1763,
+    "default": "$mail_settings['booker']                 = false;  // the person making the booking"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1764,
+    "default": "$mail_settings['book_admin_on_approval'] = false;  // the booking administrator when booking approval is enabled"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1781,
+    "default": "$mail_settings['on_new']    = true;   // when an entry is created"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1782,
+    "default": "$mail_settings['on_change'] = false;  // when an entry is changed"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1783,
+    "default": "$mail_settings['on_delete'] = false;  // when an entry is deleted"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1788,
+    "default": "$mail_settings['allow_no_mail']        = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1789,
+    "default": "$mail_settings['allow_admins_no_mail'] = false;  // Ignored if 'allow_no_mail' is true"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1790,
+    "default": "$mail_settings['no_mail_default'] = false; // Default value for the 'no mail' checkbox."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1799,
+    "default": "$mail_settings['details']   = false; // Set to true if you want full booking details;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1801,
+    "default": "$mail_settings['html']      = false; // Set to true if you want HTML mail"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1802,
+    "default": "$mail_settings['icalendar'] = false; // Set to true to include iCalendar details"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1818,
+    "default": "$mail_settings['admin_lang'] = 'en';   // Default is 'en'."
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1831,
+    "default": "$mail_settings['domain'] = '';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1835,
+    "default": "$mail_settings['username_suffix'] = '';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1842,
+    "default": "$mail_settings['admin_backend'] = 'mail';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1850,
+    "default": "$sendmail_settings['path'] = '/usr/bin/sendmail';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1853,
+    "default": "$sendmail_settings['args'] = '';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1860,
+    "default": "$mail_settings['qmail']['qmail-inject-path'] = '/usr/bin/qmail-inject';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1867,
+    "default": "$smtp_settings['host'] = 'localhost';  // SMTP server"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1868,
+    "default": "$smtp_settings['port'] = 25;           // SMTP port number"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1869,
+    "default": "$smtp_settings['auth'] = false;        // Whether to use SMTP authentication"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1870,
+    "default": "$smtp_settings['secure'] = '';         // Encryption method: '', 'tls' or 'ssl' - note that 'tls' means TLS is used even if the SMTP"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1874,
+    "default": "$smtp_settings['username'] = '';       // Username (if using authentication)"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1875,
+    "default": "$smtp_settings['password'] = '';       // Password (if using authentication)"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1881,
+    "default": "$smtp_settings['hostname'] = '';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1886,
+    "default": "$smtp_settings['helo'] = '';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1888,
+    "default": "$smtp_settings['disable_opportunistic_tls'] = false; // Set this to true to disable"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1894,
+    "default": "$smtp_settings['ssl_verify_peer'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1895,
+    "default": "$smtp_settings['ssl_verify_peer_name'] = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1896,
+    "default": "$smtp_settings['ssl_allow_self_signed'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1903,
+    "default": "$mail_settings['ics_filename'] = \"booking\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1911,
+    "default": "$mail_settings['rate_limit'] = 0;  // emails per second (float or int)"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1917,
+    "default": "$mail_settings['debug'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1919,
+    "default": "$mail_settings['debug_output'] = 'log';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1923,
+    "default": "$mail_settings['disabled'] = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1934,
+    "default": "$disable_automatic_language_changing = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1941,
+    "default": "$default_language_tokens = \"en\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1948,
+    "default": "$override_locale = \"\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1955,
+    "default": "$faqfilelang = \"\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1958,
+    "default": "$cli_language = \"en\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1962,
+    "default": "$language_debug = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1985,
+    "default": "$default_sortby = 'r';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1988,
+    "default": "$default_sumby = 'd';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1991,
+    "default": "$report_filename  = \"report\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1992,
+    "default": "$search_filename  = \"search\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1993,
+    "default": "$summary_filename = \"summary\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 1999,
+    "default": "$csv_row_sep = \"\\n\";  // Separator between rows/records"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2000,
+    "default": "$csv_col_sep = \",\";   // Separator between columns/fields"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2008,
+    "default": "$csv_charset = 'utf-8';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2009,
+    "default": "$csv_bom = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2016,
+    "default": "$report_unauthenticated_get_enabled = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2020,
+    "default": "$report_keys_enabled = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2023,
+    "default": "$report_keys = [];  // An array of strings"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2027,
+    "default": "$report_open_areas = []; // An array of integer area ids"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2028,
+    "default": "$report_open_rooms = []; // An array of integer room ids"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2037,
+    "default": "$default_area_room_delimiter = '/';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2040,
+    "default": "$default_import_source = 'file';"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2043,
+    "default": "$default_import_past = true;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2049,
+    "default": "$partstat_accepted = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2075,
+    "default": "$booking_types[] = \"E\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2076,
+    "default": "$booking_types[] = \"I\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2083,
+    "default": "$default_name = \"\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2088,
+    "default": "$default_name_display_name = false;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2091,
+    "default": "$default_description = \"\";"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2101,
+    "default": "$del_entries_ajax_batch_size = 5000;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2105,
+    "default": "$del_entries_parallel_requests = 2;"
+  },
+  {
+    "source": "web/systemdefaults.inc.php",
+    "line": 2113,
+    "default": "$git_command = \"git\";"
+  },
+  {
+    "source": "web/config.inc.php-sample",
+    "line": 57,
+    "default": "$dbsys = \"mysql\";"
+  },
+  {
+    "source": "web/config.inc.php-sample",
+    "line": 62,
+    "default": "$db_host = \"localhost\";"
+  },
+  {
+    "source": "web/config.inc.php-sample",
+    "line": 67,
+    "default": "$db_database = \"mrbs\";"
+  },
+  {
+    "source": "web/config.inc.php-sample",
+    "line": 73,
+    "default": "$db_login = \"mrbs\";"
+  },
+  {
+    "source": "web/config.inc.php-sample",
+    "line": 75,
+    "default": "$db_password = 'mrbs-password';"
+  },
+  {
+    "source": "web/config.inc.php-sample",
+    "line": 78,
+    "default": "$db_tbl_prefix = \"mrbs_\";"
+  },
+  {
+    "source": "web/config.inc.php-sample",
+    "line": 85,
+    "default": "$db_persist = false;"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "tree": "native",
+    "commit": "7892c866925a7d3253068d4630218aa7f6316b04",
+    "check": "vite",
+    "exitCode": 0
+  },
+  {
+    "tree": "native",
+    "commit": "7892c866925a7d3253068d4630218aa7f6316b04",
+    "check": "models",
+    "exitCode": 0
+  },
+  {
+    "tree": "combined",
+    "commit": "c6883ccf21779aee54289612684b4f346751d425",
+    "check": "typescript",
+    "exitCode": 0
+  },
+  {
+    "tree": "combined",
+    "commit": "c6883ccf21779aee54289612684b4f346751d425",
+    "check": "vite",
+    "exitCode": 0
+  },
+  {
+    "tree": "combined",
+    "commit": "c6883ccf21779aee54289612684b4f346751d425",
+    "check": "models",
+    "exitCode": 0
+  }
+]

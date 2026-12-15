@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Admin room metadata fields remain usable on desktop and tablet",
+    "Invalid contact rejects the whole update and preserves unsaved form text",
+    "Server-confirmed save preserves description/order and normalises duplicate contact addresses",
+    "Area contact/order controls persist independently of room metadata",
+    "Area and room sort keys take precedence over names in employee filters",
+    "Employee metadata is escaped text, with no injected image/script or external resource request",
+    "Matching a contact email does not grant employee room-management access",
+    "Employee metadata fits desktop and narrow mobile layouts",
+    "No uncaught browser errors"
+  ],
+  "errors": [],
+  "externalRequests": []
+}

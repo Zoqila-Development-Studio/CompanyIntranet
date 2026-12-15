@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "A new room inherits the selected area\u2019s mapped periods and three-unit duration limit",
+    "Changing the draft area refreshes inherited untimed units and the absent period limit",
+    "An explicit draft limit override survives area changes without silently reverting to inheritance",
+    "Draft-only inspection makes no room/area writes and raises no browser errors"
+  ],
+  "errors": [],
+  "bookingWrites": 0,
+  "productionRequests": 0
+}

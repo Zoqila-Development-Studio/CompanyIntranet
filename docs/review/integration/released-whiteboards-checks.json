@@ -1,0 +1,26 @@
+{
+  "source": "87591a1e7f06301087e9350276f9672338b65777",
+  "phase1": "99bed941161555dd1b4f96f5b8e95e8b6d75a0a2",
+  "phase2": "e5245d4479946b0d27bd0a18d099e7a7cf89b330",
+  "phase3": "a0e43c500dc9f3fa78b31e0a2163eecf64326bfc",
+  "minimumNode": "22.12.0",
+  "backendTests": 126,
+  "frontendFlows": {
+    "navigation": 15,
+    "workspace": 13,
+    "whiteboards": 16,
+    "calendar": 18
+  },
+  "typeScript": "passed separately",
+  "viteBuild": "passed separately",
+  "nativeRoomFieldSourceMatches": {
+    "src/components/BookingRoomFields.tsx": "711e3624b7be573afe0271b9c13c8c9f40247ed8",
+    "src/components/BookingAdmin.tsx": "f082f1b6269724e9ecadd7c0a2caca12405c6c48",
+    "src/pages/Boardrooms.tsx": "884a84794be58250903c09734c1ed81299d3846a",
+    "backend/src/booking/room-fields.js": "3eb8cc756405cbbec08012f32584c347fe0b2172",
+    "backend/src/booking/room-field-values.js": "20e21d136580a5a939f53cdf5dc5197a206595f6",
+    "backend/src/booking/routes.js": "8e99bd07a33ce0858f6b3c7ec609a67006523328",
+    "backend/src/booking/service.js": "9c878d134c1534077547ed44b3413cf8b0bba6b6"
+  },
+  "bookingProductionDeployment": false
+}

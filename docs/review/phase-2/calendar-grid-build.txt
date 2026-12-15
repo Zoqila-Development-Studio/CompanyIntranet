@@ -1,0 +1,28 @@
+vite v6.2.3 building for production...
+transforming...
+node : Browserslist: caniuse-lite is outdated. Please run:
+At line:2 char:1
++ node ../../../node_modules/vite/bin/vite.js build > ../calendar-grid- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Browserslist: c...ed. Please run::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Routes generated at 2026-12-14T05:47:00.293Z: 0
+WARNING: Empty routes array generated
+✓ 2599 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.48 kB │ gzip:   0.31 kB
+dist/assets/Boardrooms-B8nmsJIn.css      6.58 kB │ gzip:   1.80 kB
+dist/assets/index-CmoTiX-J.css          61.98 kB │ gzip:  11.45 kB
+dist/assets/Boardrooms-DuMZmp7t.js     224.55 kB │ gzip:  65.98 kB
+dist/assets/index-BQyhdsQw.js        1,554.17 kB │ gzip: 462.30 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking:
+https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 13.43s

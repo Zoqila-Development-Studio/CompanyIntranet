@@ -1,0 +1,167 @@
+{
+  "implementationCommit": "7ea5e76",
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "screenshots": 16,
+  "runs": [
+    {
+      "mode": "company-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "loops": 2,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "blank": false,
+          "screenshot": "company-desktop-playwright-1.png"
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "blank": false,
+          "screenshot": "company-desktop-playwright-2.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "blank": false,
+          "screenshot": "company-desktop-puppeteer-1.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "blank": false,
+          "screenshot": "company-desktop-puppeteer-2.png"
+        }
+      ],
+      "consoleErrors": [],
+      "inspected": true
+    },
+    {
+      "mode": "company-tablet",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "loops": 2,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "blank": false,
+          "screenshot": "company-tablet-playwright-1.png"
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "blank": false,
+          "screenshot": "company-tablet-playwright-2.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "blank": false,
+          "screenshot": "company-tablet-puppeteer-1.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "blank": false,
+          "screenshot": "company-tablet-puppeteer-2.png"
+        }
+      ],
+      "consoleErrors": [],
+      "inspected": true
+    },
+    {
+      "mode": "dark-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "loops": 2,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "blank": false,
+          "screenshot": "dark-desktop-playwright-1.png"
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "blank": false,
+          "screenshot": "dark-desktop-playwright-2.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "blank": false,
+          "screenshot": "dark-desktop-puppeteer-1.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "blank": false,
+          "screenshot": "dark-desktop-puppeteer-2.png"
+        }
+      ],
+      "consoleErrors": [],
+      "inspected": true
+    },
+    {
+      "mode": "dark-tablet",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "loops": 2,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "blank": false,
+          "screenshot": "dark-tablet-playwright-1.png"
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "blank": false,
+          "screenshot": "dark-tablet-playwright-2.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "blank": false,
+          "screenshot": "dark-tablet-puppeteer-1.png"
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "blank": false,
+          "screenshot": "dark-tablet-puppeteer-2.png"
+        }
+      ],
+      "consoleErrors": [],
+      "inspected": true
+    }
+  ],
+  "httpErrors": [],
+  "minimumRemainingRequests": 36,
+  "limiter": "Unchanged1000/15minutes; existing window naturally reset at09:26:28 local before final configuration.",
+  "typescript": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "models": {
+    "groups": 36,
+    "exitCode": 0
+  },
+  "settingsAPI": {
+    "groups": 2,
+    "failed": 0
+  },
+  "scope": "Screenshots qualify Year subset only. No production build, deployment or broad matrix completion claim."
+}

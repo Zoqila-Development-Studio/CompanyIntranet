@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Whole-series edits default to keeping actual dates, with time and replacement recurrence controls disabled",
+    "Conflict preview sends an explicit preservation flag, UTC selected time and cohort revision without translating the imported RRULE",
+    "Desktop and touch-enabled tablet layouts fit without horizontal overflow",
+    "Title save keeps every imported occurrence ID, time, exclusion, extra date and overridden notes",
+    "A concurrent change to another occurrence rejects the stale series write while preserving unsaved form text",
+    "Explicit schedule replacement exposes editable original anchor and recurrence controls",
+    "Returning to occurrence scope restores that occurrence and clears replacement recurrence",
+    "No uncaught browser errors"
+  ],
+  "errors": []
+}

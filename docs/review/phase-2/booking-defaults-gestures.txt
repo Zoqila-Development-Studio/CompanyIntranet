@@ -1,0 +1,20 @@
+(node:19784) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS Pointer range selects complete configured slots without shifting the grid
+PASS Day drag creates both selected rooms through the existing atomic batch
+PASS A room that forbids multi-room booking visibly confines the drag to one column
+PASS Releasing outside the timetable cancels selection
+PASS Escape cancels an active range without opening a form
+PASS Private Busy entries expose no writable handles or private titles
+PASS Lower-edge resize saves only after acknowledgement and retains booking details
+PASS Resize clamps to the next reservation and permits adjacent endpoints
+PASS Keyboard edge controls adjust one slot through the same guarded write
+PASS Failed resize restores authoritative data and reports an error without a silent overwrite
+PASS Delayed writes retain the confirmed schedule and disable duplicate adjustments until acknowledgement
+PASS A concurrent writer wins its revision and a stale gesture cannot overwrite its time or details
+PASS Week range creates three daily occurrences at the selected wall times
+PASS Resizing a recurring occurrence preserves the other dates and exceptions
+PASS Repeat-restricted staff selection stays in one day and the form cannot enable repeats
+PASS Removing the current group during a drag denies the write and preserves the authoritative reservation
+PASS Tablet timetable and mobile agenda retain layout containment
+PASS No uncaught browser errors

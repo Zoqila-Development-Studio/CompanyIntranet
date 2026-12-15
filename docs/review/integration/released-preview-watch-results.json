@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "phase2-parity ignores temporary profiles while retaining source watching",
+    "integration ignores temporary profiles while retaining source watching",
+    "Preview 5188 survives a live persistent browser profile",
+    "Preview 5189 survives a live persistent browser profile",
+    "API 3188 is healthy and creates independent concurrent login sessions",
+    "API 3189 is healthy and creates independent concurrent login sessions"
+  ],
+  "productionRequests": 0
+}

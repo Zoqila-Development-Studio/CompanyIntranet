@@ -1,0 +1,17 @@
+{
+  "bookingRuntimeCommit": "8a18c29",
+  "periodImplementationCommit": "9bc8648",
+  "integrationRuntimeCommit": "b0fad1a73563fc8c53a5a7499734573d84b20deb",
+  "phase1": "99bed94",
+  "whiteboards": "a0e43c5",
+  "node": "22.12.0",
+  "backendChecks": 157,
+  "calendarModels": 18,
+  "browserChecks": {
+    "periods": 22,
+    "navigation": 15,
+    "workspace": 14
+  },
+  "productionWrites": 0,
+  "parityGatePassed": false
+}

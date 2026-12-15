@@ -1,0 +1,61 @@
+{
+  "frames": [
+    {
+      "engine": "playwright",
+      "viewport": "1440x1050",
+      "index": 1,
+      "blank": false,
+      "screenshot": "dark-1440x1050-playwright-1.png"
+    },
+    {
+      "engine": "playwright",
+      "viewport": "1440x1050",
+      "index": 2,
+      "blank": false,
+      "screenshot": "dark-1440x1050-playwright-2.png"
+    },
+    {
+      "engine": "puppeteer",
+      "viewport": "1440x1050",
+      "index": 1,
+      "blank": false,
+      "screenshot": "dark-1440x1050-puppeteer-1.png"
+    },
+    {
+      "engine": "puppeteer",
+      "viewport": "1440x1050",
+      "index": 2,
+      "blank": false,
+      "screenshot": "dark-1440x1050-puppeteer-2.png"
+    },
+    {
+      "engine": "playwright",
+      "viewport": "820x1180",
+      "index": 1,
+      "blank": false,
+      "screenshot": "dark-820x1180-playwright-1.png"
+    },
+    {
+      "engine": "playwright",
+      "viewport": "820x1180",
+      "index": 2,
+      "blank": false,
+      "screenshot": "dark-820x1180-playwright-2.png"
+    },
+    {
+      "engine": "puppeteer",
+      "viewport": "820x1180",
+      "index": 1,
+      "blank": false,
+      "screenshot": "dark-820x1180-puppeteer-1.png"
+    },
+    {
+      "engine": "puppeteer",
+      "viewport": "820x1180",
+      "index": 2,
+      "blank": false,
+      "screenshot": "dark-820x1180-puppeteer-2.png"
+    }
+  ],
+  "consoleErrors": 0
+}

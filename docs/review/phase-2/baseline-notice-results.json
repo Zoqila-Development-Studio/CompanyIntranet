@@ -1,0 +1,14 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated Docker MRBS 1.13.2; no production writes",
+  "checks": [
+    "Administrator saves a global calendar notice; default formatting renders literal HTML as text",
+    "A standard account cannot open the notice editing form",
+    "Display from and until both include the current area-local day, independent of the viewed booking date",
+    "Future and expired windows omit the notice",
+    "Enabling message_allowed_tags preserves configured formatting",
+    "An empty message removes the calendar notice"
+  ],
+  "nativeEquivalent": "Administrator-only revisioned notice, inclusive area-local dates, plain text by default and fixed safe tag/attribute/scheme allowlist. Unsafe source markup options are replaced by safe native formatting.",
+  "restored": "Original local notice and configuration restored; mail remains disabled."
+}

@@ -1,0 +1,28 @@
+{
+  "checks": [
+    "profile and main library navigation",
+    "text, shapes, arrow, freehand and validated image persist with confirmed autosave",
+    "undo and redo",
+    "desktop pan and zoom",
+    "editable Excalidraw and PNG exports",
+    "editor Excalidraw export/import round trip",
+    "revision-checked rename in library",
+    "duplication and confirmed deletion with keep option",
+    "library Excalidraw import creates an independent board",
+    "two-tab revision conflict preserves work as separate board",
+    "failed save never reports Saved; explicit retry succeeds",
+    "edits during a slow save serialize and persist the latest snapshot",
+    "offline save failure recovers automatically when online",
+    "sign out and reopen text/shapes/image in a fresh Microsoft Edge browser",
+    "tablet touch freehand and full-height layout without horizontal overflow",
+    "no uncaught page errors or external editor asset/storage requests"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "originalBoard": "5af413b9-6ecb-435b-843f-5afd85579e05",
+  "browsers": [
+    "Chromium",
+    "Microsoft Edge"
+  ],
+  "tablet": "1024x1366 synthetic touch; no physical stylus"
+}
