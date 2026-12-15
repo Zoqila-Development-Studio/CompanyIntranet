@@ -1,0 +1,33 @@
+{
+  "snapshotDate": "2026-12-08",
+  "sourceVersion": "1.12.2",
+  "sourceCounts": {
+    "areas": 1,
+    "rooms": 6,
+    "entries": 1533,
+    "repeats": 17
+  },
+  "unmappedOwnerRecords": 1550,
+  "sourceOwnerKeys": 3,
+  "surrogateCounts": {
+    "areas": 1,
+    "rooms": 6,
+    "series": 17,
+    "bookings": 1533,
+    "skipped": 0
+  },
+  "errors": 0,
+  "conflicts": 0,
+  "areaDefaults": [
+    {
+      "defaultDurationMinutes": 60,
+      "defaultAllDay": false,
+      "timezone": "Africa/Johannesburg"
+    }
+  ],
+  "reservationWrites": 0,
+  "accountTablesImported": 0,
+  "passwordsImported": 0,
+  "ownerMapping": "Synthetic local surrogate only; real stable owners and anonymous/Email mapping still require approval",
+  "currentLiveDrift": "December 8 snapshot does not verify current production settings or intended cutover data"
+}

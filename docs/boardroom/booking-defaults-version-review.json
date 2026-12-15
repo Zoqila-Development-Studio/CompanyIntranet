@@ -1,0 +1,33 @@
+{
+  "mode": "Static upstream source comparison; no claim of a 1.12.2 runtime rerun or current production configuration",
+  "versions": {
+    "productionUpstream": "1.12.2",
+    "pinnedReference": "1.13.2"
+  },
+  "commits": {
+    "productionUpstream": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+    "pinnedReference": "87e8b90a77554915cf0386fae1abd343e01969b3"
+  },
+  "sourceHashes": {
+    "productionUpstream": {
+      "web/areadefaults.inc.php": "ef35b46b25db312ae6c543fc2305b7710aa30d38a236efe461bac424fff6ade7",
+      "web/systemdefaults.inc.php": "c40c8bc61362b9c825ac16ea2af708411c19dc3876f8850840e1ec046c54b304",
+      "web/functions.inc": "9c01801bc254ddbeeebc892d6769c63a20658a64e61bfeebbcbd907088624fc4",
+      "web/edit_entry.php": "f1d3f04ebf6fc73c3ead754c386c2aa35018bdd051e61b67184726697bf954be"
+    },
+    "pinnedReference": {
+      "web/areadefaults.inc.php": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6",
+      "web/systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+      "web/functions.inc": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+      "web/edit_entry.php": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e"
+    }
+  },
+  "observations": [
+    "Area defaults differ only in an INSTALL.md documentation reference; clock duration, All Day, resolution override and new-area scheduling declarations are unchanged.",
+    "Both revisions default global period duration to one and have the same non-period force_resolution substitution condition.",
+    "1.13.2 changes entry-form maximum-duration presentation to a localised complete string with a period-count label; this is separate from the unchanged initial-duration cap code.",
+    "1.12.2 declares day/week clipped=true; 1.13.2 removes that declaration. Historical-version clipping remains explicit CAL-04 work rather than being dropped from the audit.",
+    "1.13.2 corrects force_srtftime to force_strftime and adds PHP-session handler/refresh options. Locale and authentication equivalents remain separate unresolved matrix scope."
+  ],
+  "productionWrites": 0
+}

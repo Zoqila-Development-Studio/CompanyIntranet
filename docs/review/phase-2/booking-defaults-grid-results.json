@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "Day view compares the six permitted rooms in a banded time grid",
+    "Two compact mini calendars and alternating time-slot bands match the installed layout",
+    "Booking blocks span their actual start/end times across slots",
+    "Private calendar entries remain Busy without meeting details",
+    "Desktop timetable scrolls within its own region without page overflow",
+    "Keyboard selection of free space opens the clicked room/date and configured default duration",
+    "A timetable-created booking saves through the existing API and refreshes availability",
+    "Filtered search never presents missing reservations as bookable free space",
+    "Clicking a room heading opens its Sunday-first week timetable",
+    "All Rooms Week compares rooms down the side and seven days across",
+    "Single-room Month uses a Sunday-first calendar with shaded outside-month cells",
+    "All Rooms Month uses the installed room-by-date matrix",
+    "Year navigation retains all twelve months and links back to day availability",
+    "Compact Previous/Today/Next navigation preserves the selected view and room filters",
+    "Tablet timetable remains inside the viewport with horizontal calendar scrolling",
+    "Narrow screens use a readable agenda with reachable filters and no horizontal page overflow",
+    "Clearing and re-entering the calendar date preserves validation and recovers without a crash or false availability",
+    "No uncaught browser errors"
+  ],
+  "errors": [],
+  "sourceReference": "Read-only installed MRBS day/week/month layouts captured 2026-12-14; no staff text copied into these synthetic fixtures"
+}

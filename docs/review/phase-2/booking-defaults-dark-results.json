@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "Timed period controls preserve a midnight end as 24:00 before changing scheduling mode",
+    "Malformed advanced defaults preserve the draft and cannot crash controls or save stale settings",
+    "Admin controls persist the global period length and staged structured/advanced new-area defaults",
+    "Saving new-area defaults leaves existing area/room policy values unchanged",
+    "The new-area form previews copied settings and saves the selected scheduling mode and All Day preference",
+    "New room drafts follow the selected area’s inherited duration and All Day settings",
+    "An existing period area adopts the global three-unit default without changing its saved policy",
+    "Period All Day expands to all named units, keeps dates editable and restores the previous range",
+    "Saving confirms the complete default period range through the room-locked API",
+    "A calendar click uses the default duration while an explicit dragged range retains its selected endpoints",
+    "A two-period limit caps the default in period units and suppresses an invalid All Day preference",
+    "Clock defaults use the saved duration and All Day restores the original clock range",
+    "Overnight All Day uses operating-day dates and displays the next-day closing boundary",
+    "Copied period All Day defaults reopen correctly and the tablet form fits the viewport",
+    "A refreshed global default affects new forms while existing reservations retain their original range"
+  ],
+  "errors": [],
+  "palette": "Dark Professional",
+  "productionRequests": 0
+}

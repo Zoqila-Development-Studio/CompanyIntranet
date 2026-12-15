@@ -206,11 +206,11 @@ try {
   );
   assert.ok(
     (await dialog.getByLabel("end", { exact: true }).inputValue()).startsWith(
-      date + "T07:30",
+      date + "T08:00",
     ),
   );
   pass(
-    "Keyboard selection of free space opens the clicked room/date and configured slot",
+    "Keyboard selection of free space opens the clicked room/date and configured default duration",
   );
   await dialog
     .getByLabel("Title", { exact: true })

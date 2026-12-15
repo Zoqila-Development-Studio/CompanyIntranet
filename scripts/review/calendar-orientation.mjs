@@ -179,6 +179,10 @@ try {
     }
   }
   original = await api("/calendar/configuration", admin);
+  fs.writeFileSync(
+    dir + "/configuration.original.private.json",
+    JSON.stringify(original, null, 2),
+  );
   for (const [name, horizontal] of [
     ["A horizontal", true],
     ["Z vertical", false],
@@ -190,9 +194,12 @@ try {
         site: "Orientation review",
         policy: {
           timesAlongTop: horizontal,
+          periods: [],
           open: "07:00",
           close: "18:00",
           slotMinutes: 30,
+          defaultDurationMinutes: 60,
+          defaultAllDay: false,
           forceSlots: true,
           maxAdvanceDays: 3660,
         },
@@ -401,11 +408,13 @@ try {
   );
   assert.match(
     await dialog.getByLabel("end", { exact: true }).inputValue(),
-    /T11:00/,
+    /T11:30/,
   );
   await p.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden" });
-  log("Clicking horizontal free space opens the exact snapped local slot");
+  log(
+    "Clicking horizontal free space snaps the start and applies the configured default duration",
+  );
   await point(p, 0, 13);
   const from = await point(p, 0, 13.1);
   const lane1 = await p.locator('[data-calendar-column="1"]').boundingBox(),
@@ -808,6 +817,7 @@ try {
   throw error;
 } finally {
   if (browser) await browser.close();
+  let restored = !original;
   try {
     if (original && actors[0]?.token) {
       const { revision, ...options } = original;
@@ -816,20 +826,46 @@ try {
         revision: current.revision,
         options,
       });
-    }
-    for (const area of areas) {
-      const future = await api("/areas/" + area.id + "/future", actors[0]);
-      await api("/areas/" + area.id, actors[0], "PUT", {
-        name: area.name,
-        restricted: true,
-        ack_future: future.map((r) => r.id),
-      });
+      restored = true;
     }
   } finally {
+    // Restrict only this run's fixtures even if HTTP throttling blocks cleanup.
+    // History is retained, and configuration restoration is reported separately.
+    const service = require("./src/booking/service");
+    await service.transaction(async (conn) => {
+      await conn.query(
+        "SELECT id FROM booking_global_policy WHERE id=1 FOR UPDATE",
+      );
+      for (const area of [...areas].sort((a, b) => a.id.localeCompare(b.id))) {
+        const [saved] = await conn.query(
+          "SELECT name,site FROM booking_areas WHERE id=? FOR UPDATE",
+          [area.id],
+        );
+        assert.equal(saved.site, "Orientation review");
+        assert.ok(saved.name.endsWith(tag));
+        await conn.query(
+          "UPDATE booking_areas SET restricted=TRUE WHERE id=?",
+          [area.id],
+        );
+      }
+    });
     for (const actor of actors)
       await pool.query("UPDATE users SET status='inactive' WHERE id=?", [
         actor.id,
       ]);
+    fs.writeFileSync(
+      dir + "/cleanup.json",
+      JSON.stringify(
+        {
+          configurationRestored: restored,
+          restrictedOwnedAreas: areas.length,
+          deactivatedOwnedActors: actors.length,
+          productionWrites: 0,
+        },
+        null,
+        2,
+      ),
+    );
     await pool.end();
   }
 }
