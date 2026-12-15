@@ -27,6 +27,7 @@ import {
   type BookingRange,
 } from "@/lib/booking-defaults";
 import { clockSeconds, weekStart } from "@/lib/booking-calendar";
+import { yearViewNavigationAllowed } from "@/lib/booking-year";
 import {
   calendarDefaults,
   calendarYearStart,
@@ -143,6 +144,13 @@ export default function Boardrooms({
       filteredRooms.find((r) => r.id === activeRoomId) || filteredRooms[0],
     formRoom = rooms.find((r) => r.id === form.room_id);
   const bookableRooms = rooms.filter((r) => isActive(r) && r.permissions.book);
+  const calendarRooms = filteredRooms.filter(
+    (room) => !activeRoomId || room.id === activeRoomId,
+  );
+  const allowYearNavigation = yearViewNavigationAllowed(
+    calendarRooms,
+    calendarConfig.maxSlotsForYearView,
+  );
   const inactiveSelection =
     tab === "calendar" &&
     rooms.some(
@@ -184,10 +192,12 @@ export default function Boardrooms({
     new URLSearchParams({
       start_date: start.toISODate(),
       end_date: (tab === "calendar" &&
-      filteredRooms.some(
+      calendarRooms.some(
         (room) =>
-          clockSeconds(room.policy.close || "19:00") <=
-          clockSeconds(room.policy.open || "07:00"),
+          room.policy._closingDayOffset !== undefined
+            ? Number(room.policy._closingDayOffset) > 0
+            : clockSeconds(room.policy.close || "19:00") <=
+              clockSeconds(room.policy.open || "07:00"),
       )
         ? end.plus({ days: 1 })
         : end
@@ -867,8 +877,10 @@ export default function Boardrooms({
                   value={view}
                   onChange={(e) => setView(e.target.value)}
                 >
-                  {["day", "week", "month", "year"].map((x) => (
-                    <option key={x} value={x}>
+                  {["day", "week", "month", "year"].filter(
+                    (value) => tab !== "calendar" || value !== "year" || allowYearNavigation || view === "year",
+                  ).map((x) => (
+                    <option key={x} value={x} className={tab === "calendar" && x === "year" && view !== "year" ? "hidden md:block" : undefined}>
                       {x[0].toUpperCase() + x.slice(1)}
                     </option>
                   ))}
