@@ -34,6 +34,8 @@ export default function BookingReportDetails({
   onAccessChanged,
   onRoomChanged,
   onReturnFocus,
+  returnLabel = "Back to report",
+  contextName = "report",
 }: {
   target: ReportDetailTarget;
   room?: BookingRoom;
@@ -43,6 +45,8 @@ export default function BookingReportDetails({
   onAccessChanged: () => void;
   onRoomChanged: () => void;
   onReturnFocus: () => void;
+  returnLabel?: string;
+  contextName?: string;
 }) {
   const sequence = useRef(0),
     latest = useRef("");
@@ -191,7 +195,7 @@ export default function BookingReportDetails({
           <DialogTitle>Booking details</DialogTitle>
           <DialogDescription>
             Current booking information is checked when opened, retried or
-            resumed. Closing returns to the same report view.
+            resumed. Closing returns to the same {contextName} view.
           </DialogDescription>
         </DialogHeader>
         {(state.key !== key || state.loading) && (
@@ -268,8 +272,8 @@ export default function BookingReportDetails({
             </dl>
             {visibleDetails && detail.revision > target.revision && (
               <p role="status" className="text-sm text-muted-foreground">
-                This booking was updated since the report. Current details are
-                shown.
+                This booking was updated since the {contextName}. Current
+                details are shown.
               </p>
             )}
             {!visibleDetails && (
@@ -281,7 +285,7 @@ export default function BookingReportDetails({
         )}
         <div>
           <Button variant="outline" onClick={onClose}>
-            Back to report
+            {returnLabel}
           </Button>
         </div>
       </DialogContent>

@@ -11,6 +11,7 @@ import {
   serializeReportLayout,
   toggleReportOrder,
   type ReportRow,
+  type ReportOrder,
   type ReportTableState,
 } from "@/lib/booking-report-table";
 export type ReportFileSettings = { paper: string; orientation: string };
@@ -25,6 +26,12 @@ export default function BookingReportTable({
   exporting,
   onExport,
   onOpenDetails,
+  onOpenCalendar,
+  defaultOrder,
+  columnLabels,
+  preferenceNamespace = "",
+  persistSearch = false,
+  tableKind = "report",
 }: {
   rows: ReportRow[];
   columns: string[];
@@ -32,6 +39,12 @@ export default function BookingReportTable({
   ownerId?: string;
   exporting: boolean;
   onOpenDetails?: (row: ReportRow, trigger: HTMLButtonElement) => void;
+  onOpenCalendar?: (row: ReportRow, trigger: HTMLButtonElement) => void;
+  defaultOrder?: ReportOrder[];
+  columnLabels?: Record<string, string>;
+  preferenceNamespace?: string;
+  persistSearch?: boolean;
+  tableKind?: "report" | "search";
   onExport: (
     format: string,
     state: ReportTableState,
@@ -39,24 +52,42 @@ export default function BookingReportTable({
     file: ReportFileSettings,
   ) => Promise<void>;
 }) {
+  const preferenceKey =
+    reportLayoutKey(ownerId) +
+    (preferenceNamespace ? ":" + encodeURIComponent(preferenceNamespace) : "");
+  const filterKey = preferenceKey + ":filter";
+  const columnLabel = (key: string) => columnLabels?.[key] || label(key);
+  const defaults = () => ({
+    ...defaultReportTable(columns, sortby),
+    ...(defaultOrder
+      ? { order: defaultOrder.map((item) => ({ ...item })) }
+      : {}),
+  });
   const [initial] = useState(() => {
     try {
-      const saved = ownerId
-        ? readReportLayout(
-            localStorage.getItem(reportLayoutKey(ownerId)),
-            columns,
-            sortby,
-          )
-        : null;
+      const raw = ownerId ? localStorage.getItem(preferenceKey) : null;
+      const saved = readReportLayout(raw, columns, sortby);
+      const optedOut =
+        persistSearch && raw && JSON.parse(raw)?.enabled === false;
+      const remember = !!saved || (persistSearch && !!ownerId && !optedOut);
+      const storedSearch =
+        persistSearch && remember
+          ? JSON.parse(localStorage.getItem(filterKey) || '""')
+          : "";
       return {
-        state: saved || defaultReportTable(columns, sortby),
-        remember: !!saved,
+        state: saved || defaults(),
+        remember,
+        search:
+          typeof storedSearch === "string" && storedSearch.length <= 2000
+            ? storedSearch
+            : "",
         error: "",
       };
     } catch {
       return {
-        state: defaultReportTable(columns, sortby),
+        state: defaults(),
         remember: false,
+        search: "",
         error: "Table preferences are unavailable on this device.",
       };
     }
@@ -64,7 +95,7 @@ export default function BookingReportTable({
   const [state, setState] = useState(initial.state),
     [remember, setRemember] = useState(initial.remember),
     [preferenceError, setPreferenceError] = useState(initial.error);
-  const [search, setSearch] = useState(""),
+  const [search, setSearch] = useState(initial.search),
     [page, setPage] = useState(0);
   const [excel, setExcel] = useState<ReportFileSettings>({
       paper: "A4",
@@ -78,19 +109,38 @@ export default function BookingReportTable({
   useEffect(() => {
     if (!ownerId) return;
     try {
-      if (remember)
+      if (remember) {
         localStorage.setItem(
-          reportLayoutKey(ownerId),
+          preferenceKey,
           serializeReportLayout(state, sortby),
         );
-      else localStorage.removeItem(reportLayoutKey(ownerId));
+        if (persistSearch)
+          localStorage.setItem(filterKey, JSON.stringify(search));
+      } else {
+        if (persistSearch)
+          localStorage.setItem(
+            preferenceKey,
+            JSON.stringify({ version: 1, enabled: false }),
+          );
+        else localStorage.removeItem(preferenceKey);
+        if (persistSearch) localStorage.removeItem(filterKey);
+      }
       setPreferenceError("");
     } catch {
       setPreferenceError(
         "Table preferences could not be saved on this device.",
       );
     }
-  }, [state, remember, ownerId, sortby]);
+  }, [
+    state,
+    remember,
+    ownerId,
+    sortby,
+    search,
+    preferenceKey,
+    filterKey,
+    persistSearch,
+  ]);
   const matching = useMemo(
     () =>
       reportTableRows(rows, columns, search, state.order, navigator.language),
@@ -115,7 +165,7 @@ export default function BookingReportTable({
   useEffect(() => setPage(0), [search, state.pageSize]);
   useEffect(() => setPage((value) => Math.min(value, last)), [last]);
   const reset = () => {
-    setState(defaultReportTable(columns, sortby));
+    setState(defaults());
     setSearch("");
     setPage(0);
   };
@@ -161,12 +211,23 @@ export default function BookingReportTable({
     </fieldset>
   );
   return (
-    <section aria-label="Detailed report table" className="space-y-3">
+    <section
+      aria-label={
+        tableKind === "search"
+          ? "Booking search results"
+          : "Detailed report table"
+      }
+      className="space-y-3"
+    >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <label className="flex items-center gap-2 text-sm">
           Rows per page
           <select
-            aria-label="Report rows per page"
+            aria-label={
+              tableKind === "search"
+                ? "Search rows per page"
+                : "Report rows per page"
+            }
             className={control}
             value={state.pageSize}
             onChange={(event) =>
@@ -181,7 +242,9 @@ export default function BookingReportTable({
           </select>
         </label>
         <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm sm:max-w-sm">
-          Search report results
+          {tableKind === "search"
+            ? "Filter search results"
+            : "Search report results"}
           <input
             type="search"
             maxLength={2000}
@@ -192,9 +255,9 @@ export default function BookingReportTable({
         </label>
       </div>
       <p className="text-xs text-muted-foreground">
-        Search all report columns, including hidden columns. Use quoted phrases
-        or !words to exclude text. Shift-click a heading to sort by more than
-        one column.
+        Search all {tableKind === "search" ? "search" : "report"} columns,
+        including hidden columns. Use quoted phrases or !words to exclude text.
+        Shift-click a heading to sort by more than one column.
       </p>
       <details className="rounded-md border p-3">
         <summary className="cursor-pointer font-medium">
@@ -222,14 +285,14 @@ export default function BookingReportTable({
                     }))
                   }
                 />
-                <span className="min-w-0 break-all">{label(column)}</span>
+                <span className="min-w-0 break-all">{columnLabel(column)}</span>
               </label>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 disabled={index === 0}
-                aria-label={`Move ${label(column)} left`}
+                aria-label={`Move ${columnLabel(column)} left`}
                 onClick={() => move(column, state.columns[index - 1])}
               >
                 ←
@@ -239,7 +302,7 @@ export default function BookingReportTable({
                 variant="outline"
                 size="sm"
                 disabled={index === state.columns.length - 1}
-                aria-label={`Move ${label(column)} right`}
+                aria-label={`Move ${columnLabel(column)} right`}
                 onClick={() => move(column, state.columns[index + 1])}
               >
                 →
@@ -262,9 +325,9 @@ export default function BookingReportTable({
           </label>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          Off by default. Only column, sorting and page-size preferences are
-          remembered for your account. Search text and booking data are never
-          stored.
+          {persistSearch
+            ? "Column, sorting, page-size and secondary filter preferences are remembered for your account's Search view on this device. Primary queries and booking data are never stored."
+            : "Off by default. Only column, sorting and page-size preferences are remembered for your account. Search text and booking data are never stored."}
         </p>
         {preferenceError && (
           <p role="status" className="mt-2 text-sm">
@@ -319,10 +382,18 @@ export default function BookingReportTable({
       <div
         className="max-w-full overflow-auto rounded-md border"
         tabIndex={0}
-        aria-label="Scrollable detailed report table"
+        aria-label={
+          tableKind === "search"
+            ? "Scrollable booking search results"
+            : "Scrollable detailed report table"
+        }
       >
         <table className="w-full border-collapse text-left text-sm">
-          <caption className="sr-only">Detailed booking report</caption>
+          <caption className="sr-only">
+            {tableKind === "search"
+              ? "Matching bookings"
+              : "Detailed booking report"}
+          </caption>
           <thead>
             <tr>
               {visible.map((column) => {
@@ -361,7 +432,7 @@ export default function BookingReportTable({
                   >
                     <button
                       type="button"
-                      aria-label={`Sort by ${label(column)}`}
+                      aria-label={`Sort by ${columnLabel(column)}`}
                       className="rounded text-left capitalize focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
                       onClick={(event) => {
                         setState((value) => ({
@@ -375,7 +446,7 @@ export default function BookingReportTable({
                         setPage(0);
                       }}
                     >
-                      {label(column)}
+                      {columnLabel(column)}
                       {order
                         ? ` ${order.direction === "asc" ? "↑" : "↓"}${state.order.length > 1 ? index + 1 : ""}`
                         : ""}
@@ -406,6 +477,17 @@ export default function BookingReportTable({
                       >
                         {String(reportCell(row, column)) || "View booking"}
                       </button>
+                    ) : onOpenCalendar && column === "local_start" ? (
+                      <button
+                        type="button"
+                        className="rounded text-left text-primary underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                        aria-label={`Open booking calendar: ${String(reportCell(row, column))}`}
+                        onClick={(event) =>
+                          onOpenCalendar(row, event.currentTarget)
+                        }
+                      >
+                        {String(reportCell(row, column))}
+                      </button>
                     ) : (
                       String(reportCell(row, column))
                     )}
@@ -421,16 +503,19 @@ export default function BookingReportTable({
           Showing {matching.length ? start + 1 : 0}–{start + pageRows.length} of{" "}
           {matching.length} matching records
           {matching.length !== rows.length
-            ? ` (filtered from ${rows.length} report records)`
+            ? ` (filtered from ${rows.length} ${tableKind === "search" ? "search" : "report"} records)`
             : ""}
           .
         </p>
-        <nav aria-label="Report pages" className="flex flex-wrap gap-1">
+        <nav
+          aria-label={tableKind === "search" ? "Search pages" : "Report pages"}
+          className="flex flex-wrap gap-1"
+        >
           <Button
             type="button"
             variant="outline"
             size="sm"
-            aria-label="First report page"
+            aria-label={"First " + tableKind + " page"}
             disabled={current === 0}
             onClick={() => setPage(0)}
           >
@@ -440,7 +525,7 @@ export default function BookingReportTable({
             type="button"
             variant="outline"
             size="sm"
-            aria-label="Previous report page"
+            aria-label={"Previous " + tableKind + " page"}
             disabled={current === 0}
             onClick={() => setPage(current - 1)}
           >
@@ -455,7 +540,7 @@ export default function BookingReportTable({
               key={index}
               variant={index === current ? "default" : "outline"}
               size="sm"
-              aria-label={`Report page ${index + 1}`}
+              aria-label={`${tableKind === "search" ? "Search" : "Report"} page ${index + 1}`}
               aria-current={index === current ? "page" : undefined}
               onClick={() => setPage(index)}
             >
@@ -466,7 +551,7 @@ export default function BookingReportTable({
             type="button"
             variant="outline"
             size="sm"
-            aria-label="Next report page"
+            aria-label={"Next " + tableKind + " page"}
             disabled={current === last}
             onClick={() => setPage(current + 1)}
           >
@@ -476,7 +561,7 @@ export default function BookingReportTable({
             type="button"
             variant="outline"
             size="sm"
-            aria-label="Last report page"
+            aria-label={"Last " + tableKind + " page"}
             disabled={current === last}
             onClick={() => setPage(last)}
           >
@@ -485,7 +570,11 @@ export default function BookingReportTable({
         </nav>
       </div>
       {!matching.length && (
-        <p className="text-sm">No report records match this table search.</p>
+        <p className="text-sm">
+          {tableKind === "search"
+            ? "No bookings match this secondary filter."
+            : "No report records match this table search."}
+        </p>
       )}
     </section>
   );
