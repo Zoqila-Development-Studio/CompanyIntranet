@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "nativeCommit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "files": {
+    "docs/review/phase-2/custom-choice-source-readonly/checks.json": "2cca31155a66cd30b2b2cb138113839bd2b13ec301f94cdee41fcabe45531dc5",
+    "docs/review/phase-2/custom-choice-source-readonly/execution.json": "6d96ce0bd157ca6b29fb85108686248a54027aa23f46e7502874206f48ce7503",
+    "docs/review/phase-2/custom-choice-source-readonly/expected-fixtures.json": "40d9c6cda86360979ca52111b3bc44093dabccb2e97c0fefa60977e7a91ecd9d",
+    "docs/review/phase-2/custom-choice-source-readonly/initial-setup-execution.json": "3813cdb1cc7af1ac42cdac9b35c6a507c41da2ab2886df416578ef9c936e579b",
+    "docs/review/phase-2/custom-choice-source-readonly/initial-setup-probe-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/review/phase-2/custom-choice-source-readonly/initial-setup-probe-stdout.txt": "1542b637cebc16154366926a9027d7ad5a1d945d9b159b1ea4254316ea8f9fc6",
+    "docs/review/phase-2/custom-choice-source-readonly/native-probe.cjs": "b7c08f16a3befb4dcc9e0226e43b618fbf1c33deabed865d28f1ff924ce69286",
+    "docs/review/phase-2/custom-choice-source-readonly/native-results.json": "46075aa4fa5341852d564a2eed0e2aa25c075bf60f1308592f5842b7ad251ef5",
+    "docs/review/phase-2/custom-choice-source-readonly/probe-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/review/phase-2/custom-choice-source-readonly/probe-stdout.txt": "5c654caed7d445eea48af6001ec78fa55490e7a6c0b6bf6536ef6318e0933d23",
+    "docs/review/phase-2/custom-choice-source-readonly/probe.php": "8aa13f7590114138d82496e0c8bf8dde55654be52749837d26cef557958ef8a8",
+    "docs/review/phase-2/custom-choice-source-readonly/reproduce.py": "c7db319233cb20859799f84febd50896cb5e9cdec2dc8b61df5b5e3e175b8ae7",
+    "docs/review/phase-2/custom-choice-source-readonly/results.json": "38f9b1f1807f5044b3e443cf1d2221725e9d3210d9642289d6df467dc363f466",
+    "docs/review/phase-2/custom-choice-source-readonly/version-comparison.json": "c763485c5b0e004cdc1386a5b69f7a256ea0a297803e19ee19e42d84ee1019de",
+    "docs/review/phase-2/custom-choice-source-readonly.md": "d6aa0c5090f46267105cbb6c5546ba4f3f197c5203d9cf680d485736a2690653"
+  },
+  "databaseConnections": 0,
+  "browserRequests": 0,
+  "productWrites": 0
+}

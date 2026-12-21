@@ -1,0 +1,60 @@
+# Booking owner, copy policy and repetition limits
+
+**BOOK-08 remains pending; BOOK-01/02 and AUTH-05 retain concrete work.** Native ownership spoofing is rejected, but authorised delegation and configurable copy/repetition policies are absent at **`47b84937d97dd36005fa784f98b0c1cb52f30978`**. This read-only audit uses pinned MRBS **1.13.2**, **`87e8b90a77554915cf0386fae1abd343e01969b3`**.
+
+The [probe](ownership-copy-repeat-readonly/probe.php) executes exact extracted source owner-normalisation and copy-button branches, actual `getWritable`, actual `generate_copy_buttons`, actual `RepeatRule` and actual `mrbsMakeBookings` in **just-check mode**. It passes **32 owner, 32 writable, 32 copy and 56 repetition contexts**, with explicit expected assertions. Permission/session, conflict and policy dependencies are in-memory facades, so these are **not authenticated application, actual permission backend, transaction or overlap tests**. Room-scoped administrator facades model native grant mapping; pinned default `is_book_admin` itself uses global authentication levels for scalar rooms and offers customization points rather than native persisted room grants.
+
+[Results](ownership-copy-repeat-readonly/results.json), [checks](ownership-copy-repeat-readonly/checks.json), [commands and unchanged fingerprints](ownership-copy-repeat-readonly/execution.json), [pure native observations](ownership-copy-repeat-readonly/native-results.json), [19 independent expected fixtures](ownership-copy-repeat-readonly/expected-fixtures.json), [packet hashes](ownership-copy-repeat-readonly/evidence-manifest.json). No DB connections, browser requests, product/schema/permission writes or matrix edits occurred.
+
+## On-behalf booking
+
+Source [admin_can_only_book_for_self](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php#L1670) defaults false. The actual [non-AJAX handler branch](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_entry_handler.php#L269) behaves as follows:
+
+| Actor/context | Submitted `create_by` handling |
+| --- | --- |
+| Ordinary user, new or edit | Force the current source username; log a notice if the submitted name differs. |
+| Booking administrator for all requested rooms; new; self-only false | Accept the selected creator. |
+| Same administrator; new; self-only true | Force the current source username. |
+| Same administrator; existing edit; either self-only setting | Accept the submitted creator, allowing existing ownership to differ from the actor. |
+
+The [form](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_entry.php#L1750) presents a creator selector only to a booking administrator when self-only is false; otherwise it posts a hidden original creator. This makes the ordinary existing-edit preservation path and direct submitted reassignment distinct: the backend does not apply self-only to an existing administrator edit. AJAX fills omitted values from the original entry and applies writable checks later; the non-AJAX branch alone does not prove AJAX authorization.
+
+The handler first requires write access to at least one old/target room, then filters individual requested rooms through `getWritable`. That source partial filtering must have a deliberate atomic native equivalent for multiroom requests. The pinned source branch accepts a string creator and does not itself establish a persisted active target account or that target's current room grants. Native stable-user/account validation must follow the intranet's requirements, rather than copying that omission.
+
+At the frozen native candidate, strict `bookingSchema` rejects `owner_id` and `create_by`. New writes choose the authenticated actor, and edits preserve the original stable owner. The pure probe confirms those schema rejections; earlier real-router packets prove owner preservation and current manager revocation. This is a positive spoofing boundary, **not** an implemented on-behalf workflow.
+
+**Required native BOOK-08/AUTH-05 work:** explicit delegated owner selection by stable ID; current actor manage/delegate capability on every target room; active target validation and an explicit target room-access rule; configurable self-only behaviour; actor versus owner audit/receipt identities; immediate group removal effects; and an explicit decision about authorised ownership transfer on existing entries. Preserve default owner retention unless a separately authorised action requests reassignment. Quotas and simultaneous-booking checks currently receive the actor (`user.id`); delegated work must deliberately define/check the target's usage rather than accidentally charging the acting administrator. Approval authority still belongs to the actor's current grant. Multiroom failures must roll back the entire request.
+
+## Copy and copy-series
+
+Source [only_admin_can_copy_others_entries](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php#L1640) defaults false. The [view page](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/view_entry.php#L1062) offers Copy when that setting is false or the viewer can write the source booking. Copy Series additionally requires a source series and current repeats permission. The actual button function records `copy=true`, and `edit_series=true` for a whole series.
+
+The [copy form initialization](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_entry.php#L1219) sets creator to the acting username, keeps source times/content/recurrence as the selected copy scope requires, excludes the old booking ID from the eventual write, and creates new calendar identity. Copying private content without writable/detail authority clears configured private fields. Source allows viewing and copying retained bookings in disabled rooms, while destination selectors contain enabled permitted rooms. This differs from editing/deleting a disabled room's booking.
+
+The restrictive setting appears in the view-page button gate, **not** the direct `edit_entry.php?copy=1` initialization or booking handler. That is a source UI restriction rather than proven server enforcement. Native must apply its copy policy server-side to a request that identifies the source, even when requested directly. A user independently typing a new booking remains a separate workflow; hiding a button cannot enforce a protected source-copy action.
+
+Current native Copy booking is a client-side form reset. It requires readable notes and an active source room with book permission, appends ` (copy)` to the title and explicitly turns recurrence off. New writes use a new identity and the actor, but there is no protected copy-origin input/endpoint or configurable copy-others policy. Strict `bookingSchema` rejects `copy_from_id`. There is no first-class Copy Series action, and copying from a retained inactive source into an active destination is currently unavailable through this button.
+
+**Required BOOK-01/08/AUTH-05 work:** define a protected copy preview/create contract with current source visibility, optional source revision and allowed destination; enforce copy-others and repeat policies on the server; expose one occurrence versus whole series; preserve source records and independent identities; keep private/hidden fields out of unauthorized templates; and allow a reviewed inactive-source-to-active-destination workflow if retaining the source outcome. Reconcile recurring anchors, exceptions and historical custom choices explicitly. A copy must not mutate source participants, registration identity, approval conversations or calendar subscription ownership merely because the editor form initially reused those values.
+
+## Maximum repeats is a sentinel in MRBS
+
+Source [max_rep_entrys](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php#L871) defaults **366**, documented as “max needed +1”. The actual [RepeatRule expansion](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/lib/MRBS/RepeatRule.php#L239) stops when its returned count reaches that supplied sentinel. The actual [mrbsMakeBookings branch](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/mrbs_sql.inc#L2742) requires `count < max_rep_entrys` for the normal conflict/policy loop.
+
+| Source sentinel | Ordinary maximum without error | Boundary result |
+| --- | --- | --- |
+| 2 | 1 | At2, employee gets error; booking administrator gets notice. |
+| 4 | 3 | At4, employee gets error; booking administrator gets notice. |
+| 366 | 365 | At366, employee gets error; booking administrator gets notice. |
+
+The probe also requests more than the sentinel: the returned expansion is truncated to that sentinel. At/above it, the just-check branch runs **zero per-occurrence conflict/policy checks**, while an administrator receives `valid_booking=true` plus `too_many_entries:<sentinel-1>`. This remains true with `admin_must_obey_policies=true`, because this particular branch does not consult that setting. The separate create helper rejects only `count > sentinel`, which cannot occur after its limited expansion. These are actual pure/just-check observations plus static create-path inspection; **no truncated source series was committed**, and no actual database overlap was attempted.
+
+Do not reproduce silent truncation or the skipped conflict loop. The user requires an invariant stronger than that behaviour. Configure a clear native **maximum occurrences**, map a source sentinel to `sentinel-1` for ordinary policy, disclose any administrator override separately, retain a safe resource ceiling, and always validate every intended occurrence under the shared room lock. Preview and save must reject a complete conflicting/oversized series without partial creation. Specify whether limits count nominal candidates before skips/exceptions, as the source boundary does, or materialized dates; do not let exceptions silently evade an undisclosed policy.
+
+The actual native pure probe accepts/expands365 and366, rejects367, and confirms no configurable maximum key is supported. The count bound is the same for every actor. The UI hardcodes366; the MRBS migration rule reconstruction also assumes366 and reports larger expansions unsupported. This is a configurable-limit and default-boundary gap under **BOOK-02/AUTH-05**, with **IMPORT-01/03** reconciliation implications. Existing long materialized history must never be discarded when a new limit is lowered or an imported rule cannot expand within it.
+
+## Reproduction and exact limits
+
+Run the [runner](ownership-copy-repeat-readonly/reproduce.py) with pinned source, fixed native candidate and the existing portable PHP8.4.29 runtime, as its exact command manifest records. Run `native-probe.cjs` with Node22.12.0, the fixed candidate path and an owned output JSON path. Both use throwing/no-connection facades; neither starts a browser or service. Eight source and three native inspected files remain unchanged, and the source Git status matches before/after. The native probe additionally protects the actual service file it loads.
+
+The [19 fixtures](ownership-copy-repeat-readonly/expected-fixtures.json) are independent future acceptance expectations, not implemented-feature pass claims. They cover active targets, editor grants, same-JWT removal, quota ownership, partial multiroom authority, private/inactive copy, series identity, configurable boundaries and large migration history. This packet establishes reproducible source contracts and concrete backlog only. It does not close a matrix row or infer current production settings.

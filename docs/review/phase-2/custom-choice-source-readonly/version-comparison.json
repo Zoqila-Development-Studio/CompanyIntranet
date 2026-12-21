@@ -1,0 +1,28 @@
+{
+  "pinned": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "mode": "static fragment comparison only; no older-release runtime or production-settings claim",
+  "fragments": [
+    {
+      "name": "is_assoc",
+      "file": "web/functions.inc",
+      "canonicalEqual": true,
+      "pinnedSHA256": "029a141fb48913840716d2ad0acb335ec99e06e857634554dadb5fd86985123c",
+      "reportedSHA256": "029a141fb48913840716d2ad0acb335ec99e06e857634554dadb5fd86985123c"
+    },
+    {
+      "name": "report match",
+      "file": "web/report.php",
+      "canonicalEqual": true,
+      "pinnedSHA256": "98a775d17eba83a74ce8233c798e3bd5c0056a60bc97ff76174eba88529ac951",
+      "reportedSHA256": "98a775d17eba83a74ce8233c798e3bd5c0056a60bc97ff76174eba88529ac951"
+    },
+    {
+      "name": "select DOM options",
+      "file": "web/lib/MRBS/Form/Element.php",
+      "canonicalEqual": true,
+      "pinnedSHA256": "d6a44a9e4e34e3803b0fc13d571c4852d9c6dd7044a9c645141c413624910ac2",
+      "reportedSHA256": "d6a44a9e4e34e3803b0fc13d571c4852d9c6dd7044a9c645141c413624910ac2"
+    }
+  ]
+}

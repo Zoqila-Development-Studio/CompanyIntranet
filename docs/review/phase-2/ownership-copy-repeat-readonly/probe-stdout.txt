@@ -1,0 +1,2246 @@
+{
+    "phpVersion": "8.4.29",
+    "mode": "Exact handlers branches/helpers/RepeatRule and mrbsMakeBookings just-check with in-memory permission/conflict/policy facades; no DB or authenticated HTTP",
+    "owners": [
+        {
+            "role": "employee",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "employee",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "employee",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "employee",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "employee",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "employee",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "employee",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "employee",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "one-room-manager",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "target",
+            "noticeCount": 0
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "target",
+            "noticeCount": 0
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "two-room-manager",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "target",
+            "noticeCount": 0
+        },
+        {
+            "role": "administrator",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "administrator",
+            "selfOnly": false,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "target",
+            "noticeCount": 0
+        },
+        {
+            "role": "administrator",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "administrator",
+            "selfOnly": false,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "target",
+            "noticeCount": 0
+        },
+        {
+            "role": "administrator",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "administrator",
+            "selfOnly": true,
+            "existing": false,
+            "submitted": "target",
+            "resolved": "actor",
+            "noticeCount": 1
+        },
+        {
+            "role": "administrator",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "actor",
+            "resolved": "actor",
+            "noticeCount": 0
+        },
+        {
+            "role": "administrator",
+            "selfOnly": true,
+            "existing": true,
+            "submitted": "target",
+            "resolved": "target",
+            "noticeCount": 0
+        }
+    ],
+    "writable": [
+        {
+            "role": "employee",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "employee",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "employee",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "employee",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "employee",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": false
+        },
+        {
+            "role": "employee",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": false
+        },
+        {
+            "role": "employee",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": false
+        },
+        {
+            "role": "employee",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": false
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "one-room-manager",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": false
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "two-room-manager",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "actor",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "actor",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "target",
+            "rooms": [
+                1
+            ],
+            "all": true,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": false,
+            "allowed": true
+        },
+        {
+            "role": "administrator",
+            "creator": "target",
+            "rooms": [
+                1,
+                2
+            ],
+            "all": true,
+            "allowed": true
+        }
+    ],
+    "copy": [
+        {
+            "role": "employee",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": false,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "employee",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": false,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "employee",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "employee",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "employee",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": false,
+            "buttons": []
+        },
+        {
+            "role": "employee",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": false,
+            "buttons": []
+        },
+        {
+            "role": "employee",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "employee",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "one-room-manager",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "two-room-manager",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": false,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": false,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": true,
+            "own": false,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": false,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "administrator",
+            "restricted": true,
+            "own": true,
+            "repeatsAllowed": true,
+            "writable": true,
+            "buttons": [
+                {
+                    "action": "edit_entry.php",
+                    "value": "copyentry",
+                    "inputs": {
+                        "id": 91,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                },
+                {
+                    "action": "edit_entry.php?day=1&month=1&year=2032",
+                    "value": "copyseries",
+                    "inputs": {
+                        "id": 91,
+                        "edit_series": true,
+                        "copy": true,
+                        "returl": "index.php"
+                    }
+                }
+            ]
+        }
+    ],
+    "repeatLimits": [
+        {
+            "sentinel": 2,
+            "requested": 1,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 1,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 1,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 1,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 2,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:1"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 2,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:1"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 2,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:1"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 2,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:1"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 3,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:1"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 3,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:1"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 3,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:1"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 3,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:1"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 7,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:1"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 7,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:1"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 7,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:1"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 2,
+            "requested": 7,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 2,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:1"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 1,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 1,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 1,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 1,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 3,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 3,
+            "freeChecks": 3,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 3,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 3,
+            "freeChecks": 3,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 3,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 3,
+            "freeChecks": 3,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 3,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 3,
+            "freeChecks": 3,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 4,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:3"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 4,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:3"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 4,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:3"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 4,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:3"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 5,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:3"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 5,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:3"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 5,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:3"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 5,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:3"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 9,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:3"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 9,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:3"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 9,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:3"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 4,
+            "requested": 9,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 4,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:3"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 1,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 1,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 1,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 1,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 1,
+            "freeChecks": 1,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 365,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 365,
+            "freeChecks": 365,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 365,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 365,
+            "freeChecks": 365,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 365,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 365,
+            "freeChecks": 365,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 365,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 365,
+            "freeChecks": 365,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 366,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:365"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 366,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:365"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 366,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:365"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 366,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:365"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 367,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:365"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 367,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:365"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 367,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:365"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 367,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:365"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 371,
+            "administrator": false,
+            "adminMustObey": false,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:365"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 371,
+            "administrator": false,
+            "adminMustObey": true,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": false,
+                "violations": {
+                    "notices": [],
+                    "errors": [
+                        "too_many_entries:365"
+                    ]
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 371,
+            "administrator": true,
+            "adminMustObey": false,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:365"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        },
+        {
+            "sentinel": 366,
+            "requested": 371,
+            "administrator": true,
+            "adminMustObey": true,
+            "expanded": 366,
+            "freeChecks": 0,
+            "result": {
+                "valid_booking": true,
+                "violations": {
+                    "notices": [
+                        "too_many_entries:365"
+                    ],
+                    "errors": []
+                },
+                "conflicts": []
+            }
+        }
+    ]
+}

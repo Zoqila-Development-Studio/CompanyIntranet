@@ -1,0 +1,54 @@
+{
+  "referenceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "nativeCommit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "command": [
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-print\\tmp\\privacy-source-readonly\\php-runtime\\php.exe",
+    "-n",
+    "-d",
+    "extension_dir=\"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-print\\tmp\\privacy-source-readonly\\php-runtime\\ext\"",
+    "-d",
+    "extension=mbstring",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\docs\\review\\phase-2\\ownership-copy-repeat-readonly\\probe.php",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\mrbs"
+  ],
+  "exitCode": 0,
+  "sourceFilesBefore": {
+    "web/systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+    "web/edit_entry.php": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e",
+    "web/edit_entry_handler.php": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+    "web/view_entry.php": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e",
+    "web/mrbs_auth.inc": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+    "web/mrbs_sql.inc": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+    "web/lib/MRBS/DateTime.php": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1",
+    "web/lib/MRBS/RepeatRule.php": "f90c2f35715c468b546f8dae3cd09b36e24f658404644882492c12cd18e97b12"
+  },
+  "sourceFilesAfter": {
+    "web/systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+    "web/edit_entry.php": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e",
+    "web/edit_entry_handler.php": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+    "web/view_entry.php": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e",
+    "web/mrbs_auth.inc": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+    "web/mrbs_sql.inc": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+    "web/lib/MRBS/DateTime.php": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1",
+    "web/lib/MRBS/RepeatRule.php": "f90c2f35715c468b546f8dae3cd09b36e24f658404644882492c12cd18e97b12"
+  },
+  "nativeFilesBefore": {
+    "backend/src/booking/service.js": "795c1b7d2717979af3522f5709dd77ab1562a2dd112570421e518ef62f8732ab",
+    "backend/src/booking/importer.js": "a999c746507333441550507e36b07f526e8f628f134777e49bc57d24debdea11",
+    "src/pages/Boardrooms.tsx": "c241b6bec3a9126f4cdff32ceaf22f70086478bbc6af75dec96c3b9ae6737706"
+  },
+  "nativeFilesAfter": {
+    "backend/src/booking/service.js": "795c1b7d2717979af3522f5709dd77ab1562a2dd112570421e518ef62f8732ab",
+    "backend/src/booking/importer.js": "a999c746507333441550507e36b07f526e8f628f134777e49bc57d24debdea11",
+    "src/pages/Boardrooms.tsx": "c241b6bec3a9126f4cdff32ceaf22f70086478bbc6af75dec96c3b9ae6737706"
+  },
+  "sourceGitStatusBefore": "",
+  "sourceGitStatusAfter": "",
+  "phpSHA256": "e934b76a6a8db298d85e724a712d84013589a0890d99cd7ef03a53653f4daaa2",
+  "mbstringSHA256": "675971c4c5263dbc350cda2587040ccde95016f0f5d9afb8d711f8f174a43d5f",
+  "probeSHA256": "0b7fc1fcd8006ae76b515a76d6a48ab35e0ec0df4e76276f43b3e2a6795ad17e",
+  "runnerSHA256": "9f78a3ee9f02ed832d602e678d03ddca27b1e99f148816858aad0209de6207e8",
+  "databaseConnections": 0,
+  "browserRequests": 0,
+  "productWrites": 0
+}
