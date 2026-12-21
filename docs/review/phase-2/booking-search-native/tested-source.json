@@ -1,0 +1,17 @@
+{
+  "commit": "9534486c685ddc09436629d8a47bc9faffbb1b66",
+  "base": "c19df6724ab89ce3e04e7f4b84e3c0bca1c02928",
+  "sha256GitBlobs": {
+    "src/components/BookingSearch.tsx": "9e4bfde4e4b6eaef92d206638e29bdfb2481c4a2930e00abb61dc1cf463cb887",
+    "src/components/BookingReportTable.tsx": "826866f4356c4297e2d2bb3df3dac73a9760978a3a3b790bfabc47fefe3583c5",
+    "src/components/BookingReportDetails.tsx": "a4f72a8e628f1971792987bb06558187e6d49ea8f93cce816f5aed85b2f7ee42",
+    "src/pages/Boardrooms.tsx": "e4053f63d17822ce27cea1a3d490930c8008eaf37a632751248a95fff0bf06b7",
+    "src/lib/booking-report-table.ts": "d35df9df676f218037fe19630b509e5b88d3482930de6bd0b6ce047efe2771ae",
+    "backend/src/booking/search.js": "52a89d6edf6d6257fd6c1c7902c3964e3a3774be88b389f1e2722aa34801a08c"
+  },
+  "apiPort": 3217,
+  "frontendPort": 5217,
+  "database": "company_intranet_booking_search_ui_review",
+  "mariaDB": "127.0.0.1:3317",
+  "defaultLimiter": "1000 requests per15minutes, unchanged"
+}

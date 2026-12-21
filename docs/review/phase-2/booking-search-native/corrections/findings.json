@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "fixture first setup",
+    "finding": "Transient fetch failed after synthetic users/areas/rooms, before reservations. Retained partial progress, rotated only synthetic credentials, resumed against retained rows; no API restart."
+  },
+  {
+    "stage": "fixture grants",
+    "finding": "Expected33 initially18: native availability-only users cannot search other organisers details. Added explicit details grants to seven visible fixture rooms."
+  },
+  {
+    "stage": "fixture private sentinel",
+    "finding": "Expected33 initially34: explicit details grant correctly authorises private details. Moved private probe to separate availability-only room and cancelled first probe using native API; retained audit version."
+  },
+  {
+    "stage": "main browser first pass",
+    "finding": "Clipboard header assertion compared LF-only against platform CRLF. Product Copy correct; changed harness split to CRLF/LF and reran all18 groups."
+  },
+  {
+    "stage": "authority harness first pass",
+    "finding": "Removing Playwright route during active interception caused Route is already handled. Corrected single-use route, then restored fixture before qualified pass."
+  },
+  {
+    "stage": "authority harness cleanup",
+    "finding": "Room policy change requires acknowledged future IDs. Initial boolean acknowledgement caused409; corrected to fetch future IDs, guaranteed browser close in nested finally."
+  },
+  {
+    "stage": "authority hidden oracle",
+    "finding": "Old response correctly rejected, but subsequent owner query rightly retains hidden values. Corrected owner oracle; reran all7 groups and added3 nonowner HTTP checks."
+  },
+  {
+    "stage": "first screenshot loop",
+    "finding": "Harness selector booking-search-keyword was wrong; actual accessible input is global-booking-keyword. Corrected harness; all12 final frames passed."
+  },
+  {
+    "stage": "PDF visual review",
+    "finding": "Initial low-scale multi-image viewing suggested overlap. 3x render and exact span boxes establish no glyph overlap; actual shared formatter defect is row13 split across pages. Original PDF/readbacks retained. Lead owns row-aware pagination followup."
+  },
+  {
+    "stage": "keyboard initial controls pass",
+    "finding": "Native date input has multiple segmented Tab stops. Initial one-Tab-to-submit assertion failed after C01-C05; changed harness to bounded native Tab traversal, reran all6 controls successfully."
+  }
+]

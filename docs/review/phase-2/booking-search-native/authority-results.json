@@ -1,0 +1,48 @@
+{
+  "commit": "9534486c685ddc09436629d8a47bc9faffbb1b66",
+  "checks": [
+    "A01 delayed actual JSON fetched before individual details grant removal is discarded after fresh authority comparison; same JWT/groups",
+    "A02 delayed actual CSV blob is discarded after individual detail revocation; no download or stale table",
+    "A03 delayed actual ICS blob is discarded after individual detail revocation; no download",
+    "A04 Copy fresh JSON race rejects removed direct grant before clipboard side effect",
+    "A05 delayed custom field label result rejected when current room policy hides field; subsequent server Search preserves owner-authorised hidden value",
+    "A06 delayed custom choice result rejected when current choice label changes; fresh keyword reflects current label without changing stored value",
+    "A07 editing primary form while old successful response is delayed discards old generation"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "events": [
+    {
+      "format": "json",
+      "status": 200,
+      "oldBytes": 2006
+    },
+    {
+      "format": "csv",
+      "status": 200,
+      "oldBytes": 170
+    },
+    {
+      "format": "ical",
+      "status": 200,
+      "oldBytes": 456
+    },
+    {
+      "format": "json",
+      "status": 200,
+      "oldBytes": 2006
+    },
+    {
+      "format": "json",
+      "status": 200,
+      "oldBytes": 2117
+    },
+    {
+      "format": "json",
+      "status": 200,
+      "oldBytes": 2117
+    }
+  ],
+  "downloads": [],
+  "minRemaining": 814
+}

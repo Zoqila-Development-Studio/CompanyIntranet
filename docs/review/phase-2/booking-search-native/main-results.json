@@ -1,0 +1,137 @@
+{
+  "commit": "9534486c685ddc09436629d8a47bc9faffbb1b66",
+  "checks": [
+    "S01 discoverable dedicated Search requires keyword, optional From starts blank and empty submit sends no request",
+    "S03/S06/S10 global unbounded Search returns33 authorised rows across7rooms including inactive history, defaults four labelled columns/titleasc/25 and excludes private detail oracle",
+    "S10/S11 secondary creator filter selects16,10/page and time sorting uses chronological values",
+    "S11 CSV downloads all16 filtered rows across pages with source-friendly headings",
+    "S11 Excel and PDF exports return complete filtered files with expected format/header",
+    "S11 Copy uses fresh authorised rows and all16 filtered matches with human headings",
+    "S11 Print opens current authorised16-row Search document and Chromium creates actual printable PDF",
+    "S11 ICS contains all33 primary matches, independent of local16-row filter/10-row page",
+    "S12 owner+Search-scoped table layout, sort, page size and secondaryfilter survive reload and new primary query; rows/primary query are not stored",
+    "S12 title opens fresh booking details; Back to Search restores selected-title focus and table context",
+    "S06/S12 start link selects correct inactive room/localday in read-only calendar and read-only details",
+    "S13 removing current group membership clears transient inactive calendar/data on focus without changing JWT",
+    "S02 ordinary active-room list remains unchanged; context shortcut passes calendar date but no room/area/calendar bounds to global Search",
+    "S04/S08 valid optional From and ignored-invalid normalization work; creator stable email is a primary keyword",
+    "Reports regression: existing25/defaultemptyfilter/off-by-default storage, original return wording/focus and raw CSV headers remain unchanged",
+    "desktop actual Search and saved secondary table controls work without page overflow",
+    "tablet actual Search and saved secondary table controls work without page overflow",
+    "phone actual Search and saved secondary table controls work without page overflow"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "minRemaining": 577,
+  "searchQueries": [
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha",
+      "table_search": "Search employee",
+      "table_order": "[{\"column\":\"local_start\",\"direction\":\"asc\"}]",
+      "table_columns": "title,owner_name,local_start,notes",
+      "csv_charset": "utf-8",
+      "csv_bom": "false",
+      "csv_separator": ",",
+      "csv_rows": "crlf",
+      "paper": "A4",
+      "orientation": "portrait",
+      "format": "csv",
+      "locale": "en-US"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha",
+      "table_search": "Search employee",
+      "table_order": "[{\"column\":\"local_start\",\"direction\":\"asc\"}]",
+      "table_columns": "title,owner_name,local_start,notes",
+      "csv_charset": "utf-8",
+      "csv_bom": "false",
+      "csv_separator": ",",
+      "csv_rows": "crlf",
+      "paper": "A4",
+      "orientation": "portrait",
+      "format": "xlsx",
+      "locale": "en-US"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha",
+      "table_search": "Search employee",
+      "table_order": "[{\"column\":\"local_start\",\"direction\":\"asc\"}]",
+      "table_columns": "title,owner_name,local_start,notes",
+      "csv_charset": "utf-8",
+      "csv_bom": "false",
+      "csv_separator": ",",
+      "csv_rows": "crlf",
+      "paper": "A4",
+      "orientation": "portrait",
+      "format": "pdf",
+      "locale": "en-US"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha",
+      "format": "ical",
+      "locale": "en-US"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha",
+      "from_date": "2030-03-18"
+    },
+    {
+      "search": "NeedleAlpha",
+      "from_date": "2035-01-01"
+    },
+    {
+      "search": "NeedleAlpha",
+      "from_date": "2030-02-30"
+    },
+    {
+      "search": "6de2c0ac-a316-4777-87aa-ecfa380b130b@example.invalid"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha"
+    },
+    {
+      "search": "NeedleAlpha"
+    }
+  ],
+  "calendarQueries": [
+    {
+      "start_date": "2030-03-09",
+      "end_date": "2030-03-10",
+      "room": "d5f9b2f8-bbfd-4bb6-a193-2a5e5f453be1",
+      "area": "74752c43-1d31-48dd-bf62-335ac522426e",
+      "include_history": "true"
+    },
+    {
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-22",
+      "include_history": "true"
+    }
+  ]
+}
