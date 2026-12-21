@@ -321,7 +321,9 @@ export default function BookingReportTable({
               checked={remember}
               onChange={(event) => setRemember(event.target.checked)}
             />
-            Remember table layout on this device
+            {persistSearch
+              ? "Remember table layout and secondary filter on this device"
+              : "Remember table layout on this device"}
           </label>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
@@ -376,8 +378,10 @@ export default function BookingReportTable({
       </div>
       <p className="text-xs text-muted-foreground">
         Table exports recheck access and include all matching pages in the
-        current order and visible columns. Form exports above use the report
-        form independently.
+        current order and visible columns.{" "}
+        {tableKind === "search"
+          ? "The .ics download uses all primary Search matches independently."
+          : "Form exports above use the report form independently."}
       </p>
       <div
         className="max-w-full overflow-auto rounded-md border"

@@ -10,6 +10,7 @@ import {
 } from "@/lib/booking-api";
 import {
   reportDetailMatches,
+  reportRoomAuthority,
   reportSessionIdentity,
 } from "@/lib/booking-report-actions";
 import {
@@ -44,6 +45,12 @@ type SearchData = {
 };
 type Completed = { query: string; request: number; identity: string };
 const columns = ["title", "owner_name", "local_start", "notes"];
+const authorityKey = (rooms: BookingRoom[]) =>
+  JSON.stringify(
+    rooms
+      .map((room) => [reportRoomAuthority(room), room.active, room.area_active])
+      .sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
+  );
 const labels = {
   title: "Brief description",
   owner_name: "Created by",
@@ -151,11 +158,20 @@ export default function BookingSearch({
     );
     if (!guard()) return null;
     const data = await bookingRequest<SearchData>("/search?" + params);
-    if (!guard() || !(await confirmIdentity(guard))) return null;
+    if (!guard()) return null;
+    const verifiedRooms = await bookingRequest<BookingRoom[]>(
+      "/rooms?include_inactive=true",
+    );
+    if (!guard()) return null;
+    if (authorityKey(currentRooms) !== authorityKey(verifiedRooms))
+      throw Error(
+        "Room access or settings changed. Run Search again for current results.",
+      );
+    if (!(await confirmIdentity(guard))) return null;
     if (
       data.rows.some(
         (row) =>
-          !currentRooms.some(
+          !verifiedRooms.some(
             (room) => room.id === row.room_id && room.permissions.availability,
           ),
       )
@@ -163,7 +179,7 @@ export default function BookingSearch({
       throw Error(
         "Room access changed. Run Search again to refresh the results.",
       );
-    setRooms(currentRooms);
+    setRooms(verifiedRooms);
     return data;
   }
   async function run(existing?: string) {
@@ -246,13 +262,26 @@ export default function BookingSearch({
   ) {
     params.set("format", format);
     params.set("locale", navigator.language);
+    const before = await bookingRequest<BookingRoom[]>(
+      "/rooms?include_inactive=true",
+    );
+    if (!guard()) return;
     const response = await fetch(bookingBase + "/search?" + params, {
       headers: { Authorization: "Bearer " + token },
     });
     if (!response.ok)
       throw Error("Search export failed. Retry to recheck access.");
     const blob = await response.blob();
-    if (!guard() || !(await confirmIdentity(guard))) return;
+    if (!guard()) return;
+    const after = await bookingRequest<BookingRoom[]>(
+      "/rooms?include_inactive=true",
+    );
+    if (!guard()) return;
+    if (authorityKey(before) !== authorityKey(after))
+      throw Error(
+        "Room access or settings changed. Run Search again before exporting.",
+      );
+    if (!(await confirmIdentity(guard))) return;
     const url = URL.createObjectURL(blob),
       anchor = document.createElement("a");
     anchor.href = url;
@@ -375,7 +404,15 @@ export default function BookingSearch({
         "/reservations/" + encodeURIComponent(row.id),
       );
       if (!current.guard()) return;
-      const room = currentRooms.find(
+      const verifiedRooms = await bookingRequest<BookingRoom[]>(
+        "/rooms?include_inactive=true",
+      );
+      if (!current.guard()) return;
+      if (authorityKey(currentRooms) !== authorityKey(verifiedRooms))
+        throw Error(
+          "Room access or settings changed. Run Search again before opening the calendar.",
+        );
+      const room = verifiedRooms.find(
         (room) => room.id === row.room_id && room.permissions.availability,
       );
       if (
