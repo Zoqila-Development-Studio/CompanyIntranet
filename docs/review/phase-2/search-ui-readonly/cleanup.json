@@ -1,0 +1,22 @@
+{
+  "ownedUserId": 4,
+  "ownedUserLevel": 0,
+  "ownedPasswordRotated": true,
+  "priorThreeUserRowsUnchanged": true,
+  "bookingCount": 151,
+  "areaCount": 8,
+  "entryHash": "1bd06c90d5ee136650fa84670e8e1128719c534bf4d122ea6c8e7e1ed778bfb1",
+  "areaHash": "29937b6bdf9e66a4fac1333a2c2a13c0a6e8909c2969e3b2ecd866d05e7842e6",
+  "sourceAndConfigFingerprintsUnchanged": true,
+  "fingerprints": {
+    "search.php": "0229cbd8d8cb3856b8423fbcb891a7e808d4e1b89c9c1cc6906ae8fdaec68131",
+    "js/search.js.php": "8e68979a9785ce2dfb00d232b8da0559d637cb4f8177f6c75ea946c733476022",
+    "js/datatables.js.php": "eb8a60d506287e157043c0801eb7e039a8d0615b0c82d98b2bb52764e43ab81e",
+    "systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+    "config.inc.php": "d84cab49e8b14883d3e896c60ac9cc134348b8f7228fae64ddcb87ce4db6cf0b"
+  },
+  "newSessionsArchived": 9,
+  "baselineSessionsUnchanged": true,
+  "servicesStopped": 0,
+  "productionRequests": 0
+}

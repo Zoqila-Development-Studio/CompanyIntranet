@@ -1,0 +1,23 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "nativeAuditCommit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "sourceFiles": {
+    "web/search.php": "0229cbd8d8cb3856b8423fbcb891a7e808d4e1b89c9c1cc6906ae8fdaec68131",
+    "web/js/search.js.php": "8e68979a9785ce2dfb00d232b8da0559d637cb4f8177f6c75ea946c733476022",
+    "web/js/datatables.js.php": "eb8a60d506287e157043c0801eb7e039a8d0615b0c82d98b2bb52764e43ab81e",
+    "web/Themes/default/header.inc": "0e06fa241b9eac4464d7fd363d71d110dc09fe98b263140a1319bd5390d58476",
+    "web/systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+    "web/mrbs_auth.inc": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+    "web/mrbs_sql.inc": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+    "web/lib/MRBS/DB/DB_mysql.php": "58474d6867ffe43a48938d6a63c914d067b4693ba95ec24f135767b390209968"
+  },
+  "nativeFiles": {
+    "backend/src/booking/service.js": "b85e03f32e98ed79a0e5643d9863d74e2ed1df8573b4bc01b3d8e4a8fd9d5882",
+    "backend/src/booking/routes.js": "2da4dc0b8a76933e4412f8f983081f53a6ba92fa41b4613d8014634f0a69bf9a",
+    "src/pages/Boardrooms.tsx": "253fd5018e866e2323234fe979083369d37dd0095839fb3676525ca8d54a1ff8"
+  },
+  "sourceProtectedRuntimeUnchanged": true,
+  "productionRequests": 0,
+  "browserContextsClosed": true,
+  "scope": "Read-only Search comparisons; one new synthetic source level1 account created/retired with root authorization; no source bookings/config writes. Native observations bound to immutable47b8493, not integrator in-progress global Search implementation. Git blob hashes canonical LF; working files verified after CRLF normalization."
+}
