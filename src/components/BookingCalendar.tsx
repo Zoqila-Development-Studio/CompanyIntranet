@@ -43,6 +43,7 @@ import { Calendar } from "./ui/calendar";
 import "./booking-calendar.css";
 import BookingTimetableFrame from "./BookingTimetableFrame";
 import BookingYearOccupancy from "./BookingYearOccupancy";
+import BookingRoomOverview from "./BookingRoomOverview";
 import { yearViewNavigationAllowed } from "@/lib/booking-year";
 import {
   calendarPrintEntries,
@@ -74,7 +75,7 @@ type Props = {
     selection?: { roomIds: string[]; days: number; explicitRange?: boolean },
   ) => void;
   onResize?: (row: Reservation, start: string, end: string) => Promise<void>;
-  options?: CalendarSettings;
+  options?: CalendarSettings & { viewAllAlwaysGoToDayView?: boolean };
   isBookAdmin?: boolean;
 };
 type Gesture = {
@@ -868,89 +869,6 @@ function Timetable({
   );
 }
 
-function RoomMatrix({
-  rooms,
-  days,
-  rows,
-  onOpen,
-  onNew,
-  onRoom,
-  onDate,
-  month,
-  options = calendarDefaults,
-}: {
-  rooms: BookingRoom[];
-  days: DateTime[];
-  rows: Reservation[];
-  onOpen: Props["onOpen"];
-  onNew: Props["onNew"];
-  onRoom: Props["onRoom"];
-  onDate: Props["onDate"];
-  month?: boolean;
-  options?: CalendarSettings;
-}) {
-  const roomLabel = (room: BookingRoom) => (
-    <button type="button" onClick={() => onRoom(room.id)}>
-      {room.name}
-    </button>
-  );
-  const header = () => (
-    <tr>
-      <th scope="col">Room</th>
-      {days.map((day) => (
-        <th key={day.toISODate()} scope="col">
-          <button type="button" onClick={() => onDate(day.toISODate())}>
-            {day.toFormat(month ? "ccc" : "cccc")}
-            <span>{day.toFormat(month ? "d" : "MMM d")}</span>
-          </button>
-        </th>
-      ))}
-      {options.rowLabelsBothSides && (
-        <th scope="col" className="mrbs-last-label">
-          Room
-        </th>
-      )}
-    </tr>
-  );
-  return (
-    <div
-      className="mrbs-scroll"
-      role="region"
-      aria-label={
-        month ? "All rooms month calendar" : "All rooms week calendar"
-      }
-      tabIndex={0}
-    >
-      <table className={`mrbs-room-matrix ${month ? "mrbs-month-matrix" : ""}`}>
-        <thead>{header()}</thead>
-        <tbody>
-          {rooms.map((room) => (
-            <tr key={room.id}>
-              <th scope="row">{roomLabel(room)}</th>
-              {days.map((day) => (
-                <td key={day.toISODate()}>
-                  <RoomDay
-                    room={room}
-                    date={day.toISODate()}
-                    rows={rows}
-                    onOpen={onOpen}
-                    onNew={onNew}
-                  />
-                </td>
-              ))}
-              {options.rowLabelsBothSides && (
-                <th scope="row" className="mrbs-last-label">
-                  {roomLabel(room)}
-                </th>
-              )}
-            </tr>
-          ))}
-        </tbody>
-        {options.columnLabelsBothEnds && <tfoot>{header()}</tfoot>}
-      </table>
-    </div>
-  );
-}
 function Month({
   room,
   anchor,
@@ -1406,14 +1324,14 @@ export default function BookingCalendar(props: Props) {
                       onDate={changeDay}
                     />
                   ) : (
-                    <RoomMatrix
+                    <BookingRoomOverview
                       options={options}
                       rooms={group}
                       days={weekDays}
                       rows={rows}
                       onOpen={onOpen}
                       onNew={onNew}
-                      onRoom={changeRoom}
+                      onRoom={onRoom}
                       onDate={changeDay}
                     />
                   )
@@ -1429,7 +1347,7 @@ export default function BookingCalendar(props: Props) {
                       onDate={changeDay}
                     />
                   ) : (
-                    <RoomMatrix
+                    <BookingRoomOverview
                       options={options}
                       month
                       rooms={group}
@@ -1442,7 +1360,7 @@ export default function BookingCalendar(props: Props) {
                       rows={rows}
                       onOpen={onOpen}
                       onNew={onNew}
-                      onRoom={changeRoom}
+                      onRoom={onRoom}
                       onDate={changeDay}
                     />
                   )
