@@ -16,7 +16,7 @@ import BookingReports from "@/components/BookingReports";
 import BookingNotice from "@/components/BookingNotice";
 import BookingCalendar from "@/components/BookingCalendar";
 import BookingPeriodFields from "@/components/BookingPeriodFields";
-import BookingEntryFields, { entryFieldDefaults } from "@/components/BookingEntryFields";
+import BookingEntryFields, { entryFieldDefaults, EntryFieldsDisplay } from "@/components/BookingEntryFields";
 import BookingAllDayDates from "@/components/BookingAllDayDates";
 import { periodRangeLabel } from "@/lib/booking-periods";
 import {
@@ -1375,6 +1375,13 @@ export default function Boardrooms({
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   />
                 </label>
+              )}
+              {editing && !editing.can_edit && editing.fields && (
+                <EntryFieldsDisplay
+                  definitions={formRoom?.policy.customFields}
+                  values={editing.fields}
+                  labels={editing.field_labels}
+                />
               )}
               {(!editing || editing.can_edit) && (
                 <>
