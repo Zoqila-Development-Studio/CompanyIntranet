@@ -27,6 +27,12 @@ const querySchema = z
   })
   .strict();
 const columns = ["title", "owner_name", "local_start", "notes"];
+const columnLabels = {
+  title: "Brief description",
+  owner_name: "Created by",
+  local_start: "Start time",
+  notes: "Description",
+};
 
 /** All permitted historical rooms; no calendar selection or one-year bound. */
 async function searchRows(conn, user, query) {
@@ -97,4 +103,4 @@ async function searchRows(conn, user, query) {
     "en-ZA",
   );
 }
-module.exports = { querySchema, columns, searchRows };
+module.exports = { querySchema, columns, columnLabels, searchRows };

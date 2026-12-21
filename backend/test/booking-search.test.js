@@ -421,6 +421,7 @@ test("secondary table exports use all matching rows and selected columns; ICS ig
     await call({ search: marker, ...table, format: "csv" })
   ).text();
   assert.equal(csv.split("\n").length, 3);
+  assert.equal(csv.split("\n")[0], '"Brief description","Start time"');
   assert(!csv.includes("owner_name"));
   const xlsx = new ExcelJS.Workbook();
   await xlsx.xlsx.load(
@@ -431,7 +432,7 @@ test("secondary table exports use all matching rows and selected columns; ICS ig
     ),
   );
   assert.equal(xlsx.worksheets[0].rowCount, 3);
-  assert.equal(xlsx.worksheets[0].getRow(1).values[1], "title");
+  assert.equal(xlsx.worksheets[0].getRow(1).values[1], "Brief description");
   const ics = await (
     await call({ search: marker, ...table, format: "ical" })
   ).text();

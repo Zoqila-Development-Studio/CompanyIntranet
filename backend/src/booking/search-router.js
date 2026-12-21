@@ -71,6 +71,7 @@ router.get("/search", async (req, res, next) => {
     return await reports.renderReport(res, config, data, {
       title: "Boardroom booking search",
       filename: "boardroom-search",
+      columnLabels: search.columnLabels,
     });
   } catch (error) {
     next(error);

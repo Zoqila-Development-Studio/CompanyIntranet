@@ -126,7 +126,9 @@ module.exports = router;
 module.exports.ical = ical;
 module.exports.calendarRows = calendarRows;
 
-async function renderReport(res, config, data, { title = "Boardroom booking report", filename = "boardroom-report" } = {}) {
+async function renderReport(res, config, data, { title = "Boardroom booking report", filename = "boardroom-report", columnLabels } = {}) {
+  if (columnLabels) config = { ...config, columnLabels };
+  const heading = (key) => config.columnLabels?.[key] ?? key;
   const { rows, summary, grouped_summary, exportRows } = data;
   if (config.format === "json")
     return res.json({
@@ -168,7 +170,7 @@ async function renderReport(res, config, data, { title = "Boardroom booking repo
       fitToHeight: 0,
     };
     sheet.columns = config.columns.map((key) => ({
-      header: key,
+      header: heading(key),
       key,
       width: key === "title" || key === "group" ? 40 : 25,
     }));
@@ -208,7 +210,7 @@ async function renderReport(res, config, data, { title = "Boardroom booking repo
     for (const row of exportRows) {
       doc.moveDown().fontSize(10);
       for (const key of config.columns)
-        doc.text(`${key}: ${String(report.cell(row, key))}`);
+        doc.text(`${heading(key)}: ${String(report.cell(row, key))}`);
     }
     doc.end();
     return;
@@ -234,7 +236,7 @@ async function renderReport(res, config, data, { title = "Boardroom booking repo
           : "Permitted reservations") +
         "</caption><thead><tr>" +
         config.columns
-          .map((key) => '<th scope="col">' + esc(key) + "</th>")
+          .map((key) => '<th scope="col">' + esc(heading(key)) + "</th>")
           .join("") +
         "</tr></thead><tbody>" +
         exportRows
