@@ -1938,6 +1938,7 @@ export default function Boardrooms({
                       type="button"
                       variant="outline"
                       onClick={() => {
+                        entryDrafts.current = {};
                         setEditing(null);
                         setForm({
                           ...form,
