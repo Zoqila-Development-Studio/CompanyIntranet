@@ -1,0 +1,2 @@
+Boardroom booking search
+Detailed reservations. Dates use each area's timezone.

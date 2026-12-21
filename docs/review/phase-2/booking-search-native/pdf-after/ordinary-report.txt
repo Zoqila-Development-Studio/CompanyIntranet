@@ -1,0 +1,18 @@
+Boardroom booking report
+Detailed reservations. Dates use each area's timezone.
+title: NeedleAlpha 08
+owner_name: Search employee
+local_start: 2030-03-11T09:00:00.000+02:00
+notes: Description 08
+title: NeedleAlpha 15
+owner_name: Search employee
+local_start: 2030-03-18T09:00:00.000+02:00
+notes: Description 15
+title: NeedleAlpha 22
+owner_name: Other organiser
+local_start: 2030-03-25T09:00:00.000+02:00
+notes: Description 22
+title: NeedleAlpha 29
+owner_name: Other organiser
+local_start: 2030-04-01T09:00:00.000+02:00
+notes: Description 29

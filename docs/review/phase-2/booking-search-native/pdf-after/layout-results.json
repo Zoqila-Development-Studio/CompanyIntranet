@@ -1,0 +1,44 @@
+[
+  {
+    "file": "availability-private-report.pdf",
+    "pages": 1,
+    "rowsQualifiedWhole": null,
+    "privateSentinelsAbsent": true,
+    "ordinaryRawLabelsPreserved": false
+  },
+  {
+    "file": "ordinary-report.pdf",
+    "pages": 1,
+    "rowsQualifiedWhole": null,
+    "privateSentinelsAbsent": true,
+    "ordinaryRawLabelsPreserved": true
+  },
+  {
+    "file": "private-search-empty.pdf",
+    "pages": 1,
+    "rowsQualifiedWhole": null,
+    "privateSentinelsAbsent": true,
+    "ordinaryRawLabelsPreserved": false
+  },
+  {
+    "file": "search16-landscape.pdf",
+    "pages": 2,
+    "rowsQualifiedWhole": 16,
+    "privateSentinelsAbsent": true,
+    "ordinaryRawLabelsPreserved": false
+  },
+  {
+    "file": "search16-portrait.pdf",
+    "pages": 2,
+    "rowsQualifiedWhole": 16,
+    "privateSentinelsAbsent": true,
+    "ordinaryRawLabelsPreserved": false
+  },
+  {
+    "file": "search33-portrait.pdf",
+    "pages": 3,
+    "rowsQualifiedWhole": 33,
+    "privateSentinelsAbsent": true,
+    "ordinaryRawLabelsPreserved": false
+  }
+]

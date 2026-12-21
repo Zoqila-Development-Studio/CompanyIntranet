@@ -1,0 +1,22 @@
+[
+  {
+    "page": 1,
+    "text": "Boardroom booking search",
+    "bbox": [
+      40.0,
+      32.8599853515625,
+      280.0999755859375,
+      60.33998489379883
+    ]
+  },
+  {
+    "page": 1,
+    "text": "Detailed reservations. Dates use each area's timezone.",
+    "bbox": [
+      40.0,
+      59.54998779296875,
+      283.78997802734375,
+      73.28998565673828
+    ]
+  }
+]

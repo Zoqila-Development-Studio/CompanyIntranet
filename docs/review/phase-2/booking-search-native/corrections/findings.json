@@ -38,5 +38,9 @@
   {
     "stage": "keyboard initial controls pass",
     "finding": "Native date input has multiple segmented Tab stops. Initial one-Tab-to-submit assertion failed after C01-C05; changed harness to bounded native Tab traversal, reran all6 controls successfully."
+  },
+  {
+    "stage": "post-fix PDF route harness",
+    "finding": "Initial Node fetch reader used response.status() rather than .status. Initial report-scoping argument used room_id rather than actual room, so a public direct-grant sentinel correctly appeared alongside Busy. Corrected harness and reran all6 actual downloads; not a privacy defect."
   }
 ]
