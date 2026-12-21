@@ -217,6 +217,18 @@ export function prepareCalendarPrint(
         after = copy;
       }
     }
+    for (const table of root.querySelectorAll<HTMLTableElement>(
+      ".mrbs-year-table",
+    )) {
+      const layout = table
+        .closest("[data-year-layout]")
+        ?.getAttribute("data-year-layout");
+      const columns = table.querySelectorAll("colgroup col");
+      // The Year overview has 31 date columns or 12 month columns, with
+      // one leading label and an optional matching trailing room/month label.
+      if (columns.length === (layout === "single" ? 33 : 14))
+        attribute(columns[columns.length - 1], "data-booking-print-label-col");
+    }
     // Context is repeated with each table header on later physical pages.
     for (const table of root.querySelectorAll<HTMLTableElement>(
       ".mrbs-timetable, .mrbs-room-matrix, .mrbs-month, .mrbs-year-table",

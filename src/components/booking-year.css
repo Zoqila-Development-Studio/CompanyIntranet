@@ -181,7 +181,8 @@
   .mrbs-year-table col {
     width: auto !important;
   }
-  .mrbs-year-table col:first-child {
+  .mrbs-year-table col:first-child,
+  .mrbs-year-table col[data-booking-print-label-col] {
     width: 20mm !important;
   }
   .mrbs-year-run.mrbs-internal,
