@@ -426,6 +426,7 @@ export default function BookingEntryFieldPolicy({
                 Help text
                 <Textarea
                   id={fieldId + "-help"}
+                  aria-label="Help text"
                   rows={2}
                   maxLength={1000}
                   value={field.help || ""}
