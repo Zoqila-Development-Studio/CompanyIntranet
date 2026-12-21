@@ -18,6 +18,11 @@ export function overviewDay(room: BookingRoom, date: string, rows: Reservation[]
   return yearDay(room, date, rows, verified && overviewRoomVisible(room));
 }
 
+/** Occupancy proportions, independent of the number of scheduling slots. */
+export function overviewRunWeight(day: YearDay, run: YearRun) {
+  return run.units / Math.max(1, day.normalSlots);
+}
+
 /** MRBS CalendarMultidayMultiroom: a whole day is one keyboard/click target. */
 export function overviewAction(room: BookingRoom, day: YearDay, alwaysDay = false): OverviewAction {
   if (alwaysDay || !day.verified || day.normalSlots !== 1) return { kind: "day" };

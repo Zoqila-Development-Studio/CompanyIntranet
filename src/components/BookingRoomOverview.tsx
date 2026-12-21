@@ -2,10 +2,9 @@ import { useMemo } from "react";
 import type { DateTime } from "luxon";
 import type { BookingRoom, Reservation } from "@/lib/booking-api";
 import type { CalendarSettings } from "@/lib/booking-calendar-settings";
-import { normalYearSlots } from "@/lib/booking-year";
 import {
   overviewAction, overviewCellLabel, overviewDay, overviewRoomVisible,
-  overviewRunClass, overviewRunLabel,
+  overviewRunClass, overviewRunLabel, overviewRunWeight,
 } from "@/lib/booking-overview";
 import "./booking-overview.css";
 
@@ -30,7 +29,9 @@ export default function BookingRoomOverview({ rooms, days, rows, onOpen, onNew, 
     days.map((day) => overviewDay(room, day.toISODate(), rows, verified)),
   ])), [rooms, days, rows, verified]);
   if (!visible.length) return <p role="status">No rooms are available for this selection.</p>;
-  const dateWidth = Math.max(month ? 36 : 95, ...visible.map(normalYearSlots));
+  // Source FlexDiv imposes one pixel per slot. Keep the same proportions in
+  // bounded date columns so second-resolution schedules remain usable.
+  const dateWidth = month ? 36 : 95;
   const roomLabel = (room: BookingRoom) => <button type="button" onClick={() => onRoom(room.id)}
     aria-label={`Open ${room.name} single-room ${month ? "Month" : "Week"}`}>
     {room.name}{room.capacity ? ` (${room.capacity})` : ""}
@@ -62,7 +63,7 @@ export default function BookingRoomOverview({ rooms, days, rows, onOpen, onNew, 
               else onDate(day.date);
             }}><span className="mrbs-overview-strip" aria-hidden="true">{day.runs.map((run, index) => <span
               key={index} className={`mrbs-overview-run ${overviewRunClass(run)}`}
-              style={{ flexGrow: run.units, flexShrink: 0, flexBasis: run.units }}
+              style={{ flexGrow: overviewRunWeight(day, run), flexShrink: 1, flexBasis: 0 }}
               title={overviewRunLabel(room, day.date, run)} data-overview-state={run.state} data-overview-units={run.units}>
               {run.state === "reserved" ? run.rows.map((row) => row.title).join(" / ") : run.state === "closed" ? "×" : run.state === "unknown" ? "?" : ""}
             </span>)}</span></button></td>;

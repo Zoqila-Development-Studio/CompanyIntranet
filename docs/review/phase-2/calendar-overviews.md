@@ -1,4 +1,4 @@
-﻿# All-room Week and Month occupancy candidate
+# All-room Week and Month occupancy candidate
 
 Scope: CAL-01/CAL-04 all-room Week/Month occupancy and drilldowns only. Base a62e887c30879f2c2b195a71a5303ac385de07d5. No booking transaction, schema, permission, backend or Boardrooms page changes. The pinned reference is MRBS1.13.2,87e8b90a77554915cf0386fae1abd343e01969b3. Production settings remain unknown.
 
@@ -28,3 +28,14 @@ Source all-room alternate orientation is explicitly unimplemented in CalendarMul
 Source fixture setup initially used tentative bitmap4 for private, corrected to STATUS_PRIVATE1 before qualifying private visibility. An initial harness assumed the booked run must be first; overnight correctly reserves the final run, so the assertion now checks any occupied run. Raw probes/corrections are retained. No source/native behavior was changed to satisfy these assumptions.
 
 This candidate is not full CAL-01 sign-off. Browser/phone/print evidence, source maximum-scale/DST combinations and other outstanding calendar policies remain separate gate items. No parity matrix status is changed.
+
+
+## Dense-schedule correction before final visual qualification
+
+The initial native candidate38963a4 plus persisted setting7ed4457 had source-style per-slot pixel minima. A controlled real-browser reproduction at7ed4457 found Month widths1,987,490px for a one-second/24-hour schedule and66,530px for a30-second/24-hour schedule. A21:00?24:00 reservation began75,600px/2,520px into its first date cell, beyond the initial scroll viewport. The two compressed runs retained all reservation data, but the initial view was impractical.
+
+Pinned source FlexDiv.php73?80 deliberately emits `flex: length 0 lengthpx`; this is the source's minimum-size contract, not a claimed source defect or a source-normalization result. Native all-room Week/Month now deliberately improves readability with bounded date-column minima and zero-basis normalized run weights. The last three hours remain one eighth of each day, independently of slot resolution, without millions of horizontal pixels. Scheduling units and exact source drilldowns are retained. Existing Year geometry is unchanged.
+
+The initial7ed4457 real-app pass completed20 groups plus a separate successful failure/recovery group. Its first creation assertion assumed datetime controls, whereas an explicit whole operating slot correctly uses the existing All day form; the corrected test checked Jan8 and08:00?10:00 before a real UI save. Its first failure-response assertion waited for aria-busy to clear; failed latest data correctly keeps that guard true, so a targeted rerun waited for the visible error then verified successful ordinary refresh. Both preliminary packets remain preserved. A POST fixture hydration assumption (create returns only id) was corrected with actual GET reads before the qualified pass.
+
+The normalized candidate adds an eleventh model group for full-day1-second,30-second and30-minute schedules with a late reservation at exactly one eighth width. Together with existing calendar/Year/print groups,52models pass. Its separate TypeScript/build and affected UI/print/repeated-frame evidence will be recorded after the immutable normalized commit; the earlier20+1 UI results are bound to7ed4457 rather than silently relabelled.

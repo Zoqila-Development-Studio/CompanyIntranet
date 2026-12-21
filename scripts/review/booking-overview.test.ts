@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { BookingRoom, Reservation } from "../../src/lib/booking-api.ts";
-import { overviewDay, overviewAction, overviewRoomVisible, overviewRunClass, overviewRunLabel, overviewCellLabel } from "../../src/lib/booking-overview.ts";
+import { overviewDay, overviewAction, overviewRoomVisible, overviewRunClass, overviewRunLabel, overviewCellLabel, overviewRunWeight } from "../../src/lib/booking-overview.ts";
 const room = (policy = {}, extra = {}) => ({ id: "r", name: "North", area_id: "a", active: true, area_active: true,
   timezone: "Africa/Johannesburg", permissions: { availability: true, book: true },
   policy: { open: "08:00", close: "10:00", slotMinutes: 30, ...policy }, ...extra }) as BookingRoom;
@@ -73,4 +73,13 @@ test("DST UTC intersections retain both repeated local hours and do not collapse
   const d = overviewDay(r, "2030-11-03", [row("2030-11-03T05:00Z", "2030-11-03T06:00Z"), row("2030-11-03T06:00Z", "2030-11-03T07:00Z", { id: "second" })]);
   assert.equal(d.slotCount, 5); assert.equal(d.runs.filter((v) => v.state === "reserved").length, 2);
   assert.equal(d.runs.reduce((n, v) => n + v.units, 0), 4);
+});
+test("full-day fine-slot schedules preserve a late three-hour reservation as one eighth of a bounded strip", () => {
+  for (const slotMinutes of [1 / 60, 0.5, 30]) {
+    const r = room({ open: "00:00", close: "00:00", slotMinutes });
+    const d = overviewDay(r, date, [row("2030-01-07T19:00Z", "2030-01-07T22:00Z")]);
+    assert.equal(d.runs.length, 2);
+    assert.deepEqual(d.runs.map((run) => overviewRunWeight(d, run)), [7 / 8, 1 / 8]);
+    assert.equal(d.runs[1].end, Date.parse("2030-01-07T22:00Z"));
+  }
 });
