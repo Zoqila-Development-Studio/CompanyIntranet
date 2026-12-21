@@ -1,0 +1,11 @@
+{
+  "commit": "7ed445799d6acb1c7f900441b67ef242b8069836",
+  "database": "company_intranet_calendar_overviews_review",
+  "api": 3222,
+  "vite": 5222,
+  "dbPort": 3317,
+  "fullExpressApp": true,
+  "globalMiddlewareAndRateCapsUnchanged": true,
+  "existingDatabasesModified": false,
+  "preliminarySetup": "First migration invocation lacked dependency junction and stopped before database writes; corrected own junction and reran migrations."
+}

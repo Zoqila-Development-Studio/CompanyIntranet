@@ -1,0 +1,55 @@
+{
+  "scope": "Independent raw storage proof for dense fixture; omitted private storedfalse. Busy display is explained separately by actual employee details=false grant projection, not by stored privacy.",
+  "rows": [
+    {
+      "slotMinutes": 0.016666666666666666,
+      "storedPrivate": false,
+      "title": "Late dense reservation",
+      "areaPolicy": {
+        "timesAlongTop": false,
+        "open": "00:00",
+        "close": "00:00",
+        "slotMinutes": 0.016666666666666666,
+        "maxDurationMinutes": null,
+        "minAdvanceMinutes": null,
+        "maxAdvanceDays": null,
+        "minCancelMinutes": null,
+        "maxCancelDays": null,
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "slotMinutes": 0.5,
+      "storedPrivate": false,
+      "title": "Late dense reservation",
+      "areaPolicy": {
+        "timesAlongTop": false,
+        "open": "00:00",
+        "close": "00:00",
+        "slotMinutes": 0.5,
+        "maxDurationMinutes": null,
+        "minAdvanceMinutes": null,
+        "maxAdvanceDays": null,
+        "minCancelMinutes": null,
+        "maxCancelDays": null,
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ]
+}

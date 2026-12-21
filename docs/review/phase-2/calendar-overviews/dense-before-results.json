@@ -1,0 +1,35 @@
+{
+  "commit": "7ed445799d6acb1c7f900441b67ef242b8069836",
+  "rows": [
+    {
+      "slotMinutes": 0.016666666666666666,
+      "cellWidth": 86399,
+      "tableWidth": 1987490,
+      "scrollWidth": 1987490,
+      "regionWidth": 1390,
+      "reservedWidth": 10800,
+      "reservedOffset": 75600,
+      "units": [
+        75600,
+        10800
+      ],
+      "runCount": 2,
+      "lateText": "Busy"
+    },
+    {
+      "slotMinutes": 0.5,
+      "cellWidth": 2879,
+      "tableWidth": 66530,
+      "scrollWidth": 66530,
+      "regionWidth": 1390,
+      "reservedWidth": 360,
+      "reservedOffset": 2520,
+      "units": [
+        2520,
+        360
+      ],
+      "runCount": 2,
+      "lateText": "Busy"
+    }
+  ]
+}

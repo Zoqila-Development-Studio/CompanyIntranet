@@ -1,0 +1,132 @@
+{
+  "areas": [
+    {
+      "id": 1,
+      "area_name": "Clock four",
+      "timezone": "Africa/Johannesburg",
+      "resolution": 1800,
+      "morningstarts": 8,
+      "morningstarts_minutes": 0,
+      "eveningends": 9,
+      "eveningends_minutes": 30,
+      "enable_periods": 0,
+      "periods": "[\"Period 1\",\"Period 2\"]",
+      "private_enabled": 1
+    },
+    {
+      "id": 2,
+      "area_name": "Clock single",
+      "timezone": "Africa/Johannesburg",
+      "resolution": 7200,
+      "morningstarts": 8,
+      "morningstarts_minutes": 0,
+      "eveningends": 8,
+      "eveningends_minutes": 0,
+      "enable_periods": 0,
+      "periods": "[\"Period 1\",\"Period 2\"]",
+      "private_enabled": 1
+    },
+    {
+      "id": 3,
+      "area_name": "Period three",
+      "timezone": "Africa/Johannesburg",
+      "resolution": 1800,
+      "morningstarts": 7,
+      "morningstarts_minutes": 0,
+      "eveningends": 18,
+      "eveningends_minutes": 30,
+      "enable_periods": 1,
+      "periods": "[\"Assembly\",\"Workshop\",\"Review\"]",
+      "private_enabled": 1
+    },
+    {
+      "id": 4,
+      "area_name": "Period single",
+      "timezone": "Africa/Johannesburg",
+      "resolution": 1800,
+      "morningstarts": 7,
+      "morningstarts_minutes": 0,
+      "eveningends": 18,
+      "eveningends_minutes": 30,
+      "enable_periods": 1,
+      "periods": "[\"All day\"]",
+      "private_enabled": 1
+    },
+    {
+      "id": 5,
+      "area_name": "Overnight four",
+      "timezone": "Africa/Johannesburg",
+      "resolution": 3600,
+      "morningstarts": 22,
+      "morningstarts_minutes": 0,
+      "eveningends": 1,
+      "eveningends_minutes": 0,
+      "enable_periods": 0,
+      "periods": "[\"Period 1\",\"Period 2\"]",
+      "private_enabled": 1
+    },
+    {
+      "id": 6,
+      "area_name": "Fractional second",
+      "timezone": "Africa/Johannesburg",
+      "resolution": 30,
+      "morningstarts": 8,
+      "morningstarts_minutes": 0,
+      "eveningends": 8,
+      "eveningends_minutes": 1,
+      "enable_periods": 0,
+      "periods": "[\"Period 1\",\"Period 2\"]",
+      "private_enabled": 1
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "room_id": 1,
+      "start_time": 1893996000,
+      "end_time": 1893997800,
+      "status": 1,
+      "name": "Private overview 1"
+    },
+    {
+      "id": 2,
+      "room_id": 3,
+      "start_time": 1893996000,
+      "end_time": 1894003200,
+      "status": 1,
+      "name": "Private overview 2"
+    },
+    {
+      "id": 3,
+      "room_id": 5,
+      "start_time": 1894010400,
+      "end_time": 1894010460,
+      "status": 1,
+      "name": "Private overview 3"
+    },
+    {
+      "id": 4,
+      "room_id": 7,
+      "start_time": 1894010400,
+      "end_time": 1894010460,
+      "status": 1,
+      "name": "Private overview 4"
+    },
+    {
+      "id": 5,
+      "room_id": 9,
+      "start_time": 1894057200,
+      "end_time": 1894060800,
+      "status": 1,
+      "name": "Private overview 5"
+    },
+    {
+      "id": 6,
+      "room_id": 11,
+      "start_time": 1893996000,
+      "end_time": 1893996030,
+      "status": 1,
+      "name": "Private overview 6"
+    }
+  ]
+}

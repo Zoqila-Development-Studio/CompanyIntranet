@@ -1,0 +1,371 @@
+{
+  "commit": "717d744c8b4599b5dcd23985d7549a97d77b3efc",
+  "checks": [
+    "1-second full-day week: bounded table, late three-hour reservation visible at exact one-eighth proportion",
+    "1-second full-day month: bounded table, late three-hour reservation visible at exact one-eighth proportion",
+    "30-second full-day week: bounded table, late three-hour reservation visible at exact one-eighth proportion",
+    "30-second full-day month: bounded table, late three-hour reservation visible at exact one-eighth proportion",
+    "All12 ordinary source-mapped Week/Month combinations retain unit weights/actions and Busy redaction after normalization",
+    "Normalized overview retains keyboard Day drilldown and Month room-label timescale",
+    "Dense Month fits labelled tablet scroll region; phone retains agenda/search without document overflow",
+    "Normalized dense Week/Month print retains late reservation, four Month tiles, Busy-safe list and exact screen restoration"
+  ],
+  "observations": [
+    {
+      "view": "week",
+      "slotMinutes": 0.016666666666666666,
+      "cellWidth": 171.609375,
+      "cellX": 288.953125,
+      "tableWidth": 1390,
+      "regionWidth": 1390,
+      "reservedWidth": 21.453125,
+      "reservedOffset": 150.15625,
+      "reservedRight": 460.5625,
+      "viewport": 1440,
+      "weights": [
+        0.875,
+        0.125
+      ],
+      "basis": [
+        "0px",
+        "0px"
+      ],
+      "units": [
+        75600,
+        10800
+      ],
+      "runCount": 2,
+      "text": "Busy"
+    },
+    {
+      "view": "month",
+      "slotMinutes": 0.016666666666666666,
+      "cellWidth": 43.75,
+      "cellX": 384.765625,
+      "tableWidth": 1390,
+      "regionWidth": 1390,
+      "reservedWidth": 5.46875,
+      "reservedOffset": 38.28125,
+      "reservedRight": 428.515625,
+      "viewport": 1440,
+      "weights": [
+        0.875,
+        0.125
+      ],
+      "basis": [
+        "0px",
+        "0px"
+      ],
+      "units": [
+        75600,
+        10800
+      ],
+      "runCount": 2,
+      "text": "Busy"
+    },
+    {
+      "view": "week",
+      "slotMinutes": 0.5,
+      "cellWidth": 171.609375,
+      "cellX": 288.953125,
+      "tableWidth": 1390,
+      "regionWidth": 1390,
+      "reservedWidth": 21.453125,
+      "reservedOffset": 150.15625,
+      "reservedRight": 460.5625,
+      "viewport": 1440,
+      "weights": [
+        0.875,
+        0.125
+      ],
+      "basis": [
+        "0px",
+        "0px"
+      ],
+      "units": [
+        2520,
+        360
+      ],
+      "runCount": 2,
+      "text": "Busy"
+    },
+    {
+      "view": "month",
+      "slotMinutes": 0.5,
+      "cellWidth": 43.75,
+      "cellX": 384.765625,
+      "tableWidth": 1390,
+      "regionWidth": 1390,
+      "reservedWidth": 5.46875,
+      "reservedOffset": 38.28125,
+      "reservedRight": 428.515625,
+      "viewport": 1440,
+      "weights": [
+        0.875,
+        0.125
+      ],
+      "basis": [
+        "0px",
+        "0px"
+      ],
+      "units": [
+        2520,
+        360
+      ],
+      "runCount": 2,
+      "text": "Busy"
+    },
+    {
+      "area": "Clock four",
+      "view": "week",
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "units": [
+        1,
+        3
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 4
+    },
+    {
+      "area": "Clock four",
+      "view": "month",
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "units": [
+        1,
+        3
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 4
+    },
+    {
+      "area": "Clock single",
+      "view": "week",
+      "weights": [
+        1
+      ],
+      "units": [
+        1
+      ],
+      "action": "booking",
+      "text": "Busy",
+      "normalSlots": 1
+    },
+    {
+      "area": "Clock single",
+      "view": "month",
+      "weights": [
+        1
+      ],
+      "units": [
+        1
+      ],
+      "action": "booking",
+      "text": "Busy",
+      "normalSlots": 1
+    },
+    {
+      "area": "Period three",
+      "view": "week",
+      "weights": [
+        0.333333,
+        0.666667
+      ],
+      "units": [
+        1,
+        2
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 3
+    },
+    {
+      "area": "Period three",
+      "view": "month",
+      "weights": [
+        0.333333,
+        0.666667
+      ],
+      "units": [
+        1,
+        2
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 3
+    },
+    {
+      "area": "Period single",
+      "view": "week",
+      "weights": [
+        1
+      ],
+      "units": [
+        1
+      ],
+      "action": "booking",
+      "text": "Busy",
+      "normalSlots": 1
+    },
+    {
+      "area": "Period single",
+      "view": "month",
+      "weights": [
+        1
+      ],
+      "units": [
+        1
+      ],
+      "action": "booking",
+      "text": "Busy",
+      "normalSlots": 1
+    },
+    {
+      "area": "Overnight four",
+      "view": "week",
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "units": [
+        3,
+        1
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 4
+    },
+    {
+      "area": "Overnight four",
+      "view": "month",
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "units": [
+        3,
+        1
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 4
+    },
+    {
+      "area": "Fractional second",
+      "view": "week",
+      "weights": [
+        0.333333,
+        0.666667
+      ],
+      "units": [
+        1,
+        2
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 3
+    },
+    {
+      "area": "Fractional second",
+      "view": "month",
+      "weights": [
+        0.333333,
+        0.666667
+      ],
+      "units": [
+        1,
+        2
+      ],
+      "action": "day",
+      "text": "Busy",
+      "normalSlots": 3
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "caps": [
+    227,
+    224,
+    226,
+    223,
+    220,
+    219,
+    217,
+    215,
+    208,
+    209,
+    206,
+    210,
+    205,
+    204,
+    207,
+    211,
+    203,
+    202,
+    201,
+    199,
+    197,
+    196,
+    194,
+    193,
+    191,
+    189,
+    188,
+    186,
+    185,
+    183,
+    182,
+    181,
+    179,
+    178,
+    176,
+    174,
+    173,
+    171,
+    170,
+    168,
+    166,
+    165,
+    163,
+    162,
+    160,
+    158,
+    157,
+    155,
+    154,
+    152,
+    150,
+    149,
+    147,
+    146,
+    144,
+    142,
+    141,
+    139,
+    138,
+    136,
+    135,
+    134,
+    133,
+    132,
+    130,
+    129,
+    128,
+    127,
+    125,
+    124,
+    123,
+    122,
+    121,
+    120,
+    119,
+    118
+  ]
+}

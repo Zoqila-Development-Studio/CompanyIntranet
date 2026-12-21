@@ -1,0 +1,563 @@
+{
+  "testedProductCommit": "ff9e22714ff37bdbdfdb9da448deb3b7f7fe66ad",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "hashContract": "SHA-256 of canonical staged Git blob bytes; excludes this manifest to avoid self-reference",
+  "artifactCount": 111,
+  "artifacts": [
+    {
+      "path": "docs/review/phase-2/calendar-overviews.md",
+      "gitCanonicalSha256": "a2bfbc41f9adb19cc2d2a7628f14e30c8bab85c298a16252911f0c8a5553add6",
+      "bytes": 13929
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/cleanup.json",
+      "gitCanonicalSha256": "c2a4a09335042fa7d37c42c586f263fc794c6a9e6d768858d5f263c23ff92d64",
+      "bytes": 481
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-desktop-week-console.jsonl",
+      "gitCanonicalSha256": "5156977a33b9cfab2eae09533fa181e1a13975de05e00248d87cd954e1113632",
+      "bytes": 19056
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-desktop-week-contact.png",
+      "gitCanonicalSha256": "d4eb31093719c98392f3d4a70f9a866807b4962427a7a06c97a461e5236dbf7c",
+      "bytes": 69267
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-desktop-week-playwright-1.png",
+      "gitCanonicalSha256": "1d87ae5a2e822443c40c9b56d66de64133c9eac01cbecc87c813c6fb0c442717",
+      "bytes": 65424
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-desktop-week-playwright-2.png",
+      "gitCanonicalSha256": "1d87ae5a2e822443c40c9b56d66de64133c9eac01cbecc87c813c6fb0c442717",
+      "bytes": 65424
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-desktop-week-puppeteer-1.png",
+      "gitCanonicalSha256": "cf52675c336121b8f7aafe2a60ee03d8541ba366bc5a2191ac56801e80e5a256",
+      "bytes": 65401
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-desktop-week-puppeteer-2.png",
+      "gitCanonicalSha256": "cf52675c336121b8f7aafe2a60ee03d8541ba366bc5a2191ac56801e80e5a256",
+      "bytes": 65401
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-desktop-week-summary.json",
+      "gitCanonicalSha256": "f7de5093158c5e0aab7fd230ce8cc693bf8df40668f2806a8f2765afd3ee1661",
+      "bytes": 1643
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-phone-agenda-console.jsonl",
+      "gitCanonicalSha256": "9f2d04a441a220764a25c0a40783a1c701f641a62541b6d51441dae59fc71f88",
+      "bytes": 19056
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-phone-agenda-contact.png",
+      "gitCanonicalSha256": "b28e2821853ed620077c5c065eb8b30e9a5c94edcabee88da406e5b26070a86f",
+      "bytes": 99242
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-phone-agenda-playwright-1.png",
+      "gitCanonicalSha256": "e4f5ee22cfebb915330e916e6df1e1e1bfd375a71057e853c8631e95f0923bd1",
+      "bytes": 53393
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-phone-agenda-playwright-2.png",
+      "gitCanonicalSha256": "e4f5ee22cfebb915330e916e6df1e1e1bfd375a71057e853c8631e95f0923bd1",
+      "bytes": 53393
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-phone-agenda-puppeteer-1.png",
+      "gitCanonicalSha256": "e4f5ee22cfebb915330e916e6df1e1e1bfd375a71057e853c8631e95f0923bd1",
+      "bytes": 53393
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-phone-agenda-puppeteer-2.png",
+      "gitCanonicalSha256": "e4f5ee22cfebb915330e916e6df1e1e1bfd375a71057e853c8631e95f0923bd1",
+      "bytes": 53393
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-phone-agenda-summary.json",
+      "gitCanonicalSha256": "db711442885e35a0c4fcac747a00e0410a8db3b12e8070b1cb28167f698ef9db",
+      "bytes": 1641
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-tablet-month-console.jsonl",
+      "gitCanonicalSha256": "3f13c3be9bf92cb93c2cad84e9fa4cd97ad539aedf356029f0d06c589f6caad3",
+      "bytes": 19056
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-tablet-month-contact.png",
+      "gitCanonicalSha256": "2c1584601f2e3761de36146187050862a12909f735e95c25b49abe9e61d95fd9",
+      "bytes": 111310
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-tablet-month-playwright-1.png",
+      "gitCanonicalSha256": "c4942346be6cdc3c8c851a58111a61fc9bd8331f47c1cd36ec4030191ea093bf",
+      "bytes": 56836
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-tablet-month-playwright-2.png",
+      "gitCanonicalSha256": "c4942346be6cdc3c8c851a58111a61fc9bd8331f47c1cd36ec4030191ea093bf",
+      "bytes": 56836
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-tablet-month-puppeteer-1.png",
+      "gitCanonicalSha256": "ed3109352dde1c12722c086a031d1161d658447b2088a17ce852bff66de4d63e",
+      "bytes": 56819
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-tablet-month-puppeteer-2.png",
+      "gitCanonicalSha256": "ed3109352dde1c12722c086a031d1161d658447b2088a17ce852bff66de4d63e",
+      "bytes": 56819
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/company-tablet-month-summary.json",
+      "gitCanonicalSha256": "0e7461c4c506ae5d8806fe7b4ed58dbac0a98c9fc182b0239bf79b2558e08d65",
+      "bytes": 1642
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/completed-search-service-cleanup.json",
+      "gitCanonicalSha256": "53bc0371ead725f5873754c0fbb3b922067e57f5a97f30b5ae5194ecbdc0fc8d",
+      "bytes": 567
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/completed-service-cleanup.json",
+      "gitCanonicalSha256": "997728f07b83b5a2b480ba7cb7b3b1e2c81187fbb194de24714b9ef2aa97ef5a",
+      "bytes": 2984
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/dense-before-halfminutes.png",
+      "gitCanonicalSha256": "819e6b71e41ffd28273ea3ad27d10ba5561f90bcbe5c235a73afe4b61f6d960e",
+      "bytes": 55732
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/dense-before-results.json",
+      "gitCanonicalSha256": "4fb2ca257a221f5c92f2723e08f384a5e65cdffdc37be6af25656adfa78eda80",
+      "bytes": 706
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/dense-before-seconds.png",
+      "gitCanonicalSha256": "2f97a63004bfc1d02e47fd8d282880e739e82647f2077d365deec63815b7e693",
+      "bytes": 55625
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/dense-privacy-readback.json",
+      "gitCanonicalSha256": "c184f68214322d349c58c3a71e35b3f8505b7eeb372bc160a28b99f701e3a80f",
+      "bytes": 1337
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/dense-visibility-readback.json",
+      "gitCanonicalSha256": "fcacdca0b33de4874c1f96ba5f02fa6320949306d9482e80355d843731444daf",
+      "bytes": 780
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-fingerprints.json",
+      "gitCanonicalSha256": "52e4c35d25bc799ebca05d39c30cd38d5aa51b5e1c9da8812c8dabbfd9f0b3c5",
+      "bytes": 45193
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-month-landscape-page1.png",
+      "gitCanonicalSha256": "91ceac57a7dbc0f23f0d81daafe98575738dbef1caa598b348c2906622e7595b",
+      "bytes": 48853
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-month-landscape-page2.png",
+      "gitCanonicalSha256": "afbd292fd5f031ee3837d9a4bfc64382c10abbdb38033f5df8f1906278e538d4",
+      "bytes": 42631
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-month-landscape.pdf",
+      "gitCanonicalSha256": "d0d449e77bcc9a2a0e89a7bb7426e5064062cdb015ad5fa52b8f8f3c97cf4236",
+      "bytes": 52717
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-pdf-audit.json",
+      "gitCanonicalSha256": "01782e2d2f7e61930a6a788362bea0f1caeae7bf32bf6cd3568d26af1d50db3f",
+      "bytes": 3332
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-phone.png",
+      "gitCanonicalSha256": "aef92fa3df05bccb8a134815f4c702c0e52dd3a47d7e362dd5a06bfd2a6f69e6",
+      "bytes": 143759
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-tablet.png",
+      "gitCanonicalSha256": "4a7b03527c766de4c7dd32737a6b7804b6405869fd6c2bc3a2d75588d50dae10",
+      "bytes": 57293
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-ui-results.json",
+      "gitCanonicalSha256": "48436685fe9ac40b3ac62f40a3e27545439529bff74faa4df02617cf4a055ad2",
+      "bytes": 6522
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-week-landscape-page1.png",
+      "gitCanonicalSha256": "d8468f58ab1aede821bab5c72e05338fa0b88ad11baaa3e034b5a66a7fd1a213",
+      "bytes": 53752
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/final-week-landscape.pdf",
+      "gitCanonicalSha256": "325fa2d4f219db8bcbdc09ff6d9cb5db0c1cb714cb4802b820ff733098b19c83",
+      "bytes": 51395
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/fingerprints.json",
+      "gitCanonicalSha256": "172136d843edf1111438e493a20d2f1aceed554a515c54fd63888f7a4d3b6733",
+      "bytes": 45193
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/frame-audit.json",
+      "gitCanonicalSha256": "64f4b7718e7553f75757bccec37cac67ddd056b95dd4f13657215f54f5562ec5",
+      "bytes": 11563
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/frame-layout.jsonl",
+      "gitCanonicalSha256": "30399882cbac009844fad12b608c6782350e4054037c58b878bb46692eb6e5f6",
+      "bytes": 2176
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/initial-all-day-form-assumption.json",
+      "gitCanonicalSha256": "aea7d2f86a8ce6bf56ac1888efaa5f35276f1b1f640569741ddf0c586f36aa99",
+      "bytes": 4635
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/initial-dense-privacy-assumption.json",
+      "gitCanonicalSha256": "3c1da4f1f3526fe3d048e97e8f62432019afdc32d50ee742280f3c53d19e4ed3",
+      "bytes": 1240
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/initial-stale-vite-normalized-results.json",
+      "gitCanonicalSha256": "8b03e3324bec9703ae4c45cd4cbd5bdb9f547a0e43787c773a349004fca65cde",
+      "bytes": 1198
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/initial-ui-fixture-shape-failure.json",
+      "gitCanonicalSha256": "82ee67e5b741b1cadcbadcf9e18a05c7c92e320ca167f986a3174584a25c3d78",
+      "bytes": 1401
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/log-encoding.json",
+      "gitCanonicalSha256": "9256b4dc4ae648f8c804a0938631fcff1e5daf9bae7a9ad14996783cf1fc0c40",
+      "bytes": 1934
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/models-normalized.txt",
+      "gitCanonicalSha256": "19bb827ee2de1ba9aaea2cd7ece13d562ba43b66ab1d4bb7f3e030933c994f63",
+      "bytes": 13753
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/models.txt",
+      "gitCanonicalSha256": "5d4b403deda9bc925a805d28cf09bd9738218667c66919c09df9824016aeb672",
+      "bytes": 13499
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/month-landscape.pdf",
+      "gitCanonicalSha256": "0f83d727c99cc758785d7b2214f2525f40774cb58d6486e677b99ff5ac0dd1f8",
+      "bytes": 55320
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-fingerprints.json",
+      "gitCanonicalSha256": "79c37479e7ecef54ac686e349045319a3603d1fb3dcea373cbf20a51227a0f95",
+      "bytes": 45193
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-month-landscape-page1.png",
+      "gitCanonicalSha256": "a5a4aa1c3f5ceeea9c00adbe0c70007bfad1cf98ff1de2caf71d8983ed087df4",
+      "bytes": 34787
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-month-landscape-page2.png",
+      "gitCanonicalSha256": "e0787a2eb8069b16dbd3947da837bff8b3739324fdc1bcfc8f0ad15805d40417",
+      "bytes": 35016
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-month-landscape-page3.png",
+      "gitCanonicalSha256": "c2e2d6e5c68c25bea02897a4a200cc3aedd43e18b5fdd49247b49432ebd29510",
+      "bytes": 26640
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-month-landscape.pdf",
+      "gitCanonicalSha256": "9cd83139efc6f929475ac128f55408c02e786fa4ff091285c5b167eaf038a3e4",
+      "bytes": 53147
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-phone.png",
+      "gitCanonicalSha256": "aef92fa3df05bccb8a134815f4c702c0e52dd3a47d7e362dd5a06bfd2a6f69e6",
+      "bytes": 143759
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-tablet.png",
+      "gitCanonicalSha256": "43665edf6c7f3196abcc1befca9f85cc56ca558cb945d414ed82f3e1184f4a98",
+      "bytes": 57310
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-ui-results.json",
+      "gitCanonicalSha256": "df8b12ed5119d97df13305aed12d56c75f284d5ac24dace268b3994b09d96397",
+      "bytes": 6566
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-week-landscape-page1.png",
+      "gitCanonicalSha256": "d8468f58ab1aede821bab5c72e05338fa0b88ad11baaa3e034b5a66a7fd1a213",
+      "bytes": 53752
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/normalized-week-landscape.pdf",
+      "gitCanonicalSha256": "524e6122cf815abec2744e98086443679f5efd9f0f81cba0bb422960f7efca82",
+      "bytes": 51395
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/pdf-audit.json",
+      "gitCanonicalSha256": "71945e01f0bcd94710bc9e159d1686835263dfa69cb7b5a0ce8ddcf3aadd7739",
+      "bytes": 2558
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/phone-agenda.png",
+      "gitCanonicalSha256": "968622d66db640c337e92be9cb6c23c32bec8c5340cb30cc6fb12b926a993779",
+      "bytes": 53937
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/rate-window-before-frames.json",
+      "gitCanonicalSha256": "03b5946fcab69f6e334565e934e3ef23508208021d942e8b9577cd1b15a8fa18",
+      "bytes": 167
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/acceptance.mjs",
+      "gitCanonicalSha256": "b3a1053e00d4e9844187e6224845d7893a7914d18503d9ab429c8a61e3e8c1f9",
+      "bytes": 13099
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/cleanup.cjs",
+      "gitCanonicalSha256": "7c429f80e387cc46647a23aab09ce8df2cc94fc49e0a9c2a0e0d0f9cfb0c3f1f",
+      "bytes": 3472
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/dense-before.mjs",
+      "gitCanonicalSha256": "8646fd0b9d4583321042de6860ab2f9754ddebeb364310b86c20b314a71eee7b",
+      "bytes": 2147
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/dense-fixtures.cjs",
+      "gitCanonicalSha256": "e0080e63b7e573ae492167d8ed4ac593a8b5c1444cab10bac38ea91496b8fa60",
+      "bytes": 1386
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/dense-privacy.cjs",
+      "gitCanonicalSha256": "ef924e721226fa9c3547e0520da90e7f7d7015a8765c3a385c0eed90438929d7",
+      "bytes": 1127
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/dense-visibility.cjs",
+      "gitCanonicalSha256": "539e0b15a3d2be478289a5e8595722a9faec9a5a12f8dc9886d86a80012d696d",
+      "bytes": 1436
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/final-acceptance.mjs",
+      "gitCanonicalSha256": "e987ada056b523aee85f46ef289cbd6d57a197ccc269e3f3ca4f0c0bc4c571fc",
+      "bytes": 8271
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/fixtures.cjs",
+      "gitCanonicalSha256": "d14f1ac6ea8027eaeba395dbf3152aeda6e6f0af41c59d6a8b82424d06e1ea14",
+      "bytes": 4521
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/frame-mode.mjs",
+      "gitCanonicalSha256": "b8f8b1967c53249873b3c22b5f48a90217e30ae0442881257d4ba7ea5b1a36a1",
+      "bytes": 1340
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/frame-setup.mjs",
+      "gitCanonicalSha256": "49ada61ee72c30d7ce947d3aedb98b6287ecf1f9af2a5c1f30831c93b0857996",
+      "bytes": 2476
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/hydrate.cjs",
+      "gitCanonicalSha256": "ff7feb01ca3fe60bcfc0a43f31e1efef9083791245ed3ef8bb34d7b4eb2f8794",
+      "bytes": 705
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/normalized-acceptance.mjs",
+      "gitCanonicalSha256": "9bd7820766812b9ff5ef7c7dfacffeb46b58935b3134bba24f12d96b13cdbf5c",
+      "bytes": 8306
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/screenshot-loop-edge.mjs",
+      "gitCanonicalSha256": "8387d52df882837fc1c6bb21d2a6ae749049a87a3947ae5ae88d42aabf2b46aa",
+      "bytes": 5857
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/serve.py",
+      "gitCanonicalSha256": "4c081066aec93ef585af1153993d2830c09ffa8d0c80b373ef0b18cdc5435974",
+      "bytes": 449
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/reproduce/setup.cjs",
+      "gitCanonicalSha256": "a654e3e672dfb9717d77a140d24ecda90e71c7b938e5be6eaf1b0b881077d89e",
+      "bytes": 2187
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/saved-dark-desktop-month-console.jsonl",
+      "gitCanonicalSha256": "7646fc1fbb9fbce902b611102151bc6315c15996de67d9291c0f9b1f256eb7da",
+      "bytes": 19056
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/saved-dark-desktop-month-contact.png",
+      "gitCanonicalSha256": "cda5d63eb31b9c8ab6c8a4795bcef05a89aa3b645af0a7b67afb7ffd07d1559c",
+      "bytes": 91301
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/saved-dark-desktop-month-playwright-1.png",
+      "gitCanonicalSha256": "937e5aa448abd1b1382f34a57baa183e83b62dc3f8f4909692a25bdf9f27ad6a",
+      "bytes": 63556
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/saved-dark-desktop-month-playwright-2.png",
+      "gitCanonicalSha256": "937e5aa448abd1b1382f34a57baa183e83b62dc3f8f4909692a25bdf9f27ad6a",
+      "bytes": 63556
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/saved-dark-desktop-month-puppeteer-1.png",
+      "gitCanonicalSha256": "6261c63ca3542cffa3b36760d498463de722e39319dd88af32f5f4323aa3ebff",
+      "bytes": 63540
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/saved-dark-desktop-month-puppeteer-2.png",
+      "gitCanonicalSha256": "6261c63ca3542cffa3b36760d498463de722e39319dd88af32f5f4323aa3ebff",
+      "bytes": 63540
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/saved-dark-desktop-month-summary.json",
+      "gitCanonicalSha256": "e979278ab4e017bcd51cbb3233f290449ac1f11625d2b181d65d64316cacced8",
+      "bytes": 1643
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/screenshots.json",
+      "gitCanonicalSha256": "9b6213dd51924170db1d48d93ea4b383242fd63574238bf736b20ae5dcef653a",
+      "bytes": 3123
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/served-final-diagnostic.json",
+      "gitCanonicalSha256": "8cce98010d9ece2e1f21ba492bbab5420e920764cc0a2f24c399c9fcea7bee2b",
+      "bytes": 257
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/served-normalized-diagnostic.json",
+      "gitCanonicalSha256": "5e48dd977c3ffbe1138c54a6da295f9de51773ab881b6d1486789284b3da6bb9",
+      "bytes": 387
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/served-stale-diagnostic.json",
+      "gitCanonicalSha256": "b7bd9f7444ef381b2d0174a780bdaabffcbfa7d1bf2e1a4f8ad4a6dfa883a76c",
+      "bytes": 311
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/setup.json",
+      "gitCanonicalSha256": "9e9d528e926ac31dbf27e377c20e09cbf88a229d15c0c9c6fa63a999e9a5d9cb",
+      "bytes": 439
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/cleanup.json",
+      "gitCanonicalSha256": "abc6e49f7dcdd8691bb6e5b66344f39929324bc7c72bd56e47f151c5a06c9fbe",
+      "bytes": 387
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/database-readback.json",
+      "gitCanonicalSha256": "ab18183562777cf796e45f12033c66ddb46ac76721d1ee3af587480d869e850c",
+      "bytes": 3119
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/fixture-status-correction.json",
+      "gitCanonicalSha256": "9fc96f8ae2e639867fa84054350dda0cc7be3bd1d280cdfc8513f643619539d0",
+      "bytes": 204
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/http-results.json",
+      "gitCanonicalSha256": "5452257c883ae91817c60f47d0e77122e5109c1bc0ed0285f185bceea68c662c",
+      "bytes": 36698
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/initial-expected-first-run-failure.json",
+      "gitCanonicalSha256": "ce2af2cce181638ccd8449b0d181d037afce63efac2a0a33eeeb496d58e12883",
+      "bytes": 19511
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/reproduce/cleanup.cjs",
+      "gitCanonicalSha256": "852fab7911847b678afc3aa05740adedad5a0b91fb88d86ea238a1737de89007",
+      "bytes": 2830
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/reproduce/compare-overviews.py",
+      "gitCanonicalSha256": "073de9f6b3d7cdcb73c2a52afcb3ba91ab6d64e4749600aecf1f7ab55ff1ae5e",
+      "bytes": 4551
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/reproduce/serve.py",
+      "gitCanonicalSha256": "aea9fba65c27071749e99d5a2d686cc3855202e6cb8fddd43dff6fe28476f681",
+      "bytes": 670
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/reproduce/setup.cjs",
+      "gitCanonicalSha256": "334fcbe304118adbb7e21524a8e04d0d97e832bc7571603818de1d90090a3e8a",
+      "bytes": 6252
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/setup.json",
+      "gitCanonicalSha256": "6e150f263460a712625a5660a89a38ee2414cb16378d8ee999dc776602a35695",
+      "bytes": 3091
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/source/source-fingerprints.json",
+      "gitCanonicalSha256": "262ebed25667eb46c0502d403e889fb22e96a063f07d99b10d02ab6dd5822a48",
+      "bytes": 317295
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/tsc-normalized.txt",
+      "gitCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/tsc-print-layout.txt",
+      "gitCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/tsc.txt",
+      "gitCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/ui-failure-recovery-results.json",
+      "gitCanonicalSha256": "5c0bfdd5fb0fed9475ff9f0fe30efcc1c90fd1b8fe52ac8b41fb3f3d763617c8",
+      "bytes": 857
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/ui-main20-results.json",
+      "gitCanonicalSha256": "859524772b11f5f0178e7e39dfd1872e0d35e8d8efbedc8e19aa1c8579ea731d",
+      "bytes": 7769
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/vite-normalized.txt",
+      "gitCanonicalSha256": "ca22be22786f0ec80fcf1a4c6e9ebc00f1d95a08d97e958399ef853a3bc6eafd",
+      "bytes": 1600
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/vite-print-layout.txt",
+      "gitCanonicalSha256": "d66274457825a3f0fc076a23db0a6bffe3e2ff4416bab10ba95677d1d4ce1608",
+      "bytes": 1613
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/vite.txt",
+      "gitCanonicalSha256": "34567634773d20ae7cc077b1548e5dc20811d14eb608e1b8fc4eda69b094b040",
+      "bytes": 1704
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overviews/week-landscape.pdf",
+      "gitCanonicalSha256": "169df982c9d58421b9e19c7408cc5a2f85adbe72861f61678b9eb83ccbdca88e",
+      "bytes": 51949
+    }
+  ]
+}

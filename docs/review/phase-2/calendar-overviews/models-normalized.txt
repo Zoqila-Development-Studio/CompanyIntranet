@@ -1,0 +1,287 @@
+node-v22.12.0.exe : (node:33700) ExperimentalWarning: Type Stripping is an experimental feature and might change at
+any time
+At line:2 char:1
++ & '..\node-runtime\node-v22.12.0.exe' --experimental-strip-types --te ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:33700) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:2120) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: print projection respects room access, current activation, reserved status and exact selection
+ok 1 - print projection respects room access, current activation, reserved status and exact selection
+  ---
+  duration_ms: 50.8699
+  ...
+# Subtest: Busy projection contains reserved time only and never copies owner, notes or hidden states
+ok 2 - Busy projection contains reserved time only and never copies owner, notes or hidden states
+  ---
+  duration_ms: 2.5321
+  ...
+# Subtest: multi-day rows are printed once, use their room timezone and preserve visible pending type text
+ok 3 - multi-day rows are printed once, use their room timezone and preserve visible pending type text
+  ---
+  duration_ms: 3.2559
+  ...
+# Subtest: ordinary print follows operating windows; search prints the matched civil day
+ok 4 - ordinary print follows operating windows; search prints the matched civil day
+  ---
+  duration_ms: 4.5949
+  ...
+# Subtest: periods keep their named range and maintenance labels without exposing metadata
+ok 5 - periods keep their named range and maintenance labels without exposing metadata
+  ---
+  duration_ms: 3.6956
+  ...
+# (node:33144) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: period defaults count units, clamp at closing and retain explicit drag ranges
+ok 6 - period defaults count units, clamp at closing and retain explicit drag ranges
+  ---
+  duration_ms: 81.9564
+  ...
+# Subtest: default All Day restores its ordinary duration and explicit selections ignore automatic All Day
+ok 7 - default All Day restores its ordinary duration and explicit selections ignore automatic All Day
+  ---
+  duration_ms: 15.9378
+  ...
+# Subtest: period limits use counts consistently and forbidden All Day defaults fall back to a legal range
+ok 8 - period limits use counts consistently and forbidden All Day defaults fall back to a legal range
+  ---
+  duration_ms: 14.0113
+  ...
+# Subtest: clock defaults round to area slots, clamp at closing and obey maximum duration
+ok 9 - clock defaults round to area slots, clamp at closing and obey maximum duration
+  ---
+  duration_ms: 10.5531
+  ...
+# Subtest: All Day covers overnight operating days and recognises exclusive midnight boundaries
+ok 10 - All Day covers overnight operating days and recognises exclusive midnight boundaries
+  ---
+  duration_ms: 9.9731
+  ...
+# Subtest: All Day preserves local boundaries across daylight-saving and multi-day dates
+ok 11 - All Day preserves local boundaries across daylight-saving and multi-day dates
+  ---
+  duration_ms: 10.2066
+  ...
+# Subtest: named units override clock hours/slots and preserve uniform positions independently of real clock mappings
+ok 12 - named units override clock hours/slots and preserve uniform positions independently of real clock mappings
+  ---
+  duration_ms: 7.0787
+  ...
+# Subtest: period rectangles include the full named endpoints and every selected room
+ok 13 - period rectangles include the full named endpoints and every selected room
+  ---
+  duration_ms: 31.2763
+  ...
+# Subtest: period resize snaps to whole units and clamps adjacent bookings despite an unrelated forced clock slot
+ok 14 - period resize snaps to whole units and clamps adjacent bookings despite an unrelated forced clock slot
+  ---
+  duration_ms: 10.3269
+  ...
+# Subtest: untimed and mapped period forms resolve the same inclusive start/end dates without exposing placeholder clock times
+ok 15 - untimed and mapped period forms resolve the same inclusive start/end dates without exposing placeholder clock times
+  ---
+  duration_ms: 5.2285
+  ...
+# Subtest: period Week rectangles preserve local noon indices across DST rather than adding elapsed days
+ok 16 - period Week rectangles preserve local noon indices across DST rather than adding elapsed days
+  ---
+  duration_ms: 21.5062
+  ...
+# Subtest: all sixty named units remain individually selectable at the end of the operating day
+ok 17 - all sixty named units remain individually selectable at the end of the operating day
+  ---
+  duration_ms: 29.1443
+  ...
+# Subtest: configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date
+ok 18 - configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date
+  ---
+  duration_ms: 1.9179
+  ...
+# Subtest: fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries
+ok 19 - fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries
+  ---
+  duration_ms: 3.5163
+  ...
+# Subtest: a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts
+ok 20 - a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts
+  ---
+  duration_ms: 14.2804
+  ...
+# Subtest: source-style Sunday weeks preserve calendar dates across year boundaries
+ok 21 - source-style Sunday weeks preserve calendar dates across year boundaries
+  ---
+  duration_ms: 1.261
+  ...
+# Subtest: free intervals merge blocking reservations, allow adjacency and ignore cancelled history
+ok 22 - free intervals merge blocking reservations, allow adjacency and ignore cancelled history
+  ---
+  duration_ms: 1.5875
+  ...
+# Subtest: overnight reservations after midnight belong to the preceding operating day
+ok 23 - overnight reservations after midnight belong to the preceding operating day
+  ---
+  duration_ms: 1.3341
+  ...
+# Subtest: DST dates use local opening times and real elapsed ranges
+ok 24 - DST dates use local opening times and real elapsed ranges
+  ---
+  duration_ms: 2.8366
+  ...
+# Subtest: closed dates never offer a free-booking target; precise slot snapping stays within gaps
+ok 25 - closed dates never offer a free-booking target; precise slot snapping stays within gaps
+  ---
+  duration_ms: 1.2751
+  ...
+# Subtest: drag rectangles select complete slots in either direction across bookable rooms
+ok 26 - drag rectangles select complete slots in either direction across bookable rooms
+  ---
+  duration_ms: 10.9359
+  ...
+# Subtest: week rectangles create daily wall-time occurrences and obey current repeat permission
+ok 27 - week rectangles create daily wall-time occurrences and obey current repeat permission
+  ---
+  duration_ms: 19.0152
+  ...
+# Subtest: time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency
+ok 28 - time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency
+  ---
+  duration_ms: 2.0468
+  ...
+# Subtest: overnight and DST edge changes retain actual instants and disallow joined or period-mode edges
+ok 29 - overnight and DST edge changes retain actual instants and disallow joined or period-mode edges
+  ---
+  duration_ms: 2.7094
+  ...
+# (node:33416) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: multi-slot overview compresses occupied and free slots into scheduling runs and always drills down
+ok 30 - multi-slot overview compresses occupied and free slots into scheduling runs and always drills down
+  ---
+  duration_ms: 43.3121
+  ...
+# Subtest: single-slot free and occupied dates open creation or the exact reservation; force-Day overrides both
+ok 31 - single-slot free and occupied dates open creation or the exact reservation; force-Day overrides both
+  ---
+  duration_ms: 3.778
+  ...
+# Subtest: single-slot no-book and closed dates never offer creation, while retained reservations remain openable
+ok 32 - single-slot no-book and closed dates never offer creation, while retained reservations remain openable
+  ---
+  duration_ms: 3.3474
+  ...
+# Subtest: current room/area activation and availability grants govern overview visibility; unverifiable input is never free
+ok 33 - current room/area activation and availability grants govern overview visibility; unverifiable input is never free
+  ---
+  duration_ms: 6.2127
+  ...
+# Subtest: Busy occupancy copies only reserved time and Busy even if the input includes hidden fields/status metadata
+ok 34 - Busy occupancy copies only reserved time and Busy even if the input includes hidden fields/status metadata
+  ---
+  duration_ms: 4.3599
+  ...
+# Subtest: adjacent bookings, partial display slots and cancelled states preserve occupied geometry without merging distinct IDs
+ok 35 - adjacent bookings, partial display slots and cancelled states preserve occupied geometry without merging distinct IDs
+  ---
+  duration_ms: 1.2862
+  ...
+# Subtest: overnight strips belong to the starting local operating date
+ok 36 - overnight strips belong to the starting local operating date
+  ---
+  duration_ms: 2.4812
+  ...
+# Subtest: named periods use equal logical scheduling units rather than optional real-clock gaps
+ok 37 - named periods use equal logical scheduling units rather than optional real-clock gaps
+  ---
+  duration_ms: 4.3462
+  ...
+# Subtest: fractional-minute and second resolutions compress by bookings, retaining exact units
+ok 38 - fractional-minute and second resolutions compress by bookings, retaining exact units
+  ---
+  duration_ms: 2.9423
+  ...
+# Subtest: DST UTC intersections retain both repeated local hours and do not collapse reservations
+ok 39 - DST UTC intersections retain both repeated local hours and do not collapse reservations
+  ---
+  duration_ms: 2.5839
+  ...
+# Subtest: full-day fine-slot schedules preserve a late three-hour reservation as one eighth of a bounded strip
+ok 40 - full-day fine-slot schedules preserve a late three-hour reservation as one eighth of a bounded strip
+  ---
+  duration_ms: 2.8148
+  ...
+# (node:19012) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: Year navigation uses normal local slots, global effective boundaries, period counts and current active grants
+ok 41 - Year navigation uses normal local slots, global effective boundaries, period counts and current active grants
+  ---
+  duration_ms: 2.9303
+  ...
+# Subtest: Clock strips retain occupied within-day slots and do not become reservation-count widgets
+ok 42 - Clock strips retain occupied within-day slots and do not become reservation-count widgets
+  ---
+  duration_ms: 41.528
+  ...
+# Subtest: Slot strips round partial occupancy outward and disclose adjacent meetings sharing a display slot
+ok 43 - Slot strips round partial occupancy outward and disclose adjacent meetings sharing a display slot
+  ---
+  duration_ms: 2.0099
+  ...
+# Subtest: Cancelled, rejected, superseded, other-room and merely adjacent intervals never paint occupied slots
+ok 44 - Cancelled, rejected, superseded, other-room and merely adjacent intervals never paint occupied slots
+  ---
+  duration_ms: 1.4932
+  ...
+# Subtest: A second-resolution operating year allocates runs proportional to bookings rather than millions of slots
+ok 45 - A second-resolution operating year allocates runs proportional to bookings rather than millions of slots
+  ---
+  duration_ms: 29.5032
+  ...
+# Subtest: Named periods retain ordinal geometry regardless of optional real-clock gaps
+ok 46 - Named periods retain ordinal geometry regardless of optional real-clock gaps
+  ---
+  duration_ms: 6.5509
+  ...
+# Subtest: Multi-day named reservations fill each day's logical units without painting overnight wall-time gaps
+ok 47 - Multi-day named reservations fill each day's logical units without painting overnight wall-time gaps
+  ---
+  duration_ms: 9.405
+  ...
+# Subtest: Overnight reservations belong to the preceding local operating date, including a Year boundary
+ok 48 - Overnight reservations belong to the preceding local operating date, including a Year boundary
+  ---
+  duration_ms: 1.9585
+  ...
+# Subtest: DST spring and fall days preserve real UTC occupancy and distinguish both repeated local hours
+ok 49 - DST spring and fall days preserve real UTC occupancy and distinguish both repeated local hours
+  ---
+  duration_ms: 3.2295
+  ...
+# Subtest: Fiscal and rolling Year months include leap day and every weekday without invalid-date spillover
+ok 50 - Fiscal and rolling Year months include leap day and every weekday without invalid-date spillover
+  ---
+  duration_ms: 20.4061
+  ...
+# Subtest: Unverified/forbidden data and invalid schedules never become unreserved time
+ok 51 - Unverified/forbidden data and invalid schedules never become unreserved time
+  ---
+  duration_ms: 2.2306
+  ...
+# Subtest: Closed policy dates remain closed while retained reservations remain visible as reserved
+ok 52 - Closed policy dates remain closed while retained reservations remain visible as reserved
+  ---
+  duration_ms: 0.823
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 794.604

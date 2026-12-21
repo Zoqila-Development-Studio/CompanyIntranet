@@ -1,0 +1,37 @@
+{
+  "commit": "717d744c8b4599b5dcd23985d7549a97d77b3efc",
+  "checks": [],
+  "observations": [
+    {
+      "failure": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Busy'\n- 'Late dense reservation'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Busy'\n- 'Late dense reservation'\n\n    at file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/calendar-overviews/tmp/calendar-overviews/normalized-acceptance.mjs:8:1401\n    at async check (file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/calendar-overviews/tmp/calendar-overviews/normalized-acceptance.mjs:3:172)\n    at async file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/calendar-overviews/tmp/calendar-overviews/normalized-acceptance.mjs:8:59"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "caps": [
+    262,
+    260,
+    259,
+    258,
+    256,
+    255,
+    253,
+    251,
+    244,
+    245,
+    241,
+    248,
+    240,
+    239,
+    242,
+    247,
+    238,
+    237,
+    236,
+    234,
+    232,
+    231,
+    229
+  ]
+}

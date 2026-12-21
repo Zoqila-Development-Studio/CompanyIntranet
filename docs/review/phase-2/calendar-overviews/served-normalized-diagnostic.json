@@ -1,0 +1,10 @@
+{
+  "candidate": "717d744c8b4599b5dcd23985d7549a97d77b3efc",
+  "url": "http://127.0.0.1:5222/src/components/BookingRoomOverview.tsx",
+  "normalizedWeightPresent": true,
+  "oldSlotMinimumAbsent": true,
+  "servedTransformSha256": "21a9f5643d99bf6b9de86509fb8df3469622fb5f057a86fed6d88173e527603c",
+  "ownedFrontendOnlyRestarted": 5222,
+  "apiRestarted": false,
+  "rateCapsChanged": false
+}

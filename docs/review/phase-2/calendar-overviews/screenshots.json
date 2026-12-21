@@ -1,0 +1,125 @@
+{
+  "commit": "ff9e22714ff37bdbdfdb9da448deb3b7f7fe66ad",
+  "frames": [
+    {
+      "mode": "company-desktop-week",
+      "engine": "playwright",
+      "index": 1,
+      "file": "company-desktop-week-playwright-1.png",
+      "blank": false
+    },
+    {
+      "mode": "company-desktop-week",
+      "engine": "playwright",
+      "index": 2,
+      "file": "company-desktop-week-playwright-2.png",
+      "blank": false
+    },
+    {
+      "mode": "company-desktop-week",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "company-desktop-week-puppeteer-1.png",
+      "blank": false
+    },
+    {
+      "mode": "company-desktop-week",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "company-desktop-week-puppeteer-2.png",
+      "blank": false
+    },
+    {
+      "mode": "saved-dark-desktop-month",
+      "engine": "playwright",
+      "index": 1,
+      "file": "saved-dark-desktop-month-playwright-1.png",
+      "blank": false
+    },
+    {
+      "mode": "saved-dark-desktop-month",
+      "engine": "playwright",
+      "index": 2,
+      "file": "saved-dark-desktop-month-playwright-2.png",
+      "blank": false
+    },
+    {
+      "mode": "saved-dark-desktop-month",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "saved-dark-desktop-month-puppeteer-1.png",
+      "blank": false
+    },
+    {
+      "mode": "saved-dark-desktop-month",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "saved-dark-desktop-month-puppeteer-2.png",
+      "blank": false
+    },
+    {
+      "mode": "company-tablet-month",
+      "engine": "playwright",
+      "index": 1,
+      "file": "company-tablet-month-playwright-1.png",
+      "blank": false
+    },
+    {
+      "mode": "company-tablet-month",
+      "engine": "playwright",
+      "index": 2,
+      "file": "company-tablet-month-playwright-2.png",
+      "blank": false
+    },
+    {
+      "mode": "company-tablet-month",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "company-tablet-month-puppeteer-1.png",
+      "blank": false
+    },
+    {
+      "mode": "company-tablet-month",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "company-tablet-month-puppeteer-2.png",
+      "blank": false
+    },
+    {
+      "mode": "company-phone-agenda",
+      "engine": "playwright",
+      "index": 1,
+      "file": "company-phone-agenda-playwright-1.png",
+      "blank": false
+    },
+    {
+      "mode": "company-phone-agenda",
+      "engine": "playwright",
+      "index": 2,
+      "file": "company-phone-agenda-playwright-2.png",
+      "blank": false
+    },
+    {
+      "mode": "company-phone-agenda",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "company-phone-agenda-puppeteer-1.png",
+      "blank": false
+    },
+    {
+      "mode": "company-phone-agenda",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "company-phone-agenda-puppeteer-2.png",
+      "blank": false
+    }
+  ],
+  "all16Inspected": true,
+  "PDFpagesInspected": [
+    "final-week-landscape-page1.png",
+    "final-month-landscape-page1.png",
+    "final-month-landscape-page2.png"
+  ],
+  "completedRunErrors": 0,
+  "browserContextsClosed": true
+}

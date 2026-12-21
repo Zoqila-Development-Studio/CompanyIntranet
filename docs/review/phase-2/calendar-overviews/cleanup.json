@@ -1,0 +1,17 @@
+{
+  "database": "company_intranet_calendar_overviews_review",
+  "settingsRestoredAndReadBack": true,
+  "actorsInactive": 2,
+  "sessionsRemaining": 0,
+  "membershipsRemaining": 0,
+  "grantsRemaining": 0,
+  "inactiveRestrictedAreas": 8,
+  "inactiveRestrictedRooms": 15,
+  "historyRetained": 10,
+  "finalRealRateRemaining": 356,
+  "finalOrdinaryReset": "1797851254",
+  "rateCapsChanged": false,
+  "APIrestarted": false,
+  "productionRequests": 0,
+  "existingDatabasesChanged": false
+}

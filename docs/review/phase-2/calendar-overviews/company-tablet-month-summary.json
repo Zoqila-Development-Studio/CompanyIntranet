@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:5222/boardrooms",
+  "repo": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews",
+  "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\screenshot-loop\\2026-12-21T10-55-49-813Z",
+  "loops": 2,
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "selector": "[data-calendar-view]",
+  "playwright": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\screenshot-loop\\2026-12-21T10-55-49-813Z\\playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\screenshot-loop\\2026-12-21T10-55-49-813Z\\playwright-loop-02.png",
+      "blank": false
+    }
+  ],
+  "puppeteer": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\screenshot-loop\\2026-12-21T10-55-49-813Z\\puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\screenshot-loop\\2026-12-21T10-55-49-813Z\\puppeteer-loop-02.png",
+      "blank": false
+    }
+  ]
+}

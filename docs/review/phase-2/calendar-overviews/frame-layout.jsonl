@@ -1,0 +1,16 @@
+{"mode":"company-desktop-week","engine":"playwright","index":1,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1059}
+{"mode":"company-desktop-week","engine":"playwright","index":2,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1059}
+{"mode":"company-desktop-week","engine":"puppeteer","index":1,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1059}
+{"mode":"company-desktop-week","engine":"puppeteer","index":2,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1059}
+{"mode":"saved-dark-desktop-month","engine":"playwright","index":1,"overflow":false,"desktop":true,"agenda":false,"dark":true,"text":1191}
+{"mode":"saved-dark-desktop-month","engine":"playwright","index":2,"overflow":false,"desktop":true,"agenda":false,"dark":true,"text":1191}
+{"mode":"saved-dark-desktop-month","engine":"puppeteer","index":1,"overflow":false,"desktop":true,"agenda":false,"dark":true,"text":1191}
+{"mode":"saved-dark-desktop-month","engine":"puppeteer","index":2,"overflow":false,"desktop":true,"agenda":false,"dark":true,"text":1191}
+{"mode":"company-tablet-month","engine":"playwright","index":1,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1191}
+{"mode":"company-tablet-month","engine":"playwright","index":2,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1191}
+{"mode":"company-tablet-month","engine":"puppeteer","index":1,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1191}
+{"mode":"company-tablet-month","engine":"puppeteer","index":2,"overflow":false,"desktop":true,"agenda":false,"dark":false,"text":1191}
+{"mode":"company-phone-agenda","engine":"playwright","index":1,"overflow":false,"desktop":false,"agenda":true,"dark":false,"text":839}
+{"mode":"company-phone-agenda","engine":"playwright","index":2,"overflow":false,"desktop":false,"agenda":true,"dark":false,"text":839}
+{"mode":"company-phone-agenda","engine":"puppeteer","index":1,"overflow":false,"desktop":false,"agenda":true,"dark":false,"text":839}
+{"mode":"company-phone-agenda","engine":"puppeteer","index":2,"overflow":false,"desktop":false,"agenda":true,"dark":false,"text":839}

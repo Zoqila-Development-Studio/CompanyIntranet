@@ -1,0 +1,6 @@
+{
+  "candidate": "717d744c8b4599b5dcd23985d7549a97d77b3efc",
+  "servedHasNormalizedWeight": false,
+  "servedHasOldSlotWidth": true,
+  "scope": "Vite mergeConfig concatenated base watch ignore **/tmp/**; own dev transform cache still serves7ed until verified owned frontend restart. No API restart/cap change."
+}

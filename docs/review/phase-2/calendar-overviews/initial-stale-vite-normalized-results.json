@@ -1,0 +1,37 @@
+{
+  "commit": "717d744c8b4599b5dcd23985d7549a97d77b3efc",
+  "checks": [],
+  "observations": [
+    {
+      "failure": "The expression evaluated to a falsy value:\n\n  assert(value.tableWidth<1500)\n",
+      "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(value.tableWidth<1500)\n\n    at file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/calendar-overviews/tmp/calendar-overviews/normalized-acceptance.mjs:8:1049\n    at async check (file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/calendar-overviews/tmp/calendar-overviews/normalized-acceptance.mjs:3:172)\n    at async file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/calendar-overviews/tmp/calendar-overviews/normalized-acceptance.mjs:8:59"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "caps": [
+    296,
+    294,
+    293,
+    292,
+    290,
+    289,
+    287,
+    285,
+    277,
+    279,
+    276,
+    280,
+    275,
+    274,
+    278,
+    281,
+    273,
+    272,
+    271,
+    269,
+    267,
+    266,
+    264
+  ]
+}
