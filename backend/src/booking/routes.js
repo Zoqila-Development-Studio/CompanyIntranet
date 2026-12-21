@@ -981,7 +981,7 @@ router.get(
         p = await s.permissions(conn, req.user, r);
       s.requirePermission(p, "availability");
       if (
-        row.private &&
+        s.effectivePrivacy(row.private, r.policy) &&
         !p.details &&
         !p.manage &&
         row.owner_id !== req.user.id
@@ -1022,7 +1022,7 @@ for (const method of ["post", "delete"])
           p = await s.permissions(conn, req.user, r);
         s.requirePermission(p, "availability");
         if (
-          row.private &&
+          s.effectivePrivacy(row.private, r.policy) &&
           !p.details &&
           !p.manage &&
           row.owner_id !== req.user.id

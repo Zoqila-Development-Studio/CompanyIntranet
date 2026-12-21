@@ -103,6 +103,7 @@ function areaPolicy(a, types, customFields) {
     defaultAllDay: !!Number(a.default_duration_all_day),
     types: types.length ? types : ["I", "E"],
     approvals: !!Number(a.approval_enabled),
+    privateEnabled: !!Number(a.private_enabled),
     privateDefault: !!Number(a.private_default),
     privateMandatory: !!Number(a.private_mandatory),
     privateOverride: ["none", "private", "public"].includes(a.private_override)

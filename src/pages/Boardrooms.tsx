@@ -459,7 +459,7 @@ export default function Boardrooms({
         title: detail.title,
         notes: detail.notes,
         type: detail.type,
-        private: detail.private,
+        private: detail.stored_private ?? detail.private,
         confirmed: detail.confirmed,
         kind: detail.kind,
         fields: detail.fields,
@@ -548,6 +548,7 @@ export default function Boardrooms({
       setForm({
         ...blank(r),
         ...detail,
+        private: detail.stored_private ?? detail.private,
         start: local(detail.start, r.timezone),
         end: local(detail.end, r.timezone),
         scope: "occurrence",
@@ -1393,12 +1394,29 @@ export default function Boardrooms({
                     <label className="flex items-center gap-2 text-sm">
                       <input
                         type="checkbox"
-                        checked={form.private}
+                        disabled={
+                          formRoom?.policy.privateEnabled === false ||
+                          (!!formRoom?.policy.privateMandatory &&
+                            !formRoom?.permissions.manage)
+                        }
+                        checked={
+                          formRoom?.policy.privateEnabled === false
+                            ? !!(formRoom.policy.privateMandatory && formRoom.policy.privateDefault)
+                            : formRoom?.policy.privateMandatory && !formRoom?.permissions.manage
+                              ? !!formRoom.policy.privateDefault
+                              : form.private
+                        }
                         onChange={(e) =>
                           setForm({ ...form, private: e.target.checked })
                         }
                       />
                       Private booking
+                      {formRoom?.policy.privateOverride !== "none" &&
+                        formRoom?.policy.privateOverride && (
+                          <span className="text-xs text-muted-foreground">
+                            (room display override: {formRoom.policy.privateOverride})
+                          </span>
+                        )}
                     </label>
                     <label className="flex items-center gap-2 text-sm">
                       <input

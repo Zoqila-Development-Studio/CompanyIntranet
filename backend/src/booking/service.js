@@ -7,6 +7,7 @@ const roomFields = require("./room-field-values");
 const periods = require("./periods");
 const resolution = require("./resolution");
 const quotaIntervals = require("./quota-intervals");
+const { storedPrivacy, effectivePrivacy } = require("./privacy");
 const { alignmentMode, roundRange } = require("./slot-rounding");
 
 class BookingError extends Error {
@@ -35,6 +36,7 @@ const defaults = {
   maxCancelDays: 3650,
   allowOwnChanges: true,
   approvals: false,
+  privateEnabled: true,
   privateDefault: false,
   privateMandatory: false,
   approvedImmutable: false,
@@ -121,6 +123,7 @@ const policySchema = z
     maxCancelDays: z.number().min(-3660).max(3660).nullable().optional(),
     allowOwnChanges: z.boolean().optional(),
     approvals: z.boolean().optional(),
+    privateEnabled: z.boolean().optional(),
     privateDefault: z.boolean().optional(),
     privateMandatory: z.boolean().optional(),
     approvedImmutable: z.boolean().optional(),
@@ -782,7 +785,8 @@ function redacted(row, p, user, r) {
       owner_name: row.owner_name,
       owner_email: row.owner_email,
       type: row.type,
-      private: !!row.private,
+      private: effectivePrivacy(row.private, r.policy),
+      stored_private: !!row.private,
       confirmed: !!row.confirmed,
       fields: Object.fromEntries(
         Object.entries(json(row.fields)).filter(
@@ -1088,6 +1092,7 @@ async function listBookings(conn, user, query = {}) {
           item.owner_id,
           item.owner_name,
           item.owner_email,
+          ...Object.values(item.fields || {}),
         ])
           .toLowerCase()
           .includes(String(query.search).toLowerCase())
@@ -1294,9 +1299,7 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
         };
         // Reuse current policy validation without expanding or replacing the source recurrence.
         policyCheck(next, [occurrences[i]], preservedScheduleRoom(r), p.manage);
-        if (r.policy.privateOverride === "private" || r.policy.privateMandatory)
-          next.private = true;
-        if (r.policy.privateOverride === "public") next.private = false;
+        next.private = storedPrivacy(r.policy, next.private, p.manage);
         if (!r.policy.confirmationEnabled) next.confirmed = true;
         return { row, next };
       });
@@ -1508,10 +1511,7 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
           input.title,
           input.notes,
           input.type,
-          r.policy.privateOverride === "private" ||
-            (r.policy.privateOverride !== "public" &&
-              (r.policy.privateMandatory ||
-                (input.private ?? r.policy.privateDefault))),
+          storedPrivacy(r.policy, input.private, p.manage),
           r.policy.confirmationEnabled
             ? (input.confirmed ?? r.policy.confirmedDefault)
             : true,
@@ -1774,6 +1774,8 @@ module.exports = {
   normalizeBookingRange,
   withinChangeWindow,
   redacted,
+  storedPrivacy,
+  effectivePrivacy,
   canRemind,
   conflicts,
   listRooms,

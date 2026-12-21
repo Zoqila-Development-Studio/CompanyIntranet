@@ -139,6 +139,7 @@ export interface Reservation {
   owner_email?: string;
   type?: string;
   private?: boolean;
+  stored_private?: boolean;
   confirmed?: boolean;
   fields?: Record<string, string>;
   recurrence?: any;

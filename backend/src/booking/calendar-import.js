@@ -521,10 +521,9 @@ async function importCalendar(user, input, apply = false) {
       if (plan.action !== "cancel")
         for (const item of plan.occurrences) {
           const id = randomUUID();
-          const privacy =
-            room.policy.privateOverride === "private" ||
-            (room.policy.privateOverride !== "public" &&
-              (room.policy.privateMandatory || item.private));
+          // MRBS import.php preserves the calendar CLASS bit; interactive-save
+          // defaults do not rewrite imported flags. Overrides apply on reads.
+          const privacy = !!item.private;
           await conn.query(
             `INSERT INTO booking_reservations (id,room_id,owner_id,series_id,start_utc_ms,end_utc_ms,title,notes,type,private,confirmed,status,fields,calendar_source_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
             [

@@ -959,8 +959,9 @@ export default function BookingAdmin({
                       ["approvals", "Require room approval"],
                       ["defaultAllDay", "Default bookings to All day"],
                       ["allowOwnChanges", "Allow owners to edit/cancel"],
+                      ["privateEnabled", "Allow privacy selection"],
                       ["privateDefault", "Private by default"],
-                      ["privateMandatory", "Always private"],
+                      ["privateMandatory", "Require privacy default for employees"],
                       [
                         "approvedImmutable",
                         "Lock approved bookings for owners",
@@ -988,6 +989,7 @@ export default function BookingAdmin({
                           checked={
                             periodPolicy[key] ??
                             [
+                              "privateEnabled",
                               "allowOwnChanges",
                               "allowMultiRoom",
                               "allowRepeats",
@@ -1000,6 +1002,21 @@ export default function BookingAdmin({
                       </label>
                     ))}
                   </div>
+                  <label className="block text-sm">
+                    Privacy display override
+                    <select
+                      className={select}
+                      value={periodPolicy.privateOverride || "none"}
+                      onChange={(event) => changePolicy("privateOverride", event.target.value)}
+                    >
+                      <option value="none">Use each booking's privacy choice</option>
+                      <option value="private">Treat every booking as private</option>
+                      <option value="public">Treat every booking as public</option>
+                    </select>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      Detail permissions still apply. This changes display without rewriting saved privacy choices.
+                    </span>
+                  </label>
                   {kind === "areas" && (
                     <label className="flex items-center gap-2 text-sm">
                       <input
