@@ -1,0 +1,38 @@
+{
+  "testedCommit": "c1d139c1683ff5516a08e92a97e3e1d132a58b05",
+  "complete": false,
+  "passed": 5,
+  "groups": [
+    {
+      "name": "actual administrator clipboard contains exactly three persisted form-result organisers",
+      "passed": true
+    },
+    {
+      "name": "local search, hidden organiser column and second page preserve all-form-results email scope",
+      "passed": true
+    },
+    {
+      "name": "keyboard detail dialog returns focus and retains report page, filters, column order and sorting",
+      "passed": true
+    },
+    {
+      "name": "opening an old report row shows current server notes and newer revision feedback",
+      "passed": true
+    },
+    {
+      "name": "failed detail fetch clears old fields and explicit retry recovers",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "clipboardSuccessUsesNativeBrowser": true,
+  "clipboardFailureInjectedOnce": true,
+  "detailFailureAndStaleRevisionInjected": true,
+  "temporaryResponsesNotExported": true,
+  "contextsClosed": true
+}

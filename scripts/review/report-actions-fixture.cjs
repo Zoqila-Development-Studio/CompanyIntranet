@@ -54,6 +54,24 @@ async function run() {
       Object.values(fixture.actors).map((actor) => actor.id),
     );
     assert(rows.length === 5 && rows.every((row) => row.status === "inactive"));
+    const memberships = await query(
+      "SELECT COUNT(*) AS total FROM user_groups WHERE group_id IN (?,?)",
+      fixture.groups,
+    );
+    const restrictedRooms = await query(
+      "SELECT restricted FROM booking_rooms WHERE id IN (?,?)",
+      fixture.rooms.map((room) => room.id),
+    );
+    const restrictedArea = await query(
+      "SELECT restricted FROM booking_areas WHERE id=?",
+      [fixture.area.id],
+    );
+    assert.equal(Number(memberships[0].total), 0);
+    assert(
+      restrictedRooms.length === 2 &&
+        restrictedRooms.every((room) => Number(room.restricted) === 1),
+    );
+    assert.equal(Number(restrictedArea[0].restricted), 1);
     fs.writeFileSync(
       "tmp/report-actions-cleanup.json",
       JSON.stringify(

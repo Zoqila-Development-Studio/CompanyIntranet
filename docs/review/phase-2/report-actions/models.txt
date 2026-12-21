@@ -1,0 +1,47 @@
+TAP version 13
+# (node:8972) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: organiser copy matches source exact-case deduplication, ordinary sort and comma-space recipient list
+ok 1 - organiser copy matches source exact-case deduplication, ordinary sort and comma-space recipient list
+  ---
+  duration_ms: 1.6003
+  ...
+# Subtest: organiser copy never infers missing accounts or leaks a redacted row's accidental contact field
+ok 2 - organiser copy never infers missing accounts or leaks a redacted row's accidental contact field
+  ---
+  duration_ms: 6.0623
+  ...
+# Subtest: organiser copy operates on complete authorised form rows independent of local page/search/column state
+ok 3 - organiser copy operates on complete authorised form rows independent of local page/search/column state
+  ---
+  duration_ms: 0.7325
+  ...
+# Subtest: authority identity ignores group ordering/labels and does not mutate memberships
+ok 4 - authority identity ignores group ordering/labels and does not mutate memberships
+  ---
+  duration_ms: 0.5289
+  ...
+# Subtest: account, persisted role and current membership changes invalidate authority identity
+ok 5 - account, persisted role and current membership changes invalidate authority identity
+  ---
+  duration_ms: 0.7313
+  ...
+# Subtest: detail accepts the selected current/newer revision while rejecting stale/misdirected responses
+ok 6 - detail accepts the selected current/newer revision while rejecting stale/misdirected responses
+  ---
+  duration_ms: 1.3222
+  ...
+# Subtest: room grant, hidden-field policy and timezone changes invalidate pending detail authority
+ok 7 - room grant, hidden-field policy and timezone changes invalidate pending detail authority
+  ---
+  duration_ms: 0.4873
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 340.8853

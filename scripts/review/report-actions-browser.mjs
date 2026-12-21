@@ -107,21 +107,23 @@ async function deferredRoute(url) {
   const received = new Promise((resolve) => (receivedResolve = resolve));
   const release = new Promise((resolve) => (releaseResolve = resolve));
   releases.push(releaseResolve);
-  await page.route(
-    url,
-    async (route) => {
-      const response = await route.fetch(),
-        body = await response.json();
-      receivedResolve();
-      await release;
-      try {
-        await route.fulfill({ response, json: body });
-      } catch {
-        /* Closed/navigated request remains fenced. */
-      }
-    },
-    { times: 1 },
-  );
+  let consumed = false;
+  await page.route(url, async (route) => {
+    if (route.request().method() !== "GET" || consumed) {
+      await route.continue();
+      return;
+    }
+    consumed = true;
+    const response = await route.fetch(),
+      body = await response.json();
+    receivedResolve();
+    await release;
+    try {
+      await route.fulfill({ response, json: body });
+    } catch {
+      /* Closed/navigated request remains fenced. */
+    }
+  });
   return { received, release: releaseResolve };
 }
 async function bounds() {
@@ -160,6 +162,8 @@ try {
     fixture.actors.ownerA.email,
     fixture.actors.ownerB.email,
   ].sort();
+  const target = fixture.bookings.find((row) => row.index === 10).id;
+  const originalNote = (await api("/booking/reservations/" + target)).notes;
   await check(
     "actual administrator clipboard contains exactly three persisted form-result organisers",
     async () => {
@@ -225,9 +229,7 @@ try {
       const button = detailButton("Report meeting 10");
       await button.focus();
       await page.keyboard.press("Enter");
-      await dialog()
-        .getByText("Notes for booking 10", { exact: true })
-        .waitFor();
+      await dialog().getByText(originalNote, { exact: true }).waitFor();
       await bounds();
       for (let index = 0; index < 6; index++) {
         await page.keyboard.press("Tab");
@@ -256,7 +258,6 @@ try {
       assert(await button.evaluate((node) => node === document.activeElement));
     },
   );
-  const target = fixture.bookings.find((row) => row.index === 10).id;
   await check(
     "opening an old report row shows current server notes and newer revision feedback",
     async () => {
@@ -280,24 +281,26 @@ try {
   await check(
     "failed detail fetch clears old fields and explicit retry recovers",
     async () => {
-      await page.route(
-        apiRoot + "/booking/reservations/" + target,
-        (route) =>
-          route.fulfill({
-            status: 503,
-            contentType: "application/json",
-            body: JSON.stringify({
-              success: false,
-              message: "Review detail interruption",
+      let interrupt = true;
+      await page.route(apiRoot + "/booking/reservations/" + target, (route) =>
+        route.request().method() !== "GET" || !interrupt
+          ? route.continue()
+          : route.fulfill({
+              status: 503,
+              headers: { "Access-Control-Allow-Origin": base },
+              contentType: "application/json",
+              body: JSON.stringify({
+                success: false,
+                message: "Review detail interruption",
+              }),
             }),
-          }),
-        { times: 1 },
       );
       await detailButton("Report meeting 10").click();
       await dialog()
         .getByText("Review detail interruption", { exact: true })
         .waitFor();
       assert(!(await dialog().innerText()).includes("Updated after report"));
+      interrupt = false;
       await dialog()
         .getByRole("button", { name: "Retry booking details", exact: true })
         .click();
@@ -310,15 +313,26 @@ try {
   await check(
     "older detail revision is rejected before fields render",
     async () => {
+      let stale = true;
+      let injected = 0;
       await page.route(
         apiRoot + "/booking/reservations/" + target,
         async (route) => {
+          if (route.request().method() !== "GET" || !stale) {
+            await route.continue();
+            return;
+          }
           const response = await route.fetch();
           const body = await response.json();
           body.data.revision = 0;
-          await route.fulfill({ response, json: body });
+          injected++;
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            headers: { "Access-Control-Allow-Origin": base },
+            body: JSON.stringify(body),
+          });
         },
-        { times: 1 },
       );
       await detailButton("Report meeting 10").click();
       await dialog()
@@ -328,6 +342,8 @@ try {
         )
         .waitFor();
       assert(!(await dialog().innerText()).includes("Updated after report"));
+      assert(injected > 0);
+      stale = false;
       await close();
     },
   );
@@ -578,6 +594,15 @@ try {
   );
   assert.equal(pageErrors.length, 0);
   complete = true;
+} catch (error) {
+  if (page && !page.isClosed()) {
+    fs.writeFileSync(
+      dir + "/failure-private.txt",
+      await page.locator("body").innerText(),
+    );
+    await page.screenshot({ path: dir + "/failure-private.png" });
+  }
+  throw error;
 } finally {
   for (const release of releases) release();
   if (context) await context.close();

@@ -1,0 +1,33 @@
+{
+  "product_commit": "c1d139c1683ff5516a08e92a97e3e1d132a58b05",
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "README.md": "d39c513e982af98e0a0364d73fdc04a8794e3e9a59500537f3f174fb4deccb82",
+    "api-fixture-results.json": "1aa6f728c4ba513139121fa3ab3fd2073874a76c5b02955b179d3542fdd985bb",
+    "browser-results.json": "0679d9477a903fca2aed603a1ae567602b953585469e12bf30ee290825fca7c7",
+    "checks.json": "9537e0ed4f314a96f49baea4bcc4b28957f95e1f88257a604eaff19bbaf6759e",
+    "cleanup-results.json": "7b243bc6c41f05e4be0345e83e8576323cea483ab5bcbb90a18170c46b07ab5a",
+    "company-desktop-playwright-01.png": "0c01c99972582112bebb1a9a339da4326dd8bcb8ca24aaccceeb7185401e8da0",
+    "company-desktop-playwright-02.png": "0c01c99972582112bebb1a9a339da4326dd8bcb8ca24aaccceeb7185401e8da0",
+    "company-desktop-puppeteer-01.png": "0c01c99972582112bebb1a9a339da4326dd8bcb8ca24aaccceeb7185401e8da0",
+    "company-desktop-puppeteer-02.png": "0c01c99972582112bebb1a9a339da4326dd8bcb8ca24aaccceeb7185401e8da0",
+    "company-tablet-playwright-01.png": "0cd3b974555038fbb05b80319b8d2554ad621b3287d5890948b8088533c7dbfb",
+    "company-tablet-playwright-02.png": "0cd3b974555038fbb05b80319b8d2554ad621b3287d5890948b8088533c7dbfb",
+    "company-tablet-puppeteer-01.png": "0cd3b974555038fbb05b80319b8d2554ad621b3287d5890948b8088533c7dbfb",
+    "company-tablet-puppeteer-02.png": "0cd3b974555038fbb05b80319b8d2554ad621b3287d5890948b8088533c7dbfb",
+    "dark-phone-playwright-01.png": "bddd6276e0c1942aff5ac47104d65029fac672a5d93ecf1e79a4db820b651d08",
+    "dark-phone-playwright-02.png": "bddd6276e0c1942aff5ac47104d65029fac672a5d93ecf1e79a4db820b651d08",
+    "dark-phone-puppeteer-01.png": "bddd6276e0c1942aff5ac47104d65029fac672a5d93ecf1e79a4db820b651d08",
+    "dark-phone-puppeteer-02.png": "bddd6276e0c1942aff5ac47104d65029fac672a5d93ecf1e79a4db820b651d08",
+    "detail-desktop.png": "76da7fa3e5d1d06db195bd04788b0e2a1943e00199c49bad79fd8056b46f180f",
+    "detail-phone-dark.png": "e14f617c67ad2abbdf8e5fe700e4bdb963085864e63380efb87694f98e2f5562",
+    "detail-tablet.png": "253676d4095ddeff2406b7145e65a7ad3de2f57c0a87ace92dcb4eca8224d3d8",
+    "models.txt": "40d0e011f8a0b298086df9606cc57857199e4281d1f5ff242c31019c04079ede",
+    "preliminary-first-results.json": "3994c6451a46ec0fa4c99bbb7107d1fbe65d50eb4502cdbabf5a441b3ca35079",
+    "preliminary-second-results.json": "cf51b97edec7d95225b905fdebaea29c7780efaa33744f9139237e63870a1046",
+    "report-copy-desktop.png": "8345eab5d4d50f146f776c3331f98bec8a32b59192002f77ff69f012dd4d192c",
+    "typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "visual-results.json": "54c035fb08994956c7fa8dfc4efc62d9b1e19a22b24d0ce1ea7c438774c27b37",
+    "vite-build.txt": "7b3f148be08dad0dcf539f5c7c67bc0684cc9c64f4afee3ca3fd25634bcd938e"
+  }
+}
