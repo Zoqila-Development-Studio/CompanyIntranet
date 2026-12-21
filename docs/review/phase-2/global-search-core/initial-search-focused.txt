@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: global search spans retained past/future/inactive rooms, excluding deleted-equivalent audit versions
+ok 1 - global search spans retained past/future/inactive rooms, excluding deleted-equivalent audit versions
+  ---
+  duration_ms: 273.0981
+  ...
+# Subtest: optional From compares strict end after each area's local midnight; invalid source dates normalize away
+ok 2 - optional From compares strict end after each area's local midnight; invalid source dates normalize away
+  ---
+  duration_ms: 85.01
+  ...
+# Subtest: 14 independent source LIKE probes preserve accents, sharp-s, spaces and literal wildcard characters
+ok 3 - 14 independent source LIKE probes preserve accents, sharp-s, spaces and literal wildcard characters
+  ---
+  duration_ms: 11.9128
+  ...
+# Subtest: mapped labels stay accent-sensitive and current; raw/hidden/empty/retired options cannot become match oracles
+ok 4 - mapped labels stay accent-sensitive and current; raw/hidden/empty/retired options cannot become match oracles
+  ---
+  duration_ms: 177.0847
+  ...
+# Subtest: required keyword and bounded strict options apply consistently to all export formats
+ok 5 - required keyword and bounded strict options apply consistently to all export formats
+  ---
+  duration_ms: 108.4464
+  ...
+# Subtest: private/availability-only access cannot expose details, counts or search/export oracles; editor role grants no administration
+ok 6 - private/availability-only access cannot expose details, counts or search/export oracles; editor role grants no administration
+  ---
+  duration_ms: 169.5142
+  ...
+# Subtest: same persisted JWT resolves group removal for JSON, every export and direct details
+ok 7 - same persisted JWT resolves group removal for JSON, every export and direct details
+  ---
+  duration_ms: 275.7906
+  ...
+# Subtest: secondary table exports use all matching rows and selected columns; ICS ignores presentation
+ok 8 - secondary table exports use all matching rows and selected columns; ICS ignores presentation
+  ---
+  duration_ms: 111.6993
+  ...
+# Subtest: HTML escapes titles and PDF uses the shared formatter with search-specific title
+ok 9 - HTML escapes titles and PDF uses the shared formatter with search-specific title
+  ---
+  duration_ms: 45.9342
+  ...
+# Subtest: calendar search retains visible-range scope and now uses exact source plain-text collation
+ok 10 - calendar search retains visible-range scope and now uses exact source plain-text collation
+  ---
+  duration_ms: 23.4986
+  ...
+# Subtest: cursor batches return all 510 additional matches without skipped or repeated rows
+not ok 11 - cursor batches return all 510 additional matches without skipped or repeated rows
+  ---
+  duration_ms: 4.4277
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\backend\\test\\booking-search.test.js:531:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    (conn:3860, no: 1364, SQLState: HY000) Field 'notes' doesn't have a default value
+    sql: INSERT INTO booking_reservations(id,room_id,owner_id,title,start_utc_ms,end_utc_ms) VALUES (?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,?),(?,?,?,?,?,...
+  code: 'ER_NO_DEFAULT_FOR_FIELD'
+  name: 'SqlError'
+  stack: |-
+    module.exports.createError (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\misc\errors.js:66:10)
+    PacketNodeEncoded.readError (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\io\packet.js:588:19)
+    Query.handleErrorPacket (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\cmd\parser.js:92:24)
+    Query.readResponsePacket (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\cmd\parser.js:70:21)
+    PacketInputStream.receivePacketBasic (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\io\packet-input-stream.js:85:9)
+    PacketInputStream.onData (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\backend\node_modules\mariadb\lib\io\packet-input-stream.js:135:20)
+    Socket.emit (node:events:524:28)
+    addChunk (node:internal/streams/readable:561:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    Readable.push (node:internal/streams/readable:392:5)
+    TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: persisted account deactivation revokes direct search using the existing signed JWT
+ok 12 - persisted account deactivation revokes direct search using the existing signed JWT
+  ---
+  duration_ms: 9.65
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5049.2018

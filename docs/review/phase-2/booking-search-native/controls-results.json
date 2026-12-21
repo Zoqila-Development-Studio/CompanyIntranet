@@ -1,0 +1,69 @@
+{
+  "commit": "9534486c685ddc09436629d8a47bc9faffbb1b66",
+  "checks": [
+    "C01 all five source page sizes actually render expected counts10/25/33/33/33",
+    "C02 actual Next/Last/First pagination reaches remaining primary results",
+    "C03 hide/reorder controls and persisted owner Search layout are applied after reload",
+    "C04 explicit storage opt-out survives reload and does not retain layout/secondary filter",
+    "C05 two real accounts in same browser retain independent Search preferences and private owner visibility",
+    "C06 keyboard Tab reaches optional From and submit; Enter reruns Search"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "preferences": [
+    {
+      "layout": {
+        "version": 1,
+        "enabled": true,
+        "sortby": "title",
+        "columns": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ],
+        "visible": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ],
+        "order": [
+          {
+            "column": "title",
+            "direction": "asc"
+          }
+        ],
+        "pageSize": 10
+      },
+      "filter": "Search employee"
+    },
+    {
+      "layout": {
+        "version": 1,
+        "enabled": true,
+        "sortby": "title",
+        "columns": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ],
+        "visible": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ],
+        "order": [
+          {
+            "column": "title",
+            "direction": "asc"
+          }
+        ],
+        "pageSize": 50
+      },
+      "filter": "Other organiser"
+    }
+  ]
+}

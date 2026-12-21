@@ -1,0 +1,26 @@
+{
+  "initialCommit": "c19df6724ab89ce3e04e7f4b84e3c0bca1c02928",
+  "qualifiedCommit": "898767aaa33e6c7a3fb8eb309e05f085e7a27c82",
+  "focusedGroups": 12,
+  "registeredBookingTests": 269,
+  "authTests": 2,
+  "sourceLikePairs": 14,
+  "database": "company_intranet_global_search_review",
+  "dbPort": 3317,
+  "productionRequests": 0,
+  "frontendAcceptance": "pending on isolated UI branch",
+  "files": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "initial-manifest.json": "c934b9f1a3c6a6c9dd9e0284ac31040e66c9427f0ebfb2097d8891b66b1a680d",
+    "initial-migrate-booking.txt": "a7310fde8f7d95061f29f687e02d83214d3cd3719d5fed622a75cfe02978734a",
+    "initial-migrate-native.txt": "f1acc99b5094aac60c2900f2e0814f76367c9522301349c3411a8e45e0c48953",
+    "initial-search-focused.txt": "3455e189b1a109a58ba87e90f8851cef441fadd1f9e82a64e61f5d7c232e5e60",
+    "qualified-all-booking.txt": "b4f64f53cfef5816619c9b616f6850b4785821770fbff11a944b04276ca13468",
+    "qualified-auth.txt": "48303adbe5167a4bd4067f6eec1cfb6b90d316b9dde9bd744895b79f4e4a8e70",
+    "qualified-manifest.json": "c38934dd18e9ed84f9f96e2522ba65308e10456e4ac58e52244b5556e41bea56",
+    "qualified-migrate-booking.txt": "a7310fde8f7d95061f29f687e02d83214d3cd3719d5fed622a75cfe02978734a",
+    "qualified-migrate-native.txt": "b74265e16c9c3bae418f65726789ca28df6b00afe974d6445e86a8e0864eb7fd",
+    "qualified-search-focused.txt": "f75c0528280fdf3a4cf5c156841852feda1f7edf2690b05ae50700a55e39dda0",
+    "reproduce.py": "14b35ddf484902904b6964fd2dbae0007e71ed1d183a6df32ac24fa166765eb5"
+  }
+}

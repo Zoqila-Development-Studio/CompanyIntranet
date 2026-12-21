@@ -1,0 +1,6 @@
+{
+  "kind": "Artifact parser stdout contamination",
+  "message": "Installed deprecated fitz import writes warning to stdout before JSON,includingCSV mode. No export assertion had run.",
+  "groupsPassed": 7,
+  "fix": "Move PDF libraries to PDF-only branch,use pymupdf directly. Fresh actors on same fullapp3219,cap unchanged,no429."
+}

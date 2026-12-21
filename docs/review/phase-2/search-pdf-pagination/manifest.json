@@ -1,0 +1,225 @@
+{
+  "product": "f6f3975794b50ebd116d0b0484eefd171e8c1412",
+  "files": [
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/.gitattributes",
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after/empty.pdf",
+      "bytes": 1360,
+      "sha256": "b81b4d9a1378dfe50c4bee3f61c33f76b36c728ab3156c5b82cebabf6c6a9c41"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after/long-description.pdf",
+      "bytes": 12327,
+      "sha256": "ae4ef44de69b9261bc3f3af30b519ba2ea9cc56b48d91e9f30b919b4064b91e9"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after/report-a4-portrait.pdf",
+      "bytes": 4198,
+      "sha256": "e3f4a032662d9a490565fd038da1c3a6c9ceb7cb8776bc6f7280443b8689650e"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after/search-a3-landscape.pdf",
+      "bytes": 4212,
+      "sha256": "0abaf5329c7c05618107bb4d1e65a645dda6b13ab42ed99cb24011130dcb5814"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after/search-a4-portrait.pdf",
+      "bytes": 4208,
+      "sha256": "07eac9db01e89e5b721d25106840b485e8bab94d149d7ea89abdfc46e3dc08aa"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after/search-letter-landscape.pdf",
+      "bytes": 4768,
+      "sha256": "13f4840474b7734af272b183044fa4e3de3f24ad044b4bc43f72cdd6da5b593c"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-54733ee/empty.pdf",
+      "bytes": 1360,
+      "sha256": "7484ebdee2464f196826f9118543f1b48b41ac5d84edd2095260334292c9fe72"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-54733ee/long-description.pdf",
+      "bytes": 12327,
+      "sha256": "12a036a73416b9c923668c4f08af3d3c948bc516410b4826b2d4fbbf2a31e73f"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-54733ee/report-a4-portrait.pdf",
+      "bytes": 4198,
+      "sha256": "42df91b4092419c543ca883eed401ab8da4b8b20feb079e01db8ac2dca4c2225"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-54733ee/search-a3-landscape.pdf",
+      "bytes": 4212,
+      "sha256": "f5f0b31d4d098b6dd89909216935cffdd2c3faf381c63457091ba8569385423c"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-54733ee/search-a4-portrait.pdf",
+      "bytes": 4208,
+      "sha256": "ccb073a3c7136551070fa7746f0f5ab1ba21750ca8a2408e6f35c57f12a50f1a"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-54733ee/search-letter-landscape.pdf",
+      "bytes": 4768,
+      "sha256": "c7fefc77e5d5f88e69655753442366c92737c1c8c533bc9d620f28d346fed961"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-long-description-page1.png",
+      "bytes": 91713,
+      "sha256": "65f7f25fa953c60a18dfb8f0e427dda04d4d630341229d6b3a75eb498385a52b"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-long-description-page10.png",
+      "bytes": 49260,
+      "sha256": "4b103d318187a96520720159a18a2f456e5fcc9c7b64faac1ac3bce49eae81b6"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/after-search-a4-portrait-page2.png",
+      "bytes": 111825,
+      "sha256": "83941c6b05dda506ae14487750453b1b1e8fa33cda75be7a8300dafff2067858"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/all-booking.txt",
+      "bytes": 63944,
+      "sha256": "8683a39ec944afda2793712ad3e3730f387ccaddd0797565aec3e121d3bfe06a"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/auth.txt",
+      "bytes": 649,
+      "sha256": "d61decb4360c5784ddf5389edf8bcb8330f7dfafa3446be2080671184bc4399a"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/before/empty.pdf",
+      "bytes": 1360,
+      "sha256": "d56446e907031fbf8b21a053cc89d6127e292be237b3a5b6fb10dab49eab01fe"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/before/long-description.pdf",
+      "bytes": 12327,
+      "sha256": "42ee00908d645360cfdf231d6842469d1678480a37f579d0c584b6ba47838090"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/before/report-a4-portrait.pdf",
+      "bytes": 4205,
+      "sha256": "4542206588fe16d4e68e6aa40355e775760ba98403a6ab9b01ede969d7a1a5bf"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/before/search-a3-landscape.pdf",
+      "bytes": 4219,
+      "sha256": "8d798714d6b3f87fd1414cd4abf8642d2511d21aa610c72a6fef5dfbc37ee07c"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/before/search-a4-portrait.pdf",
+      "bytes": 4215,
+      "sha256": "f9717060538141faac9d1c5ea43711930f0a16d59d4931cc913ab87b059420fe"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/before/search-letter-landscape.pdf",
+      "bytes": 4766,
+      "sha256": "85c80a058348c177dd00129b640316962e91c09894ab63db4d246684a0d87ad7"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/before-search-a4-portrait-page2.png",
+      "bytes": 112643,
+      "sha256": "a7ac07d1c1461081cb92385c6d7f9a17e00cd5431495e3641b54b657c22a5c1f"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/check-global-search-pdf-final.py",
+      "bytes": 3154,
+      "sha256": "d31a85b510cc5c4f671307f14e0889f33a05aa85e5e8065e0a55601c34617b08"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/check-global-search-pdf-qualified.py",
+      "bytes": 2802,
+      "sha256": "27d2a79494fc289f1c1a1a9b580db8a04b9b10e8cb45ba53b634b0325e29b691"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/check-global-search-pdf.py",
+      "bytes": 3042,
+      "sha256": "5990f976c7aa1f0a65cab6f6ed44832b50208ccfd91ff3ab121d81ddc6fe5280"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/checks.json",
+      "bytes": 22554,
+      "sha256": "b986ecfd66ffab87841bbecdc692a2fd2bdbf95294651bda7f44222e3b6e228b"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/connection-exhaustion-attempt/all-booking.txt",
+      "bytes": 65090,
+      "sha256": "acab2ba1363479168c581c63bed1e95dc19546f96e7ed681ab0b9407dfe6ba1a"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/connection-exhaustion-attempt/manifest.json",
+      "bytes": 22344,
+      "sha256": "a1c6536e42252002a03f34265ce187a5a64b11950827d657afcaffdff894f63d"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/connection-exhaustion-attempt/report-table-focused.txt",
+      "bytes": 2071,
+      "sha256": "0356926901cd63525cb9fea2979713c346d4e000f44934d5f3c1ab43e03d995c"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/connection-exhaustion-attempt/search-focused.txt",
+      "bytes": 3058,
+      "sha256": "962d947b5594cda0d3069baef0e06b26085bd0d49ff737340bc252caf926a66b"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/execution.json",
+      "bytes": 775,
+      "sha256": "2edb12a0b336a8ebd8767e04324c34d58e1b5b629283cf157bc53cfd1926aa12"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/initial-grouped-field-regression/all-booking.txt",
+      "bytes": 64802,
+      "sha256": "1b826d6fe2ac38f919037421fbfeb504dbb05088cd558f0ecf81ffb055870fc7"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/initial-grouped-field-regression/manifest.json",
+      "bytes": 22091,
+      "sha256": "ffc2433ba4e11781e3b937141f4f517a98e32f1cabdad7fb8c002eab5e47c1cf"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/initial-grouped-field-regression/search-focused.txt",
+      "bytes": 3057,
+      "sha256": "aa1e0d240e919090ba6f64a0bee699c70972855953973a18d81af5fa6cca1577"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/models.txt",
+      "bytes": 19489,
+      "sha256": "fa0c60898426a1f7c264a1f28fcf497832a4679df9d5565738f5b4b63cdc8446"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/README.md",
+      "bytes": 3999,
+      "sha256": "e5fe1ccff36885af626e761c763a68ac360f5d903cebf9528488bcdf4e09d38a"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/render.cjs",
+      "bytes": 2591,
+      "sha256": "44b1dbe2f4892d540bde4461ebe0f50e0e53df7a35675170437935385aecb839"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/report-core.txt",
+      "bytes": 65,
+      "sha256": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/typescript.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/verification.json",
+      "bytes": 3844,
+      "sha256": "4fa1603f1ef31b678c60a1aac1ea1923fc8b0c98d7fbbb02d2f8389c70e53c24"
+    },
+    {
+      "path": "docs/review/phase-2/search-pdf-pagination/verify.py",
+      "bytes": 2668,
+      "sha256": "943006d206827110f073e719c3eabe1f89c5bca81744d06d784037227db30bd0"
+    }
+  ]
+}

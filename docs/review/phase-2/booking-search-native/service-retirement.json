@@ -1,0 +1,29 @@
+{
+  "reason": "Lead-authorised retirement of completed isolated APIs after shared MariaDB connection exhaustion1040 was observed elsewhere; no new tests or cap/DB-limit changes",
+  "services": [
+    {
+      "port": 3217,
+      "pid": 19036,
+      "session": 22881,
+      "action": "terminal Ctrl+C",
+      "listenerAbsent": true
+    },
+    {
+      "port": 3223,
+      "pid": 15900,
+      "session": 56388,
+      "action": "terminal Ctrl+C",
+      "listenerAbsent": true
+    },
+    {
+      "port": 3224,
+      "pid": 6296,
+      "session": 82483,
+      "action": "terminal Ctrl+C",
+      "listenerAbsent": true
+    }
+  ],
+  "databaseHistoryConfigurationPreserved": true,
+  "vite5217Preserved": true,
+  "otherServicesUntouched": true
+}

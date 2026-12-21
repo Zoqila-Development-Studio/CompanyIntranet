@@ -1060,6 +1060,7 @@ async function listBookings(conn, user, query = {}) {
       `SELECT b.*,u.name owner_name,u.email owner_email,UNIX_TIMESTAMP(b.created_at)*1000 created_utc_ms FROM booking_reservations b LEFT JOIN users u ON u.id=b.owner_id WHERE b.room_id=? AND b.start_utc_ms<? AND b.end_utc_ms>?${query.mine === "true" ? " AND b.owner_id=?" : ""} ORDER BY b.start_utc_ms`,
       [r.id, areaEnd, areaStart, ...(query.mine === "true" ? [user.id] : [])],
     );
+    const visible = [];
     for (const row of rows) {
       if (
         !query.status &&
@@ -1075,28 +1076,16 @@ async function listBookings(conn, user, query = {}) {
         continue;
       if (query.status && row.status !== query.status) continue;
       const item = redacted(row, r.permissions, user, r);
-      if (
-        query.search &&
-        !JSON.stringify([
-          item.title,
-          item.notes,
-          item.type,
-          item.owner_id,
-          item.owner_name,
-          item.owner_email,
-          ...Object.values(item.field_search_values || {}),
-        ])
-          .toLowerCase()
-          .includes(String(query.search).toLowerCase())
-      )
-        continue;
-      result.push({
+      visible.push({
         ...item,
         room_name: r.name,
         area_name: r.area_name,
         timezone: r.timezone,
       });
     }
+    result.push(...(query.search
+      ? await require("./entry-search").matchingRows(conn, visible, r.policy.customFields, query.search, { calendar: true })
+      : visible));
   }
   return result.sort((a, b) => a.start.localeCompare(b.start));
 }

@@ -1163,6 +1163,7 @@ router.get(
   ),
 );
 router.use(require("./reports"));
+router.use(require("./search-router"));
 router.use(require("./lifecycle").router);
 router.use(require("./notice").router);
 router.use(require("./calendar-import").router);

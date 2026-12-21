@@ -1,0 +1,14 @@
+[
+  {
+    "file": "filtered.pdf",
+    "pages": 2,
+    "qualifiedRows": 16,
+    "allFourHumanHeaders": true
+  },
+  {
+    "file": "filtered-print.pdf",
+    "pages": 1,
+    "qualifiedRows": 16,
+    "allFourHumanHeaders": true
+  }
+]

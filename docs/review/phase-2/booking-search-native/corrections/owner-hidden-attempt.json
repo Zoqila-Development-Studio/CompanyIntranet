@@ -1,0 +1,39 @@
+{
+  "checks": [
+    "A01 delayed actual JSON fetched before individual details grant removal is discarded after fresh authority comparison; same JWT/groups",
+    "A02 delayed actual CSV blob is discarded after individual detail revocation; no download or stale table",
+    "A03 delayed actual ICS blob is discarded after individual detail revocation; no download",
+    "A04 Copy fresh JSON race rejects removed direct grant before clipboard side effect"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "events": [
+    {
+      "format": "json",
+      "status": 200,
+      "oldBytes": 2006
+    },
+    {
+      "format": "csv",
+      "status": 200,
+      "oldBytes": 170
+    },
+    {
+      "format": "ical",
+      "status": 200,
+      "oldBytes": 456
+    },
+    {
+      "format": "json",
+      "status": 200,
+      "oldBytes": 2006
+    },
+    {
+      "format": "json",
+      "status": 200,
+      "oldBytes": 2117
+    }
+  ],
+  "downloads": [],
+  "minRemaining": 918
+}

@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "Nonowner with details grant can search visible choice label",
+    "Hidden policy removes label oracle for nonowner but preserves owner access",
+    "Current choice label changes primary matching for nonowner without changing stored stable value"
+  ]
+}

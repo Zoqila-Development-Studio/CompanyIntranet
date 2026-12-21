@@ -252,3 +252,18 @@ test("Copy protects formula cells and Print escapes stored markup in visible col
   assert.ok(!print.includes("<script>alert"));
   assert.ok(!print.includes("Literal Team.*Standup"));
 });
+
+test("Search export headings and print title are optional, escaped and leave report defaults intact", () => {
+  const labels = { title: "Brief description", local_start: "Start time" };
+  assert.equal(reportClipboard([], ["title", "local_start"], labels), "Brief description\tStart time");
+  assert.equal(reportClipboard([], ["title"], { title: "=Heading" }), "'=Heading");
+  const search = reportPrintDocument([rows[3]], ["title"], { title: "Search <preview>", labels });
+  assert.ok(search.includes("<title>Search &lt;preview&gt;</title>"));
+  assert.ok(search.includes('<th scope="col">Brief description</th>'));
+  assert.ok(!search.includes("<script>alert"));
+  const report = reportPrintDocument([], ["local_start"]);
+  assert.ok(report.includes("<title>Boardroom report</title>"));
+  assert.ok(report.includes("<h1>Boardroom booking report</h1>"));
+  assert.ok(report.includes('>Print report</button>'));
+  assert.equal(reportClipboard([], ["local_start"]), "local_start");
+});

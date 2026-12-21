@@ -263,20 +263,28 @@ export function reportTableQuery(
   );
   return params;
 }
-export function reportClipboard(rows: ReportRow[], columns: string[]) {
+export function reportClipboard(
+  rows: ReportRow[],
+  columns: string[],
+  labels?: Record<string, string>,
+) {
   const cell = (value: unknown) => {
     let text = String(value ?? "");
     if (/^[\s]*[=+@-]|^[\t\r\n]/u.test(text)) text = "'" + text;
     return /["\t\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
   };
   return [
-    columns.map(cell).join("\t"),
+    columns.map((column) => cell(labels?.[column] ?? column)).join("\t"),
     ...rows.map((row) =>
       columns.map((column) => cell(reportCell(row, column))).join("\t"),
     ),
   ].join("\n");
 }
-export function reportPrintDocument(rows: ReportRow[], columns: string[]) {
+export function reportPrintDocument(
+  rows: ReportRow[],
+  columns: string[],
+  { title, labels }: { title?: string; labels?: Record<string, string> } = {},
+) {
   const esc = (value: unknown) =>
     String(value ?? "").replace(
       /[&<>"']/g,
@@ -290,12 +298,21 @@ export function reportPrintDocument(rows: ReportRow[], columns: string[]) {
         })[char],
     );
   return (
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boardroom report</title><style>body{font:14px system-ui,sans-serif;margin:24px;color:#17202a}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aab2bd;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}thead{display:table-header-group}tr{break-inside:avoid}@page{margin:15mm}@media print{button{display:none}}@media screen{.scroll{overflow:auto}}</style></head><body><h1>Boardroom booking report</h1><p>All matching records; current access and visible columns.</p><button onclick="window.print()">Print report</button><div class="scroll"><table><thead><tr>' +
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
+    esc(title ?? "Boardroom report") +
+    "</title><style>body{font:14px system-ui,sans-serif;margin:24px;color:#17202a}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aab2bd;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}thead{display:table-header-group}tr{break-inside:avoid}@page{margin:15mm}@media print{button{display:none}}@media screen{.scroll{overflow:auto}}</style></head><body><h1>" +
+    esc(title ?? "Boardroom booking report") +
+    '</h1><p>All matching records; current access and visible columns.</p><button onclick="window.print()">' +
+    (title ? "Print" : "Print report") +
+    '</button><div class="scroll"><table><thead><tr>' +
     columns
       .map(
         (column) =>
           '<th scope="col">' +
-          esc(column.replace(/^fields\./, "").replace(/_/g, " ")) +
+          esc(
+            labels?.[column] ??
+              column.replace(/^fields\./, "").replace(/_/g, " "),
+          ) +
           "</th>",
       )
       .join("") +

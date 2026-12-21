@@ -1,0 +1,274 @@
+(node:40888) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:11980) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'luxon' imported from C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\src\\components\\booking-calendar-print.ts
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: scripts\\review\\booking-calendar-print.test.ts
+not ok 1 - scripts\\review\\booking-calendar-print.test.ts
+  ---
+  duration_ms: 312.8562
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\booking-calendar-print.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:38696) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'luxon' imported from C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\booking-calendar.test.ts
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: scripts\\review\\booking-calendar.test.ts
+not ok 2 - scripts\\review\\booking-calendar.test.ts
+  ---
+  duration_ms: 288.7285
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\booking-calendar.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:40152) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'luxon' imported from C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\booking-year.test.ts
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: scripts\\review\\booking-year.test.ts
+not ok 3 - scripts\\review\\booking-year.test.ts
+  ---
+  duration_ms: 282.2145
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\booking-year.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:34852) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'luxon' imported from C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\calendar-links.test.ts
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: scripts\\review\\calendar-links.test.ts
+not ok 4 - scripts\\review\\calendar-links.test.ts
+  ---
+  duration_ms: 275.31
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\calendar-links.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:40104) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: organiser copy matches source exact-case deduplication, ordinary sort and comma-space recipient list
+ok 5 - organiser copy matches source exact-case deduplication, ordinary sort and comma-space recipient list
+  ---
+  duration_ms: 2.0204
+  ...
+# Subtest: organiser copy never infers missing accounts or leaks a redacted row's accidental contact field
+ok 6 - organiser copy never infers missing accounts or leaks a redacted row's accidental contact field
+  ---
+  duration_ms: 1.5554
+  ...
+# Subtest: organiser copy operates on complete authorised form rows independent of local page/search/column state
+ok 7 - organiser copy operates on complete authorised form rows independent of local page/search/column state
+  ---
+  duration_ms: 0.8568
+  ...
+# Subtest: authority identity ignores group ordering/labels and does not mutate memberships
+ok 8 - authority identity ignores group ordering/labels and does not mutate memberships
+  ---
+  duration_ms: 0.6882
+  ...
+# Subtest: account, persisted role and current membership changes invalidate authority identity
+ok 9 - account, persisted role and current membership changes invalidate authority identity
+  ---
+  duration_ms: 0.5141
+  ...
+# Subtest: detail accepts the selected current/newer revision while rejecting stale/misdirected responses
+ok 10 - detail accepts the selected current/newer revision while rejecting stale/misdirected responses
+  ---
+  duration_ms: 0.5747
+  ...
+# Subtest: room grant, hidden-field policy and timezone changes invalidate pending detail authority
+ok 11 - room grant, hidden-field policy and timezone changes invalidate pending detail authority
+  ---
+  duration_ms: 0.7551
+  ...
+# (node:41492) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: Backend generated model stays identical to the canonical frontend source
+ok 12 - Backend generated model stays identical to the canonical frontend source
+  ---
+  duration_ms: 968.7177
+  ...
+# Subtest: Missing reserved-name custom fields remain blank while explicit values remain searchable and exportable
+ok 13 - Missing reserved-name custom fields remain blank while explicit values remain searchable and exportable
+  ---
+  duration_ms: 19.9652
+  ...
+# Subtest: Smart search matches the six actual source cases and hidden original columns
+ok 14 - Smart search matches the six actual source cases and hidden original columns
+  ---
+  duration_ms: 7.3843
+  ...
+# Subtest: Normalization, literal syntax, empty negatives and quoted exclusions agree across runtimes
+ok 15 - Normalization, literal syntax, empty negatives and quoted exclusions agree across runtimes
+  ---
+  duration_ms: 2.264
+  ...
+# Subtest: String collator, numeric/custom fields, UTC time and stable multisort match server results
+ok 16 - String collator, numeric/custom fields, UTC time and stable multisort match server results
+  ---
+  duration_ms: 2.0208
+  ...
+# Subtest: Sort cycles asc/desc/unsorted with optional stable multi-column ordering
+ok 17 - Sort cycles asc/desc/unsorted with optional stable multi-column ordering
+  ---
+  duration_ms: 0.5813
+  ...
+# Subtest: Column movement preserves IDs and rejects outside/drop values
+ok 18 - Column movement preserves IDs and rejects outside/drop values
+  ---
+  duration_ms: 0.4882
+  ...
+# Subtest: Optional owner preferences contain only layout; malformed and revoked columns cannot supply data
+ok 19 - Optional owner preferences contain only layout; malformed and revoked columns cannot supply data
+  ---
+  duration_ms: 1.3237
+  ...
+# Subtest: Table export parameters preserve original form scope while sending all matching-page presentation
+ok 20 - Table export parameters preserve original form scope while sending all matching-page presentation
+  ---
+  duration_ms: 0.9903
+  ...
+# Subtest: Copy protects formula cells and Print escapes stored markup in visible columns only
+ok 21 - Copy protects formula cells and Print escapes stored markup in visible columns only
+  ---
+  duration_ms: 1.8256
+  ...
+# Subtest: Search export headings and print title are optional, escaped and leave report defaults intact
+ok 22 - Search export headings and print title are optional, escaped and leave report defaults intact
+  ---
+  duration_ms: 0.6525
+  ...
+# (node:20624) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'luxon' imported from C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\src\\lib\\booking-calendar.ts
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: scripts\\review\\resolution-models.test.ts
+not ok 7 - scripts\\review\\resolution-models.test.ts
+  ---
+  duration_ms: 304.8541
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\resolution-models.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:27608) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'luxon' imported from C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\slot-rounding-models.test.ts
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: scripts\\review\\slot-rounding-models.test.ts
+not ok 8 - scripts\\review\\slot-rounding-models.test.ts
+  ---
+  duration_ms: 263.991
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search\\scripts\\review\\slot-rounding-models.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 18
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1520.2695

@@ -1,0 +1,18 @@
+vite v6.4.5 building for production...
+transforming...
+Routes generated at 2026-12-21T10:13:43.721Z: 0
+WARNING: Empty routes array generated
+✓ 2634 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.48 kB │ gzip:   0.31 kB
+dist/assets/Boardrooms-CdoHA5g_.css     17.71 kB │ gzip:   3.90 kB
+dist/assets/index-C2f14lW2.css          62.80 kB │ gzip:  11.69 kB
+dist/assets/Boardrooms-CUwMe-0K.js     349.46 kB │ gzip: 102.64 kB
+dist/assets/index-BjNFkS9h.js        1,597.48 kB │ gzip: 476.05 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 18.07s

@@ -1,0 +1,59 @@
+{
+  "source": "Actual accepted933846c exported files;offline,noextraAPIrequests",
+  "checks": [
+    {
+      "file": "availability-editor-xlsx.xlsx",
+      "fullWorkbookXmlInspected": true,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "availability-user-xlsx.xlsx",
+      "fullWorkbookXmlInspected": true,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "default-headings-xlsx.xlsx",
+      "fullWorkbookXmlInspected": true,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "revoked-xlsx.xlsx",
+      "fullWorkbookXmlInspected": true,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "selected-xlsx.xlsx",
+      "fullWorkbookXmlInspected": true,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "availability-editor-pdf.pdf",
+      "pageCount": 1,
+      "textAndMetadataInspected": true,
+      "annotations": 0,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "availability-user-pdf.pdf",
+      "pageCount": 1,
+      "textAndMetadataInspected": true,
+      "annotations": 0,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "revoked-pdf.pdf",
+      "pageCount": 1,
+      "textAndMetadataInspected": true,
+      "annotations": 0,
+      "hiddenPrivateOraclesAbsent": true
+    },
+    {
+      "file": "selected-pdf.pdf",
+      "pageCount": 1,
+      "textAndMetadataInspected": true,
+      "annotations": 0,
+      "hiddenPrivateOraclesAbsent": true
+    }
+  ],
+  "count": 9
+}

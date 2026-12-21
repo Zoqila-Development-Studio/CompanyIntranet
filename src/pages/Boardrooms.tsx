@@ -13,6 +13,9 @@ import WorkspaceShell from "@/components/WorkspaceShell";
 import BookingAdmin from "@/components/BookingAdmin";
 import BookingRegister from "@/components/BookingRegister";
 import BookingReports from "@/components/BookingReports";
+import BookingSearch, { type BookingSearchRow } from "@/components/BookingSearch";
+import BookingReportDetails, { type ReportDetailTarget } from "@/components/BookingReportDetails";
+import { reportSessionIdentity } from "@/lib/booking-report-actions";
 import BookingNotice from "@/components/BookingNotice";
 import BookingCalendar from "@/components/BookingCalendar";
 import BookingPeriodFields from "@/components/BookingPeriodFields";
@@ -84,7 +87,12 @@ const blank = (room?: BookingRoom) => ({
 export default function Boardrooms({
   adminView,
 }: { adminView?: "rooms" | "reports" | "approvals" } = {}) {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
+  const bookingIdentity = reportSessionIdentity(user);
+  const [searchSeed, setSearchSeed] = useState({key:0,search:"",fromDate:""});
+  const [historicalRoom, setHistoricalRoom] = useState<{room: BookingRoom; identity: string}|null>(null);
+  const [historicalDetail,setHistoricalDetail]=useState<{target: ReportDetailTarget; room: BookingRoom; identity: string}|null>(null);
+  const historicalTrigger=useRef<HTMLButtonElement|null>(null);
   const entryDrafts = useRef<Record<string, Record<string, string>>>({});
   const location = useLocation();
   const calendarLinkKey = adminView ? "" : location.key;
@@ -139,7 +147,8 @@ export default function Boardrooms({
   }>({ running: false, next: null });
   const currentUser = useRef(user?.id);
   currentUser.current = user?.id;
-  const visibleRooms = tab === "calendar" ? rooms.filter(isActive) : rooms;
+  const historicalRoomId = historicalRoom?.identity === bookingIdentity ? historicalRoom.room.id : "";
+  const visibleRooms = tab === "calendar" ? rooms.filter(room => isActive(room) || room.id === historicalRoomId) : rooms;
   const activeArea = visibleRooms.some((r) => r.area_id === area) ? area : "";
   const filteredRooms = visibleRooms.filter(
       (r) => !activeArea || r.area_id === activeArea,
@@ -210,6 +219,7 @@ export default function Boardrooms({
       ...(activeRoomId ? { room: activeRoomId } : {}),
       ...(activeArea ? { area: activeArea } : {}),
       ...(tab === "mine" ? { mine: "true" } : {}),
+      ...(tab === "calendar" && historicalRoomId && activeRoomId === historicalRoomId ? {include_history:"true"} : {}),
       ...(["mine", "reports"].includes(tab)
         ? { include_history: "true", ...(status ? { status } : {}) }
         : tab === "approvals"
@@ -227,6 +237,7 @@ export default function Boardrooms({
     zone,
     queryString,
     calendarConfig.revision,
+    historicalRoomId ? bookingIdentity : "",
   ]);
   const latestRequest = useRef({ key: dataKey, query: queryString });
   latestRequest.current = { key: dataKey, query: queryString };
@@ -275,6 +286,13 @@ export default function Boardrooms({
   }, [user?.id, user?.role, calendarLoadVersion, calendarLinkKey, calendarLinkSearch]);
   const viewReady =
     calendarReady && !busy && loadedKey === dataKey && !dataError;
+  const reconcileHistoricalRooms = (currentRooms: BookingRoom[], key: string) => {
+    if (historicalRoomId && key === latestRequest.current.key && !currentRooms.some(room=>room.id===historicalRoomId&&room.permissions.availability)) {
+      setRooms(currentRooms);setHistoricalRoom(null);setHistoricalDetail(null);setRows([]);setRoomId("");setArea("");setLoadedKey("");
+      return false;
+    }
+    return true;
+  };
   const load = async () => {
     if (!calendarReady) {
       setCalendarLoadVersion((v) => v + 1);
@@ -300,6 +318,7 @@ export default function Boardrooms({
         return;
       }
       const r = await api<BookingRoom[]>("/rooms?include_inactive=true");
+      if (!reconcileHistoricalRooms(r, target.key)) return;
       const b = await api<Reservation[]>("/reservations?" + target.query);
       if (
         version === requestVersion.current &&
@@ -322,7 +341,7 @@ export default function Boardrooms({
     }
   };
   useEffect(() => {
-    if (!calendarReady) return;
+    if (!calendarReady || tab === "search") return;
     let current = true;
     const target = latestRequest.current;
     const version = ++requestVersion.current;
@@ -337,6 +356,7 @@ export default function Boardrooms({
     const timer = setTimeout(async () => {
       try {
         const r = await api<BookingRoom[]>("/rooms?include_inactive=true");
+        if (!reconcileHistoricalRooms(r, target.key)) return;
         const b = await api<Reservation[]>("/reservations?" + target.query);
         if (
           current &&
@@ -371,6 +391,7 @@ export default function Boardrooms({
       !viewReady ||
       tab !== "calendar" ||
       !calendarConfig.rememberSelection ||
+      !!historicalRoomId ||
       !user?.id
     )
       return;
@@ -405,6 +426,7 @@ export default function Boardrooms({
     viewReady,
     tab,
     calendarConfig.rememberSelection,
+    historicalRoomId,
     activeArea,
     activeRoomId,
     date,
@@ -412,7 +434,7 @@ export default function Boardrooms({
     user?.id,
   ]);
   useEffect(() => {
-    if (!calendarReady || !calendarConfig.refreshSeconds) return;
+    if (!calendarReady || !calendarConfig.refreshSeconds || tab === "search") return;
     let current = true;
     let timer: ReturnType<typeof setTimeout>;
     const refresh = async () => {
@@ -434,6 +456,23 @@ export default function Boardrooms({
       clearTimeout(timer);
     };
   }, [calendarReady, calendarConfig.refreshSeconds, dataKey, dialog, saving]);
+  useEffect(()=>{
+    if (historicalRoom && historicalRoom.identity !== bookingIdentity) {
+      setHistoricalRoom(null);setHistoricalDetail(null);setRows([]);setRoomId("");setArea("");setLoadedKey("");
+    }
+  },[bookingIdentity,historicalRoom]);
+  useEffect(()=>{
+    if(!historicalRoomId||tab!=="calendar")return;
+    const resume=()=>{if(document.hidden){setLoadedKey("");setHistoricalDetail(null);}else void load();};
+    window.addEventListener("focus",resume);document.addEventListener("visibilitychange",resume);
+    return()=>{window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",resume);};
+  },[historicalRoomId,dataKey]);
+  const openSearchCalendar = (row: BookingSearchRow, room: BookingRoom) => {
+    setRooms(current=>[...current.filter(item=>item.id!==room.id),room]);
+    setHistoricalRoom(isActive(room)?null:{room,identity:bookingIdentity});
+    setHistoricalDetail(null);setArea(room.area_id);setRoomId(room.id);
+    setDate(DateTime.fromISO(row.start).setZone(room.timezone).toISODate());setView("day");setSearch("");setError("");setTab("calendar");
+  };
   const setCalendarDate = (value: string) => {
     const parsed = DateTime.fromISO(value, { zone });
     setDate(
@@ -535,6 +574,13 @@ export default function Boardrooms({
     setDialog(true);
   };
   const openBooking = async (row: Reservation) => {
+    if (historicalRoomId && row.room_id === historicalRoomId) {
+      const currentRoom=rooms.find(room=>room.id===row.room_id);
+      if(!currentRoom?.permissions.availability)return;
+      historicalTrigger.current=document.activeElement instanceof HTMLButtonElement?document.activeElement:null;
+      setHistoricalDetail({target:{id:row.id,room_id:row.room_id,revision:row.revision},room:currentRoom,identity:bookingIdentity});
+      return;
+    }
     try {
       const detail = await api<Reservation>("/reservations/" + row.id);
       const r = rooms.find((r) => r.id === row.room_id);
@@ -745,7 +791,7 @@ export default function Boardrooms({
               Find a room and make time for your team.
             </p>
           </div>
-          <Button onClick={() => openNew()} disabled={!bookableRooms.length}>
+          <Button onClick={() => openNew()} disabled={!bookableRooms.length || !!historicalRoomId}>
             <Plus className="mr-2 h-4 w-4" />
             New booking
           </Button>
@@ -760,11 +806,12 @@ export default function Boardrooms({
           {[
             ["calendar", "Availability"],
             ["mine", "My Bookings"],
+            ["search", "Search"],
           ].map(([key, label]) => (
             <Button
               key={key}
               variant={tab === key ? "default" : "outline"}
-              onClick={() => setTab(key)}
+              onClick={() => { if(key === "calendar") {setHistoricalRoom(null);setHistoricalDetail(null);if(historicalRoomId)setRoomId("");} setError("");setTab(key);}}
             >
               {label}
             </Button>
@@ -779,6 +826,7 @@ export default function Boardrooms({
                 </Link>
               </Button>
             )}
+          {tab === "calendar" && <Button variant="outline" onClick={()=>{setSearchSeed(current=>({key:current.key+1,search,fromDate:date}));setError("");setTab("search");}}>Search all bookings from this date</Button>}
           {tab === "calendar" && (
             <Input
               aria-label="Search bookings"
@@ -791,7 +839,7 @@ export default function Boardrooms({
         </nav>
         </>
       )}
-        {error && (
+        {error && tab !== "search" && (
           <div
             role="alert"
             className="mb-4 rounded-lg border border-destructive bg-card p-3 text-destructive"
@@ -802,7 +850,8 @@ export default function Boardrooms({
             </Button>
           </div>
         )}
-        {tab === "admin" ? (
+        {!adminView && <div hidden={tab !== "search"} className="min-w-0"><BookingSearch key={user?.id || "signed-out"} active={tab === "search"} seed={searchSeed} onCalendar={openSearchCalendar} /></div>}
+        {tab === "search" ? null : tab === "admin" ? (
           <>
             {!viewReady && (
               <p role="status" className="text-sm">
@@ -828,6 +877,7 @@ export default function Boardrooms({
                   className={select}
                   value={activeArea}
                   onChange={(e) => {
+                    setHistoricalRoom(null);setHistoricalDetail(null);
                     setArea(e.target.value);
                     setRoomId("");
                   }}
@@ -850,7 +900,7 @@ export default function Boardrooms({
                   disabled={!calendarReady}
                   className={select}
                   value={activeRoomId}
-                  onChange={(e) => setRoomId(e.target.value)}
+                  onChange={(e) => {setHistoricalRoom(null);setHistoricalDetail(null);setRoomId(e.target.value);}}
                 >
                   <option value="">All rooms</option>
                   {filteredRooms.map((r) => (
@@ -912,9 +962,7 @@ export default function Boardrooms({
                 role="status"
                 className="mb-4 rounded-lg border bg-card p-3 text-sm"
               >
-                The selected room or area is inactive. Availability shows active
-              rooms. Use My Bookings or Boardroom reports in the Admin Panel for
-              retained bookings.
+                {historicalRoomId ? "Historical calendar for an inactive room or area. Reserved times are read-only. Choose Availability or another room to return to active rooms." : "The selected room or area is inactive. Availability shows active rooms. Use My Bookings or Boardroom reports in the Admin Panel for retained bookings."}
               </p>
             )}
             {tab !== "calendar" && (
@@ -1137,8 +1185,8 @@ export default function Boardrooms({
                 />
               ) : (
                 <BookingCalendar
-                  rooms={filteredRooms}
-                  rows={activeRows}
+                  rooms={historicalRoomId ? filteredRooms.map(room=>room.id===historicalRoomId?{...room,permissions:{...room.permissions,book:false,manage:false}}:room) : filteredRooms}
+                  rows={historicalRoomId ? activeRows.filter(row=>["approved","pending"].includes(row.status)).map(row=>({...row,can_edit:false})) : activeRows}
                   date={date}
                   view={view}
                   roomId={activeRoomId}
@@ -1146,20 +1194,21 @@ export default function Boardrooms({
                   search={search}
                   onDate={setCalendarDate}
                   onView={setView}
-                  onRoom={setRoomId}
+                  onRoom={(id)=>{setHistoricalRoom(null);setHistoricalDetail(null);setRoomId(id);}}
                   onOpen={openBooking}
-                  onNew={openNew}
-                  onResize={resizeBooking}
+                  onNew={(room,...range)=>{if(isActive(room))openNew(room,...range);}}
+                  onResize={historicalRoomId ? undefined : resizeBooking}
                   options={calendarConfig}
                   isBookAdmin={
-                    user?.role === "admin" || !!selected?.permissions.manage
+                    !historicalRoomId && (user?.role === "admin" || !!selected?.permissions.manage)
                   }
                 />
               )}
             </div>
           </>
         )}
-        <Dialog
+        {historicalDetail && historicalDetail.identity===bookingIdentity && historicalRoomId && <BookingReportDetails target={historicalDetail.target} room={historicalDetail.room} authority={bookingIdentity+":"+historicalRoomId} identity={bookingIdentity} contextName="calendar" returnLabel="Back to calendar" onClose={()=>setHistoricalDetail(null)} onAccessChanged={()=>{setHistoricalDetail(null);setHistoricalRoom(null);setRoomId("");setRows([]);void refreshUser();}} onRoomChanged={()=>{setHistoricalDetail(null);void load();}} onReturnFocus={()=>historicalTrigger.current?.isConnected && historicalTrigger.current.focus()} />}
+      <Dialog
           open={dialog}
           onOpenChange={(open) => {
             if (!saving) setDialog(open);

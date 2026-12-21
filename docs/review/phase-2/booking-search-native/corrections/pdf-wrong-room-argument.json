@@ -1,0 +1,100 @@
+{
+  "testedCommit": "f47b6260ec1fdfde411bea2bebb3f99afb4c52a9",
+  "formatterDependency": "54733ee9ee60a5e6c0dbecacf5073133bf42f468",
+  "originalUICommit": "9534486c685ddc09436629d8a47bc9faffbb1b66",
+  "apiPort": 3223,
+  "results": [
+    {
+      "name": "search16-portrait",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 2522,
+      "remaining": 998,
+      "query": {
+        "search": "NeedleAlpha",
+        "table_search": "Search employee",
+        "table_order": "[{\"column\":\"local_start\",\"direction\":\"asc\"}]",
+        "table_columns": "title,owner_name,local_start,notes",
+        "csv_charset": "utf-8",
+        "csv_bom": "false",
+        "csv_separator": ",",
+        "csv_rows": "crlf",
+        "paper": "A4",
+        "orientation": "portrait",
+        "format": "pdf",
+        "locale": "en-US"
+      }
+    },
+    {
+      "name": "search16-landscape",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 2525,
+      "remaining": 997,
+      "query": {
+        "search": "NeedleAlpha",
+        "table_search": "Search employee",
+        "table_order": "[{\"column\":\"local_start\",\"direction\":\"asc\"}]",
+        "table_columns": "title,owner_name,local_start,notes",
+        "csv_charset": "utf-8",
+        "csv_bom": "false",
+        "csv_separator": ",",
+        "csv_rows": "crlf",
+        "paper": "A4",
+        "orientation": "landscape",
+        "format": "pdf",
+        "locale": "en-US"
+      }
+    },
+    {
+      "name": "search33-portrait",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 3610,
+      "remaining": 996,
+      "query": {
+        "search": "NeedleAlpha",
+        "format": "pdf"
+      }
+    },
+    {
+      "name": "ordinary-report",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 3584,
+      "remaining": 995,
+      "query": {
+        "start": "2030-03-01T00:00:00Z",
+        "end": "2030-04-30T23:59:59Z",
+        "room_id": "63906843-c93b-4b8b-8ccb-9f6dcc650e8e",
+        "format": "pdf",
+        "table_columns": "title,owner_name,local_start,notes"
+      }
+    },
+    {
+      "name": "availability-private-report",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 1556,
+      "remaining": 994,
+      "query": {
+        "start": "2030-06-01T00:00:00Z",
+        "end": "2030-06-05T00:00:00Z",
+        "room_id": "a226666d-baff-42ce-9e81-da9872bc296a",
+        "format": "pdf",
+        "table_columns": "title,owner_name,local_start,notes"
+      }
+    },
+    {
+      "name": "private-search-empty",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 1360,
+      "remaining": 993,
+      "query": {
+        "search": "hidden private",
+        "format": "pdf"
+      }
+    }
+  ]
+}

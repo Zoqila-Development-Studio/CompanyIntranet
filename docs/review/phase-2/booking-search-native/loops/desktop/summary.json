@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:5217/boardrooms",
+  "repo": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search-ui",
+  "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search-ui\\tmp\\screenshot-loop\\2026-12-21T10-25-04-936Z",
+  "loops": 2,
+  "viewport": {
+    "width": 1440,
+    "height": 1050
+  },
+  "selector": null,
+  "playwright": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search-ui\\tmp\\screenshot-loop\\2026-12-21T10-25-04-936Z\\playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search-ui\\tmp\\screenshot-loop\\2026-12-21T10-25-04-936Z\\playwright-loop-02.png",
+      "blank": false
+    }
+  ],
+  "puppeteer": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search-ui\\tmp\\screenshot-loop\\2026-12-21T10-25-04-936Z\\puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\booking-search-ui\\tmp\\screenshot-loop\\2026-12-21T10-25-04-936Z\\puppeteer-loop-02.png",
+      "blank": false
+    }
+  ]
+}

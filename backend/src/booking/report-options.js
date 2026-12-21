@@ -370,7 +370,7 @@ function csvCell(value) {
 }
 function csv(rows, config) {
   const text = [
-    config.columns.map(csvCell).join(config.separator),
+    config.columns.map((key) => csvCell(config.columnLabels?.[key] ?? key)).join(config.separator),
     ...rows.map((row) =>
       config.columns
         .map((key) => csvCell(cell(row, key)))

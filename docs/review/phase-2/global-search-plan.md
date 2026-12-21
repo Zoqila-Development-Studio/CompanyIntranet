@@ -1,0 +1,9 @@
+# Global and historical booking search implementation batch
+
+This batch is isolated from the currently qualifying custom-choice UI. It starts from employee/report candidate `e2ece66`; no transaction, schema or permission changes are planned. The full matrix remains the gate, and BOOK-06 is not verified yet.
+
+The pinned source Search form has a required keyword and optional blank From date. It searches all currently permitted rooms and historical dates, independently of the selected calendar room/area; From filters on booking end after local midnight. The header quick-search and My Bookings shortcut use a current-context/today lower bound. The ordinary source table has title, creator, start and description, with detail and calendar links. Its enhanced table defaults25/page, supports10/25/50/100/All, sorting, a secondary client filter, persisted table layout and filtered exports. Source ICS retains the primary query independently of the secondary table filter. The read-only verifier is packaging exact runtime comparisons and independent fixtures; those will govern the final implementation.
+
+Native calendar search remains scoped to its current timetable. A separate global search surface will reuse current server grants and redaction, mapped custom labels and existing table/export components. It must never derive totals, filters, document exports or labels from unredacted fields. Current role/group changes and delayed responses require the same fences as the report/detail components. Source internal deployment mechanisms are mapped to native authentication and explicit persisted grants.
+
+Implement a read-only service and endpoint; add the employee surface; qualify source-like table/export/detail interactions and historical/area/room coverage with actual accounts. Preserve all original source and native evidence. No production request, schema migration or external mail is required for this batch.
