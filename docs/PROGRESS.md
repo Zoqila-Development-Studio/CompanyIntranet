@@ -261,3 +261,14 @@ Back restores incoming selection. Eleven models, eleven actual groups and
 eight repeated desktop/tablet frames pass, with separate TypeScript/Vite.
 [URL subset evidence](review/phase-2/calendar-url-native.md) states UUID/strict-date
 and permission adaptations; broader CAL-04 remains in progress.
+
+Integrated calendar URL/settings checkpoint b899c26 passes all 68 registered
+frontend models, report-core synchronisation, TypeScript and the separate Vite
+production build. [Exact commands/logs](review/phase-2/calendar-url-integration/manifest.json).
+The combined preview at ebe14ce then passes six actual read-only screens after
+the settings filter and URL updates: sign-in/dashboard, personal preferences,
+phone bounds, company preferences, Boardroom Admin navigation and Whiteboards.
+No user-preview data was changed. Native privacy adds eleven actual UI groups,
+eight repeated frames and eleven ordinary-edit tests with ten conflict rollbacks;
+[UI](review/phase-2/privacy-policy-ui.md), [occurrence acceptance](review/phase-2/privacy-occurrence-edit-acceptance.md).
+BOOK-05 remains pending final pinned-source full-handler/view/import reconciliation.
