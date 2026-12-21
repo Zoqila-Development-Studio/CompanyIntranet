@@ -184,6 +184,7 @@ export default function BookingEntryFieldPolicy({
                   Input type
                   <select
                     id={fieldId + "-type"}
+                    aria-label="Input type"
                     className="h-10 w-full rounded-md border bg-card px-3 text-sm"
                     value={field.type || "text"}
                     onChange={(event) => {
@@ -360,6 +361,7 @@ export default function BookingEntryFieldPolicy({
                 {field.type === "select" ? (
                   <select
                     id={fieldId + "-default"}
+                    aria-label="Default value"
                     className="h-10 w-full rounded-md border bg-card px-3 text-sm"
                     value={
                       field.default === undefined
