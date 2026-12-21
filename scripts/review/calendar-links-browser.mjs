@@ -424,7 +424,7 @@ try {
   );
   fs.writeFileSync(
     "tmp/calendar-links-auth.html",
-    "<!doctype html><title>Local URL review bootstrap</title>",
+    '<!doctype html><link rel="icon" href="data:,"><title>Local URL review bootstrap</title>',
   );
   assert.deepEqual(errors, []);
   assert.deepEqual(httpErrors, []);
