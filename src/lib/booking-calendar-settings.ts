@@ -12,6 +12,7 @@ export const calendarDefaults = {
   defaultAreaId: "",
   defaultRoomId: "",
   defaultViewAll: true,
+  viewAllAlwaysGoToDayView: false,
   rememberSelection: true,
   weekStartsOn: 0,
   hiddenDays: [] as number[],

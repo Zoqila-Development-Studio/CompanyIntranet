@@ -229,6 +229,10 @@ export default function BookingCalendarSettings({
               [
                 ["defaultViewAll", "Start with all permitted rooms"],
                 [
+                  "viewAllAlwaysGoToDayView",
+                  "Always open Day from all-room week/month dates, even with one slot per day",
+                ],
+                [
                   "rememberSelection",
                   "Remember each person’s view, room and date",
                 ],

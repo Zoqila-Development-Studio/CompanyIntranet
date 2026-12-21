@@ -509,3 +509,54 @@ test("MRBS default duration and All Day metadata map independently of new-area i
     1 / 60,
   );
 });
+
+test("all-room overview day navigation is a strict default-false boolean with audited API persistence", async () => {
+  assert.equal(optionsSchema.parse({}).viewAllAlwaysGoToDayView, false);
+  const { revision: initialRevision, ...options } = await config();
+  delete options.viewAllAlwaysGoToDayView;
+  const legacy = await save(options);
+  assert.equal(legacy.status, 200);
+  assert.equal(legacy.data.viewAllAlwaysGoToDayView, false);
+  assert.equal(legacy.data.revision, initialRevision + 1);
+  const { json } = require("../src/booking/service");
+  for (const value of [true, false]) {
+    const saved = await save({ ...options, viewAllAlwaysGoToDayView: value });
+    assert.equal(saved.status, 200);
+    assert.equal(saved.data.viewAllAlwaysGoToDayView, value);
+    assert.equal((await config()).viewAllAlwaysGoToDayView, value);
+    assert.equal(
+      (await request("/calendar/settings", user)).data.viewAllAlwaysGoToDayView,
+      value,
+    );
+    const persisted = (
+      await query("SELECT payload FROM booking_calendar_settings WHERE id=1")
+    )[0];
+    assert.equal(json(persisted.payload).viewAllAlwaysGoToDayView, value);
+    const audit = await query(
+      "SELECT payload FROM booking_calendar_settings_audit WHERE actor_id=? AND revision=?",
+      [admin.id, saved.data.revision],
+    );
+    assert.equal(audit.length, 1);
+    assert.equal(json(audit[0].payload).viewAllAlwaysGoToDayView, value);
+  }
+  const before = await config();
+  const auditBefore = (
+    await query("SELECT COUNT(*) n FROM booking_calendar_settings_audit")
+  )[0].n;
+  for (const value of [0, 1, "true", "false", "", null, [], {}]) {
+    assert.equal(
+      optionsSchema.safeParse({ viewAllAlwaysGoToDayView: value }).success,
+      false,
+    );
+    const rejected = await save({
+      ...options,
+      viewAllAlwaysGoToDayView: value,
+    });
+    assert.equal(rejected.status, 400);
+  }
+  assert.deepEqual(await config(), before);
+  assert.equal(
+    (await query("SELECT COUNT(*) n FROM booking_calendar_settings_audit"))[0].n,
+    auditBefore,
+  );
+});

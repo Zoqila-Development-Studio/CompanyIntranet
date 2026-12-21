@@ -12,6 +12,7 @@ const optionsSchema = z
     defaultAreaId: identifier.default(""),
     defaultRoomId: identifier.default(""),
     defaultViewAll: z.boolean().default(true),
+    viewAllAlwaysGoToDayView: z.boolean().default(false),
     rememberSelection: z.boolean().default(true),
     weekStartsOn: z.number().int().min(0).max(6).default(0),
     hiddenDays: z
