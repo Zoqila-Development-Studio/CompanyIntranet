@@ -272,3 +272,9 @@ No user-preview data was changed. Native privacy adds eleven actual UI groups,
 eight repeated frames and eleven ordinary-edit tests with ten conflict rollbacks;
 [UI](review/phase-2/privacy-policy-ui.md), [occurrence acceptance](review/phase-2/privacy-occurrence-edit-acceptance.md).
 BOOK-05 remains pending final pinned-source full-handler/view/import reconciliation.
+
+## December 21 report actions and source custom-field contracts
+
+Fresh booking details from report rows and administrator organiser-email copying are integrated from frozen `c1d139c`/`53744db`. Seven model groups,17 actual SPA groups and12 repeated frames passed, with separate TypeScript and Vite checks. Details recheck current room/session authority, preserve report table state and restore keyboard focus; copying uses all authorised records from the completed report form query and rechecks the persisted administrator role. [Evidence](review/phase-2/report-actions/README.md). Whole report rows remain open.
+
+Two read-only source audits now provide explicit contracts and independent fixtures for [custom entry choices](review/phase-2/custom-choice-source-readonly.md) and [on-behalf booking, copying and repeat limits](review/phase-2/ownership-copy-repeat-readonly.md). They identify implementation gaps rather than mark them verified. Custom-choice implementation is underway in isolated `review/booking-custom-choices`; its unqualified changes are not in the preview. The gate remains12/59 verified until the independent privacy comparison review completes.
