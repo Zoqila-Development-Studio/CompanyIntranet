@@ -1,0 +1,31 @@
+{
+  "candidate": "fd0ec1b97eb55c513398c3c2b1203bf388b39b29",
+  "base": "a62e887",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "sourceFiles": [
+    {
+      "file": "web/systemdefaults.inc.php",
+      "sha256": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b"
+    },
+    {
+      "file": "web/lib/MRBS/Calendar/CalendarMultidayMultiroom.php",
+      "sha256": "7a048b94c6b5a0cf65c158eab675ac5abe06ab8a1e0f5979591f92fca4be01f1"
+    }
+  ],
+  "database": "company_intranet_calendar_overview_settings_review",
+  "loopbackPort": 3317,
+  "retiredActors": [
+    {
+      "status": "inactive",
+      "count": 3
+    }
+  ],
+  "rawLegacyPayloadOmitsSetting": true,
+  "parsedLegacyDefault": false,
+  "httpTests": 10,
+  "modelTests": 75,
+  "typeScriptExit": 0,
+  "viteNotRun": true,
+  "browserNotRun": true,
+  "privateEnvExcluded": true
+}
