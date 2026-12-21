@@ -24,7 +24,7 @@ The screenshot-loop skill is used with a repository-local copy of its runner. En
 
 ## Reproduction
 
-Use an isolated loopback review database and unchanged production API middleware/limiter, with frontend origin 5206 and API 3205. The temporary API launcher bypasses the application's startup-only port-killing routine and binds a new unused loopback port; it does not replace or relax any middleware or route. Apply ordinary repository migrations to the owned review database. Do not target production.
+Use an isolated loopback review database and unchanged production API middleware/limiter, with frontend origin 5206 and API 3205. `scripts/review/serve-calendar-print.cjs` bypasses the application's startup-only port-killing routine and binds a new unused loopback port; it does not replace or relax any middleware or route. Apply ordinary repository migrations to the owned review database. Do not target production.
 
 1. Run Node 22.12+ with `--experimental-strip-types --test scripts/review/booking-calendar-print.test.ts`.
 2. Run TypeScript separately: `node node_modules/typescript/bin/tsc --noEmit`.
