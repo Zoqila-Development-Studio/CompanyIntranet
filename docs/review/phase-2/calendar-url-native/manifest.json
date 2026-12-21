@@ -16,6 +16,7 @@
     "linked-month-tablet.png": "02097e260b7519a2e835532da4bcebf01c9b172c618b0e088d1fd42890ab94dd",
     "linked-year-phone.png": "8882d47b726448e9d4ae7609d1e3fd836eb2a1d43aba4a41f886e92ddd350b5f",
     "loop-results.json": "ff8853e3f507a4467256a27e4654e1c95d68bc95db3d6d3701645eaf3d0456e9",
+    "models.txt": "ff7f402312cf86ef61e507e5b7d7b3ab8a632bb8e6e0e3206686e0d27a8b9282",
     "results.json": "f36ae7e72991226a3b5e8e02853b5a2aa60bb3d1ea6a4721fd7efb3de6233cef",
     "source-identity.json": "b28e75961fe9e862bc69b79b43230691afafae2bdce232746cf446ca5a874464",
     "tablet-console.json": "bae5537391db9a4c95e5cf14a5202e610051277fdc53f6daf3d1bc824fa0ad40",
@@ -24,6 +25,8 @@
     "tablet-playwright-loop-01.png": "02097e260b7519a2e835532da4bcebf01c9b172c618b0e088d1fd42890ab94dd",
     "tablet-playwright-loop-02.png": "02097e260b7519a2e835532da4bcebf01c9b172c618b0e088d1fd42890ab94dd",
     "tablet-puppeteer-loop-01.png": "f8622858abc8cf6d0b3b54d0cb9f3c6947a9f9a85ee572a3bd23d1e5b771cc94",
-    "tablet-puppeteer-loop-02.png": "f8622858abc8cf6d0b3b54d0cb9f3c6947a9f9a85ee572a3bd23d1e5b771cc94"
+    "tablet-puppeteer-loop-02.png": "f8622858abc8cf6d0b3b54d0cb9f3c6947a9f9a85ee572a3bd23d1e5b771cc94",
+    "typescript.txt": "40a1e5c0ca4c66781e096341444603efc077829d4dc14c582d20acebfa1bc34b",
+    "vite-build.txt": "7b7260ce2f7a7a1358ee67cf177ae61d28079f935204c7459369749d43347b6d"
   }
 }

@@ -1,0 +1,15 @@
+Command: ../node-runtime/node-v22.12.0.exe ../../../node_modules/vite/bin/vite.js build
+Exit: 0
+computing gzip size...
+dist/index.html                          0.48 kB │ gzip:   0.31 kB
+dist/assets/Boardrooms-BcL33v3L.css     13.05 kB │ gzip:   3.04 kB
+dist/assets/index-CvzPlllc.css          62.80 kB │ gzip:  11.63 kB
+dist/assets/Boardrooms-CCGfPS64.js     296.59 kB │ gzip:  86.66 kB
+dist/assets/index-DpJBGK7F.js        1,558.45 kB │ gzip: 463.52 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 11.40s
