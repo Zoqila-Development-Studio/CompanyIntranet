@@ -153,6 +153,14 @@
   }
   .mrbs-year-table th {
     position: static !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .mrbs-year-table button {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .mrbs-year-table thead {
     display: table-header-group;
