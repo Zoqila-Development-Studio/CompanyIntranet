@@ -1,5 +1,5 @@
 {
-  "docs/review/phase-2/booking-search-native.md": "8d680d77827508c2bff083ee5c29efdc9739eb8770007f5169308710af4d9621",
+  "docs/review/phase-2/booking-search-native.md": "6666e9e87a06a4c155c32fb22fb9ebf4e6c1353058b59a02327898ab1cc306ad",
   "docs/review/phase-2/booking-search-native/.gitattributes": "547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b",
   "docs/review/phase-2/booking-search-native/authority-results.json": "48e41b1a3d7281a07f6728f8ee0663f5057c4a6ad05d0609b8edba915b7aed4d",
   "docs/review/phase-2/booking-search-native/booking-search-build-result.json": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe",
@@ -136,6 +136,7 @@
   "docs/review/phase-2/booking-search-native/reproduce/serve-booking-search-pdf-final.cjs": "814d397d968f6799cdada39f0e7cbbfeb8b5ddf299d9d3a448c4708a4151196a",
   "docs/review/phase-2/booking-search-native/reproduce/serve-booking-search-pdf.cjs": "05872d6b016bc093eec377b22b90b666f85f4cb741466f04c1caf3f1030560c2",
   "docs/review/phase-2/booking-search-native/reproduce/serve-booking-search.cjs": "b5a6fd846dd0c61fff0f8d6ddaab5af0fcfe691536737a778217bb525962a50e",
+  "docs/review/phase-2/booking-search-native/service-retirement.json": "b24412f1ea1881529baa6420389c5aadeea0c4af7100cf0ae8dbf46bd944ef47",
   "docs/review/phase-2/booking-search-native/tablet.png": "4d15ce718eb66cb7fb23c4e2bf5c19cacbb9a360fe9a59b48476c6fa01e1b0e3",
   "docs/review/phase-2/booking-search-native/tested-source.json": "8f2fd38d1b4de504d20761d110f48d917858ddb61b8131521755c92ee2992183"
 }
