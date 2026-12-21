@@ -10,6 +10,12 @@
   min-width: 0;
   color: hsl(var(--foreground));
 }
+.mrbs-print-type,
+.mrbs-print-context-row,
+.mrbs-print-bookings,
+.mrbs-print-tile {
+  display: none;
+}
 .mrbs-without-minis {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -609,5 +615,236 @@ input[aria-label="Calendar date"] {
   }
   .mrbs-legend > span {
     min-width: auto;
+  }
+}
+
+/* Attributes exist only during this calendar's beforeprint/afterprint cycle.
+   Shared layout and other routes retain their exact screen state. */
+@media print {
+  [data-booking-print-exclude],
+  [data-booking-print-source-hidden] {
+    display: none !important;
+  }
+  [data-booking-print-ancestor] {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    transform: none !important;
+    contain: none !important;
+  }
+  .mrbs-calendar {
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 20%;
+    --border: 0 0% 40%;
+    --primary: 0 0% 10%;
+    --mrbs-stripe: #f4f4f4;
+    display: block;
+    font-size: 9pt;
+    color: #111;
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .mrbs-calendar-navigation,
+  .mrbs-mini-calendars,
+  .mrbs-empty-day,
+  .mrbs-free-space,
+  .mrbs-resize-handle,
+  .mrbs-gesture-help,
+  .mrbs-gesture-status,
+  .mrbs-now-line,
+  .mrbs-drag-preview,
+  .mrbs-agenda {
+    display: none !important;
+  }
+  .mrbs-desktop-calendar {
+    display: block !important;
+  }
+  .mrbs-main-calendar,
+  .mrbs-area-calendar,
+  .mrbs-scroll,
+  .mrbs-cell-bookings,
+  .mrbs-date-cell {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .mrbs-scroll {
+    border-radius: 0;
+    margin-bottom: 5mm;
+  }
+  .mrbs-calendar-title {
+    break-after: avoid;
+    color: #111;
+    font-size: 14pt;
+    text-align: left;
+    margin: 0 0 3mm;
+  }
+  .mrbs-calendar-zone {
+    color: #333;
+    text-align: left;
+    margin: 0 0 3mm;
+  }
+  .mrbs-calendar table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .mrbs-calendar col {
+    width: auto !important;
+  }
+  .mrbs-timetable col:first-child {
+    width: 22mm !important;
+  }
+  .mrbs-calendar th {
+    position: static !important;
+    color: #111 !important;
+    background: #f2f2f2 !important;
+    font-size: 8pt;
+  }
+  .mrbs-calendar th,
+  .mrbs-calendar td {
+    border: 0.2mm solid #777;
+  }
+  .mrbs-calendar thead {
+    display: table-header-group;
+  }
+  .mrbs-calendar tfoot {
+    display: table-footer-group;
+  }
+  .mrbs-calendar tbody tr {
+    break-inside: avoid;
+  }
+  .mrbs-column-heading button,
+  .mrbs-slot-heading,
+  .mrbs-time-labels span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 8pt;
+  }
+  .mrbs-slot-heading {
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  .mrbs-time-labels {
+    font-size: 8pt;
+  }
+  .mrbs-horizontal .mrbs-time-column {
+    width: 100% !important;
+  }
+  .mrbs-horizontal .mrbs-lane-heading {
+    width: 22mm;
+  }
+  .mrbs-reservation {
+    color: #111 !important;
+    box-shadow: none;
+    filter: none;
+    border: 0.3mm solid #555;
+    background: #eee !important;
+    font-size: 8pt;
+  }
+  .mrbs-reservation-position > .mrbs-reservation {
+    padding: 0 1px;
+    font-size: 7pt;
+    line-height: 1;
+  }
+  .mrbs-cell-bookings > .mrbs-reservation {
+    font-size: 8pt;
+    padding: 1mm;
+    height: auto !important;
+    overflow: visible;
+  }
+  .mrbs-reservation.mrbs-external {
+    border-style: dashed;
+  }
+  .mrbs-reservation.mrbs-maintenance {
+    border-style: double;
+  }
+  .mrbs-reservation.mrbs-private {
+    background: #f7f7f7 !important;
+    border-style: dotted;
+  }
+  .mrbs-print-type {
+    display: inline;
+    font-weight: 600;
+  }
+  .mrbs-room-matrix th:first-child {
+    width: 23mm;
+  }
+  .mrbs-month-cell,
+  .mrbs-date-cell {
+    min-height: 15mm;
+  }
+  .mrbs-print-tile {
+    display: table;
+    margin-bottom: 5mm;
+  }
+  .mrbs-print-context-row {
+    display: table-row;
+  }
+  .mrbs-print-context-row th {
+    font-size: 9pt;
+    font-weight: 600;
+    text-align: left;
+    padding: 2mm;
+  }
+  .mrbs-print-bookings {
+    display: block;
+    margin-top: 6mm;
+  }
+  .mrbs-print-bookings h2 {
+    font-size: 12pt;
+    margin-bottom: 2mm;
+  }
+  .mrbs-print-bookings p {
+    font-size: 9pt;
+    margin-bottom: 3mm;
+  }
+  .mrbs-print-bookings td,
+  .mrbs-print-bookings th {
+    padding: 1mm;
+    text-align: left;
+    vertical-align: top;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-size: 9pt;
+  }
+  .mrbs-print-bookings th:first-child {
+    width: 30%;
+  }
+  .mrbs-print-bookings th:nth-child(2) {
+    width: 24%;
+  }
+  .mrbs-print-bookings th:nth-child(3) {
+    width: 30%;
+  }
+  .mrbs-print-bookings th:nth-child(4) {
+    width: 16%;
+  }
+  .mrbs-legend {
+    margin-top: 3mm;
+    font-size: 8pt;
+  }
+  .mrbs-legend > span {
+    color: #111;
+    background: #eee;
+    border: 0.2mm solid #777;
   }
 }

@@ -13,6 +13,7 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  Printer,
 } from "lucide-react";
 import type { BookingRoom, Reservation } from "@/lib/booking-api";
 import {
@@ -43,6 +44,10 @@ import "./booking-calendar.css";
 import BookingTimetableFrame from "./BookingTimetableFrame";
 import BookingYearOccupancy from "./BookingYearOccupancy";
 import { yearViewNavigationAllowed } from "@/lib/booking-year";
+import {
+  calendarPrintEntries,
+  attachCalendarPrinting,
+} from "./booking-calendar-print";
 import {
   periodWindows,
   periodPosition,
@@ -138,6 +143,12 @@ function Booking({
         <span aria-label="Recurring">↻ </span>
       )}
       {compact && <span className="mrbs-booking-time">{range} </span>}
+      {row.title !== "Busy" && (
+        <span className="mrbs-print-type">
+          {row.kind === "maintenance" ? "Maintenance" : row.type || "Internal"}
+          :{" "}
+        </span>
+      )}
       <span>{row.title}</span>
       {row.title !== "Busy" && row.confirmed === false && (
         <span className="sr-only"> · Tentative</span>
@@ -1058,6 +1069,24 @@ export default function BookingCalendar(props: Props) {
   const [miniMonth, setMiniMonth] = useState(
     anchor.startOf("month").toISODate(),
   );
+  const printRoot = useRef<HTMLDivElement>(null);
+  const printModel = useRef({
+    context: "",
+    entries: [] as ReturnType<typeof calendarPrintEntries>,
+  });
+  const printing = useRef<ReturnType<typeof attachCalendarPrinting>>();
+  useEffect(() => {
+    const controller = attachCalendarPrinting(
+      () => printRoot.current,
+      () => printModel.current,
+      window,
+    );
+    printing.current = controller;
+    return () => {
+      controller.dispose();
+      printing.current = undefined;
+    };
+  }, []);
   useEffect(
     () => setMiniMonth(anchor.startOf("month").toISODate()),
     [date, zone],
@@ -1136,8 +1165,18 @@ export default function BookingCalendar(props: Props) {
     onRoom(id);
     onView("week");
   };
+  printModel.current = {
+    context: `${view[0]?.toUpperCase() + view.slice(1)} / ${header}`,
+    entries: calendarPrintEntries(
+      visible,
+      rows,
+      dates.map((day) => day.toISODate()),
+      !!search,
+    ),
+  };
   return (
     <div
+      ref={printRoot}
       className={`mrbs-calendar ${!options.showMiniCalendars ? "mrbs-without-minis" : ""} ${options.miniCalendarsAbove ? "mrbs-minis-above" : ""} ${options.showMiniCalendars && options.miniCalendarWeekNumbers && calendarWeekNumbersAllowed(options) ? "mrbs-minis-week-numbers" : ""}`}
       data-calendar-view={view}
     >
@@ -1211,6 +1250,14 @@ export default function BookingCalendar(props: Props) {
             </p>
           )}
         <div className="mrbs-calendar-navigation">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => printing.current?.print()}
+            aria-label="Print displayed calendar"
+          >
+            <Printer size={14} className="mr-1" /> Print
+          </Button>
           <div className="mrbs-nav-buttons">
             {view === "day" && (
               <Button

@@ -147,7 +147,9 @@
     overflow: visible;
   }
   .mrbs-year-table {
-    font-size: 8px;
+    font-size: 8pt;
+    min-width: 0 !important;
+    width: 100% !important;
   }
   .mrbs-year-table th {
     position: static !important;
@@ -162,10 +164,43 @@
     height: 20px;
   }
   .mrbs-year-run {
-    font-size: 8px;
+    font-size: 7pt;
     line-height: 14px;
   }
   .mrbs-year-table tr {
     break-inside: avoid;
+  }
+  .mrbs-year-table col {
+    width: auto !important;
+  }
+  .mrbs-year-table col:first-child {
+    width: 20mm !important;
+  }
+  .mrbs-year-run.mrbs-internal,
+  .mrbs-year-run.mrbs-external,
+  .mrbs-year-run.mrbs-private,
+  .mrbs-year-run.mrbs-maintenance {
+    background: #bbb !important;
+    color: #111;
+    border-inline-start: 0.2mm solid #555;
+  }
+  .mrbs-year-closed,
+  .mrbs-year-invalid {
+    background: #eee !important;
+    color: #333;
+  }
+  .mrbs-year-unknown {
+    background: #fff !important;
+    color: #111;
+    outline: 0.2mm dashed #555;
+  }
+  .mrbs-year-key {
+    color: #111;
+    font-size: 8pt;
+  }
+  .mrbs-year-key > span {
+    color: #111;
+    background: #eee;
+    border: 0.2mm solid #777;
   }
 }
