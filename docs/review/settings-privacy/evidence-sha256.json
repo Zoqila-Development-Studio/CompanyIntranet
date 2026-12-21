@@ -1,0 +1,16 @@
+{
+  "product_commit": "2175fabfe77497ad19fc8448519996755efa9cf4",
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "README.md": "282257be75646d050e5b3172495f2fb26679b5cd7245ac8c3ca93873e76380b1",
+    "auth-tests.txt": "6784f48ed940db6142ae0a27d51ab254d866340bd015a16de0e7f94f5b6694c9",
+    "baseline-results.json": "d595d55f1463745321a07d866348bab13891a644b2edb440db4d63c5e57f3a1e",
+    "checks.json": "6e57992ba8e6d091c6ee825c741e28ec61280c9adb0be667dbf6218cc742c25b",
+    "cleanup-results.json": "6fac17c72e96f06805e46821778cd80a9854686c6267c5a2da61a179ff8385cf",
+    "http-acceptance.txt": "4b574b3bba88cf0f0731e6119b2c29cd6ab26ceb9b79869f251db1a4d17f7526",
+    "http-results.json": "d0191d3dbe672c219856ed6fbbc9f3eed19c4428a87d31207dfc1e81a3c0050d",
+    "inventory-base.json": "66545108c72b91764cef0da33c95f2be435e9a2c81aef92fa49fffb202dc4eec",
+    "inventory-quick-access.json": "34923b6006ade0d48ef99bf25b0f94a572f3c3c8521ba814f101871fe9961db4",
+    "migration.txt": "a947e7a9416c0d3afce81f1e4b19e14ea7f82ff4750055d6bd5c1975471ca806"
+  }
+}

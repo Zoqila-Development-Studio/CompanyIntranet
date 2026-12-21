@@ -1,0 +1,150 @@
+{
+  "publicKeys": [
+    "site_name",
+    "site_description",
+    "admin_email",
+    "allow_registration",
+    "maintenance_mode",
+    "articles_per_page",
+    "welcome_message",
+    "welcome_subtext",
+    "login_hero_title",
+    "login_hero_subtitle",
+    "theme_palette",
+    "show_welcome",
+    "copyright_text",
+    "logo_url",
+    "logo_size",
+    "favicon_url",
+    "role_permissions",
+    "custom_roles",
+    "theme_primary",
+    "theme_secondary",
+    "theme_accent",
+    "theme_background",
+    "theme_foreground",
+    "theme_header_bg",
+    "theme_header_text",
+    "theme_sidebar_bg",
+    "theme_sidebar_text",
+    "quick_access_resource_ids"
+  ],
+  "seededKeys": [
+    "admin_email",
+    "allow_registration",
+    "articles_per_page",
+    "copyright_text",
+    "login_hero_subtitle",
+    "login_hero_title",
+    "maintenance_mode",
+    "show_welcome",
+    "site_description",
+    "site_name",
+    "theme_palette",
+    "welcome_message",
+    "welcome_subtext"
+  ],
+  "consumers": [
+    {
+      "file": "src/App.tsx",
+      "line": 84,
+      "method": "getAll",
+      "keys": [
+        "favicon_url",
+        "site_name",
+        "theme_palette"
+      ]
+    },
+    {
+      "file": "src/components/home.tsx",
+      "line": 50,
+      "method": "getAll",
+      "keys": [
+        "admin_email",
+        "login_hero_subtitle",
+        "login_hero_title",
+        "logo_url",
+        "site_name"
+      ]
+    },
+    {
+      "file": "src/components/ThemeCustomizer.tsx",
+      "line": 74,
+      "method": "getAll",
+      "keys": [
+        "theme_palette"
+      ]
+    },
+    {
+      "file": "src/components/WorkspaceShell.tsx",
+      "line": 24,
+      "method": "getAll",
+      "keys": [
+        "logo_url"
+      ]
+    },
+    {
+      "file": "src/pages/AdminPanel.tsx",
+      "line": 812,
+      "method": "getAll",
+      "keys": [
+        "admin_email",
+        "copyright_text",
+        "custom_roles",
+        "favicon_url",
+        "login_hero_subtitle",
+        "login_hero_title",
+        "logo_size",
+        "logo_url",
+        "role_permissions",
+        "show_welcome",
+        "site_name",
+        "welcome_message",
+        "welcome_subtext"
+      ]
+    },
+    {
+      "file": "src/pages/Dashboard.tsx",
+      "line": 68,
+      "method": "getAll",
+      "keys": [
+        "copyright_text",
+        "favicon_url",
+        "logo_url",
+        "show_welcome",
+        "site_name",
+        "welcome_message",
+        "welcome_subtext"
+      ]
+    },
+    {
+      "file": "src/pages/UserProfile.tsx",
+      "line": 86,
+      "method": "getAll",
+      "keys": [
+        "copyright_text",
+        "logo_url",
+        "site_name"
+      ]
+    },
+    {
+      "file": "src/pages/UserProfile.tsx",
+      "line": 119,
+      "method": "getAll",
+      "keys": [
+        "role_permissions",
+        "theme_accent",
+        "theme_background",
+        "theme_foreground",
+        "theme_header_bg",
+        "theme_header_text",
+        "theme_palette",
+        "theme_primary",
+        "theme_secondary",
+        "theme_sidebar_bg",
+        "theme_sidebar_text"
+      ]
+    }
+  ],
+  "mailUsesDedicatedAdminRoutes": true
+}

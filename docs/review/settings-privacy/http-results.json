@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "name": "anonymous/user/editor/admin generic lists expose only exact public keys and retain typed values",
+      "passed": true
+    },
+    {
+      "name": "private/unknown/direct/encoded keys are uniformly unavailable to every generic reader",
+      "passed": true
+    },
+    {
+      "name": "public scalar reads preserve number/boolean/JSON and JSON null/empty distinctions",
+      "passed": true
+    },
+    {
+      "name": "case-insensitive and trailing-space MariaDB matches cannot expand the public policy",
+      "passed": true
+    },
+    {
+      "name": "theme branding fallback preserves logo precedence and active favicon behavior",
+      "passed": true
+    },
+    {
+      "name": "dedicated email/template GET and PUT enforce current persisted administrator role",
+      "passed": true
+    },
+    {
+      "name": "generic writes remain admin-only and new configuration remains private by default",
+      "passed": true
+    },
+    {
+      "name": "same administrator JWT loses email access immediately on demotion and inactivity",
+      "passed": true
+    }
+  ],
+  "database": "company_intranet_settings_privacy_review",
+  "databasePort": 3317,
+  "framework": "actual Express router/current-user auth + MariaDB",
+  "productionAccess": false,
+  "smtpConnections": false,
+  "passed": 8,
+  "failed": 0,
+  "cleanup": {
+    "ownedAccountsInactive": true
+  }
+}
