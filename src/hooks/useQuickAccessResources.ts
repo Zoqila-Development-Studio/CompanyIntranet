@@ -11,7 +11,7 @@ export function useQuickAccessResources(mode: "dashboard" | "personal" | "compan
   const reload = useCallback(async () => {
     const request = ++generation.current;
     const token = getAuthToken();
-    setState(previous => ({ ...previous, owner, loading: true, error: "", resourceError: "", categories: [] }));
+    setState(previous => ({ ...previous, owner, loading: true, error: "", resourceError: "", categories: previous.owner === owner ? previous.categories : [] }));
     if (!user?.id || (mode === "company" && user.role !== "admin")) return;
     try {
       const [resources, settings, preferences] = await Promise.all([
@@ -24,7 +24,7 @@ export function useQuickAccessResources(mode: "dashboard" | "personal" | "compan
         setState(previous => ({ ...previous, owner, loading: false, categories: resources.success ? resources.data || [] : [], resourceError: resources.success ? "" : "Unable to load resources. Retry to refresh.", error: "Unable to load Quick Access. Retry to load your saved shortcuts." }));
         return;
       }
-      setState(previous => ({ owner, loading: false, error: "", resourceError: "", categories: resources.data || [], company: settings.data?.[QUICK_ACCESS_KEY], personal: preferences.data?.[QUICK_ACCESS_KEY], version: previous.version + 1 }));
+      setState(previous => ({ owner, loading: false, error: "", resourceError: "", categories: JSON.stringify(previous.categories) === JSON.stringify(resources.data || []) ? previous.categories : resources.data || [], company: settings.data?.[QUICK_ACCESS_KEY], personal: preferences.data?.[QUICK_ACCESS_KEY], version: previous.version + 1 }));
     } catch {
       if (request === generation.current && getAuthToken() === token) setState(previous => ({ ...previous, owner, loading: false, categories: [], resourceError: "Unable to load resources. Retry to refresh.", error: "Unable to load Quick Access. Retry to load your saved shortcuts." }));
     }
