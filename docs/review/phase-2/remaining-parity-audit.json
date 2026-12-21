@@ -1,0 +1,1540 @@
+{
+  "audit_date": "2026-12-21",
+  "native_commit": "75e5593bfe295b4fec466a0f74025fd98cd2916c",
+  "upstream_commit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "scope": "Read-only source and historical evidence audit; no runtime acceptance rerun, matrix/status/code/data/service/config/browser changes. Only this audit packet is written.",
+  "capabilities": 59,
+  "counts": {
+    "in progress": 36,
+    "verified": 12,
+    "pending": 8,
+    "blocked": 3
+  },
+  "unresolved": 47,
+  "closure_candidates": [],
+  "stale_gate_artifact": "docs/review/phase-2/parity-gate.json currently says58 rows/11verified; authoritative PARITY.md says59/12. Regenerate with scripts/check-parity.mjs in lead session.",
+  "source_sha256": {
+    "AUTHENTICATION.md": "6444d4db20cd1c24039c6c81b869bfa53aae9f4cb76d3aaa81d62fd42ebce5d7",
+    "INSTALL.md": "9ca161ec424e393ceb670cadcf9a9d6cc8a5216b517786d8c49d7dba8f8874be",
+    "LANGUAGE.md": "deb4fc1be9b3c680c533d36bc4559d9fef3ae63e2c53b6963c3dbf409f18cd84",
+    "tables.my.sql": "bf7ae9cc17e5fef08d88f73e7401f54536398c6451cb992ca073610fa3ca23c3",
+    "web/approve_entry_handler.php": "00d5df0a70395e4a1298cb2ff50dffa4b1ee49c704425d5ae4913db17b0fc33f",
+    "web/areadefaults.inc.php": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6",
+    "web/config.inc.php-sample": "2ef54abe8e57d7792e1bc2b485d6ea51e7692ce6684b867988d7f603727fbca8",
+    "web/css/mrbs-print.css.php": "1499b91a8e5874cfb1b1635bb1d87b72076e79995e99b22e883088bac0089c81",
+    "web/del_entry.php": "3746bbbe5d88f2a70fe13c8aa334a1388e1c3d9f5248db4f79771b75e0717a6b",
+    "web/edit_entry.php": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e",
+    "web/edit_entry_handler.php": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+    "web/edit_message_handler.php": "4e8ee84d0d5f7bfd8332898df6643d8561c300524570f000f04549767d35cec3",
+    "web/edit_room_handler.php": "6d6324d3fca4950a78b6cf51f5b66b29f5a424a12dd3f723d075e4c0f0bd1a1f",
+    "web/functions_mail.inc": "9355cab9ad3792fc782144df30f4231f26c2a6f8d23164bd19376f566178d818",
+    "web/import.php": "b19f4a59f8454993551a516677c94f0caedb35945efeda9ac9bfe6d5eb570e49",
+    "web/index.php": "553e8aba3f9b406379b8f4ac463bafac66dd2f121f618250cf28aada3e1fb79a",
+    "web/js/kiosk.js.php": "bc04db58385abf51829c3116fda15705fade1c69c1f50e11ab774a2368b5b633",
+    "web/js/resizable.js.php": "1688a923f6af8eeaea4fa7b227896f4ed41f5e3cd512341915db82e8e5eeb29d",
+    "web/mrbs_auth.inc": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+    "web/mrbs_sql.inc": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+    "web/registration_handler.php": "09df6ac8e8f0d4937c7f7381b933b313feefe3fe4cebfed0c3ae17768e7ad137",
+    "web/report.php": "f91b7658037b264aa278b3776d5ba94e149fb7ea7f6a274137f3392dd2dc1484",
+    "web/search.php": "0229cbd8d8cb3856b8423fbcb891a7e808d4e1b89c9c1cc6906ae8fdaec68131",
+    "web/systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+    "web/view_entry.php": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e"
+  },
+  "packet_inventory": {
+    "backend/src/booking/mail.js": {
+      "exists": true,
+      "sha256": "dda218af7bce2df635c92e0f939ff71e6bab3fc6ab8f059391d6b01a01c02c31"
+    },
+    "backend/src/booking/service.js": {
+      "exists": true,
+      "sha256": "f257b0dc69c0ee89c00371044a79168d7e4d46875f0b2d9f63ddbdab8ba4d61e"
+    },
+    "backend/test/approvals.test.js": {
+      "exists": true,
+      "sha256": "e79676110c292b2436df7ca358e9a8ce404f38c5aa36d7b045b00933cb63536f"
+    },
+    "backend/test/auth-sessions.test.js": {
+      "exists": true,
+      "sha256": "0cab9ba923fc72ce5b6e7a6ed65391a70aa6ab2dc581dae1d88b47a2b76ad284"
+    },
+    "backend/test/batch.test.js": {
+      "exists": true,
+      "sha256": "569a3a7b6e8a93e33233ac489ed532fb491524147edb65ec50005ede98a6d436"
+    },
+    "backend/test/booking-http.test.js": {
+      "exists": true,
+      "sha256": "e18ee474b565eb8c208cfc53fd23fb691f05ae5402053e4053752cd815dc7f40"
+    },
+    "backend/test/calendar.test.js": {
+      "exists": true,
+      "sha256": "05bfe57033204bbeb0b482f1a17da2f12cf5cfffd85312309f6501029eaee681"
+    },
+    "backend/test/display.test.js": {
+      "exists": true,
+      "sha256": "eace07778a77321fd99761d69da4d134766bcb8d0b36c7525432de625c5cadff"
+    },
+    "backend/test/groups-validation.test.js": {
+      "exists": true,
+      "sha256": "88cea0044c763d5bcd5b3dc738855bc6914e5fce9e5e0240dadfd17bea6caeca"
+    },
+    "backend/test/mrbs-import.test.js": {
+      "exists": true,
+      "sha256": "1f2addac48f72f840859588ca08a4aee7720db443638c1f9c0192ffa3dfc9b69"
+    },
+    "backend/test/report-table.test.js": {
+      "exists": true,
+      "sha256": "377f904f1958929ab67678ad5ad56544be77c101a3df93c1ab86599a6317ffd4"
+    },
+    "backend/test/series-integrity.test.js": {
+      "exists": true,
+      "sha256": "98a17ec6fe9ef3e5dc67db3a0b5fa3ec660f7a38dc6f490ea373b989113543b7"
+    },
+    "docs/boardroom/accessibility-locale-readonly-audit.md": {
+      "exists": true,
+      "sha256": "0cd2e9606187db2cdbda6975fdb28813b99755e33507217e4258cbe5ac7e60e9"
+    },
+    "docs/boardroom/archive-reconciliation.json": {
+      "exists": true,
+      "sha256": "6e629cab19c15a1cde1a8128456aa0cd82107bb7fab1a9b8385b259cdf6cf128"
+    },
+    "docs/boardroom/baseline.json": {
+      "exists": true,
+      "sha256": "418707df75be98abe35bf59f5c6a182bbf79a12f956573f99774a777fc207b02"
+    },
+    "docs/boardroom/dec8-reconciliation.json": {
+      "exists": true,
+      "sha256": "26254df1d009b0d12ecf8a21bcd9c018672adffa624851c390e85598b1fe8c30"
+    },
+    "docs/boardroom/dec8-source-review.json": {
+      "exists": true,
+      "sha256": "847e89fcac5dc74f142158227a2148eaf1c3fe0f42031d47471c709194059558"
+    },
+    "docs/boardroom/kiosk-area-audit.md": {
+      "exists": true,
+      "sha256": "5e76449a4fddcb6cd87ca8e85653e53157e624b620f83f80a95422a8651cdaa2"
+    },
+    "docs/boardroom/mail-workflow-readonly-audit.md": {
+      "exists": true,
+      "sha256": "b27154a903ae2fed734993812c46b1392ada02670e956e9af70b41210a7e1cf4"
+    },
+    "docs/boardroom/policy-quota-readonly-audit.md": {
+      "exists": true,
+      "sha256": "2b4ec5c522615dfbd0ddddaeec270915b6a41194acfc012dec580cb802dc1b0e"
+    },
+    "docs/boardroom/registration-readonly-audit.md": {
+      "exists": true,
+      "sha256": "94ff7c9e87690288c963cf2021d88c3a6675785a4d46847a21a448f8bd4be866"
+    },
+    "docs/boardroom/report-client-state-audit.md": {
+      "exists": true,
+      "sha256": "85d3ba3c69adfb8f8afc9d8f34de379824ce804a2345fe2052de54b975d3d36a"
+    },
+    "docs/boardroom/submitted-time-rounding-audit.md": {
+      "exists": true,
+      "sha256": "a6bcfe351f37c6790f2cb1261ba412f5258d3aa9b90430d420eeb16508cbc6fd"
+    },
+    "docs/review/phase-2/README.md": {
+      "exists": true,
+      "sha256": "432ad2169c36a2668bb05ab7deb2aa53418f8384abf96739389dbccbf8646ae6"
+    },
+    "docs/review/phase-2/auth-session.md": {
+      "exists": true,
+      "sha256": "211859d978e50dca35b83da93f5882075c03489c61f26e079fb845a5626d170b"
+    },
+    "docs/review/phase-2/calendar-readonly-comparison-2026-12-15.md": {
+      "exists": true,
+      "sha256": "29f8d71b356ad90074bb6938fa19ab51bdc55340bfd3db226057eab6cb8a9887"
+    },
+    "docs/review/phase-2/calendar-url-readonly.md": {
+      "exists": true,
+      "sha256": "b36a35b184e611bcb629629562aa052cea345e43f17647abc0b7aeb30449f8b6"
+    },
+    "docs/review/phase-2/calendar-year.md": {
+      "exists": true,
+      "sha256": "723fd4f179a73a0a36ccccec17dfd91806762e558a185ea19d3e82eb10394b2d"
+    },
+    "docs/review/phase-2/period-remap.md": {
+      "exists": true,
+      "sha256": "3f94bac4893102769f9b222271a3a271d5fc43faf040ef71fc76f8d75f211616"
+    },
+    "docs/review/phase-2/quota-independent.md": {
+      "exists": true,
+      "sha256": "a9f915c91132fe37792a3345d435e6c60eb02c0cb24bf57beb556e714c27983b"
+    },
+    "docs/review/phase-2/quota-native.md": {
+      "exists": true,
+      "sha256": "901de0b8b0d1a7b2497b6e08414effcb75b23536e144cbfeb8d343e6967af7c6"
+    },
+    "docs/review/phase-2/report-client-parity.md": {
+      "exists": true,
+      "sha256": "aa6f12530ef3fda457c00b0ea67099ee6e945218190e2d322a1caf944e7c48cf"
+    },
+    "docs/review/phase-2/report-interactions-readonly.md": {
+      "exists": true,
+      "sha256": "4066369d367e64fdf1f24ff7225182850d9540c17b8bfba42414d65d92eddda4"
+    },
+    "docs/review/phase-2/reports-parity.md": {
+      "exists": true,
+      "sha256": "479d30a56f5e565f283e61d96494196dd4f185be495223bd87fba08346a31eb3"
+    },
+    "docs/review/phase-2/room-fields-verified.md": {
+      "exists": true,
+      "sha256": "0384e4912081217be6655ae68888928ffecaa7c0c286c2cdfce886ba9e024e83"
+    },
+    "docs/review/phase-2/slot-rounding-native.md": {
+      "exists": true,
+      "sha256": "408ec4317763b61aab42782277bc4e3af7ba286b1b0895ccdc7eafa576775cda"
+    }
+  },
+  "tracks": {
+    "1 Booking and recurrence": [
+      "BOOK-01",
+      "BOOK-02",
+      "BOOK-03",
+      "BOOK-04",
+      "BOOK-07",
+      "BOOK-08"
+    ],
+    "2 Permissions, privacy and employee search": [
+      "BOOK-05",
+      "BOOK-06",
+      "AUTH-02",
+      "REPORT-03"
+    ],
+    "3 Calendar, URL, keyboard and print": [
+      "CAL-01",
+      "CAL-02",
+      "CAL-03",
+      "CAL-04",
+      "CAL-05"
+    ],
+    "4 Administration, policies and lifecycle": [
+      "ADMIN-01",
+      "ADMIN-02",
+      "ADMIN-03",
+      "ADMIN-04",
+      "ADMIN-05",
+      "ADMIN-06",
+      "ADMIN-07",
+      "ADMIN-08",
+      "ADMIN-09",
+      "ADMIN-11",
+      "ADMIN-12",
+      "ADMIN-13",
+      "ADMIN-14",
+      "ADMIN-15",
+      "ADMIN-16"
+    ],
+    "5 Reports and report bulk administration": [
+      "REPORT-01",
+      "REPORT-02",
+      "REPORT-04",
+      "ADMIN-10"
+    ],
+    "6 Calendar integration and migration": [
+      "ICAL-01",
+      "ICAL-02",
+      "ICAL-03",
+      "IMPORT-01",
+      "IMPORT-02",
+      "IMPORT-03"
+    ],
+    "7 Notifications and mail": [
+      "MAIL-01",
+      "MAIL-02",
+      "MAIL-03"
+    ],
+    "8 Authentication and role policy": [
+      "AUTH-01",
+      "AUTH-03",
+      "AUTH-04",
+      "AUTH-05"
+    ],
+    "9 Kiosks and wall displays": [
+      "KIOSK-01",
+      "KIOSK-02",
+      "KIOSK-03",
+      "KIOSK-04"
+    ],
+    "10 Integration, registration, locale and deployment": [
+      "COMPARE-01",
+      "REG-01",
+      "REG-02",
+      "LOCALE-01",
+      "LOCALE-02",
+      "DEPLOY-01",
+      "DEPLOY-02",
+      "OPS-01"
+    ]
+  },
+  "rows": [
+    {
+      "id": "CAL-01",
+      "capability": "Day/week/month/year availability",
+      "source": "[web/index.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/index.php)",
+      "settings": "default_view, hidden_days",
+      "roles": "availability",
+      "expected": "Display permitted reservations and free space in day/week/month/year views, including overnight and period-based operating days.",
+      "native": "Native MRBS-style day time-by-room, single-room week grid, all-room week matrix, single/all-room month, year navigation and mobile agenda. Named-period Day/Week use uniform ordinal units in both orientations; agenda/month/details use names. Free-slot selection uses configured intervals; overnight queries include the last operating day. Search results never become free-space claims; current-response guards remain. [Nineteen further read-only source comparisons](../review/phase-2/calendar-readonly-comparison-2026-12-15.md) identify the Year and all-room Week/Month structures; the Year subset is now implemented while Week/Month fidelity remains open. These, remaining source options and extreme-scale/DST comparisons are open. Source-style Year occupancy now renders twelve month rows/day columns for one room and room rows/month strips for all rooms, with compressed scheduling runs and day/month/room drilldowns. All-room Week/Month occupancy/drilldowns and remaining extreme-scale/DST source comparisons stay open.",
+      "evidence": "[Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Earlier grid/edge/freshness evidence remains; 71 clock grid/gesture/edge/freshness/orientation regressions pass. This does not verify all views/settings. [Year implementation and21 native flows/16 repeated frames](../review/phase-2/calendar-year.md); [twelve actual outer-selector, saved/mobile/My Bookings and effective overnight-tail checks](../review/phase-2/year-navigation-acceptance.md). Incoming calendar URL selection is still open.",
+      "status": "in progress",
+      "track": "3 Calendar, URL, keyboard and print",
+      "remaining": "Implement remaining all-room Week/Month occupancy/drilldown geometry and Month slot/title/both, clipping/scrolling options; compare dense, overnight, period and DST/extreme-resolution fixtures in every view. Year evidence does not qualify Week/Month.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/calendar-readonly-comparison-2026-12-15.md",
+        "docs/review/phase-2/calendar-url-readonly.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/review/phase-2/calendar-year.md"
+      ]
+    },
+    {
+      "id": "CAL-02",
+      "capability": "Area/room/date filtering, mobile agenda",
+      "source": "[web/index.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/index.php)",
+      "settings": "default_view_all",
+      "roles": "availability",
+      "expected": "Filter sites/areas, rooms and dates without exposing inaccessible rooms; offer an agenda that fits narrow screens.",
+      "native": "Area/site, room, date and single/all-room controls use current authorised resources. Current responses replace stale selections; inactive resources stay out of availability, while history remains explicit. Narrow-screen agenda and controls fit the viewport. Calendar defaults/saved selection/presentation options are tracked separately in CAL-04.",
+      "evidence": "baseline-view-results.json (seven pinned source view/detail tests), baseline-inactive-results.json (six), metadata-browser-results.json (ordering/filter metadata), calendar-freshness-browser-results.json (six), inactive-browser-results.json (eight), integration metadata-navigation-results.json (current grants/removal/private Busy) and desktop/mobile captures. Complete basic filter behaviour has native/source runtime evidence; full grids and operating-day/period presentation remain CAL-01.",
+      "status": "verified",
+      "track": "3 Calendar, URL, keyboard and print",
+      "remaining": "No new gap identified in the stated basic filter/agenda scope. Retain current-room/group-removal, inactive selection and phone agenda regressions after integration; no fresh execution in this audit.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/calendar-readonly-comparison-2026-12-15.md",
+        "docs/review/phase-2/calendar-url-readonly.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/review/phase-2/calendar-year.md"
+      ]
+    },
+    {
+      "id": "CAL-03",
+      "capability": "Accessible keyboard and printable views",
+      "source": "[web/css/mrbs-print.css.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/css/mrbs-print.css.php)",
+      "settings": "theme, datetime_formats",
+      "roles": "availability",
+      "expected": "Support keyboard navigation, visible focus, readable labels and printable schedules without relying on colour alone.",
+      "native": "Native controls and report HTML",
+      "evidence": "See verification report; full row not yet verified [Read-only accessibility/locale audit](accessibility-locale-readonly-audit.md) records shared print/focus gaps; existing Year print CSS is explicitly distinguished from complete Day/Week/Month print acceptance. Source helper observations do not qualify native accessibility.",
+      "status": "pending",
+      "track": "3 Calendar, URL, keyboard and print",
+      "remaining": "Shared Day/Week/Month print treatment is absent; Year print CSS alone is insufficient. Implement focus restoration after refresh/replacement reservation IDs and qualify keyboard create/edit/retry/conflict/dialog return, dense reading order and actual multipage monochrome print output.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/calendar-readonly-comparison-2026-12-15.md",
+        "docs/review/phase-2/calendar-url-readonly.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/review/phase-2/calendar-year.md"
+      ]
+    },
+    {
+      "id": "BOOK-01",
+      "capability": "Create/edit/copy/cancel and booking details",
+      "source": "[web/edit_entry_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_entry_handler.php)",
+      "settings": "auth/policy",
+      "roles": "book, owner, manage",
+      "expected": "Authorised staff create, inspect, edit, copy and cancel reservations; stale revisions and forbidden changes preserve existing data.",
+      "native": "booking/service.js and Boardrooms",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "in progress",
+      "track": "1 Booking and recurrence",
+      "remaining": "Current core create/edit/copy/cancel exists; complete source/native action comparison across owner, scoped manager, disabled room, changed permissions, old/new policy windows, stale revision, occurrence/series and dialog cancellation. Report-title detail navigation is a separate concrete REPORT-01 UI gap. BOOK-08 owns extended copy/on-behalf policy.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "docs/review/phase-2/slot-rounding-native.md",
+        "backend/test/series-integrity.test.js",
+        "backend/test/batch.test.js"
+      ]
+    },
+    {
+      "id": "BOOK-02",
+      "capability": "Daily/weekly/monthly absolute and relative/yearly repeats",
+      "source": "[web/edit_entry.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_entry.php)",
+      "settings": "max_rep_entrys",
+      "roles": "book",
+      "expected": "Expand daily, weekly, monthly date/nth-weekday and yearly recurrence with configured limits and stable area-local wall time.",
+      "native": "Local calendar expansion and all ten monthly ordinals. New monthly absolute/yearly repeats clamp to the last day and restore their chosen date; explicit skip mode and old native RFC-style series retain skip semantics. Calendar-import expansion remains RFC-based. Configurable repetition limits and broader interval/timezone/source comparisons remain. Explicit clock rounding normalizes recurrence anchors and each occurrence. Ambiguous local recurrence dates prefer the anchor offset when valid; materialized history is not automatically rewritten.",
+      "evidence": "short-month-tests.txt (87), short-month-browser-results.json (9), baseline-month-end-results.json (three runtime comparisons); earlier six ordinal comparisons plus native ten-ordinal calendar checks. Pinned -5MO timeout remains a documented upstream defect, not reproduced natively. [Independent rounding acceptance](../review/phase-2/slot-rounding-native.md) includes normalized exceptions, canonical anchors, first/second folds and recurrence conflict rollback; broader source recurrence combinations remain.",
+      "status": "in progress",
+      "track": "1 Booking and recurrence",
+      "remaining": "Expose/configure source max_rep_entrys equivalent rather than relying on current expansion bounds; finish daily/weekly intervals and all monthly ordinals/yearly, short-month skip/clamp, leap dates, until/count and DST fold/gap comparisons. Preserve disclosed fixes for upstream ordinal defects.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "docs/review/phase-2/slot-rounding-native.md",
+        "backend/test/series-integrity.test.js",
+        "backend/test/batch.test.js"
+      ]
+    },
+    {
+      "id": "BOOK-03",
+      "capability": "Occurrence/series edits and recurrence exceptions",
+      "source": "[web/del_entry.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/del_entry.php)",
+      "settings": "repeat_id, entry_type",
+      "roles": "owner/manage",
+      "expected": "Distinguish one occurrence from its series; preserve exceptions and ownership and disclose only authorised series metadata.",
+      "native": "Canonical anchors, explicit skips/restoration and mixed-owner guards. Series edits default to keeping materialized UTC times/IDs and per-date overrides; this supports complex imported patterns without translating their rules. Changed details apply atomically with cohort revisions; explicit schedule replacement remains available. Imported-pattern schedule translation and broader source/policy comparisons remain.",
+      "evidence": "preserve-series-tests.txt (93 full-suite tests), preserve-series-browser-results.json (8), preserve-series-regression-results.json (18). Concurrent edits through different occurrences, source exceptions/RDATE/EXDATE, registration references, current group removal and a changed-area-timezone data state pass. Earlier pinned baseline-anchor/month-end observations remain applicable; broad row stays open. [Independent quota acceptance](../review/phase-2/quota-independent.md) verifies preserved-schedule type changes, mixed per-date types and concurrent series-metadata/new-booking charging after preserving the initial bypass failure.",
+      "status": "in progress",
+      "track": "1 Booking and recurrence",
+      "remaining": "Finish source/native exception and changed-pattern comparisons including imported patterns, detached/moved/deleted dates, mixed owners, restore, recurrence replacement, stale cohort and changed timezone. Current preserve_schedule proof does not establish translating every imported recurrence rule.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "docs/review/phase-2/slot-rounding-native.md",
+        "backend/test/series-integrity.test.js",
+        "backend/test/batch.test.js"
+      ]
+    },
+    {
+      "id": "BOOK-04",
+      "capability": "Atomic overlaps and adjacent reservations",
+      "source": "[web/mrbs_sql.inc](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/mrbs_sql.inc)",
+      "settings": "database locks",
+      "roles": "all writers",
+      "expected": "Every reservation writer locks affected rooms and atomically rejects overlaps, including self-overlapping series; touching endpoints are legal.",
+      "native": "Room locks and current-read conflict queries",
+      "evidence": "register-tests.txt and series-integrity.test.js cover simultaneous singles/series/edits/approvals/closures/imports, internal series overlaps, rollbacks and adjacency.",
+      "status": "verified",
+      "track": "1 Booking and recurrence",
+      "remaining": "No new gap identified in stated room-overlap/adjacency invariant. Retain races for singles, series, edits, approvals, maintenance and imports on the integrated commit; quota races are additionally ADMIN-04.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "docs/review/phase-2/slot-rounding-native.md",
+        "backend/test/series-integrity.test.js",
+        "backend/test/batch.test.js"
+      ]
+    },
+    {
+      "id": "BOOK-05",
+      "capability": "Private booking details and private search",
+      "source": "[web/view_entry.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/view_entry.php)",
+      "settings": "private_enabled/default/mandatory/override",
+      "roles": "details, owner, manage",
+      "expected": "Owners and authorised detail viewers see content; other availability viewers see Busy and reserved time, including through direct requests and search.",
+      "native": "Redact before filtering",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "in progress",
+      "track": "2 Permissions, privacy and employee search",
+      "remaining": "Implement/disclose full private setting semantics and execute truth table for private_enabled/default/mandatory/override, owner/detail/availability/manage, existing records after override changes, direct detail/search/export and immediate grant removal. Concrete static mismatch: native privateMandatory forces true; source mandatory uses private_default even when false. Native grant-based all-detail redaction differs deliberately from source per-field privacy and needs an explicit contract.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "backend/test/booking-http.test.js",
+        "backend/test/report-table.test.js",
+        "backend/src/booking/service.js"
+      ]
+    },
+    {
+      "id": "BOOK-06",
+      "capability": "Search by title/notes/type/date/owner",
+      "source": "[web/search.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/search.php)",
+      "settings": "search count",
+      "roles": "availability/details",
+      "expected": "Find permitted records by content, type, organiser and dates; hidden details must not become a search oracle.",
+      "native": "Search after redaction now includes permitted organiser names/emails; additional source filters and presentation remain.",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "in progress",
+      "track": "2 Permissions, privacy and employee search",
+      "remaining": "Native employee search omits visible custom-field values while source search includes character fields and associative-choice labels. Implement permitted custom-field search and label mapping, source date/count/navigation/download presentation equivalents, and actual owner/type/text/custom search including hidden/private non-oracles and Unicode.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "backend/test/booking-http.test.js",
+        "backend/test/report-table.test.js",
+        "backend/src/booking/service.js"
+      ]
+    },
+    {
+      "id": "ADMIN-01",
+      "capability": "Areas/rooms/capacity/equipment/activation",
+      "source": "[web/edit_room_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_room_handler.php)",
+      "settings": "disabled, sort_key",
+      "roles": "admin/manage",
+      "expected": "Maintain areas/rooms, descriptive/contact metadata, ordering, capacity, equipment and activation without destroying history.",
+      "native": "Native area/room metadata, capacity/equipment, order and history-safe lifecycle. Default calendars and new-booking choices omit inactive rooms/areas for every role. Current managers retain management; explicit history lists/reports retain authorised records. Current group permissions and private redaction still apply. Broader custom room/markup and source settings remain separate ADMIN-15/11 work.",
+      "evidence": "inactive-tests.txt (112 full-suite tests, four new inactive groups), inactive-browser-results.json (8), baseline-inactive-results.json (six source comparisons), inactive-visual-results.json (4 repeated mobile captures); preceding metadata/lifecycle evidence remains applicable. Continue end-to-end resource/custom-setting qualification.",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Core metadata/order/activation and custom room fields have runtime packets, but complete area/room setup combinations and metadata presentation/source comparisons remain. Reconcile ADMIN-15 verified custom-field evidence with this row instead of treating its historical vague gap as proof of new missing code.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-02",
+      "capability": "Hours, slots and period scheduling",
+      "source": "[web/areadefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/areadefaults.inc.php)",
+      "settings": "resolution, force_resolution, enable_periods, default_duration/all_day, default_duration_periods",
+      "roles": "admin/manage",
+      "expected": "Configure first/last operating boundaries, second-resolution slots, overnight operation and named periods with their correct booking semantics.",
+      "native": "Clock/overnight/24-hour windows and whole-second slots plus up to 60 named periods, with optional separate clock mappings. Structured Admin Panel controls set inherited/overridden definitions, maximum period duration and period booking-day opening. UTC storage uses source-equivalent local-noon ordinal coordinates; irrelevant clock-slot limits do not redefine units. Stored clock duration/All Day and global period length now control new forms; full-day dates/restore and default caps use current room policy. New-area defaults copy once. The global force_resolution equivalent now derives shared clock slots while retaining raw area/room policies and confirmed UTC intervals; named periods are excluded. Calendar, form and server use one effective closing boundary, including overnight schedules. This is distinct from native forceSlots alignment. Source global-default day divisibility and submitted-start/end rounding also require a native equivalent; native forceSlots rejects instead of source-style rounding. Full cross-policy equivalence remains open. Structural history transitions are ADMIN-16. Native explicit free/round/strict submitted-clock policy normalizes changed intervals before policies/quotas/conflicts under existing locks. MRBS migration maps future entry policy to round while preserving materialized source UTC records. Existing schedules, approvals, maintenance and named periods retain their existing interpretation. Negative/overnight/fold arithmetic uses the calendar operating-day model.",
+      "evidence": "[Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Nineteen period groups include bounds, duration, notice/DST arithmetic, races, recurrence, approvals, maintenance, imports and mapped/untimed display. Four read-only draft inheritance checks pass; full row remains open. [Booking defaults](../review/phase-2/booking-defaults.md): ten actual pinned comparisons, three new backend groups in the 160 standalone/167 combined full suites, 24 models, 15 flows per company/saved-dark palette, 16 repeated frames, 71 calendar regressions and 44 combined UI flows. December 8 dry run reconciles 1/6/1533/17 with zero errors/conflicts/reservation writes under an unapproved local surrogate. [Resolution audit](resolution-override-audit.md) adds twelve actual source comparisons, including differing form/grid boundaries, unchanged SQL, existing-edit defects and invalid global hours. [Native override verification](../review/phase-2/resolution-verification.md) qualifies core 915d0b8 and guard 9c71166: 15 focused cases, four additional models, ten UI flows per company/saved-dark palette and sixteen repeated frames. The ordinary submitted-time source handler adds four actual rounding comparisons; that native write-equivalence work remains open. [Submitted-time/import source audit](submitted-time-rounding-audit.md) separates eleven pure PHP helper observations, three read-only import UI checks, earlier four actual handler writes and static version review. The native normalization batch is now implemented with the evidence below. [Independent rounding acceptance](../review/phase-2/slot-rounding-native.md):207 registered plus12 independent groups, including a discovered/fixed recurring-fold defect. [Five actual form flows and four inspected frames](../review/phase-2/slot-rounding-browser.md). Complete setting/role/period/import combinations remain open.",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Rounding, force-resolution, defaults and periods are integrated. Finish all role/policy/hour/period/import combinations, extreme slot sizes and new-area inherited settings qualification. Keep ADMIN-16 history remapping separate; no claim that prior source helper cases prove native UI/runtime.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-03",
+      "capability": "Create/delete notice limits, max duration",
+      "source": "[web/areadefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/areadefaults.inc.php)",
+      "settings": "min/max_create/delete_ahead",
+      "roles": "max policies",
+      "expected": "Enable or disable notice/duration policies, handle negative notice and start/end measurement, and apply edit/delete windows to the original booking.",
+      "native": "Nullable/negative/second-precision notice and duration limits; start/end maximum measurement, owner edit/cancel window checks. Additional absolute-date/admin-policy settings remain separate audit work.",
+      "evidence": "policy-tests.txt, policy-browser-results.json and baseline-policy-results.json. [Read-only policy audit](policy-quota-readonly-audit.md) adds actual signed notice, end/start maximum, fixed opening, absolute-date and admin-stub helper cases within 54 source cases plus seven unsaved policy-form checks. Real handler/authentication and remaining native absolute-date/opening/admin-obey controls remain open.",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Implement fixed clock opening (times_booking_opens), absolute min/max dates and explicit admin_must_obey policy mapping; verify original edit/delete boundaries, signed notices, start/end measurement, period-day rounding and DST under real handlers. Existing signed notices and duration controls are partial evidence.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-04",
+      "capability": "Area and global count/duration quotas per interval",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "max_per_interval_global/area",
+      "roles": "max policies",
+      "expected": "Enforce area/global count and duration quotas per configured interval, including concurrent and exempt bookings.",
+      "native": "Area count/time quotas; global quotas implemented; additional policy comparison pending",
+      "evidence": "See verification report; full row not yet verified [Read-only quota audit](policy-quota-readonly-audit.md) supplies actual SELECT/helper evidence for civil overlap/clipping, configured week starts, ongoing future usage, area/global scopes, independent exemptions and enabled zero/second precision. Its 54-case/7-form-check packet does not verify native writes; the lead-owned isolated implementation and independent acceptance are in progress. Source period-duration inconsistency is explicit; native will keep named units separate from clock totals. [Native interval quotas](../review/phase-2/quota-native.md):232 registered checks at c8e97f7,15 independent checks at8ec83c9 and seven actual full-middleware UI checks at5637d17. The independent run exposed and then verified the preserved-series metadata fix; original failure is retained. [65-case arithmetic differential](../review/phase-2/quota-source-differential.md) has64 matches and one disclosed period-clock divergence,zero unexpected mismatches; this is separate from service/permission verification. Remaining whole-row qualification and live settings remain open.",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Civil interval implementation and 232 registered/15 independent/7 full-app UI cases exist. Finish repeated UI capture packet and integrated checks, plus explicit area/global inheritance/new-area-template and administrator policy mapping. Record named-period clock exclusion as intentional source-defect correction. Do not require a production snapshot to finish independent local qualification.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-05",
+      "capability": "Types, exemptions, holidays and weekdays",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "invalid_types, exempt_types, holidays",
+      "roles": "admin/manage",
+      "expected": "Configure types, administrator-only/exempt/invalid categories, allowed weekdays and holidays; apply the correct policy to each role.",
+      "native": "Policy fields and validation",
+      "evidence": "See verification report; full row not yet verified [Policy audit](policy-quota-readonly-audit.md) distinguishes independent count and duration exemptions, each applied to existing and proposed entries. Full native role/type combinations remain open.",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Complete invalid/admin-only/exempt type settings, room/day type exclusions, weekday/holiday role combinations and independent count/time exemptions through actual forms/handlers. Quota exemption tests alone do not prove all source type/holiday options.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-06",
+      "capability": "Approval/rejection reasons, reminders, pending queue",
+      "source": "[web/approve_entry_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/approve_entry_handler.php)",
+      "settings": "approval_enabled, reminders_enabled",
+      "roles": "approve/manage",
+      "expected": "Room-scoped approvers review pending entries, decide with reasons and issue reminders; bookers receive the applicable decision and information requests.",
+      "native": "Scoped actions, queue and mail outbox",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Scoped queue and information-request workflow exist. Finish approval/rejection/reasons/reminders/source nondefault settings matrix, policy-after-pending changes, series scope and recipient receipt tests; MAIL-01/02 own actual message/MIME interoperability.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-07",
+      "capability": "Tentative/confirmed bookings",
+      "source": "[web/areadefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/areadefaults.inc.php)",
+      "settings": "confirmation_enabled/default",
+      "roles": "owner/manage",
+      "expected": "Represent tentative/confirmed state and permit confirmation only where policy and current authority allow it.",
+      "native": "Confirmed flag/action; confirmation action implemented; comparison pending",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Compare tentative/confirmed enable/default/action semantics and role/policy boundaries under current grants, whole-series actions, stale revisions and disabled confirmation. Core confirmed flag/action exists but full source/runtime acceptance is not linked.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-08",
+      "capability": "Maintenance, future booking review and retained history",
+      "source": "[web/edit_room_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_room_handler.php)",
+      "settings": "disabled",
+      "roles": "admin/manage",
+      "expected": "Maintenance reserves time under the overlap invariant; administrators review future reservations before availability changes and keep historical records.",
+      "native": "Transactional maintenance reservations, deactivation and full-horizon room/area future-booking review. Admins review timezone consequences; no historical booking is purged.",
+      "evidence": "Existing maintenance tests plus lifecycle-tests.txt/browser/keyboard results verify complete future review and history retention. Wider source/policy comparisons remain.",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Maintenance/future review/retention packets exist. Complete source policy/lifecycle comparisons for closure edits/cancel, activation/timezone changes and approved/pending/history interactions. Reuse ADMIN-13/16 qualified evidence without conflating their scope with all maintenance cases.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-09",
+      "capability": "Custom booking fields and required/hidden values",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "entry fields",
+      "roles": "admin/manage",
+      "expected": "Render and validate configured booking fields, defaults, choices, mandatory/hidden values and permitted patterns on the server as well as in forms.",
+      "native": "Required/hidden custom text fields are validated; choices, typed/default fields and pattern/presentation options remain.",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "in progress",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Implement typed/default/choice custom booking definitions and server/form validation, hidden/required values and permitted patterns; current native custom booking fields are primarily text. ADMIN-15 typed room fields do not provide typed booking fields.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-10",
+      "capability": "Audit register and bulk administration",
+      "source": "[web/report.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/report.php)",
+      "settings": "report settings",
+      "roles": "manage",
+      "expected": "Search and page the authorised register, inspect audit history, and perform scoped bulk actions without partial changes or silent revision adoption.",
+      "native": "Native paged/sortable register, owner-aware search, audit endpoint and atomic scoped bulk approval/rejection/cancellation/confirmation. Source filtered report bulk-delete selection, all-matching-page semantics, confirmation/progress/queued cancellation and current authority remain explicit open work alongside existing native batch administration.",
+      "evidence": "register-tests.txt and register-browser-results.json verify bulk CAS/permission rollback, pagination, selection invalidation and scoped queues. Full source bulk/audit comparison remains. [Read-only report client audit](report-client-state-audit.md) and pinned report JavaScript identify the separate bulk workflow; native report-specific runtime equivalence is unverified.",
+      "status": "in progress",
+      "track": "5 Reports and report bulk administration",
+      "remaining": "Implement report-specific exact current-target bulk cancellation with all-matching-page/filtered scope, fresh count confirmation, progress/queued cancellation and room-level current authority. Existing register batch actions are separate. Preserve atomic reviewed scope, CAS/history/audit and do not copy source cached-filter selection or partial chunk hazards.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/report-client-parity.md",
+        "docs/review/phase-2/report-interactions-readonly.md",
+        "docs/review/phase-2/reports-parity.md",
+        "docs/boardroom/report-client-state-audit.md"
+      ]
+    },
+    {
+      "id": "AUTH-01",
+      "capability": "Native login/session/reset and account administration",
+      "source": "[AUTHENTICATION.md](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/AUTHENTICATION.md)",
+      "settings": "db auth",
+      "roles": "native users/roles",
+      "expected": "Use intranet accounts for login, logout, password reset and account administration; verify equivalent staff outcomes instead of reusing MRBS password handlers.",
+      "native": "Existing intranet workflows plus independent per-login session tokens. A random JWT identifier prevents same-second sign-ins colliding without changing stable user identity, roles or expiry. Administrator group-membership writes now validate UUIDs and referenced persisted users/groups before SQL.",
+      "evidence": "auth-session-tests.txt reproduces the original concurrent HTTP 500/200 result and verifies two successful independent sessions and current-user access after correction. Existing sign-in/reset-navigation checks pass. Full logout/revocation, delivered reset email and broader administration/session/source comparisons remain unverified. calendar-gestures-api-tests.txt includes a new malformed/missing group-reference HTTP regression with administrator-only valid writes; this does not close session revocation/reset/account equivalence.",
+      "status": "in progress",
+      "track": "8 Authentication and role policy",
+      "remaining": "Complete native/source account lifecycle, current session/logout/revocation and password-reset token expiry/reuse and delivered reset flow. Existing independent-login collision fix and reset navigation prove only subsets; administrator user/group workflow needs broader end-to-end coverage.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/auth-session.md",
+        "docs/boardroom/dec8-source-review.json",
+        "backend/test/auth-sessions.test.js",
+        "backend/test/groups-validation.test.js"
+      ]
+    },
+    {
+      "id": "AUTH-02",
+      "capability": "Area/room grants and current membership",
+      "source": "[web/mrbs_auth.inc](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/mrbs_auth.inc)",
+      "settings": "MRBS auth levels; native grants",
+      "roles": "admin/manage",
+      "expected": "Resolve persisted users/roles/groups on the server for every access path; editor alone grants no management and removed membership takes effect on later requests.",
+      "native": "Persisted user/group grants",
+      "evidence": "backend/test/booking.test.js: group removal and editor denial",
+      "status": "verified",
+      "track": "2 Permissions, privacy and employee search",
+      "remaining": "No new gap identified in current-membership and editor restriction scope. Reuse direct API/report/import/kiosk provisioning tests and run affected integrated regressions; do not use browser visibility as permission proof.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "backend/test/booking-http.test.js",
+        "backend/test/report-table.test.js",
+        "backend/src/booking/service.js"
+      ]
+    },
+    {
+      "id": "AUTH-03",
+      "capability": "External auth/provisioning equivalents",
+      "source": "[AUTHENTICATION.md](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/AUTHENTICATION.md)",
+      "settings": "LDAP/SAML/OAuth/IMAP/external",
+      "roles": "deployment dependent",
+      "expected": "Map deployed external authentication/provisioning mechanisms to verified intranet equivalents without importing passwords or bypassing current account restrictions.",
+      "native": "Native intranet JWT/accounts; external mappings pending",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "pending",
+      "track": "8 Authentication and role policy",
+      "remaining": "Inventory all pinned external auth/provisioning mechanisms and document accepted native equivalents, then implement/test applicable outcomes. Current deployment mechanism confirmation is external DEPLOY-01, but source inventory and local chosen-provider contract are independent work.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/auth-session.md",
+        "docs/boardroom/dec8-source-review.json",
+        "backend/test/auth-sessions.test.js",
+        "backend/test/groups-validation.test.js"
+      ]
+    },
+    {
+      "id": "REPORT-01",
+      "capability": "Detailed report and grouped count/duration summaries",
+      "source": "[web/report.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/report.php)",
+      "settings": "report options",
+      "roles": "availability/details",
+      "expected": "Produce authorised detailed records and configurable grouped counts/durations using the selected filters and correct scheduling units.",
+      "native": "Reports now support detailed output and title/creator/type cross-tab count, clipped clock-duration and named-unit summaries, with date/text/type/boolean/custom-text filters. Detailed intervals remain exact. Private redaction precedes filtering/grouping. Remaining typed filters/client presentation are REPORT-04. [Native report batch](../review/phase-2/reports-parity.md) and [24 read-only comparisons](../review/phase-2/mrbs-comparison-2026-12-15.md) document native room-grant mapping versus the upstream default administrator-only report page.",
+      "evidence": "[Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Private-safe period columns/counts are covered by period API/browser evidence; complete report/source-setting comparison remains open. [Actual combined Admin Panel acceptance](../review/integration/parallel-admin-browser.md): fourteen report flows within 44 combined browser flows at c6883cc, including current group removal, pending private-response fencing, Busy with retained time, exports and retry. This does not close the remaining reporting combinations.",
+      "status": "in progress",
+      "track": "5 Reports and report bulk administration",
+      "remaining": "Add an accessible current-authority booking-details action from detailed titles (source report.php1099-1110). Finish source/native grouped count/duration and all permitted filters across mixed rooms/clock/period/DST, plus retained history. Report-table presentation acceptance is substantial but not this entire row.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/report-client-parity.md",
+        "docs/review/phase-2/report-interactions-readonly.md",
+        "docs/review/phase-2/reports-parity.md",
+        "docs/boardroom/report-client-state-audit.md"
+      ]
+    },
+    {
+      "id": "REPORT-02",
+      "capability": "CSV/XLSX/PDF/HTML/iCalendar exports",
+      "source": "[web/report.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/report.php)",
+      "settings": "export options",
+      "roles": "availability/details",
+      "expected": "Generate valid readable CSV/XLSX/PDF/HTML/iCalendar files with correct dates, escaping, literals, status and requested presentation.",
+      "native": "Native CSV/XLSX/PDF/HTML/iCalendar generators. Period report fields carry local dates, named start/end and unit counts; mapped calendars use real clock intervals. Remaining format/presentation combinations need qualification.",
+      "evidence": "[Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Period/private report and export checks extend earlier generators; full format/settings/client parity is not verified.",
+      "status": "in progress",
+      "track": "5 Reports and report bulk administration",
+      "remaining": "Complete every form/client CSV/XLSX/PDF/HTML/ICS format/presentation combination and parse actual files, including locales, period mappings, statuses/recurrence identities and independent global file defaults. Current actual downloaded CSV/XLSX/PDF and private export tests qualify their named subsets.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/report-client-parity.md",
+        "docs/review/phase-2/report-interactions-readonly.md",
+        "docs/review/phase-2/reports-parity.md",
+        "docs/boardroom/report-client-state-audit.md"
+      ]
+    },
+    {
+      "id": "REPORT-03",
+      "capability": "Privacy in reports and calendar exports",
+      "source": "[web/report.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/report.php)",
+      "settings": "private override",
+      "roles": "availability/details",
+      "expected": "Apply the same current room/detail visibility to reports, summaries and exports, including organiser fields and private search.",
+      "native": "Separate availability/detail permissions redact before searching and all exports; group revocation takes effect in the same session.",
+      "evidence": "native-batch-tests.txt direct HTTP JSON/CSV/XLSX/PDF/HTML/ICS privacy checks; current-group-detail removal verified.",
+      "status": "verified",
+      "track": "2 Permissions, privacy and employee search",
+      "remaining": "No new gap identified in current report/calendar export privacy scope. Preserve redaction before filtering/grouping/table projection and same-JWT revocation for all formats on the integrated source.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "backend/test/booking-http.test.js",
+        "backend/test/report-table.test.js",
+        "backend/src/booking/service.js"
+      ]
+    },
+    {
+      "id": "ICAL-01",
+      "capability": "Calendar export and subscriptions",
+      "source": "[web/view_entry.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/view_entry.php)",
+      "settings": "icalendar settings",
+      "roles": "availability/details",
+      "expected": "Export bookings and integrate calendars with correct identities, recurrence/state/timezones and revocation/current-authority checks where subscriptions are used.",
+      "native": "Authenticated exports and revocable subscriptions check current access. Mapped periods split noncontiguous actual clock intervals into stable event segments and join adjacent mappings. Untimed period exports require clock mappings. Optional source gap-bridging, period-aware calendar import and client compatibility remain open.",
+      "evidence": "[Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Actual CSRF-authenticated MRBS export returns three events for three mapped gaps; native mapped/private/subscription checks pass. This is subset evidence, not complete calendar integration parity.",
+      "status": "in progress",
+      "track": "6 Calendar integration and migration",
+      "remaining": "Finish actual calendar-client subscription/export interoperability, stable UID/sequence/series/exception/cancellation semantics, mapped versus untimed periods and current user/room revocation. Source report-key/public open-room mechanism needs an explicit native protected-feed mapping, not silent omission.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/submitted-time-rounding-audit.md",
+        "docs/boardroom/dec8-reconciliation.json",
+        "docs/boardroom/archive-reconciliation.json",
+        "backend/test/calendar.test.js",
+        "backend/test/mrbs-import.test.js"
+      ]
+    },
+    {
+      "id": "ICAL-02",
+      "capability": "iCalendar import, UID/sequence/exception handling",
+      "source": "[web/import.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/import.php)",
+      "settings": "import settings",
+      "roles": "manage",
+      "expected": "Preview and import calendars, reconcile UID/sequence/overrides/exclusions and native edits, and reject conflicting batches without partial writes.",
+      "native": "Native file/URL import preview and atomic apply; UID/sequence, EXDATE/RDATE/overrides, native-edit protection. Remaining: source location/type/custom-field options and complete client comparisons.",
+      "evidence": "native-batch-tests.txt (calendar tests); calendar-browser-results.json (preview/apply/idempotency). Full row still open.",
+      "status": "in progress",
+      "track": "6 Calendar integration and migration",
+      "remaining": "Core UID/sequence/rerun/native-change protection exists. Finish source/native recurrence overrides, EXDATE/RDATE, owner/location/type/participant mapping, cancellation and changed-source resolution combinations with real files and atomic rollback. Imported-pattern translation remains shared BOOK-03 work.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/submitted-time-rounding-audit.md",
+        "docs/boardroom/dec8-reconciliation.json",
+        "docs/boardroom/archive-reconciliation.json",
+        "backend/test/calendar.test.js",
+        "backend/test/mrbs-import.test.js"
+      ]
+    },
+    {
+      "id": "ICAL-03",
+      "capability": "ZIP/gzip/bzip2 and remote URL import",
+      "source": "[web/import.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/import.php)",
+      "settings": "compression wrappers",
+      "roles": "manage",
+      "expected": "Accept supported compressed/remote sources with bounded decoding, explicit remote host permission and controlled redirects/encodings.",
+      "native": "ZIP/gzip/bzip2 bounded decoding; exact administrator host allowlist, no redirect fetch; UI supports compressed files and URL sources.",
+      "evidence": "native-batch-tests.txt: plain/compressed/URL/redirect tests. Broader wrapper/encoding comparison remains.",
+      "status": "in progress",
+      "track": "6 Calendar integration and migration",
+      "remaining": "Core bounded plain/ZIP/gzip/bzip2 and strict allowlisted URL imports exist. Complete real compressed-source/encoding/redirect/error/nondefault-source comparisons and URL policy/permission regression. Security hardening is a disclosed stronger equivalent, not justification for omitting supported benign formats.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/submitted-time-rounding-audit.md",
+        "docs/boardroom/dec8-reconciliation.json",
+        "docs/boardroom/archive-reconciliation.json",
+        "backend/test/calendar.test.js",
+        "backend/test/mrbs-import.test.js"
+      ]
+    },
+    {
+      "id": "MAIL-01",
+      "capability": "Create/change/cancel/approve/reject mail and recipients",
+      "source": "[web/functions_mail.inc](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/functions_mail.inc)",
+      "settings": "mail_settings",
+      "roles": "owner/approver/manage",
+      "expected": "Notify the appropriate current recipients about creation/change/cancellation/decisions using intranet delivery configuration and private-safe content.",
+      "native": "Transactional outbox and delivery worker with current private-safe recipients/attachments. Period notices show named units and mapped attachments; untimed notices omit calendar attachments. Actual SMTP delivery remains unverified.",
+      "evidence": "[Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Captured local transport verifies period notice text and safe attachments without external delivery. Remaining mail/source combinations stay open. [Read-only mail audit](mail-workflow-readonly-audit.md):19 actual helper/queue checks and three actual MIME captures with transport disabled distinguish event snapshots, old/new recipients, reasons, series envelopes, REQUEST/CANCEL scheduling and correspondence without attachments. Native current-state outbox, preferences/templates and full native event/delivery acceptance remain open; no email was sent.",
+      "status": "in progress",
+      "track": "7 Notifications and mail",
+      "remaining": "Implement configurable recipient classes including admin/area/room/old-room, actor suppression and explicit no-mail request authority. Qualify create/change/cancel/approve/reject/series recipients and private-safe subject/body under delayed delivery/current group changes; current owner/current-approver outbox only covers subsets.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/mail-workflow-readonly-audit.md",
+        "backend/src/booking/mail.js",
+        "backend/src/booking/service.js",
+        "backend/test/approvals.test.js"
+      ]
+    },
+    {
+      "id": "MAIL-02",
+      "capability": "Working-day reminder eligibility and calendar attachments",
+      "source": "[web/functions_mail.inc](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/functions_mail.inc)",
+      "settings": "reminders, ical attachments",
+      "roles": "owner/approver",
+      "expected": "Enforce reminder intervals in working time and generate compatible private-safe calendar attachments.",
+      "native": "Manual reminders enforce working-day intervals, reset after information requests/responses and reuse the outbox. Pinned upstream has no automatic scheduler. Mapped periods produce actual-clock attachments; untimed periods omit them rather than retry an impossible conversion.",
+      "evidence": "approvals.test.js working-day/early/repeated checks, booking.test.js privacy and [Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Actual delivery/calendar-client comparisons remain open. [Read-only mail audit](mail-workflow-readonly-audit.md):19 actual helper/queue checks and three actual MIME captures with transport disabled distinguish event snapshots, old/new recipients, reasons, series envelopes, REQUEST/CANCEL scheduling and correspondence without attachments. Native current-state outbox, preferences/templates and full native event/delivery acceptance remain open; no email was sent.",
+      "status": "in progress",
+      "track": "7 Notifications and mail",
+      "remaining": "Replace generic report METHOD:PUBLISH attachments with event-appropriate REQUEST/CANCEL scheduling envelopes; omit attachments for correspondence such as more-info/remind. Finish working-time DST boundary/empty/all-days comparison, recipient-safe UID/sequence/organizer/attendee and received calendar-client tests.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/mail-workflow-readonly-audit.md",
+        "backend/src/booking/mail.js",
+        "backend/src/booking/service.js",
+        "backend/test/approvals.test.js"
+      ]
+    },
+    {
+      "id": "LOCALE-01",
+      "capability": "UTC instants, area timezone, DST recurrence",
+      "source": "[web/areadefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/areadefaults.inc.php)",
+      "settings": "timezone",
+      "roles": "all",
+      "expected": "Persist UTC instants and consistently display/expand in the relevant area timezone, including DST transitions and invalid local times.",
+      "native": "Luxon/RRule floating local recurrence Recurring local expansion retains an explicitly selected repeated-hour offset when that offset exists on an occurrence date. Clock quantization uses ordered UTC slots across overnight, hourly and non-hour DST changes.",
+      "evidence": "See verification report; full row not yet verified [Rounding acceptance and preserved original failure](../review/phase-2/slot-rounding-native.md); Lord Howe native boundaries are explicitly distinguished from source nominal-iteration output in [form review](../review/phase-2/slot-rounding-browser.md). Full timezone/source comparisons remain open. [Read-only locale/DST helper audit](accessibility-locale-readonly-audit.md) and [quota differential](../review/phase-2/quota-source-differential.md) distinguish nominal scheduling labels from civil-window elapsed usage. They do not replace end-to-end recurrence/format coverage.",
+      "status": "in progress",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "UTC storage/area-local/DST packets are substantial. Complete nonexistent/ambiguous local input policy, folds/gaps/half-hour changes across repeats, edits, reports/imports/reminders, period/noon modes and mixed area timezones; retain disclosed source arithmetic defect corrections.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "LOCALE-02",
+      "capability": "Translations, RTL, locale formatting, week starts",
+      "source": "[LANGUAGE.md](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/LANGUAGE.md)",
+      "settings": "language, override_locale, weekstarts, vocab_override",
+      "roles": "all",
+      "expected": "Offer the audited languages and RTL/locale/week-start behaviour, including locale-specific custom room/booking labels and vocabulary overrides, without changing stored instants or excluding accessible views.",
+      "native": "Locale dates and single configured custom-field labels exist. Translated vocabulary, adaptive custom-field label overrides and full RTL/locale behaviour remain pending; ADMIN-15 verification does not qualify those localisation behaviours.",
+      "evidence": "Pinned edit_room.php resolves room.column labels via get_loc_field_name and vocab_override; its supported typed controls are compared in ADMIN-15. Actual per-language native label/vocabulary switching is unverified. [Accessibility/locale source audit](accessibility-locale-readonly-audit.md):52 pure source cases,five public locale DOM checks,12 pin/runtime checks and13 static-file reviews. It maps source fallback/RTL/plurals/formatting and identifies native translation/RTL work without closing the row.",
+      "status": "in progress",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "Implement locale resolution, translated employee/admin/report/notification/validation/aria vocabulary, metadata labels/plurals and full RTL path. English labels/browser date defaults are not parity. Qualify source language aliases/fallbacks, week formats and representative RTL/LTR desktop/mobile/export output.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "KIOSK-01",
+      "capability": "MRBS room/area kiosk modes, QR and navigation",
+      "source": "[web/js/kiosk.js.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/js/kiosk.js.php)",
+      "settings": "kiosk_mode_enabled/default_mode/QR",
+      "roles": "availability",
+      "expected": "Provide equivalent room/area kiosk selection, refresh, entry/exit and QR workflows using native pages and authorised data.",
+      "native": "Room shell; area mode, bounded multiroom provisioning, employee QR and operator exit remain pending. The source query-based session pinning is not an access model for native device credentials.",
+      "evidence": "[Twenty actual pinned room/area/session/QR/exit comparisons](kiosk-area-audit.md), with unchanged source configuration and no current Busy/private fixture. Native KIOSK-02/03/04 remain independently qualified; area/QR/exit/timing combinations require implementation and acceptance.",
+      "status": "in progress",
+      "track": "9 Kiosks and wall displays",
+      "remaining": "Implement area overview with explicitly bounded included-room authority, admin provisioning/preview, local credential-free employee QR and operator exit/return mechanism. Verify QR decode/login/direct denial, room moves/revocation/mixed zones, after-close/overnight/period date handling, timeout/keyboard and nondefault source options. Do not widen existing room credential or minimal DTO.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/kiosk-area-audit.md",
+        "backend/test/display.test.js",
+        "backend/test/booking-http.test.js",
+        "docs/review/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "KIOSK-02",
+      "capability": "Private-safe static room display and minimal API",
+      "source": "[web/js/kiosk.js.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/js/kiosk.js.php)",
+      "settings": "native read-only default",
+      "roles": "paired device",
+      "expected": "Serve a lightweight static room page and minimal live response with room/status/time blocks and no meeting titles, notes or organiser data.",
+      "native": "Static read-only room shell and minimal status DTO; maintenance Closed, no title/notes/organiser data. Mapped periods use real-clock segments. Untimed paired rooms retain name/local clock and named reserved units, visibly Status unverified with no Available claim.",
+      "evidence": "Earlier browser/direct HTTP private/status/maintenance checks plus [Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Untimed successful pairing preserves the unverified reason across ticks; mapped gaps/current status and private-safe DTO checks pass. Broader area kiosk is separate KIOSK-01.",
+      "status": "verified",
+      "track": "9 Kiosks and wall displays",
+      "remaining": "No new gap identified in minimal static room display/API scope. Retain absence of title/notes/organizer/owner fields in every status and direct response; new area/QR work must not weaken this verified boundary.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/kiosk-area-audit.md",
+        "backend/test/display.test.js",
+        "backend/test/booking-http.test.js",
+        "docs/review/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "KIOSK-03",
+      "capability": "Pair/rotate/revoke and credential-free URL",
+      "source": "[web/js/kiosk.js.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/js/kiosk.js.php)",
+      "settings": "native device credentials",
+      "roles": "manage",
+      "expected": "Keep stable URLs free of credentials; use separate revocable room credentials with single-use pairing, rotation and current provisioning authority.",
+      "native": "Hashed room credentials, expiring single-use pairing, stable URL, rotate/revoke.",
+      "evidence": "native-batch-tests.txt direct HTTP tests; browser-results.json and calendar-browser-results.json runtime pairing/reload/rotation/revocation.",
+      "status": "verified",
+      "track": "9 Kiosks and wall displays",
+      "remaining": "No new gap identified in stable URL, pairing, rotation/revocation scope. Revalidate direct sibling-room attacks/current provisioning grants after new area-device work; never put pairing/device secrets in public stable URLs.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/kiosk-area-audit.md",
+        "backend/test/display.test.js",
+        "backend/test/booking-http.test.js",
+        "docs/review/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "KIOSK-04",
+      "capability": "Portrait/landscape, restart, stale/offline recovery",
+      "source": "[web/js/kiosk.js.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/js/kiosk.js.php)",
+      "settings": "kiosk_refresh_rate",
+      "roles": "paired device",
+      "expected": "Fit portrait/landscape/fullscreen, retain pairing across restart, recover connectivity and clearly mark old/unverified data without Available.",
+      "native": "Monotonic, request-bound verification; stale/suspend/offline handling; fullscreen portrait/landscape and persistent separate device pairing.",
+      "evidence": "kiosk-restart-browser-results.json: actual Chromium process restart, cached Available rejected while Busy, offline recovery, fullscreen, disabled room, read-only credential and revocation. Tablet viewport emulation; no physical hardware available.",
+      "status": "verified",
+      "track": "9 Kiosks and wall displays",
+      "remaining": "No new gap identified in tested browser restart/offline/stale scope. Retain monotonic request freshness, visibility/resume fence and Unknown on failure. Physical-tablet/Safari/touch qualification remains a separately disclosed hardware/browser evidence need.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/kiosk-area-audit.md",
+        "backend/test/display.test.js",
+        "backend/test/booking-http.test.js",
+        "docs/review/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "IMPORT-01",
+      "capability": "Dry-run areas/rooms/UTC/owners/recurrence mapping",
+      "source": "[tables.my.sql](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/tables.my.sql)",
+      "settings": "source export",
+      "roles": "admin",
+      "expected": "Dry-run source areas, rooms, materialized reservations, recurrence, timezone and owner mappings and report unsupported or unmatched data.",
+      "native": "Data-only JSON importer plus non-executing SQL converter; source UTC, policies/custom fields, relative/monthly/weekly rules and missing-date exceptions. Named period definitions map ordinal coordinates directly; optional source clock mappings stay separate. Stored source clock default_duration and default_duration_all_day map explicitly; the global period default requires separate native configuration because it is not an area export column. Source-change reconciliation and remaining import combinations stay open.",
+      "evidence": "Archive/December 8 clock snapshot dry runs remain applicable. [Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. A synthetic named-period source dry run/apply/rerun preserves source IDs and owner mappings without duplicates. No production import ran; real-owner reconciliation remains DEPLOY-02/AUTH-04. [Booking defaults](../review/phase-2/booking-defaults.md): ten actual pinned comparisons, three new backend groups in the 160 standalone/167 combined full suites, 24 models, 15 flows per company/saved-dark palette, 16 repeated frames, 71 calendar regressions and 44 combined UI flows. December 8 dry run reconciles 1/6/1533/17 with zero errors/conflicts/reservation writes under an unapproved local surrogate.",
+      "status": "in progress",
+      "track": "6 Calendar integration and migration",
+      "remaining": "Finish source-change settings/custom/recurrence mapping and dry-run source/native comparison; current August/December snapshots prove structure with an unapproved synthetic owner surrogate only. Approved real owner reconciliation remains DEPLOY-02/AUTH-04 and cannot be claimed from zero conflicts.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/submitted-time-rounding-audit.md",
+        "docs/boardroom/dec8-reconciliation.json",
+        "docs/boardroom/archive-reconciliation.json",
+        "backend/test/calendar.test.js",
+        "backend/test/mrbs-import.test.js"
+      ]
+    },
+    {
+      "id": "IMPORT-02",
+      "capability": "Idempotent IDs, atomic import conflicts and reconciliation",
+      "source": "[tables.my.sql](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/tables.my.sql)",
+      "settings": "entry/repeat IDs",
+      "roles": "admin",
+      "expected": "Keep source identities stable across reruns and reject conflicting imports atomically while reporting reconciliation counts and exceptions.",
+      "native": "Stable source keys, atomic locks/conflicts, validated identities/references/envelopes and bounded overlap sweep. Changed-source reconciliation choices remain open.",
+      "evidence": "notice-import-tests.txt covers duplicate/nonnumeric IDs, malformed tables/rows, namespace bounds, metadata/text/UTC validation, series-room consistency, inherited owner keys, nested overlaps and adjacency; unchanged archive dry run remains 1/6/1256/16 with zero writes.",
+      "status": "in progress",
+      "track": "6 Calendar integration and migration",
+      "remaining": "Implement explicit changed-source reconciliation decisions rather than only unchanged rerun identity. Verify source deletes/moves/owner/rule changes, conflicts and concurrent native/import writes atomically; preserve source IDs/history and report exact unchanged/changed/rejected counts.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/submitted-time-rounding-audit.md",
+        "docs/boardroom/dec8-reconciliation.json",
+        "docs/boardroom/archive-reconciliation.json",
+        "backend/test/calendar.test.js",
+        "backend/test/mrbs-import.test.js"
+      ]
+    },
+    {
+      "id": "COMPARE-01",
+      "capability": "Pinned runtime comparisons including disabled options",
+      "source": "[test/ci](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/test/ci)",
+      "settings": "fixture settings",
+      "roles": "all test roles",
+      "expected": "Exercise the pinned reference and native implementation with representative roles and disabled options; record actual outcomes and unresolved differences.",
+      "native": "Local Docker baseline",
+      "evidence": "See verification report; full row not yet verified",
+      "status": "in progress",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "Run end-to-end comparisons for every unresolved setting/role/format, including disabled options. Existing pinned reference/runtime packets are individual subsets; map each new result to exact row and tested source bytes before closing it.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "DEPLOY-01",
+      "capability": "Production version, configuration and extensions",
+      "source": "[web/config.inc.php-sample](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/config.inc.php-sample)",
+      "settings": "unknown live configuration",
+      "roles": "production evidence",
+      "expected": "Establish the current deployed release/source/configuration, extensions and infrastructure rather than treating historical settings as current.",
+      "native": "Live Help reports 1.12.2. A checksum-verified December 8 offline snapshot is also 1.12.2 with all upstream web files present and four modifications: custom Email receipt recipient, branding/subjects, hidden Help menu and a comment. Fifteen nonsecret config overrides are recorded; PHP was never executed.",
+      "evidence": "dec8-source-review.json and dec8-reconciliation.json. Remaining external evidence: confirm no post-December-8 drift or provide current read-only config/source/extension comparison. Snapshot evidence is not claimed as current live settings.",
+      "status": "blocked",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "Needs authorized current source/config/version/extensions and infrastructure comparison against December8 snapshot and reported1.12.2. Historical Help/version and offline image do not establish current drift. This is an external dependency; no production writes required.",
+      "dependency": "external",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "DEPLOY-02",
+      "capability": "Representative production export reconciliation",
+      "source": "[tables.my.sql](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/tables.my.sql)",
+      "settings": "unknown source data",
+      "roles": "production evidence",
+      "expected": "Reconcile a representative export against approved native owners and current settings, accounting for every source entity before any cutover decision.",
+      "native": "December 8 export rehearses 1 area, 6 rooms, 1533 bookings and 17 series with zero errors/conflicts using a synthetic local owner surrogate only. All 1550 entry/series owner records remain unmatched to seeded accounts; 924 entries have blank account owners, and 1466 entries carry 51 distinct custom Email values.",
+      "evidence": "dec8-reconciliation.json; four-table export checksum in dec8-source-review.json. No account/password tables converted/imported and no reservation writes. Need approved stable native owners/anonymous mapping and confirmation that this snapshot represents the intended cutover data; do not apply the surrogate.",
+      "status": "blocked",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "Needs confirmation the representative snapshot is current/suitable plus approved stable native owner mapping and reconciliation of every area/room/booking/series. December8:1 area,6 rooms,1533 entries,17 series;1550 owner records unmatched to seeded accounts,924 blank. Synthetic surrogate is unapproved and never an import plan for production.",
+      "dependency": "external",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "REG-01",
+      "capability": "Employee registration, limits, opening/closing windows, delegate registration and registrant privacy",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "enable_registration, registration_*, auth users_can_register_others",
+      "roles": "availability/manager",
+      "expected": "Support employee/delegate registration, capacity/windows/eligibility and roster visibility with current room/private permissions.",
+      "native": "Native registration API and initial UI; delegate configuration and comparisons remain Independent limit/open/close enablers, zero/unlimited capacity, signed closing offsets, distinct cancellation boundaries, delegate authority and target eligibility remain native work.",
+      "evidence": "Not verified [Registration audit](registration-readonly-audit.md):ten actual read-only form/details checks plus17 actual pure PHP helper cases; no source registration fixture or native registration requalification is claimed.",
+      "status": "in progress",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "Implement independent limit/open/close enables, zero/unlimited capacity, signed closing offsets, separate cancellation boundaries, delegate/target eligibility and current room/privacy checks. Native initial registration controls do not cover these source switches; run actual enabled-source and native registration fixtures.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "BOOK-07",
+      "capability": "Multiroom and multiday bookings, skip-conflicts option",
+      "source": "[web/edit_entry_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_entry_handler.php)",
+      "settings": "auth multiroom/multiday, skip_default",
+      "roles": "book/manage",
+      "expected": "Offer multiroom and multiday controls and atomic previews/writes; replace optional partial skipping with explicit correction under the requested invariant.",
+      "native": "Native multiroom batch API/UI and explicit multiday policy. All rooms/dates roll back on conflict. Optional MRBS skip-conflicts is replaced by preview/correction under the user-required atomic invariant.",
+      "evidence": "workflow-tests.txt and workflow-browser-results.json; baseline-workflow-results.json compares multiroom/25-hour bookings. More cross-setting comparisons remain.",
+      "status": "in progress",
+      "track": "1 Booking and recurrence",
+      "remaining": "Finish role/source multiroom/multiday combinations, named periods, closed dates, recurrence, explicit denial and conflicting-batch previews. Keep atomic preview/correction as documented replacement for optional source skip-conflicts partial writes.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "docs/review/phase-2/slot-rounding-native.md",
+        "backend/test/series-integrity.test.js",
+        "backend/test/batch.test.js"
+      ]
+    },
+    {
+      "id": "ADMIN-11",
+      "capability": "Presentation order, help text, custom markup and field validation patterns",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "edit_entry_field_order, custom_html, patterns",
+      "roles": "admin/manage",
+      "expected": "Configure field presentation/help, safe markup and validation in native administration while preserving the meaningful outcomes of source settings.",
+      "native": "Native policy custom fields partially cover this; additional configuration pending",
+      "evidence": "Not verified",
+      "status": "pending",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "Implement booking field ordering/help, safe permitted markup, validation patterns and associated settings UI/server rules. Typed room fields/notice safe markup are verified subsets elsewhere, not complete entry-form/help parity.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "AUTH-04",
+      "capability": "Guest/anonymous booking and external session mechanisms",
+      "source": "[AUTHENTICATION.md](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/AUTHENTICATION.md)",
+      "settings": "allow_anonymous_booking, auth type/session",
+      "roles": "deployment settings",
+      "expected": "Explicitly reconcile deployed anonymous/guest/external sessions with the intranet authenticated-user model and approved legacy ownership treatment.",
+      "native": "December 8 source explicitly allows anonymous booking and routes booker receipts through the custom Email field. Native sessions/grants require active persisted intranet users. Ownership/guest/custodian equivalence is not silently inferred.",
+      "evidence": "dec8-source-review.json; ownership-rule question pending (Email-to-active-account candidates, explicit mapping or custodian). Need the chosen rule and actual stable intranet accounts; current post-snapshot authentication drift remains unverified.",
+      "status": "blocked",
+      "track": "8 Authentication and role policy",
+      "remaining": "Needs approved treatment of deployed anonymous/guest/external sessions, blank owners and custom Email receipt mapping into stable authenticated intranet identities. No automatic legacy email-to-account assignment or arbitrary relay is authorized.",
+      "dependency": "external",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/auth-session.md",
+        "docs/boardroom/dec8-source-review.json",
+        "backend/test/auth-sessions.test.js",
+        "backend/test/groups-validation.test.js"
+      ]
+    },
+    {
+      "id": "ADMIN-12",
+      "capability": "Approval requests for more information and booker responses",
+      "source": "[web/approve_entry_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/approve_entry_handler.php)",
+      "settings": "approval_enabled",
+      "roles": "scoped approver, owner",
+      "expected": "Allow scoped information requests, booker responses and decision revisions with private conversation/audit evidence and unchanged pending reservation time.",
+      "native": "Native private approval conversation with scoped information requests, owner responses, revision checks and audit.",
+      "evidence": "workflow-tests.txt, workflow-browser-results.json and baseline-workflow-results.json. Delivery remains covered separately by MAIL-01.",
+      "status": "verified",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "No new gap identified in scoped information-request/booker response row; retain room/private conversation, revision/audit and unchanged pending interval regressions. Email event fidelity remains MAIL rows.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "BOOK-08",
+      "capability": "Booking on behalf of another user and copy policy",
+      "source": "[web/edit_entry_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_entry_handler.php)",
+      "settings": "admin_can_only_book_for_self, only_admin_can_copy_others_entries",
+      "roles": "book/manage",
+      "expected": "Permit authorised on-behalf bookings and copying with explicit current owner/access checks; ordinary staff cannot spoof ownership.",
+      "native": "Owner-preserving edits exist; on-behalf controls and copy policy options remain.",
+      "evidence": "Not verified; independent backlog discovered in the pinned source audit.",
+      "status": "pending",
+      "track": "1 Booking and recurrence",
+      "remaining": "Implement explicit owner/target selection for authorized on-behalf work, current target account/room access and copy-others policies; enforce server-side on every path. Current service derives new owner from session or previous record; hidden ownership input is not a substitute.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/README.md",
+        "docs/review/phase-2/slot-rounding-native.md",
+        "backend/test/series-integrity.test.js",
+        "backend/test/batch.test.js"
+      ]
+    },
+    {
+      "id": "ADMIN-13",
+      "capability": "Room/area relocation and deletion lifecycle",
+      "source": "[web/edit_room_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_room_handler.php)",
+      "settings": "area_id, disabled; del.php",
+      "roles": "admin/manage",
+      "expected": "Move authorised rooms with future/timezone/recurrence review; delete eligible empty entities and use retention-safe equivalents where history exists.",
+      "native": "Administrator moves review all future dates in current/proposed timezones and preserve reservation/series IDs and UTC instants. Destination policies/grants apply immediately; paired device URLs/credentials remain room-scoped. An explicitly reviewed period remap (ADMIN-16) may adjust UTC coordinates to retain chosen local units when a period schedule/timezone changes. Explicitly confirmed empty deletion removes grants/devices/tokens; historical rooms require deactivation and retain bookings/audit. Area deletion requires no rooms. All lifecycle writers share global/area/room lock order.",
+      "evidence": "lifecycle-tests.txt (102 full-suite tests, nine lifecycle groups), lifecycle-browser-results.json (9), lifecycle-keyboard-results.json (5), baseline-lifecycle-results.json (5 pinned runtime comparisons), lifecycle-visual-results.json (4 captures). Source room deletion purges history; the explicitly required native equivalent preserves it through deactivation. Role/grant denial, stale future review and concurrent create/delete/move checks pass.",
+      "status": "verified",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "No new gap identified in reviewed relocation/deletion/retained-history equivalent. Retain future digest/timezone/recurrence review, race and current grant tests after integration; native deactivation deliberately replaces destructive source history deletion.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "ADMIN-14",
+      "capability": "Scheduled booking notices",
+      "source": "[web/edit_message_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_message_handler.php)",
+      "settings": "message_from, message_until, message_allowed_tags",
+      "roles": "admin",
+      "expected": "Create/edit a safely formatted booking-system notice, display only within its inclusive configured date window and preserve it across restart.",
+      "native": "Native administrator notice editor and preview, persisted revision checks/audit, inclusive area-local dates, plain text by default and optional fixed safe markup. Unsafe tags, attributes and schemes have safe native replacements rather than reproducing source markup risks.",
+      "evidence": "notice-import-tests.txt, notice-browser-results.json (11 checks), notice-restart-results.json (actual backend restart), baseline-notice-results.json (six pinned runtime comparisons); notice screenshots and repeated Playwright/Puppeteer review.",
+      "status": "verified",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "No new gap identified in scheduled notice/safe formatting scope; retain inclusive dates/timezone/restart/revision/retry and escaping regressions. Remaining arbitrary source markup is not permission to reproduce unsafe HTML.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "CAL-04",
+      "capability": "Calendar defaults, saved state and presentation options",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "default_view/all/area/room, state_save, timeline, mincals, times_along_top, hidden_days, weekstarts, default_duration_periods, new-area defaults",
+      "roles": "availability/admin",
+      "expected": "Apply configured defaults and remembered choices, orientation/timeline/minicalendar controls, hidden days, week numbers and year-start conventions.",
+      "native": "Revision-checked audited global defaults, owner-only persisted calendar choices, current active grant filtering, week starts/hidden days (including seven hidden days), fiscal/rolling years, locale-compatible week numbers, mini-calendar visibility/placement, timezone/current-time labels and nonoverlapping refresh are native controls in Admin Panel → Boardroom → Room setup. MRBS DataTables state_save is distinct from native owner calendar preferences. Per-area time-axis orientation, new-area-only defaults, slot end labels and repeated row/column labels now use native admin controls. All-room Week/Month retain date matrices; Single-room Month retains source-specific header behaviour. Global period default duration applies to existing areas; structured/staged new-area policies copy once and preserve existing policies. Remaining per-area/Month/Year presentation includes Month slot/title/both options, clipping/scrolling, all-room Day drill-down, labels/autoscroll and DataTables state. [Read-only source evidence](../review/phase-2/calendar-readonly-comparison-2026-12-15.md) keeps those concrete gaps open. Year navigation threshold is revision-checked in Admin Panel, shared by both selectors and scoped to the selected authorised room(s); zero hides optional navigation without invalidating a current/configured/saved Year. Year shows hidden weekdays; fiscal/rolling/leap conventions and repeated labels remain. Month presentation, clipping/autoscroll, source nondefault runtime and incoming URL selection remain open.",
+      "evidence": "calendar-settings-and-admin.md; 10 real pinned MRBS configuration comparisons; six new HTTP groups in the 128-pass standalone/135-pass combined suites; 12 models; 18 native and 18 combined settings browser flows, including slow refresh, failed preferences, settings revision conflict, current group removal and all hidden days; 11 native/11 combined Admin Panel flows; eight repeated desktop/tablet Chromium/Edge frames and three read-only settings layout checks. TypeScript and Vite run separately. calendar-orientation.md adds 13 real pinned comparisons, 21 native flows per company/saved-dark theme, 16 repeated frames, 130 standalone/137 combined backend groups, 12 models and 50 combined UI flows. This is subset evidence, not complete parity. [Booking defaults](../review/phase-2/booking-defaults.md): ten actual pinned comparisons, three new backend groups in the 160 standalone/167 combined full suites, 24 models, 15 flows per company/saved-dark palette, 16 repeated frames, 71 calendar regressions and 44 combined UI flows. December 8 dry run reconciles 1/6/1533/17 with zero errors/conflicts/reservation writes under an unapproved local surrogate. Static upstream 1.12.2/1.13.2 comparison is recorded in booking-defaults-version-review.json: the older day/week clipped setting was removed in 1.13.2, so historical-version clipping remains explicit open scope. [Year evidence](../review/phase-2/calendar-year.md), [outer controls and overnight query acceptance](../review/phase-2/year-navigation-acceptance.md). Source detailed reports explicitly disable state_save; shared room-table persistence is a separate source mechanism, not native calendar preference parity. [Incoming URL reference](../review/phase-2/calendar-url-readonly.md):35 actual GET contexts,nine source helper cases and seven pinned/runtime checks. Native incoming hydration/history/permission checks remain an isolated implementation batch; strict dates and coherent current room/area selection are deliberate improvements over documented upstream quirks.",
+      "status": "in progress",
+      "track": "3 Calendar, URL, keyboard and print",
+      "remaining": "Incoming URL hydration/history/authorized selection candidate remains outside central branch. Finish native URL validation/precedence and navigation acceptance, remaining Month content/clipping/autoscroll/all-room drilldown labels plus nondefault-source settings. Current defaults/Year/owner preference packets are partial.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/calendar-readonly-comparison-2026-12-15.md",
+        "docs/review/phase-2/calendar-url-readonly.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/review/phase-2/calendar-year.md"
+      ]
+    },
+    {
+      "id": "REPORT-04",
+      "capability": "Advanced report filters, grouping and file presentation",
+      "source": "[web/report.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/report.php)",
+      "settings": "report/summary keys, default_sortby/sumby, csv charset/separators, paper/orientation",
+      "roles": "availability/details/manage",
+      "expected": "Choose arbitrary permitted date/field filters, grouping/sorting, detailed/summary presentation and configurable export encodings/paper options.",
+      "native": "Native configurable detailed/summary reports, title/creator/type cross-tabs, text/exact-type/boolean/custom-text filtering, sort/column selection, CSV UTF-8/UTF-16 LE/BE and separators/BOM, XLSX/PDF paper/orientation and escaped print HTML are implemented. Source-equivalent new CSV defaults are UTF-8/no BOM/LF, room sorting. Current permission changes invalidate cached/pending report output. DataTables client search/paging/reordering/saved state, typed custom-field filters, independent format defaults and nondefault-source qualification remain open. Source detailed reports intentionally reset table state; optional shared table state does not establish report persistence. Native client search/paging/reordering and filtered visible-column exports remain an isolated implementation batch. Admin Copy email addresses remains explicit open scope.",
+      "evidence": "[Report batch](../review/phase-2/reports-parity.md): nineteen backend groups, fourteen isolated component browser checks, sixteen repeated frames and a focused clean Edge follow-up. [Combined acceptance](../review/integration/parallel-booking-acceptance.md): 191 actual tests pass at c6883cc. Main SPA cache-fence acceptance is tracked separately; complete row remains open. [Actual combined Admin Panel acceptance](../review/integration/parallel-admin-browser.md): fourteen report flows within 44 combined browser flows at c6883cc, including current group removal, pending private-response fencing, Busy with retained time, exports and retry. This does not close the remaining reporting combinations. [Twenty actual source client/state/export checks](report-client-state-audit.md) distinguish form exports from client-filtered/ordered/visible-column exports and source reset from shared room-table persistence; source version-specific DataTables libraries are recorded. [Six additional actual smart-search comparisons](../review/phase-2/report-smart-search-readonly/README.md) exercise reordered words, quoted phrases, literal regular-expression characters, negation and single-letter exclusions without changing source data.",
+      "status": "in progress",
+      "track": "5 Reports and report bulk administration",
+      "remaining": "Implement admin organizer-email Copy with explicit all-form-results scope and fresh persisted-account/current room/private authorization; generic table Copy is different. Complete typed custom filters, independent global export defaults and localized presentation/source nondefault comparisons. Integrated client search/paging/sort/reorder/fresh exports supersede historical matrix wording that still calls that batch isolated.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/report-client-parity.md",
+        "docs/review/phase-2/report-interactions-readonly.md",
+        "docs/review/phase-2/reports-parity.md",
+        "docs/boardroom/report-client-state-audit.md"
+      ]
+    },
+    {
+      "id": "AUTH-05",
+      "capability": "Configurable booking-role policies",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "admin_must_obey_policies, only_admin_can_*, min/max booking dates, max_simultaneous_bookings",
+      "roles": "admin/manage/book",
+      "expected": "Express source role/policy options through native grants and explicit policy fields, including repeats, copying, on-behalf work, absolute dates and simultaneous counts.",
+      "native": "Core grants/basic policies plus allowRepeats at area/room level. Disabled staff repeats are rejected by shared server policy for single/batch writes and previews; explicit current manage grants and administrators may create repeats. Editor role alone cannot bypass it. Default duration/All Day respects current native duration policy for all roles; source administrator policy exemptions remain unimplemented. Remaining source role options, admin-must-obey, copy/on-behalf, absolute dates, simultaneous counts and complete mappings stay open.",
+      "evidence": "Two additional MariaDB policy groups cover direct/batch preview and write rejection without partial rows, permitted singles, explicit editor management and immediate group removal; calendar-gestures.md covers staff form/range confinement. Full source role/settings comparison remains incomplete.",
+      "status": "in progress",
+      "track": "8 Authentication and role policy",
+      "remaining": "Implement admin_must_obey, only-admin copy/on-behalf/multiroom/multiday/book/date choices, absolute min/max dates, fixed opening and configurable max simultaneous count/scope. Native preventSimultaneous boolean is not source max_simultaneous_bookings with area/global option. Verify current grants and editors explicitly.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/auth-session.md",
+        "docs/boardroom/dec8-source-review.json",
+        "backend/test/auth-sessions.test.js",
+        "backend/test/groups-validation.test.js"
+      ]
+    },
+    {
+      "id": "REG-02",
+      "capability": "Delegates, roster presentation and registration exports",
+      "source": "[web/registration_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/registration_handler.php)",
+      "settings": "users_can_register_others/delete_others_registrations, show_registrant_names*, include_registered_by",
+      "roles": "eligible registrant/manage",
+      "expected": "Manage authorised delegates/rosters and exports with correct limits/windows, private visibility and current target-account room access.",
+      "native": "Manager delegate API exists; complete staff controls, roster/export options and comparisons remain. Source roster registrar/time, delegate cancellation, names/email copying and registration export combinations remain explicit native work.",
+      "evidence": "Not verified; independent backlog discovered in the pinned source audit. [Registration audit](registration-readonly-audit.md) maps exact settings/roles, helper boundaries, static view/handler inconsistencies and required owned local fixtures. REG-02 remains pending.",
+      "status": "pending",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "Implement complete delegates/registrar/time roster, name visibility per staff/public/details context, cancellation authority and registration exports/email Copy. Test capacity races, current target-account/group access and private visibility; do not copy source owner-button/handler inconsistency.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "MAIL-03",
+      "capability": "Mail event fidelity and delivery options",
+      "source": "[web/functions_mail.inc](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/functions_mail.inc)",
+      "settings": "mail_settings, per-booking opt-out, locale/templates, rate_limit, recipient roles",
+      "roles": "owner/approver/manage",
+      "expected": "Deliver correct event/decision information, source-equivalent recipient/opt-out/template choices and private-safe snapshots or deliberate coalescing under delayed delivery.",
+      "native": "Current native outbox uses latest reservation state and persisted account recipients. December 8 local customization instead uses the custom Email field for booker receipts and branded subjects; it must have an explicit authenticated native equivalent. Snapshots/coalescing, decision information, preferences/templates and further recipient/delivery options remain.",
+      "evidence": "dec8-source-review.json identifies the changed source mail handler and enabled SMTP/new/change/booker/HTML settings without credentials. No external mail was sent; native event fidelity and actual delivery comparisons remain pending. [Read-only mail audit](mail-workflow-readonly-audit.md):19 actual helper/queue checks and three actual MIME captures with transport disabled distinguish event snapshots, old/new recipients, reasons, series envelopes, REQUEST/CANCEL scheduling and correspondence without attachments. Native current-state outbox, preferences/templates and full native event/delivery acceptance remain open; no email was sent.",
+      "status": "pending",
+      "track": "7 Notifications and mail",
+      "remaining": "Persist immutable event snapshots or deliberate documented coalescing; current worker rereads latest reservation and loses historical event title/state/note/actor. Add event/template/locale/HTML/recipient/opt-out/rate/retry ordering choices and native custom-Email receipt equivalent only after approved AUTH-04 mapping.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/mail-workflow-readonly-audit.md",
+        "backend/src/booking/mail.js",
+        "backend/src/booking/service.js",
+        "backend/test/approvals.test.js"
+      ]
+    },
+    {
+      "id": "IMPORT-03",
+      "capability": "Import field/location/participant and account-status fidelity",
+      "source": "[web/import.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/import.php)",
+      "settings": "ignore/add location, custom fields/types, participants, owner mapping",
+      "roles": "admin/manage",
+      "expected": "Preserve supported custom/type/location/participant data and account/recurrence semantics, report unsupported data and prevent ambiguous/duplicate source mappings.",
+      "native": "Core source entities/calendar events plus area/room sort keys, validated contact lists and plain room descriptions map to native storage. Strict export envelopes reject unexpected/account headers and explicit non-array tables. Clock default duration and All Day metadata now map explicitly, with global period length configured separately. Further custom/location/participant and inactive-owner handling remain. New/changed web-calendar intervals now obey explicit room rounding before atomic conflicts; UID/source recurrence keys and reruns remain stable. Field/location/participant/account-status combinations remain open; historical SQL migration keeps stored UTC instants.",
+      "evidence": "metadata-tests.txt, metadata-http-validation-results.json (4 HTTP rejections), metadata-archive-reconciliation.json (1 area, 6 rooms, 1256 bookings, 16 series; supported metadata matches, zero writes). Broader field/location/participant fidelity is not verified. Booking-defaults.md adds metadata and representative dry-run evidence without closing this broader pending row. [Submitted-time/import source audit](submitted-time-rounding-audit.md) and [independent native acceptance](../review/phase-2/slot-rounding-native.md) separate actual handler/helper/form observations from static import differences and native tests; this does not close IMPORT-03.",
+      "status": "pending",
+      "track": "6 Calendar integration and migration",
+      "remaining": "Implement/report source custom/type/location/participant/inactive-owner options and unambiguous field-label/account reconciliation. Existing metadata/rounding mapping and strict envelopes are subsets; compare supported benign formats rather than dropping them for easier validation.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/submitted-time-rounding-audit.md",
+        "docs/boardroom/dec8-reconciliation.json",
+        "docs/boardroom/archive-reconciliation.json",
+        "backend/test/calendar.test.js",
+        "backend/test/mrbs-import.test.js"
+      ]
+    },
+    {
+      "id": "OPS-01",
+      "capability": "Deployment-specific mechanisms and native equivalents",
+      "source": "[web/systemdefaults.inc.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/systemdefaults.inc.php)",
+      "settings": "database/session/logger/CLI/cache/transport/multisite settings",
+      "roles": "deployment admin",
+      "expected": "Record native equivalents for PHP/database/session/CLI/logging/cache/transport/site mechanisms and verify the deployed choices without copying credentials.",
+      "native": "Express/MariaDB/JWT and native areas replace PHP mechanisms. December 8 snapshot uses Debian 13/MariaDB 11.8.6, nonpersistent PHP DB connections, configured SMTP, anonymous/custom-Email receipts, kiosk mode and local branding/header edits. Pooling, intranet sessions, outbox transport and native navigation are explicit equivalents; full option/infrastructure qualification remains. Authorized Phase 1/Whiteboards deployment establishes portal Node 20.19.2 and PM2/nginx hosting; booking requires Node 22.12+ and remains undeployed.",
+      "evidence": "dec8-source-review.json records MRBS source/config mechanisms; Phase 3 production-deployment.md records the separate portal runtime. Current MRBS drift, SMTP/device, runtime upgrade/cutover choices and remaining mechanism mappings stay unverified.",
+      "status": "pending",
+      "track": "10 Integration, registration, locale and deployment",
+      "remaining": "Expand mechanism-by-mechanism native mapping for every applicable database/session/logger/CLI/cache/transport/multisite setting and qualify selected choices. Booking Node22.12+ versus deployed portalNode20.19.2 needs an approved runtime plan; production cutover remains separate.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/registration-readonly-audit.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/boardroom/baseline.json",
+        "docs/boardroom/dec8-source-review.json",
+        "docs/boardroom/dec8-reconciliation.json"
+      ]
+    },
+    {
+      "id": "ADMIN-15",
+      "capability": "Custom room metadata fields",
+      "source": "[web/edit_room_handler.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/edit_room_handler.php)",
+      "settings": "Additional room-table columns, supported types/nullability/length and configured labels; locale-specific label overrides are LOCALE-02",
+      "roles": "manage, availability for visible metadata",
+      "expected": "Configure typed custom room metadata, validate/save it, render permitted values and reconcile it on import using native structured storage rather than source schema changes.",
+      "native": "Native revision-checked typed definitions and room values, exact SQL-compatible numbers/date/time, defaults, nullable controls, immutable keys, reordering, retirement/history, source-column mapping, escaped employee display and current explicit room/group management. Deployment schema discovery has a structured Admin Panel equivalent; silent text truncation becomes disclosed atomic validation.",
+      "evidence": "room-fields-verified.md; six field HTTP/MariaDB groups in the 126-pass combined suite; room-fields-browser-results.json (16); room-fields-visual-results.json (8 repeated frames); baseline-custom-room-fields-extended-results.json (5 real pinned-form/handler/listing comparisons, including TIME(6), DATETIME(6), BIGINT). TypeScript and Vite pass separately. Current room/group removal and stale configurations are exercised in UI and APIs.",
+      "status": "verified",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "No new gap identified in typed room-field scope. Retain exact numeric/date/time/null/default/retirement/current-grant/server/UI/import tests; locale-specific labels remain LOCALE-02.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    },
+    {
+      "id": "CAL-05",
+      "capability": "Grid range selection and booking edge resizing",
+      "source": "[web/js/resizable.js.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/web/js/resizable.js.php)",
+      "settings": "JavaScript day/week views; only_admin_can_select_multiroom, only_admin_can_book_repeat, only_admin_can_book_multiday, periods/timeline settings",
+      "roles": "book, writable owner/manage",
+      "expected": "Drag-select free ranges and resize writable bookings, snap to configured boundaries, enforce multi-room/day policy and current grants, disclose conflicts, and restore the original display after failures.",
+      "native": "Mouse/pen free-range selection and time-edge resizing snap/clamp using current grants, revisions and shared room-locked writes. Day multi-room and Week daily rectangles, both axes and named periods are implemented. Keyboard controls adjust one slot/unit; orientation changes cancel stale coordinates. Pending/failure states retain confirmed data. Cross-room/day/corner resizing, extreme-resolution/DST scale and full role-policy combinations remain open. Continuous keyboard focus after replacement IDs remains CAL-03 work.",
+      "evidence": "calendar-gestures.md and calendar-orientation.md retain source/clock evidence. [Named-period comparison](../review/phase-2/calendar-periods.md): 150 standalone/157 combined backend groups, 18 models, 14 pinned MRBS comparisons, 22 period flows per company/saved-dark palette, 16 repeated frames and 51 combined UI flows. Period Day/Week selections, inclusive bounds, one-unit keyboard actions, both-axis edge resizing and delayed/failing writes pass. These verify a time-axis subset, not the whole row.",
+      "status": "in progress",
+      "track": "3 Calendar, URL, keyboard and print",
+      "remaining": "Implement/qualify cross-room/day/corner resizing and full source role policies, extreme-resolution/DST scale. Time-edge and mouse/pen/keyboard selection subset is verified in earlier packets; continuous focus restoration remains CAL-03.",
+      "dependency": "local work; deployment-specific evidence separately identified",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/review/phase-2/calendar-readonly-comparison-2026-12-15.md",
+        "docs/review/phase-2/calendar-url-readonly.md",
+        "docs/boardroom/accessibility-locale-readonly-audit.md",
+        "docs/review/phase-2/calendar-year.md"
+      ]
+    },
+    {
+      "id": "ADMIN-16",
+      "capability": "Review and remap indexed period history",
+      "source": "[INSTALL.md#periods](https://github.com/meeting-room-booking-system/mrbs-code/blob/87e8b90a77554915cf0386fae1abd343e01969b3/INSTALL.md#periods)",
+      "settings": "enable_periods, periods; source entry/repeat/end-date adjustments",
+      "roles": "admin/manage",
+      "expected": "Review existing reservations and series before inserting/reordering/removing periods or changing schedule mode/timezone; retain intended units/history and atomically reject invalid/conflicting remaps. Appending at the end needs no index remap.",
+      "native": "Native Admin Panel preview/apply replaces manual source SQL. Current managers review all room history and repeat anchors; administrators review an entire area. Name-based suggestions and explicit destination choices handle insertion/reordering/removal, mode conversion and timezone changes while preserving local start/exception/end dates, ownership, source IDs, statuses and linked identities. Freshness digests bind settings/history/anchors/choices; changes invalidate acknowledgement. Shared room-locked metadata transactions reject active overlaps atomically and audit timestamp/revision/anchor changes. Append-only, compatible and clock-map-only changes retain the no-remap path.",
+      "evidence": "[Reviewed remapping](../review/phase-2/period-remap.md): four actual pinned SQL/form/calendar comparisons; seven HTTP/MariaDB groups in the 157 standalone/164 combined full suites; eight native/seven combined remap flows, four history-pagination checks, four saved-dark checks, eight repeated desktop/tablet frames and 29 combined navigation/workspace checks. Tests cover conflicts, cancelled history, recurrence exceptions/source IDs, approvals/maintenance/privacy, current group removal, concurrency/stale choices and post-write rollback. Separate TypeScript/Vite and 18 models pass. Native until remains date-only while the adjusted anchor replaces the source combined repeat end-date index.",
+      "status": "verified",
+      "track": "4 Administration, policies and lifecycle",
+      "remaining": "No new gap identified in reviewed period-history remapping scope. Retain source-index/series/exception/source-ID preservation, digest freshness, conflicts, membership, audit and rollback regressions after shared changes.",
+      "dependency": "historically verified; affected regression only",
+      "closure_candidate": false,
+      "review_packet_paths": [
+        "docs/boardroom/policy-quota-readonly-audit.md",
+        "docs/review/phase-2/quota-native.md",
+        "docs/review/phase-2/quota-independent.md",
+        "docs/review/phase-2/period-remap.md",
+        "docs/review/phase-2/room-fields-verified.md"
+      ]
+    }
+  ]
+}

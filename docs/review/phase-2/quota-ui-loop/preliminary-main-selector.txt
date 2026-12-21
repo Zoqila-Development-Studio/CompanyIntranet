@@ -1,0 +1,16 @@
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('main') to be visible[22m
+
+    at capture (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\quota-parity\tmp\quota-ui-loop\screenshot-loop-quota.mjs:90:16)
+    at async runPlaywright (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\quota-parity\tmp\quota-ui-loop\screenshot-loop-quota.mjs:54:7)
+    at async file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/quota-parity/tmp/quota-ui-loop/screenshot-loop-quota.mjs:31:1 {
+  log: [ "  - waiting for locator('main') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

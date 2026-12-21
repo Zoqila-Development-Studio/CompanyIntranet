@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: tablet status expires monotonically at server validity even with a different device date
+ok 1 - tablet status expires monotonically at server validity even with a different device date
+  ---
+  duration_ms: 58.8093
+  ...
+# Subtest: a response arriving after the offline event cannot restore Available
+ok 2 - a response arriving after the offline event cannot restore Available
+  ---
+  duration_ms: 5.8204
+  ...
+# Subtest: cached and non-advancing verification responses are stale until a fresh response arrives
+ok 3 - cached and non-advancing verification responses are stale until a fresh response arrives
+  ---
+  duration_ms: 6.4325
+  ...
+# Subtest: returning to a suspended display clears availability before the next fetch completes
+ok 4 - returning to a suspended display clears availability before the next fetch completes
+  ---
+  duration_ms: 4.8623
+  ...
+# Subtest: successful pairing stays paired when untimed status is unverifiable and its reason survives clock ticks
+ok 5 - successful pairing stays paired when untimed status is unverifiable and its reason survives clock ticks
+  ---
+  duration_ms: 6.1226
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 255.2909

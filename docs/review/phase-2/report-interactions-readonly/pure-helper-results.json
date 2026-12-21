@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "generatedSourceSha256": "7adb48f3c49d7f00045c521ce9319be415f67aae55b19f1b917067f4fddea3bc",
+  "scope": "Actual generated extractEmailAddresses executed in Node VM with explicit jQuery/DataTables/clipboard/message stubs; extracted actual initDeleteButton with its PHP title fragment removed and explicit DataTables/progress stubs; not browser enabled-bulk-delete or OS clipboard evidence",
+  "checks": [
+    {
+      "copiedUniqueCount": 3,
+      "defaultSortAndExactCase": true,
+      "onlyLowercaseMailtoSchemeAccepted": true,
+      "emptyAndNonAnchorSkipped": true,
+      "selectorArguments": [
+        "#col_create_by"
+      ],
+      "modifierArgumentAbsent": true,
+      "message": "3 unique email addresses copied"
+    },
+    {
+      "clipboardFailureShowsFeedback": true,
+      "message": "Clipboard copy failed."
+    },
+    {
+      "bulkSnapshot": {
+        "initial": {
+          "count": 12,
+          "cachedRows": 12
+        },
+        "afterLocalFilter": {
+          "count": 12,
+          "cachedRows": 12
+        },
+        "afterExplicitReinitialize": {
+          "count": 1,
+          "cachedRows": 1
+        }
+      },
+      "cachedSelectionNeedsExplicitReinitialize": true,
+      "scope": "Pure helper only; absent search/draw binding is a separate static finding"
+    }
+  ],
+  "applicationWrites": 0
+}

@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: enabled zero and whole-second quota settings persist; invalid precision is rejected and editors cannot configure global quotas
+ok 1 - enabled zero and whole-second quota settings persist; invalid precision is rejected and editors cannot configure global quotas
+  ---
+  duration_ms: 2073.4597
+  ...
+# Subtest: overnight reservations consume each overlapped day's count and adjacent midnight is excluded
+ok 2 - overnight reservations consume each overlapped day's count and adjacent midnight is excluded
+  ---
+  duration_ms: 66.4107
+  ...
+# Subtest: cross-day/month/year duration is clipped; exact-second equality passes and one second over rejects atomically
+ok 3 - cross-day/month/year duration is clipped; exact-second equality passes and one second over rejects atomically
+  ---
+  duration_ms: 149.2977
+  ...
+# Subtest: configured Sunday versus Monday week boundaries change real quota decisions
+ok 4 - configured Sunday versus Monday week boundaries change real quota decisions
+  ---
+  duration_ms: 49.0552
+  ...
+# Subtest: recurring quota failure rolls back every occurrence; edit exclusions do not double count original records
+ok 5 - recurring quota failure rolls back every occurrence; edit exclusions do not double count original records
+  ---
+  duration_ms: 69.4177
+  ...
+# Subtest: preserving series dates cannot bypass area or global quotas by changing an exempt type; previews and writes are atomic
+ok 6 - preserving series dates cannot bypass area or global quotas by changing an exempt type; previews and writes are atomic
+  ---
+  duration_ms: 172.7364
+  ...
+# Subtest: notes-only preserved series edits account for each materialized occurrence's own type
+ok 7 - notes-only preserved series edits account for each materialized occurrence's own type
+  ---
+  duration_ms: 59.4809
+  ...
+# Subtest: area quotas serialize simultaneous writes in different rooms and global quotas serialize different areas
+ok 8 - area quotas serialize simultaneous writes in different rooms and global quotas serialize different areas
+  ---
+  duration_ms: 99.5006
+  ...
+# Subtest: separate count and duration exemptions filter both prior and proposed types; explicit global lists override inherited exemptions
+ok 9 - separate count and duration exemptions filter both prior and proposed types; explicit global lists override inherited exemptions
+  ---
+  duration_ms: 79.5854
+  ...
+# Subtest: an exempt proposed type bypasses only its own quota even when earlier nonexempt use already exceeds a lowered limit
+ok 10 - an exempt proposed type bypasses only its own quota even when earlier nonexempt use already exceeds a lowered limit
+  ---
+  duration_ms: 50.9014
+  ...
+# Subtest: pending/private/tentative bookings consume quota; cancelled and disabled resources do not
+ok 11 - pending/private/tentative bookings consume quota; cancelled and disabled resources do not
+  ---
+  duration_ms: 116.6136
+  ...
+# Subtest: future quotas count existing ongoing reservations and clip elapsed time
+ok 12 - future quotas count existing ongoing reservations and clip elapsed time
+  ---
+  duration_ms: 50.197
+  ...
+# Subtest: global interval boundaries use the proposal area's timezone across rooms in different zones
+ok 13 - global interval boundaries use the proposal area's timezone across rooms in different zones
+  ---
+  duration_ms: 46.8316
+  ...
+# Subtest: actual spring and fall civil-day quotas use elapsed 23/25 hour durations without charging adjacent days
+ok 14 - actual spring and fall civil-day quotas use elapsed 23/25 hour durations without charging adjacent days
+  ---
+  duration_ms: 65.5006
+  ...
+# Subtest: rejected and maintenance history are excluded, and deactivating an area excludes its active reservations
+ok 15 - rejected and maintenance history are excluded, and deactivating an area excludes its active reservations
+  ---
+  duration_ms: 137.1499
+  ...
+# Subtest: global count includes named periods; clock duration excludes both untimed and mapped period coordinates
+ok 16 - global count includes named periods; clock duration excludes both untimed and mapped period coordinates
+  ---
+  duration_ms: 163.7373
+  ...
+# Subtest: restricted-room membership is re-resolved for the same token and editor role does not bypass booking quotas
+ok 17 - restricted-room membership is re-resolved for the same token and editor role does not bypass booking quotas
+  ---
+  duration_ms: 60.1029
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4183.9496

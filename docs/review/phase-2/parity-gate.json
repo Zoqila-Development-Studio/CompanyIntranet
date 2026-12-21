@@ -1,9 +1,9 @@
 {
-  "capabilities": 58,
+  "capabilities": 59,
   "counts": {
-    "pending": 9,
-    "in progress": 35,
-    "verified": 11,
+    "pending": 8,
+    "in progress": 36,
+    "verified": 12,
     "blocked": 3
   },
   "gatePassed": false,
@@ -170,7 +170,7 @@
     },
     {
       "id": "REPORT-04",
-      "status": "pending"
+      "status": "in progress"
     },
     {
       "id": "AUTH-05",

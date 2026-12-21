@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: a recurring request cannot overlap its own occurrences, while adjacent full days remain valid
+ok 1 - a recurring request cannot overlap its own occurrences, while adjacent full days remain valid
+  ---
+  duration_ms: 235.8263
+  ...
+# Subtest: whole-series approval rejects overlaps even in pre-existing source data
+ok 2 - whole-series approval rejects overlaps even in pre-existing source data
+  ---
+  duration_ms: 23.4078
+  ...
+# Subtest: reading an owned imported exception cannot disclose another owner through raw series metadata
+ok 3 - reading an owned imported exception cannot disclose another owner through raw series metadata
+  ---
+  duration_ms: 155.7238
+  ...
+# Subtest: owning one imported occurrence does not grant editing or cancellation of other owners in its series
+ok 4 - owning one imported occurrence does not grant editing or cancellation of other owners in its series
+  ---
+  duration_ms: 48.6105
+  ...
+# Subtest: title-only edits preserve imported recurrence exceptions, UTC instants, per-date notes, custom metadata and registration references
+ok 5 - title-only edits preserve imported recurrence exceptions, UTC instants, per-date notes, custom metadata and registration references
+  ---
+  duration_ms: 160.9709
+  ...
+# Subtest: series cohort revisions reject a stale tab after a different occurrence changes
+ok 6 - series cohort revisions reject a stale tab after a different occurrence changes
+  ---
+  duration_ms: 135.2256
+  ...
+# Subtest: series metadata changes still recheck room policies, approvals and current group membership
+ok 7 - series metadata changes still recheck room policies, approvals and current group membership
+  ---
+  duration_ms: 168.4832
+  ...
+# Subtest: two simultaneous series detail writes cannot overwrite each other through different occurrences
+ok 8 - two simultaneous series detail writes cannot overwrite each other through different occurrences
+  ---
+  duration_ms: 45.0599
+  ...
+# Subtest: a details-only series edit preserves UTC reservations after the area's timezone changes
+ok 9 - a details-only series edit preserves UTC reservations after the area's timezone changes
+  ---
+  duration_ms: 44.5688
+  ...
+# Subtest: owning a maintenance closure does not bypass a removed management grant
+ok 10 - owning a maintenance closure does not bypass a removed management grant
+  ---
+  duration_ms: 48.6081
+  ...
+# Subtest: a native series retains its original start and duration when the first date is excluded
+ok 11 - a native series retains its original start and duration when the first date is excluded
+  ---
+  duration_ms: 58.9403
+  ...
+# Subtest: calendar UID updates replace the canonical series anchor rather than keeping cancelled source dates
+ok 12 - calendar UID updates replace the canonical series anchor rather than keeping cancelled source dates
+  ---
+  duration_ms: 78.6956
+  ...
+# Subtest: monthly absolute and all supported forward/backward weekday ordinals retain their calendar meaning
+ok 13 - monthly absolute and all supported forward/backward weekday ordinals retain their calendar meaning
+  ---
+  duration_ms: 13.9061
+  ...
+# Subtest: MRBS monthly absolute dates use the final day of short months and recover the chosen day afterwards
+ok 14 - MRBS monthly absolute dates use the final day of short months and recover the chosen day afterwards
+  ---
+  duration_ms: 2.8553
+  ...
+# Subtest: MRBS yearly leap-day repeats use February 28 in other years and recover leap day
+ok 15 - MRBS yearly leap-day repeats use February 28 in other years and recover leap day
+  ---
+  duration_ms: 1.8893
+  ...
+# Subtest: recurrence rejects impossible dates and constraints from a different pattern
+ok 16 - recurrence rejects impossible dates and constraints from a different pattern
+  ---
+  duration_ms: 5.116
+  ...
+# Subtest: a clamped February reservation participates in atomic series conflict checks
+ok 17 - a clamped February reservation participates in atomic series conflict checks
+  ---
+  duration_ms: 20.7487
+  ...
+# Subtest: existing native RFC-style series reopen and edit in skip mode without adding short-month reservations
+ok 18 - existing native RFC-style series reopen and edit in skip mode without adding short-month reservations
+  ---
+  duration_ms: 31.6837
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3523.3448

@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: plain, gzip, ZIP and bounded bzip2 decode without extracting files
+ok 1 - plain, gzip, ZIP and bounded bzip2 decode without extracting files
+  ---
+  duration_ms: 132.7104
+  ...
+# Subtest: a ZIP with a forged zero size is rejected before an unbounded inflate
+ok 2 - a ZIP with a forged zero size is rejected before an unbounded inflate
+  ---
+  duration_ms: 149.7349
+  ...
+# Subtest: recurrence, UTC exclusions, overrides and DST produce the correct reserved instants
+ok 3 - recurrence, UTC exclusions, overrides and DST produce the correct reserved instants
+  ---
+  duration_ms: 57.8309
+  ...
+# Subtest: dry run and apply require explicit management; group removal takes effect immediately
+ok 4 - dry run and apply require explicit management; group removal takes effect immediately
+  ---
+  duration_ms: 57.5451
+  ...
+# Subtest: UID/SEQUENCE reconciliation is idempotent and rejects changed same-sequence files
+ok 5 - UID/SEQUENCE reconciliation is idempotent and rejects changed same-sequence files
+  ---
+  duration_ms: 98.2961
+  ...
+# Subtest: conflicting calendar series are rejected atomically with dates
+ok 6 - conflicting calendar series are rejected atomically with dates
+  ---
+  duration_ms: 48.082
+  ...
+# Subtest: concurrent calendar imports and native bookings cannot overlap
+ok 7 - concurrent calendar imports and native bookings cannot overlap
+  ---
+  duration_ms: 26.7115
+  ...
+# Subtest: native edits are preserved until a manager explicitly confirms source replacement
+ok 8 - native edits are preserved until a manager explicitly confirms source replacement
+  ---
+  duration_ms: 55.5652
+  ...
+# Subtest: unmatched owners prevent any writes and private imports remain Busy to other users
+ok 9 - unmatched owners prevent any writes and private imports remain Busy to other users
+  ---
+  duration_ms: 1744.7386
+  ...
+# Subtest: URL imports require an explicit host grant and refuse redirects
+ok 10 - URL imports require an explicit host grant and refuse redirects
+  ---
+  duration_ms: 186.2154
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3247.3961

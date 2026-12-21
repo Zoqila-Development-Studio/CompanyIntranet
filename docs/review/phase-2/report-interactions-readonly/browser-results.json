@@ -1,0 +1,103 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Actual admin detailed report exposes Copy email addresses and booking links, with no bulk-delete button or selection checkboxes under unchanged settings",
+    "Actual source email-copy button exact-deduplicates three existing organizers across all twelve report rows",
+    "Actual email-copy ignores local report search: one displayed organizer still copies all three form-result organizers",
+    "Actual email-copy includes the creator column even when that report column is hidden",
+    "Actual email-copy spans all report pages rather than the current ten-row page",
+    "Actual report title opens that booking details page with authorised Edit/Delete/Copy actions; none is submitted",
+    "Actual browser Back returns from booking detail to the report",
+    "Actual server/form title filter narrows the report dataset and email-copy to one organizer",
+    "Actual source UI displays feedback when the clipboard transport rejects",
+    "Actual standard employee cannot access the default administrator-only report or organizer-email-copy control",
+    "Actual owner can open their public booking directly and sees owner editing actions without report access"
+  ],
+  "observations": {
+    "defaults": {
+      "rows": 12,
+      "copyEmailButton": true,
+      "deleteButton": false,
+      "checkboxes": 0,
+      "detailLinks": 12
+    },
+    "unfilteredCopy": {
+      "uniqueCount": 3,
+      "matchesAll": true,
+      "matchesFiltered": true,
+      "allUniqueCount": 3,
+      "filteredUniqueCount": 3,
+      "containsPrivateAddressInArtifact": false
+    },
+    "filteredCopy": {
+      "uniqueCount": 3,
+      "matchesAll": true,
+      "matchesFiltered": false,
+      "allUniqueCount": 3,
+      "filteredUniqueCount": 1,
+      "containsPrivateAddressInArtifact": false
+    },
+    "hiddenCreatorCopy": {
+      "uniqueCount": 3,
+      "matchesAll": true,
+      "matchesFiltered": false,
+      "allUniqueCount": 3,
+      "filteredUniqueCount": 1,
+      "containsPrivateAddressInArtifact": false
+    },
+    "secondPageCopy": {
+      "uniqueCount": 3,
+      "matchesAll": true,
+      "matchesFiltered": true,
+      "allUniqueCount": 3,
+      "filteredUniqueCount": 3,
+      "containsPrivateAddressInArtifact": false
+    },
+    "reportDetailHref": "view_entry.php?id=1",
+    "detail": {
+      "navigation": [
+        "Edit Entry",
+        "Delete Entry",
+        "Copy Entry",
+        "Export Entry"
+      ],
+      "returnLinkPath": "/report.php",
+      "forms": [
+        "/edit_entry.php",
+        "/del_entry.php",
+        "/edit_entry.php",
+        "/view_entry.php"
+      ]
+    },
+    "back": {
+      "search": "",
+      "path": "/report.php"
+    },
+    "formFilteredCopy": {
+      "uniqueCount": 1,
+      "matchesAll": true,
+      "matchesFiltered": true,
+      "allUniqueCount": 1,
+      "filteredUniqueCount": 1,
+      "containsPrivateAddressInArtifact": false
+    },
+    "failureMessage": "Copy to Clipboard\nClipboard copy failed.",
+    "employeeReport": {
+      "form": 0,
+      "copyEmail": 0
+    },
+    "ownerDetail": {
+      "navigation": [
+        "Edit Entry",
+        "Delete Entry",
+        "Copy Entry",
+        "Export Entry"
+      ]
+    }
+  },
+  "blockedWriteRequests": [],
+  "clipboardTransport": "Explicit browser-local stub; source UI and helper execute, OS clipboard not qualified",
+  "applicationWrites": 0,
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "sourceConfigurationUnchanged": true
+}
