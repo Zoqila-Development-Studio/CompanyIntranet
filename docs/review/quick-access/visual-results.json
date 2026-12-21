@@ -1,0 +1,121 @@
+{
+  "passed_frames": 16,
+  "pending_frames": 0,
+  "frames": [
+    {
+      "name": "company-1440x1000",
+      "engine": "playwright",
+      "index": 1,
+      "file": "company-1440x1000-playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "company-1440x1000",
+      "engine": "playwright",
+      "index": 2,
+      "file": "company-1440x1000-playwright-loop-02.png",
+      "blank": false
+    },
+    {
+      "name": "company-1440x1000",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "company-1440x1000-puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "company-1440x1000",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "company-1440x1000-puppeteer-loop-02.png",
+      "blank": false
+    },
+    {
+      "name": "company-390x844",
+      "engine": "playwright",
+      "index": 1,
+      "file": "company-390x844-playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "company-390x844",
+      "engine": "playwright",
+      "index": 2,
+      "file": "company-390x844-playwright-loop-02.png",
+      "blank": false
+    },
+    {
+      "name": "company-390x844",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "company-390x844-puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "company-390x844",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "company-390x844-puppeteer-loop-02.png",
+      "blank": false
+    },
+    {
+      "name": "profile-1440x1000",
+      "engine": "playwright",
+      "index": 1,
+      "file": "profile-1440x1000-playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "profile-1440x1000",
+      "engine": "playwright",
+      "index": 2,
+      "file": "profile-1440x1000-playwright-loop-02.png",
+      "blank": false
+    },
+    {
+      "name": "profile-1440x1000",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "profile-1440x1000-puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "profile-1440x1000",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "profile-1440x1000-puppeteer-loop-02.png",
+      "blank": false
+    },
+    {
+      "name": "profile-390x844",
+      "engine": "playwright",
+      "index": 1,
+      "file": "profile-390x844-playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "profile-390x844",
+      "engine": "playwright",
+      "index": 2,
+      "file": "profile-390x844-playwright-loop-02.png",
+      "blank": false
+    },
+    {
+      "name": "profile-390x844",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "profile-390x844-puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "name": "profile-390x844",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "profile-390x844-puppeteer-loop-02.png",
+      "blank": false
+    }
+  ],
+  "severeConsoleErrors": 0,
+  "visually_inspected": true,
+  "product_commit": "60369852ff559e98f543b499823d59263fa0650c"
+}

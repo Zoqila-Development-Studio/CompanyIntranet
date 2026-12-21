@@ -5,6 +5,7 @@ const mode = process.env.QUICK_ACCESS_LOOP_MODE || "profile";
 const role = mode === "company" ? "admin" : "second";
 export async function setup(page, context, info) {
   if (info.phase === "beforeNavigate") {
+    if (page.url().startsWith("http://127.0.0.1:5221") && await page.evaluate(() => !!localStorage.getItem("auth_token"))) return;
     await page.goto("http://127.0.0.1:5221", { waitUntil: info.engine === "puppeteer" ? "networkidle0" : "networkidle" });
     await page.waitForFunction(() => !!document.querySelector('input[type="email"]') || location.pathname === "/dashboard");
     if (await page.$('input[type="email"]')) {

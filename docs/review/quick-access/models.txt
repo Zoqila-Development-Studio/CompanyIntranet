@@ -1,0 +1,46 @@
+node-v22.12.0.exe : (node:14872) ExperimentalWarning: Type Stripping is an experimental feature and might change at 
+any time
+At line:2 char:1
++ & '../../tmp/phase-review/node-runtime/node-v22.12.0.exe' --experimen ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:14872) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:24548) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: unconfigured and reset choices use company then existing resource order
+ok 1 - unconfigured and reset choices use company then existing resource order
+  ---
+  duration_ms: 2.7933
+  ...
+# Subtest: explicit empty personal or company selections hide shortcuts without fallback
+ok 2 - explicit empty personal or company selections hide shortcuts without fallback
+  ---
+  duration_ms: 0.636
+  ...
+# Subtest: personal order wins; current permission filtering never adds or backfills restricted resources
+ok 3 - personal order wins; current permission filtering never adds or backfills restricted resources
+  ---
+  duration_ms: 0.7141
+  ...
+# Subtest: malformed saved data safely inherits; configuration is bounded and duplicates collapse
+ok 4 - malformed saved data safely inherits; configuration is bounded and duplicates collapse
+  ---
+  duration_ms: 0.6345
+  ...
+# Subtest: resource identity and link handling metadata are reused without mutating data
+ok 5 - resource identity and link handling metadata are reused without mutating data
+  ---
+  duration_ms: 0.7394
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 276.4488

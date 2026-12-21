@@ -11,7 +11,11 @@ async function run() {
     const fixture = JSON.parse(fs.readFileSync(fixturePath));
     for (const actor of Object.values(fixture.actors)) await query("UPDATE users SET status='inactive' WHERE id=?", [actor.id]);
     await query("DELETE FROM user_groups WHERE group_id=?", [fixture.group]);
-    console.log(JSON.stringify({ cleanup: true, actorsInactive: Object.keys(fixture.actors).length }));
+    const actors = Object.values(fixture.actors);
+    const statuses = await query("SELECT status FROM users WHERE id IN (" + actors.map(() => "?").join(",") + ")", actors.map(actor => actor.id));
+    const memberships = await query("SELECT COUNT(*) AS total FROM user_groups WHERE group_id=?", [fixture.group]);
+    if (statuses.length !== actors.length || statuses.some(row => row.status !== "inactive") || Number(memberships[0].total) !== 0) throw Error("Cleanup readback did not match");
+    console.log(JSON.stringify({ cleanup: true, actorsInactive: actors.length, membershipsRemoved: true, readback: true }));
     return;
   }
   if (fs.existsSync(fixturePath)) throw Error("Existing fixture preserved; choose cleanup or a fresh dedicated database");

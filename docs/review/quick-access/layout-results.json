@@ -1,0 +1,343 @@
+{
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    "Dashboard permission refresh preserves an unchanged sidebar's collapsed resource category",
+    "Personal shortcut controls, saved theme and focus fit 1440x1000",
+    "Personal shortcut controls, saved theme and focus fit 390x844",
+    "Phone keyboard reordering/save retains confirmed order and vertically stacked permitted shortcuts",
+    "Company shortcut controls, saved theme and focus fit 1440x1000",
+    "Company shortcut controls, saved theme and focus fit 390x844"
+  ],
+  "geometry": [
+    {
+      "company": false,
+      "width": 1440,
+      "height": 1000,
+      "fieldsetMinWidth": "0px",
+      "background": "rgb(15, 23, 42)",
+      "focused": "personal-quick-access-0",
+      "controls": [
+        {
+          "tag": "SELECT",
+          "name": "personal-quick-access-0",
+          "left": 297,
+          "right": 1055
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 up",
+          "left": 1063,
+          "right": 1099
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 down",
+          "left": 1107,
+          "right": 1143
+        },
+        {
+          "tag": "SELECT",
+          "name": "personal-quick-access-1",
+          "left": 297,
+          "right": 1055
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 up",
+          "left": 1063,
+          "right": 1099
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 down",
+          "left": 1107,
+          "right": 1143
+        },
+        {
+          "tag": "SELECT",
+          "name": "personal-quick-access-2",
+          "left": 297,
+          "right": 1055
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 up",
+          "left": 1063,
+          "right": 1099
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 down",
+          "left": 1107,
+          "right": 1143
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Save my shortcuts",
+          "left": 297,
+          "right": 444.5
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Use company defaults",
+          "left": 452.5,
+          "right": 626.65625
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Clear selection",
+          "left": 634.65625,
+          "right": 759.1875
+        }
+      ]
+    },
+    {
+      "company": false,
+      "width": 390,
+      "height": 844,
+      "fieldsetMinWidth": "0px",
+      "background": "rgb(15, 23, 42)",
+      "focused": "personal-quick-access-0",
+      "controls": [
+        {
+          "tag": "SELECT",
+          "name": "personal-quick-access-0",
+          "left": 41,
+          "right": 261
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 up",
+          "left": 269,
+          "right": 305
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 down",
+          "left": 313,
+          "right": 349
+        },
+        {
+          "tag": "SELECT",
+          "name": "personal-quick-access-1",
+          "left": 41,
+          "right": 261
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 up",
+          "left": 269,
+          "right": 305
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 down",
+          "left": 313,
+          "right": 349
+        },
+        {
+          "tag": "SELECT",
+          "name": "personal-quick-access-2",
+          "left": 41,
+          "right": 261
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 up",
+          "left": 269,
+          "right": 305
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 down",
+          "left": 313,
+          "right": 349
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Save my shortcuts",
+          "left": 41,
+          "right": 188.5
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Use company defaults",
+          "left": 41,
+          "right": 215.15625
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Clear selection",
+          "left": 223.15625,
+          "right": 347.6875
+        }
+      ]
+    },
+    {
+      "company": true,
+      "width": 1440,
+      "height": 1000,
+      "fieldsetMinWidth": "0px",
+      "background": "rgb(255, 255, 255)",
+      "focused": "company-quick-access-0",
+      "controls": [
+        {
+          "tag": "SELECT",
+          "name": "company-quick-access-0",
+          "left": 309,
+          "right": 1303
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 up",
+          "left": 1311,
+          "right": 1347
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 down",
+          "left": 1355,
+          "right": 1391
+        },
+        {
+          "tag": "SELECT",
+          "name": "company-quick-access-1",
+          "left": 309,
+          "right": 1303
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 up",
+          "left": 1311,
+          "right": 1347
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 down",
+          "left": 1355,
+          "right": 1391
+        },
+        {
+          "tag": "SELECT",
+          "name": "company-quick-access-2",
+          "left": 309,
+          "right": 1303
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 up",
+          "left": 1311,
+          "right": 1347
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 down",
+          "left": 1355,
+          "right": 1391
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Save company shortcuts",
+          "left": 309,
+          "right": 495.1875
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Use automatic ordering",
+          "left": 503.1875,
+          "right": 686.765625
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Clear selection",
+          "left": 694.765625,
+          "right": 819.296875
+        }
+      ]
+    },
+    {
+      "company": true,
+      "width": 390,
+      "height": 844,
+      "fieldsetMinWidth": "0px",
+      "background": "rgb(255, 255, 255)",
+      "focused": "company-quick-access-0",
+      "controls": [
+        {
+          "tag": "SELECT",
+          "name": "company-quick-access-0",
+          "left": 49,
+          "right": 253
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 up",
+          "left": 261,
+          "right": 297
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 1 down",
+          "left": 305,
+          "right": 341
+        },
+        {
+          "tag": "SELECT",
+          "name": "company-quick-access-1",
+          "left": 49,
+          "right": 253
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 up",
+          "left": 261,
+          "right": 297
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 2 down",
+          "left": 305,
+          "right": 341
+        },
+        {
+          "tag": "SELECT",
+          "name": "company-quick-access-2",
+          "left": 49,
+          "right": 253
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 up",
+          "left": 261,
+          "right": 297
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Move shortcut 3 down",
+          "left": 305,
+          "right": 341
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Save company shortcuts",
+          "left": 49,
+          "right": 235.1875
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Use automatic ordering",
+          "left": 49,
+          "right": 232.578125
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Clear selection",
+          "left": 49,
+          "right": 173.53125
+        }
+      ]
+    }
+  ],
+  "uncaught": []
+}
