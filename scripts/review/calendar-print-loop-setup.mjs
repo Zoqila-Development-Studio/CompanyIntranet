@@ -5,6 +5,22 @@ const f = JSON.parse(
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function setup(page, context, { phase, index, engine }) {
   if (phase === "beforeNavigate") {
+    if (!page.__printObserver) {
+      page.__printObserver = true;
+      page.on("response", (response) => {
+        const value = {
+          engine,
+          status: response.status(),
+          path: new URL(response.url()).pathname,
+          remaining: response.headers()["x-ratelimit-remaining"],
+        };
+        if (value.status >= 400 || value.remaining !== undefined)
+          fs.appendFileSync(
+            "tmp/calendar-print/loop-http.jsonl",
+            JSON.stringify(value) + "\n",
+          );
+      });
+    }
     if (engine === "playwright") await page.emulateMedia({ media: "screen" });
     else await page.emulateMediaType("screen");
     await page.goto("http://127.0.0.1:5206/tmp/print-auth.html");
