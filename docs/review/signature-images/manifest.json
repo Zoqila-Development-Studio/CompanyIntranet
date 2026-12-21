@@ -1,0 +1,57 @@
+{
+  "testedCommit": "da7ed5caa9962af2c582c794ab99cba155538e15",
+  "browser": "Microsoft Edge; Playwright and Puppeteer",
+  "actualBrowserChecks": 8,
+  "repeatedFrames": 8,
+  "visualInspection": "All eight repeated frames inspected; no broken images or horizontal overflow",
+  "typeScriptExitCode": 0,
+  "viteBuildExitCode": 0,
+  "productionRequests": 0,
+  "observations": [
+    {
+      "viewport": "desktop",
+      "frames": 4,
+      "severeConsoleOrPageErrors": 0,
+      "imagesDecoded": true,
+      "geometryAssertionsPassed": true
+    },
+    {
+      "viewport": "phone",
+      "frames": 4,
+      "severeConsoleOrPageErrors": 0,
+      "imagesDecoded": true,
+      "geometryAssertionsPassed": true
+    }
+  ],
+  "productBlobs": {
+    "src/pages/AdminPanel.tsx": "14615534bf45052f754d5249cc986d0137e820d2",
+    "src/components/SignaturePreview.tsx": "2e7761d2a210d68e7fe480bf7f4c61eaa01910c5"
+  },
+  "files": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "browser.txt": "d62a42f1b4b327b68c196db8227ee619164e1897b530ed3acbe8ba8ff6ef1d60",
+    "cleanup.json": "ad95f9afe757d9b620e6adb6cdf16a5dfb61695bbe3174131f3ba9d18d132105",
+    "desktop-contact.png": "42a398e140ec02708f012d5bfbf94404f0372f374abc7b1faab3ffdc2d898957",
+    "desktop-geometry.jsonl": "d2070c40fbe007b9699e7f7ea4cab0460efd08fbafa157c254c443e57454d5d3",
+    "desktop-playwright-loop-01.png": "44576b132f6acb9ce515ce6059de58632d303ed128de14837d3df67d6745672a",
+    "desktop-playwright-loop-02.png": "44576b132f6acb9ce515ce6059de58632d303ed128de14837d3df67d6745672a",
+    "desktop-puppeteer-loop-01.png": "44576b132f6acb9ce515ce6059de58632d303ed128de14837d3df67d6745672a",
+    "desktop-puppeteer-loop-02.png": "44576b132f6acb9ce515ce6059de58632d303ed128de14837d3df67d6745672a",
+    "phone-contact.png": "19b8dc945a8d854be3006a97af6954f47b014e0489c6b800efbc71941cb59c8f",
+    "phone-geometry.jsonl": "1228605e49fd26cda9fc3e81dbc0828466f970819f81d299a6c3e91cc836ff6f",
+    "phone-playwright-loop-01.png": "03679857241164d37b988a98b388ca99969a63d7b94e64a175dd62d465facdf9",
+    "phone-playwright-loop-02.png": "03679857241164d37b988a98b388ca99969a63d7b94e64a175dd62d465facdf9",
+    "phone-puppeteer-loop-01.png": "03679857241164d37b988a98b388ca99969a63d7b94e64a175dd62d465facdf9",
+    "phone-puppeteer-loop-02.png": "03679857241164d37b988a98b388ca99969a63d7b94e64a175dd62d465facdf9",
+    "results.json": "e555dd316f5ab1c0a549c4a287d3f7fdf2e622094da37abf55ee2675aa219e75",
+    "signature-desktop.png": "f2420c7c2f31a9363fab23f12730dd8566be27f1c7ee74664277ded8d4e52ec2",
+    "signature-phone.png": "430225b60b94f3307aafb67240ed62d26025f087d15859dd3ddaccfe8f3936f1",
+    "typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vite-build.txt": "44b58290708f89a5a63aa8fb93a280c2e2c9d30d421eebc6eeef41f1e0bc5e28"
+  },
+  "reviewScripts": {
+    "scripts/review/signature-image-screenshot-loop.mjs": "837d06d4618b6193cb54da2fa202b4c66fbfe286aa3b7dc44fcfbd8e31b686ab",
+    "scripts/review/signature-images-loop-setup.mjs": "9db7cccbe0167dee5c0d82e676f647e0e3051bed2e2252871eb777342f23529f",
+    "scripts/review/signature-images.mjs": "a5f550dc467d9dc46689c8b190ba39227bced306bea4152ac6158da96aeb1d7a"
+  }
+}

@@ -1,0 +1,8 @@
+PASS Actual company-logo upload decodes in the edit-dialog thumbnail using the configured API origin
+PASS Saved company logo reloads in the companies-list thumbnail without rewriting the persisted relative path
+PASS Actual signature-photo upload decodes both its thumbnail and the live photo/company-logo preview
+PASS Real Copy HTML clipboard output contains absolute, configured image URLs suitable for email clients
+PASS Saved signature reopens after a full page reload with photo, logo and thumbnail decoded
+PASS Assigned profile signature uses the saved custom photo rather than losing it to the profile-avatar fallback
+PASS Horizontal, vertical and modern image layouts all resolve saved uploads consistently
+PASS Uploaded thumbnail and live preview still decode in the narrow phone dialog
