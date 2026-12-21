@@ -540,8 +540,8 @@ test("cursor batches return all 510 additional matches without skipped or repeat
   for (let start = 0; start < seed.length; start += 50) {
     const chunk = seed.slice(start, start + 50);
     await query(
-      "INSERT INTO booking_reservations(id,room_id,owner_id,title,start_utc_ms,end_utc_ms) VALUES " +
-        chunk.map(() => "(?,?,?,?,?,?)").join(","),
+      "INSERT INTO booking_reservations(id,room_id,owner_id,title,notes,start_utc_ms,end_utc_ms,fields) VALUES " +
+        chunk.map(() => "(?,?,?,?,'',?,?,'{}')").join(","),
       chunk.flat(),
     );
   }
