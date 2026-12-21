@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Users\\tiaan\\.codex\\skills\\screenshot-loop-testing\\scripts\\screenshot-loop.mjs",
+  "sourceSha256": "a6bde3b886749c0a62793d1f1969c90e41d4cca9b3c9bc8c69f30458a5fe5407",
+  "copySha256": "837d06d4618b6193cb54da2fa202b4c66fbfe286aa3b7dc44fcfbd8e31b686ab",
+  "changes": [
+    "Use installed Microsoft Edge in both browser engines",
+    "Capture bounded viewport instead of full-page inner-scroller whitespace"
+  ],
+  "globalSkillUnmodified": true
+}

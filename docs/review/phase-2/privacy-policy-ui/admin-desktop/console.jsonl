@@ -1,0 +1,493 @@
+{"time":"2026-12-21T08:37:10.081Z","engine":"playwright","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:10.108Z","engine":"playwright","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:11.276Z","engine":"playwright","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:11.410Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: false, timestamp: 2026-12-21T08:37:11.403Z}"}
+{"time":"2026-12-21T08:37:11.415Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: false, timestamp: 2026-12-21T08:37:11.405Z}"}
+{"time":"2026-12-21T08:37:11.422Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: false, timestamp: 2026-12-21T08:37:11.408Z}"}
+{"time":"2026-12-21T08:37:11.425Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: false, timestamp: 2026-12-21T08:37:11.410Z}"}
+{"time":"2026-12-21T08:37:11.451Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:11.521Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:11.526Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:11.527Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:11.534Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:11.535Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:11.537Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:11.538Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.208Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/auth/login, method: POST, hasAuth: false, timestamp: 2026-12-21T08:37:12.114Z}"}
+{"time":"2026-12-21T08:37:12.219Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/auth/login, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.219Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/auth/login, success: true, dataKeys: Array(3), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.302Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: {page: 1, limit: 4, category: undefined, search: undefined, status: published}"}
+{"time":"2026-12-21T08:37:12.303Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.301Z}"}
+{"time":"2026-12-21T08:37:12.305Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.302Z}"}
+{"time":"2026-12-21T08:37:12.307Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.304Z}"}
+{"time":"2026-12-21T08:37:12.309Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.305Z}"}
+{"time":"2026-12-21T08:37:12.310Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.306Z}"}
+{"time":"2026-12-21T08:37:12.312Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.307Z}"}
+{"time":"2026-12-21T08:37:12.316Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: {page: 1, limit: 4, category: undefined, search: undefined, status: published}"}
+{"time":"2026-12-21T08:37:12.321Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.312Z}"}
+{"time":"2026-12-21T08:37:12.322Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.313Z}"}
+{"time":"2026-12-21T08:37:12.323Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.313Z}"}
+{"time":"2026-12-21T08:37:12.325Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.315Z}"}
+{"time":"2026-12-21T08:37:12.328Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.315Z}"}
+{"time":"2026-12-21T08:37:12.353Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.355Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.366Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.372Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.373Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.374Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.376Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.387Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.388Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] API result: {success: true, hasData: true, articleCount: 0, message: undefined}"}
+{"time":"2026-12-21T08:37:12.390Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Mapped articles: 0"}
+{"time":"2026-12-21T08:37:12.391Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.392Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.393Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/notifications/read, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.371Z}"}
+{"time":"2026-12-21T08:37:12.400Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.401Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.402Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.402Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.403Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.378Z}"}
+{"time":"2026-12-21T08:37:12.408Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.409Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.413Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.419Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.420Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.425Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.426Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.427Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/notifications/read, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.410Z}"}
+{"time":"2026-12-21T08:37:12.447Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.448Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] API result: {success: true, hasData: true, articleCount: 0, message: undefined}"}
+{"time":"2026-12-21T08:37:12.450Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Mapped articles: 0"}
+{"time":"2026-12-21T08:37:12.450Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/notifications/read, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.452Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/preferences, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.452Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/notifications/read, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.456Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.464Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/notifications/read, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:12.466Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/notifications/read, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:12.517Z","engine":"playwright","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:12.710Z","engine":"playwright","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:12.872Z","engine":"playwright","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:12.884Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.777Z}"}
+{"time":"2026-12-21T08:37:12.886Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.779Z}"}
+{"time":"2026-12-21T08:37:12.899Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.896Z}"}
+{"time":"2026-12-21T08:37:13.007Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.013Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:12.900Z}"}
+{"time":"2026-12-21T08:37:13.019Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.077Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/auth/me, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.078Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/auth/me, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.078Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.079Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.080Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.004Z}"}
+{"time":"2026-12-21T08:37:13.080Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.081Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.101Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/health, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.099Z}"}
+{"time":"2026-12-21T08:37:13.103Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/users, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.100Z}"}
+{"time":"2026-12-21T08:37:13.105Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/groups, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.102Z}"}
+{"time":"2026-12-21T08:37:13.106Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.103Z}"}
+{"time":"2026-12-21T08:37:13.108Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.104Z}"}
+{"time":"2026-12-21T08:37:13.110Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.105Z}"}
+{"time":"2026-12-21T08:37:13.110Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.107Z}"}
+{"time":"2026-12-21T08:37:13.115Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/health, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.112Z}"}
+{"time":"2026-12-21T08:37:13.116Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/users, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.113Z}"}
+{"time":"2026-12-21T08:37:13.118Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/groups, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.114Z}"}
+{"time":"2026-12-21T08:37:13.120Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.115Z}"}
+{"time":"2026-12-21T08:37:13.121Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.115Z}"}
+{"time":"2026-12-21T08:37:13.123Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.116Z}"}
+{"time":"2026-12-21T08:37:13.131Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/preferences, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.156Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/health, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.161Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/groups, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.162Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.165Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.170Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/users, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.171Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.179Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.180Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/health, success: true, dataKeys: Array(4), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.180Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/groups, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.181Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.181Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.182Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/users, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.182Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.183Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.168Z}"}
+{"time":"2026-12-21T08:37:13.200Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:13.197Z}"}
+{"time":"2026-12-21T08:37:13.205Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/health, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.206Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.212Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.215Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/groups, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.216Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.220Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.220Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/preferences, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.221Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/users, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.232Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:13.233Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/health, success: true, dataKeys: Array(4), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.238Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.239Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.239Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/groups, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.240Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.241Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.241Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.242Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/users, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:13.243Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.143Z","engine":"playwright","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:16.307Z","engine":"playwright","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:16.367Z","engine":"playwright","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:16.381Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.285Z}"}
+{"time":"2026-12-21T08:37:16.382Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.285Z}"}
+{"time":"2026-12-21T08:37:16.383Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.286Z}"}
+{"time":"2026-12-21T08:37:16.384Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.287Z}"}
+{"time":"2026-12-21T08:37:16.384Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.299Z}"}
+{"time":"2026-12-21T08:37:16.394Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.395Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.307Z}"}
+{"time":"2026-12-21T08:37:16.396Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.409Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.410Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.411Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/auth/me, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.412Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.412Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.413Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/auth/me, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.413Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.414Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.415Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.429Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.322Z}"}
+{"time":"2026-12-21T08:37:16.429Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.430Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.336Z}"}
+{"time":"2026-12-21T08:37:16.430Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/preferences, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.431Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: {page: 1, limit: 4, category: undefined, search: undefined, status: published}"}
+{"time":"2026-12-21T08:37:16.431Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.368Z}"}
+{"time":"2026-12-21T08:37:16.432Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.369Z}"}
+{"time":"2026-12-21T08:37:16.433Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.370Z}"}
+{"time":"2026-12-21T08:37:16.434Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.371Z}"}
+{"time":"2026-12-21T08:37:16.435Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.372Z}"}
+{"time":"2026-12-21T08:37:16.435Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: {page: 1, limit: 4, category: undefined, search: undefined, status: published}"}
+{"time":"2026-12-21T08:37:16.436Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.377Z}"}
+{"time":"2026-12-21T08:37:16.436Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.377Z}"}
+{"time":"2026-12-21T08:37:16.437Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.378Z}"}
+{"time":"2026-12-21T08:37:16.438Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.379Z}"}
+{"time":"2026-12-21T08:37:16.438Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.380Z}"}
+{"time":"2026-12-21T08:37:16.439Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.474Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.475Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.476Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.496Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.497Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.498Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.498Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.499Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.500Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.501Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.502Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.503Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.503Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.456Z}"}
+{"time":"2026-12-21T08:37:16.504Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.504Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.505Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.507Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.508Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.509Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] API result: {success: true, hasData: true, articleCount: 0, message: undefined}"}
+{"time":"2026-12-21T08:37:16.509Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Mapped articles: 0"}
+{"time":"2026-12-21T08:37:16.510Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.510Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/notifications/read, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.462Z}"}
+{"time":"2026-12-21T08:37:16.511Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.511Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories?filterByUser=true, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.512Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?page=1&limit=4&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.512Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] API result: {success: true, hasData: true, articleCount: 0, message: undefined}"}
+{"time":"2026-12-21T08:37:16.513Z","engine":"playwright","type":"log","text":"[DEBUG NewsFeed] Mapped articles: 0"}
+{"time":"2026-12-21T08:37:16.513Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles?limit=10&status=published, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.514Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/notifications/read, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:16.464Z}"}
+{"time":"2026-12-21T08:37:16.525Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/preferences, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.526Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/notifications/read, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.526Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.527Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/notifications/read, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:16.528Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/notifications/read, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:16.529Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/notifications/read, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.173Z","engine":"playwright","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:17.315Z","engine":"playwright","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:17.498Z","engine":"playwright","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:17.516Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.454Z}"}
+{"time":"2026-12-21T08:37:17.517Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.456Z}"}
+{"time":"2026-12-21T08:37:17.518Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.519Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.483Z}"}
+{"time":"2026-12-21T08:37:17.519Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.520Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.489Z}"}
+{"time":"2026-12-21T08:37:17.520Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.521Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.522Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.493Z}"}
+{"time":"2026-12-21T08:37:17.522Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/auth/me, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.528Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.568Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/health, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.566Z}"}
+{"time":"2026-12-21T08:37:17.570Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/users, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.568Z}"}
+{"time":"2026-12-21T08:37:17.572Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/groups, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.568Z}"}
+{"time":"2026-12-21T08:37:17.573Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.569Z}"}
+{"time":"2026-12-21T08:37:17.574Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.570Z}"}
+{"time":"2026-12-21T08:37:17.575Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.571Z}"}
+{"time":"2026-12-21T08:37:17.576Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.571Z}"}
+{"time":"2026-12-21T08:37:17.578Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/health, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.576Z}"}
+{"time":"2026-12-21T08:37:17.579Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/users, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.576Z}"}
+{"time":"2026-12-21T08:37:17.581Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/groups, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.577Z}"}
+{"time":"2026-12-21T08:37:17.582Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/articles, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.578Z}"}
+{"time":"2026-12-21T08:37:17.584Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.579Z}"}
+{"time":"2026-12-21T08:37:17.585Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/url-categories, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.579Z}"}
+{"time":"2026-12-21T08:37:17.591Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/preferences, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.594Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/auth/me, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.596Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/health, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.597Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.611Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/groups, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.618Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.619Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.620Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.620Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/health, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.628Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/users, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.629Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.629Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.630Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.631Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/health, success: true, dataKeys: Array(4), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.631Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.632Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/groups, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.639Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/url-categories, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.640Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/articles, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.644Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.642Z}"}
+{"time":"2026-12-21T08:37:17.646Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/groups, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.652Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.653Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.653Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.654Z","engine":"playwright","type":"log","text":"[DEBUG] API Request: {url: http://127.0.0.1:3212/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:37:17.647Z}"}
+{"time":"2026-12-21T08:37:17.655Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/health, success: true, dataKeys: Array(4), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.655Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/users, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.659Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/users, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.660Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.674Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/groups, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.675Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/url-categories, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.675Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/articles, success: true, dataKeys: Array(2), hasArticles: true, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.678Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/settings, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.680Z","engine":"playwright","type":"log","text":"[DEBUG] API Response: {url: http://127.0.0.1:3212/api/preferences, status: 200, statusText: OK, ok: true}"}
+{"time":"2026-12-21T08:37:17.694Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/users, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.712Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:17.712Z","engine":"playwright","type":"log","text":"[DEBUG] API Response Data: {url: http://127.0.0.1:3212/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"}
+{"time":"2026-12-21T08:37:23.246Z","engine":"puppeteer","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:23.271Z","engine":"puppeteer","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:24.097Z","engine":"puppeteer","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:24.225Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:24.227Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:24.231Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:24.233Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:24.389Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:24.391Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:24.393Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:24.396Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:24.397Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:24.398Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:24.399Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:24.399Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.072Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.099Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.100Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.185Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: [object Object]"}
+{"time":"2026-12-21T08:37:25.187Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.188Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.190Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.191Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.193Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.194Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.199Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: [object Object]"}
+{"time":"2026-12-21T08:37:25.201Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.202Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.204Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.205Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.207Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.351Z","engine":"puppeteer","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:25.381Z","engine":"puppeteer","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:25.582Z","engine":"puppeteer","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:25.626Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.628Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.724Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.726Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.727Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.728Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.735Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.736Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.736Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.740Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.742Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.805Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.807Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.809Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.810Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.812Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.814Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.816Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.825Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.826Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.827Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.828Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.833Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.836Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.840Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.842Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.857Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.860Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.861Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.864Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.865Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.867Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.868Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.869Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.870Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.872Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.873Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.874Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.885Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.886Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.887Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.888Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.889Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.890Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.891Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.892Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.894Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.895Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.897Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.898Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.917Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:25.920Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.927Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.931Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:25.932Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.933Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.934Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.935Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.953Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:25.955Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.684Z","engine":"puppeteer","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:28.688Z","engine":"puppeteer","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:28.799Z","engine":"puppeteer","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:28.821Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.822Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.824Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.825Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.838Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.839Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.841Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.843Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.850Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.853Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.856Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.857Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.858Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.860Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.863Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.864Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.865Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.866Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.888Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.890Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.891Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.912Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: [object Object]"}
+{"time":"2026-12-21T08:37:28.912Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.914Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.915Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.916Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.918Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.920Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] Fetching articles with params: [object Object]"}
+{"time":"2026-12-21T08:37:28.921Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.922Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.923Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.925Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.927Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.930Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.939Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.944Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.945Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.947Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.948Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.951Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.953Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.954Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.957Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.959Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.960Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.961Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.962Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.964Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] API result: [object Object]"}
+{"time":"2026-12-21T08:37:28.965Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] Mapped articles: 0"}
+{"time":"2026-12-21T08:37:28.968Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.969Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.971Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.973Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.974Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.976Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.977Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.979Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.982Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.983Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.985Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.986Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] API result: [object Object]"}
+{"time":"2026-12-21T08:37:28.987Z","engine":"puppeteer","type":"log","text":"[DEBUG NewsFeed] Mapped articles: 0"}
+{"time":"2026-12-21T08:37:28.988Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:28.990Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.993Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:28.995Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:28.996Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:29.005Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:29.006Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:29.884Z","engine":"puppeteer","type":"debug","text":"[vite] connecting..."}
+{"time":"2026-12-21T08:37:29.961Z","engine":"puppeteer","type":"debug","text":"[vite] connected."}
+{"time":"2026-12-21T08:37:30.003Z","engine":"puppeteer","type":"info","text":"%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"}
+{"time":"2026-12-21T08:37:30.046Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.048Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.062Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.063Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.069Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.071Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.073Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.075Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.076Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.078Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.079Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.115Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.116Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.117Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.118Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.119Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.120Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.121Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.123Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.125Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.126Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.127Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.128Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.129Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.133Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.135Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.137Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.154Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.157Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.158Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.159Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.161Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.162Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.163Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.165Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.166Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.166Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.167Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.168Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.182Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.184Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.185Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.185Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.186Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.186Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.187Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Request: [object Object]"}
+{"time":"2026-12-21T08:37:30.187Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.188Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.189Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.202Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.243Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.244Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.245Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.246Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.261Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.262Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.263Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response: [object Object]"}
+{"time":"2026-12-21T08:37:30.279Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.299Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}
+{"time":"2026-12-21T08:37:30.300Z","engine":"puppeteer","type":"log","text":"[DEBUG] API Response Data: [object Object]"}

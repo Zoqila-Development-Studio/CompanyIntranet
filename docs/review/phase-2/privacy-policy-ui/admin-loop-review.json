@@ -1,0 +1,111 @@
+{
+  "scene": "admin-desktop",
+  "frames": 4,
+  "engines": {
+    "playwright": 2,
+    "puppeteer": 2
+  },
+  "nonblank": true,
+  "consoleErrors": 0,
+  "geometryChecks": [
+    {
+      "scene": "admin",
+      "engine": "playwright",
+      "index": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "documentWidth": 1440,
+      "dialogWidth": 768,
+      "target": {
+        "top": 505.25,
+        "bottom": 545.25,
+        "left": 505.859375,
+        "right": 762.859375
+      },
+      "enabled": true,
+      "fallback": false,
+      "mandatory": false,
+      "override": "private",
+      "disabled": false,
+      "bodyBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "scene": "admin",
+      "engine": "playwright",
+      "index": 2,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "documentWidth": 1440,
+      "dialogWidth": 768,
+      "target": {
+        "top": 505.25,
+        "bottom": 545.25,
+        "left": 505.859375,
+        "right": 762.859375
+      },
+      "enabled": true,
+      "fallback": false,
+      "mandatory": false,
+      "override": "private",
+      "disabled": false,
+      "bodyBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "scene": "admin",
+      "engine": "puppeteer",
+      "index": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "documentWidth": 1440,
+      "dialogWidth": 768,
+      "target": {
+        "top": 505.25,
+        "bottom": 545.25,
+        "left": 505.859375,
+        "right": 762.859375
+      },
+      "enabled": true,
+      "fallback": false,
+      "mandatory": false,
+      "override": "private",
+      "disabled": false,
+      "bodyBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "scene": "admin",
+      "engine": "puppeteer",
+      "index": 2,
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "documentWidth": 1440,
+      "dialogWidth": 768,
+      "target": {
+        "top": 505.25,
+        "bottom": 545.25,
+        "left": 505.859375,
+        "right": 762.859375
+      },
+      "enabled": true,
+      "fallback": false,
+      "mandatory": false,
+      "override": "private",
+      "disabled": false,
+      "bodyBackground": "rgb(255, 255, 255)"
+    }
+  ],
+  "framesSha256": {
+    "playwright-loop-01.png": "e32551094a574164fdb054cbdd3ed4d5dca990748a441aa90c7f3074525423c4",
+    "playwright-loop-02.png": "e32551094a574164fdb054cbdd3ed4d5dca990748a441aa90c7f3074525423c4",
+    "puppeteer-loop-01.png": "e32551094a574164fdb054cbdd3ed4d5dca990748a441aa90c7f3074525423c4",
+    "puppeteer-loop-02.png": "e32551094a574164fdb054cbdd3ed4d5dca990748a441aa90c7f3074525423c4"
+  },
+  "visuallyReviewed": true
+}

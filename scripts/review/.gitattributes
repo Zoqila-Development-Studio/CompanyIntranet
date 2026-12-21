@@ -8,3 +8,5 @@ quota-browser.mjs -text
 year-rounding-workspace.mjs -text
 privacy-search-acceptance.cjs -text
 privacy-search-fix-acceptance.cjs -text
+privacy-policy-ui.mjs -text
+privacy-occurrence-edit-acceptance.cjs -text
