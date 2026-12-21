@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "c69be80",
+  "registeredModelTests": 57,
+  "reportCoreExitCode": 0,
+  "typeScriptExitCode": 0,
+  "viteExitCode": 0,
+  "backendAcceptance": "47b8493:19 independent +246 booking/2 auth; backend blobs unchanged by print/docs integration",
+  "files": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "models.txt": "d7a776f3c772c70ab8a0da6b5855fed0ce686693142f939bbcd4da6cfe92825e",
+    "report-core.txt": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c",
+    "results.json": "3b6ce4518d32dc606fe38c5b9598de4a45c35d48df11fee7708204e13a0e8c62",
+    "typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vite.txt": "a8514b4ae8aa6af9e749be0c5ef7cc7a622c10f972061c02c35db4172633dae6"
+  }
+}

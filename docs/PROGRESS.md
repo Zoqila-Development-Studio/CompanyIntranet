@@ -226,3 +226,9 @@ Current gate:59 capabilities,12 verified,37 in progress,seven pending,three bloc
 drift/snapshot suitability and approved stable owner/anonymous/custom-Email mapping
 remain the three external dependencies. Independent work continues. Draft feature
 PRs remain unmerged; production/cutover unchanged by this batch.
+
+At c69be80, integrated generated-report core synchronisation, all57 registered
+frontend models (including the five print models), TypeScript and the separate
+Vite production build pass. [Exact commands and logs](review/phase-2/integrated-print-privacy/manifest.json).
+This is Phase2 integration evidence; the combined Whiteboards/Quick Access
+preview's six actual smoke checks do not replace its next full coexistence run.
