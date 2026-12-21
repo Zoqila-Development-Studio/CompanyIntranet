@@ -62,7 +62,7 @@ export default function QuickAccessSettings({ company = false }: { company?: boo
     <CardContent className="space-y-4">
       {data.loading ? <p role="status">Loading shortcuts...</p> : data.error ? <div><p role="alert" className="text-sm text-destructive">{data.error}</p><Button variant="outline" className="mt-3" onClick={() => void data.reload()}>Retry loading shortcuts</Button></div> : <>
         <p className="text-sm text-muted-foreground">{inherited ? (company ? "Currently using automatic resource ordering." : "Currently using company defaults.") : "Currently using a saved custom selection."} Leave all choices empty and save to hide Quick Access.</p>
-        <fieldset disabled={saving} className="space-y-3">
+        <fieldset disabled={saving} className="min-w-0 space-y-3">
           <legend className="sr-only">Ordered Quick Access shortcuts</legend>
           {[0, 1, 2].map(index => <div key={index} className="space-y-1.5">
             <Label htmlFor={`${prefix}-${index}`}>Shortcut {index + 1}</Label>
