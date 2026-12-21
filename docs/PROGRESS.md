@@ -253,3 +253,11 @@ negative control and consumer inventories pass. [Evidence](review/settings-priva
 The combined preview's additional Boardroom route-logo consumer is also covered
 by the inventory. The owned preview API was refreshed to serve this correction;
 no unrelated service, production setting or rate limit changed.
+
+Qualified incoming calendar URL selection is now integrated without replacing
+the newer privacy form: explicit native stable IDs and native/source-style
+dates/views override saved defaults after current-resource validation. Browser
+Back restores incoming selection. Eleven models, eleven actual groups and
+eight repeated desktop/tablet frames pass, with separate TypeScript/Vite.
+[URL subset evidence](review/phase-2/calendar-url-native.md) states UUID/strict-date
+and permission adaptations; broader CAL-04 remains in progress.
