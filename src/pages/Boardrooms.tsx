@@ -85,6 +85,7 @@ export default function Boardrooms({
   adminView,
 }: { adminView?: "rooms" | "reports" | "approvals" } = {}) {
   const { user } = useAuth();
+  const entryDrafts = useRef<Record<string, Record<string, string>>>({});
   const location = useLocation();
   const calendarLinkKey = adminView ? "" : location.key;
   const calendarLinkSearch = adminView ? "" : location.search;
@@ -493,6 +494,7 @@ export default function Boardrooms({
   ) => {
     setPreserveSchedule(true);
     setEditing(null);
+    entryDrafts.current = {};
     const room =
       target ||
       bookableRooms.find((r) => r.id === selected?.id) ||
@@ -1207,9 +1209,11 @@ export default function Boardrooms({
                       previousRange.current = range.normal;
                       setAllDay(range.allDay);
                     }
+                    entryDrafts.current[form.room_id] = { ...form.fields };
                     setForm({
                       ...form,
                       room_id: e.target.value,
+                      fields: entryDrafts.current[e.target.value] || entryFieldDefaults(room?.policy.customFields),
                       ...(range ? { start: range.start, end: range.end } : {}),
                     });
                     setAdditionalRooms([]);
