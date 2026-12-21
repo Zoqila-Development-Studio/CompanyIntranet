@@ -234,11 +234,22 @@ This is Phase2 integration evidence; the combined Whiteboards/Quick Access
 preview's six actual smoke checks do not replace its next full coexistence run.
 
 The fresh combined [748813d checkpoint](review/integration/quick-access-checkpoint.md)
-now passes all255 registered backend tests (246booking,sevenWhiteboards,twoauth),
+now passes all 255 registered backend tests (246 booking, seven Whiteboards, two auth),
 62 frontend models, generated report-core synchronisation and separately run
 TypeScript/Vite checks. All tracked source/test/package fingerprints remain
 unchanged; migrations use a new owned loopback database. Existing user preview
 data and the main Whiteboards checkout remain preserved. Quick Access is in
 [draft PR19](https://github.com/Zoqila-Development-Studio/CompanyIntranet/pull/19);
 signature images in [draft PR18](https://github.com/Zoqila-Development-Studio/CompanyIntranet/pull/18).
-No feature merge, deployment or cutover ran. Broad MRBS gate remains12/59verified.
+No feature merge, deployment or cutover ran. Broad MRBS gate remains 12/59 verified.
+
+
+The independent settings audit found a pre-existing public-read configuration
+leak. A scoped correction now exposes only an explicit public-key allowlist;
+private/unknown keys remain excluded while existing administrator mail routes
+remain intact. Eight actual route/current-user/MariaDB groups, a baseline
+negative control and consumer inventories pass. [Evidence](review/settings-privacy/README.md),
+[draft PR20](https://github.com/Zoqila-Development-Studio/CompanyIntranet/pull/20).
+The combined preview's additional Boardroom route-logo consumer is also covered
+by the inventory. The owned preview API was refreshed to serve this correction;
+no unrelated service, production setting or rate limit changed.
