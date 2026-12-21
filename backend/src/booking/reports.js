@@ -208,9 +208,22 @@ async function renderReport(res, config, data, { title = "Boardroom booking repo
           : "Detailed reservations. Dates use each area's timezone.",
       );
     for (const row of exportRows) {
-      doc.moveDown().fontSize(10);
-      for (const key of config.columns)
-        doc.text(`${heading(key)}: ${String(report.cell(row, key))}`);
+      doc.fontSize(10);
+      const text = config.columns
+        .map((key) => `${heading(key)}: ${String(report.cell(row, key))}`)
+        .join("\n");
+      const width = doc.page.width - doc.page.margins.left - doc.page.margins.right;
+      const height = doc.heightOfString(text, { width });
+      const bottom = doc.page.height - doc.page.margins.bottom;
+      // Keep an ordinary reservation together. A description taller than a
+      // whole page must still flow naturally instead of creating blank pages.
+      if (
+        height <= bottom - doc.page.margins.top &&
+        doc.y + doc.currentLineHeight(true) + height > bottom
+      )
+        doc.addPage();
+      else doc.moveDown();
+      doc.text(text, { width });
     }
     doc.end();
     return;
