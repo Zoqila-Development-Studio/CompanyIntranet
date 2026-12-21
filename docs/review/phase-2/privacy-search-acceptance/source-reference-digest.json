@@ -1,0 +1,13 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "purpose": "Read-only static source contract evidence; no source handler execution",
+  "files": {
+    "web/areadefaults.inc.php": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6",
+    "web/edit_entry_handler.php": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+    "web/edit_entry.php": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e",
+    "web/functions.inc": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+    "web/search.php": "0229cbd8d8cb3856b8423fbcb891a7e808d4e1b89c9c1cc6906ae8fdaec68131",
+    "web/view_entry.php": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e",
+    "web/lib/MRBS/ICalendar/Event.php": "c95204af1530413c40f664015f12865b78adf03b584609aa143d7660628462da"
+  }
+}

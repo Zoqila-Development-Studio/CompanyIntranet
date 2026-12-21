@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "types:supabase": "npx supabase gen types typescript --project-id $SUPABASE_PROJECT_ID > src/types/supabase.ts",
     "check:booking-report-core": "node scripts/review/sync-report-table.mjs --check",
-    "test:booking-models": "node --experimental-strip-types --test scripts/review/booking-calendar.test.ts scripts/review/resolution-models.test.ts scripts/review/booking-year.test.ts scripts/review/slot-rounding-models.test.ts scripts/review/report-table.test.ts"
+    "test:booking-models": "node --experimental-strip-types --test scripts/review/booking-calendar.test.ts scripts/review/resolution-models.test.ts scripts/review/booking-year.test.ts scripts/review/slot-rounding-models.test.ts scripts/review/report-table.test.ts scripts/review/booking-calendar-print.test.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

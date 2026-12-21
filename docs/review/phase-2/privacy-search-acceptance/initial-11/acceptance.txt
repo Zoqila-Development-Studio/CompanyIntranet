@@ -1,0 +1,183 @@
+TAP version 13
+# Subtest: actual private direct/list access follows owner/detail/manage/admin grants; hidden fields remain owner/manager-only
+ok 1 - actual private direct/list access follows owner/detail/manage/admin grants; hidden fields remain owner/manager-only
+  ---
+  duration_ms: 809.2233
+  ...
+# Subtest: private title/notes/type/owner/custom filters do not become calendar/report search oracles
+ok 2 - private title/notes/type/owner/custom filters do not become calendar/report search oracles
+  ---
+  duration_ms: 354.1271
+  ...
+# Subtest: authorised employee search finds title, notes, type and persisted organiser identity within area-local dates
+ok 3 - authorised employee search finds title, notes, type and persisted organiser identity within area-local dates
+  ---
+  duration_ms: 101.8908
+  ...
+# Subtest: all six actual report formats redact before projection/export; parsed XLSX and emitted PDF text contain Busy without private content
+ok 4 - all six actual report formats redact before projection/export; parsed XLSX and emitted PDF text contain Busy without private content
+  ---
+  duration_ms: 270.3593
+  ...
+# Subtest: same JWT group removal changes details, custom filters and report/calendar export immediately
+ok 5 - same JWT group removal changes details, custom filters and report/calendar export immediately
+  ---
+  duration_ms: 95.2427
+  ...
+# Subtest: area and room restrictions are both required; grants are not trusted from the token or inferred from editor role
+ok 6 - area and room restrictions are both required; grants are not trusted from the token or inferred from editor role
+  ---
+  duration_ms: 99.8374
+  ...
+# Subtest: calendar subscription resolves current detail and availability groups, revocation and account status on every request
+ok 7 - calendar subscription resolves current detail and availability groups, revocation and account status on every request
+  ---
+  duration_ms: 147.0466
+  ...
+# Subtest: direct private booking writes/approvals and management endpoints remain denied without ownership or explicit permission
+ok 8 - direct private booking writes/approvals and management endpoints remain denied without ownership or explicit permission
+  ---
+  duration_ms: 128.9236
+  ...
+# Subtest: MRBS mandatory privacy truth table must preserve forced-public default and enabled-mode administrator choice
+not ok 9 - MRBS mandatory privacy truth table must preserve forced-public default and enabled-mode administrator choice
+  ---
+  duration_ms: 143.048
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\privacy-search-acceptance.cjs:634:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+          case: 'employee optional false default explicit true',
+          private: true
+        },
+    ...
+          case: 'employee mandatory false default explicit true',
+    +     private: true
+    -     private: false
+        },
+        {
+          case: 'employee mandatory false default explicit false',
+    +     private: true
+    -     private: false
+        },
+        {
+          case: 'admin mandatory true default explicit false',
+    +     private: true
+    -     private: false
+        },
+        {
+          case: 'admin mandatory false default explicit true',
+          private: true
+        }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      case: 'employee optional false default explicit true'
+      private: true
+    1:
+      case: 'employee optional true default explicit false'
+      private: false
+    2:
+      case: 'employee mandatory true default explicit false'
+      private: true
+    3:
+      case: 'employee mandatory false default explicit true'
+      private: false
+    4:
+      case: 'employee mandatory false default explicit false'
+      private: false
+    5:
+      case: 'admin mandatory true default explicit false'
+      private: false
+    6:
+      case: 'admin mandatory false default explicit true'
+      private: true
+  actual:
+    0:
+      case: 'employee optional false default explicit true'
+      private: true
+    1:
+      case: 'employee optional true default explicit false'
+      private: false
+    2:
+      case: 'employee mandatory true default explicit false'
+      private: true
+    3:
+      case: 'employee mandatory false default explicit true'
+      private: true
+    4:
+      case: 'employee mandatory false default explicit false'
+      private: true
+    5:
+      case: 'admin mandatory true default explicit false'
+      private: true
+    6:
+      case: 'admin mandatory false default explicit true'
+      private: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\scripts\review\privacy-search-acceptance.cjs:711:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: authorised employee search must match stored visible custom-field values just as pinned MRBS character-field search does
+not ok 10 - authorised employee search must match stored visible custom-field values just as pinned MRBS character-field search does
+  ---
+  duration_ms: 65.7041
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\privacy-search-acceptance.cjs:717:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Visible character custom field is omitted from employee search
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\scripts\review\privacy-search-acceptance.cjs:730:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: MRBS private_enabled has a native configurable equivalent rather than being silently dropped
+not ok 11 - MRBS private_enabled has a native configurable equivalent rather than being silently dropped
+  ---
+  duration_ms: 12.9765
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\privacy-search-acceptance.cjs:737:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    No native private_enabled equivalent: : Unrecognized key(s) in object: 'privateEnabled'
+    
+    400 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\scripts\review\privacy-search-acceptance.cjs:748:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 8
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6064.6145

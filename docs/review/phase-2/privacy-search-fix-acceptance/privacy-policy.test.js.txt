@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: all 32 MRBS enabled/mandatory/default/administrator/submission cases persist the source flag
+ok 1 - all 32 MRBS enabled/mandatory/default/administrator/submission cases persist the source flag
+  ---
+  duration_ms: 414.7475
+  ...
+# Subtest: native omitted settings retain employee choice and an explicit manager can override the mandatory default
+ok 2 - native omitted settings retain employee choice and an explicit manager can override the mandatory default
+  ---
+  duration_ms: 19.286
+  ...
+# Subtest: changing an effective override preserves raw privacy and does not grant booking detail access
+ok 3 - changing an effective override preserves raw privacy and does not grant booking detail access
+  ---
+  duration_ms: 19.0556
+  ...
+# Subtest: preserved recurrence edits apply the current mandatory-public rule to all occurrences
+ok 4 - preserved recurrence edits apply the current mandatory-public rule to all occurrences
+  ---
+  duration_ms: 31.2137
+  ...
+# Subtest: employee search includes permitted custom values after redaction and excludes hidden/internal values
+ok 5 - employee search includes permitted custom values after redaction and excludes hidden/internal values
+  ---
+  duration_ms: 1314.948
+  ...
+# Subtest: MRBS area import maps privacy enabled explicitly, including string zero and the source disabled default
+ok 6 - MRBS area import maps privacy enabled explicitly, including string zero and the source disabled default
+  ---
+  duration_ms: 3.4596
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2339.7384

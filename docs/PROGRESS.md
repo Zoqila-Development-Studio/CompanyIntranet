@@ -1,6 +1,6 @@
 # CompanyIntranet delivery checklist
 
-Last reviewed: 2026-12-15. The goal remains **active**. The user-authorized Phase 1/Excalidraw release is deployed to the portal; booking, MRBS import/cutover and feature-PR merges remain excluded. All three PRs are open drafts and unmerged. A temporary local integration worktree combines the features for verification. Existing untracked local files and runtime PID changes remain preserved. The detailed [MRBS matrix](boardroom/PARITY.md) remains the full Phase 2 backlog.
+Last reviewed: 2026-12-21. The goal remains **active**. The user-authorized Phase 1/Excalidraw release is deployed to the portal; booking, MRBS import/cutover and feature-PR merges remain excluded. All three PRs are open drafts and unmerged. A temporary local integration worktree combines the features for verification. Existing untracked local files and runtime PID changes remain preserved. The detailed [MRBS matrix](boardroom/PARITY.md) remains the full Phase 2 backlog.
 
 | Condition | Current evidence | Status / next action |
 |---|---|---|
@@ -189,3 +189,40 @@ The [full59-row audit](review/phase-2/remaining-parity-audit.md) assigns every c
 Additional user requests are tracked separately: fix/signature-image-previews corrects hard-coded localhost image previews and copied-HTML URLs; feat/quick-access-preferences adds company defaults and personal overrides without expanding resource access. Neither change is a substitute for MRBS parity. A separate local-preview checkout combines current Phase2 and Phase3 plus the signature fix, served at localhost5210/API3210 against company_intranet_local_preview; no verification suite uses that user-preview database. Production and cutover remain unchanged.
 
 Gate remains59 capabilities:12 verified,36 in progress,eight pending,three blocked (47 unresolved). The audit does not close rows from code alone. Current production drift, representative snapshot suitability and approved stable owner/anonymous/custom-Email mapping remain the three external blockers; all other independent work continues. Feature PRs remain draft and unmerged.
+
+
+## December21 print and privacy/search acceptance
+
+Phase2 integrates reversible Day/Week/Month/Year printing, including read-only
+interval labels and repeated Year headings. [Print evidence](review/phase-2/calendar-print-native.md)
+qualifies five model groups, nine actual browser groups, eight repeated desktop/tablet
+frames and six PDFs/30 visually inspected pages. CAL-03 moves from pending to in
+progress; focus restoration, wider keyboard flows, RTL and screen-reader work remain.
+The new print model runner is registered in the main frontend model command.
+
+The independent privacy/search batch first preserved nine passes and three real
+failures at75e5593. The lead corrected enabled/mandatory/default semantics,
+read-only display overrides and permitted custom-value search. [Fixed acceptance](review/phase-2/privacy-search-fix-acceptance.md)
+then passes19 independent real-route tests and246 booking plus2 authentication
+registered tests at47b8493, with exact source fingerprints and owned-fixture cleanup.
+[Executed pinned source branches/helpers/import parser](review/phase-2/privacy-source-readonly.md)
+confirm separate interactive-save/import rules and non-destructive overrides; this
+is explicitly not full authenticated-handler E2E. Native updated UI/editor verification
+and associative-choice labels remain actionable under BOOK-05/06. Original failures
+remain intact. The shared transaction locks and native availability/detail grants
+are preserved; no schema migration is introduced.
+
+The signature image fix has eight actual upload/save/clipboard/profile checks and
+eight repeated desktop/phone frames, with separate TypeScript/Vite checks. Quick
+Access has company defaults in Admin URLs and personal override/reset in Profile,
+retaining current resource permissions. The separate user preview atlocalhost5210
+now combines both; six actual preview coexistence checks pass without writes to
+user data. Its owned API3210 and private local environment remain independent of
+all acceptance databases. An initial stale Vite source cache and missing preview
+API-origin environment after restart were corrected; fresh actual screens now pass.
+
+Current gate:59 capabilities,12 verified,37 in progress,seven pending,three blocked
+(47 unresolved). No broad row is closed from partial evidence. Current production
+drift/snapshot suitability and approved stable owner/anonymous/custom-Email mapping
+remain the three external dependencies. Independent work continues. Draft feature
+PRs remain unmerged; production/cutover unchanged by this batch.

@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: Reserved-name custom columns and filters require own values rather than inherited functions
+ok 1 - Reserved-name custom columns and filters require own values rather than inherited functions
+  ---
+  duration_ms: 115.0325
+  ...
+# Subtest: Strict table inputs reject unknown/internal columns, duplicate/oversized orders, summary and calendar misuse
+ok 2 - Strict table inputs reject unknown/internal columns, duplicate/oversized orders, summary and calendar misuse
+  ---
+  duration_ms: 2.5537
+  ...
+# Subtest: No table options preserves form output and original summary, while table rows project only visible fields
+ok 3 - No table options preserves form output and original summary, while table rows project only visible fields
+  ---
+  duration_ms: 863.7071
+  ...
+# Subtest: Source smart terms, quoted phrases, literal regex and normalization operate on redacted original columns
+ok 4 - Source smart terms, quoted phrases, literal regex and normalization operate on redacted original columns
+  ---
+  duration_ms: 1718.3662
+  ...
+# Subtest: Current authorised table output is identical across JSON CSV XLSX PDF and escaped HTML
+ok 5 - Current authorised table output is identical across JSON CSV XLSX PDF and escaped HTML
+  ---
+  duration_ms: 862.5969
+  ...
+# Subtest: Server table filtering composes with form filters and cannot broaden permitted rooms
+ok 6 - Server table filtering composes with form filters and cannot broaden permitted rooms
+  ---
+  duration_ms: 505.5864
+  ...
+# Subtest: Same JWT detail-grant removal removes private/search/custom oracles in every table format
+ok 7 - Same JWT detail-grant removal removes private/search/custom oracles in every table format
+  ---
+  duration_ms: 1623.5407
+  ...
+# Subtest: Same JWT group removal removes records before search/order/projection in all formats
+ok 8 - Same JWT group removal removes records before search/order/projection in all formats
+  ---
+  duration_ms: 775.7602
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8551.2111

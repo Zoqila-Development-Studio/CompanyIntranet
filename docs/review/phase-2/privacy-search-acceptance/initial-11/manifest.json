@@ -1,0 +1,45 @@
+{
+  "commit": "75e5593bfe295b4fec466a0f74025fd98cd2916c",
+  "startedUtc": "2026-12-21T07:56:47.903555+00:00",
+  "commands": [
+    {
+      "name": "native",
+      "command": [
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+        "--env-file=C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\privacy-search-acceptance.env",
+        "backend/src/database/migrate.js"
+      ],
+      "exitCode": 0,
+      "log": "migration-native.txt"
+    },
+    {
+      "name": "booking",
+      "command": [
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+        "--env-file=C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\privacy-search-acceptance.env",
+        "backend/src/booking/migrate.js"
+      ],
+      "exitCode": 0,
+      "log": "migration-booking.txt"
+    }
+  ],
+  "productionRequests": 0,
+  "command": [
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+    "--env-file=C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\privacy-search-acceptance.env",
+    "--test",
+    "--test-concurrency=1",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\privacy-search-acceptance.cjs"
+  ],
+  "exitCode": 1,
+  "metrics": {
+    "tests": 11,
+    "pass": 8,
+    "fail": 3,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "scriptSha256": "34a84086daae2bb716cb91dff6495c9de7142e6350bbfeca42d87250a0b5e7d3",
+  "completedUtc": "2026-12-21T07:56:55.674450+00:00"
+}

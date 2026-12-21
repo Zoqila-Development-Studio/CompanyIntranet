@@ -6,3 +6,5 @@ year-rounding-workspace.mjs -text
 quota-acceptance.cjs -text
 quota-browser.mjs -text
 year-rounding-workspace.mjs -text
+privacy-search-acceptance.cjs -text
+privacy-search-fix-acceptance.cjs -text

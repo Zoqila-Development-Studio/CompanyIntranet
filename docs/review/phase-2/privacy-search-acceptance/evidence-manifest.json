@@ -1,0 +1,27 @@
+{
+  "commit": "75e5593bfe295b4fec466a0f74025fd98cd2916c",
+  "result": "incomplete; genuine assertions remain failing",
+  "tests": {
+    "tests": 12,
+    "pass": 9,
+    "fail": 3,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "runtimeExitCode": 1,
+  "productionRequests": 0,
+  "files": {
+    "acceptance.txt": "412ccd87f1593cfe616958c12d20916f0e6cee725d5809a04af3d65337ff9fbb",
+    "manifest.json": "df56b8afd5a3241550fde133d093f005a687c73c79757496f07ae9626197fb70",
+    "source-cleanup-manifest.json": "2cf00505dd80467f3aa9b02968279c73f13745a1d4ecf1419d3cde277f148464",
+    "source-reference-digest.json": "59ad5e7a3e9853a37d1e7e82f0b3993deea5c2c616afd4871f85835e77be864c",
+    "initial-11/acceptance-harness.cjs": "34a84086daae2bb716cb91dff6495c9de7142e6350bbfeca42d87250a0b5e7d3",
+    "initial-11/acceptance.txt": "0e0ab0539fd17d367488a0c4d40b0f0ba98bcb87c0f2c242988efafbe6c436d2",
+    "initial-11/manifest.json": "5f2ac7d8369969af0216d4fc584409ceebc964a46981c4b190510758c56f361a",
+    "initial-11/migration-booking.txt": "a7310fde8f7d95061f29f687e02d83214d3cd3719d5fed622a75cfe02978734a",
+    "initial-11/migration-native.txt": "1b1b8baa7664c1fc1f822654d672e06529a8ca4eadb6edd78ca10507cc183423",
+    "initial-11/source-cleanup-manifest.json": "975a1c387c1a45455bc92367200c832cb2eec53ce2d51a3529b8f31389805afa",
+    "../../../../scripts/review/privacy-search-acceptance.cjs": "6cfdc35de9e7c439deae9e6b51fd182574d62784c1a6ae850a7b68ae39544e9e"
+  }
+}

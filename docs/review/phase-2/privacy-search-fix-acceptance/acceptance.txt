@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: actual private direct/list access follows owner/detail/manage/admin grants; hidden fields remain owner/manager-only
+ok 1 - actual private direct/list access follows owner/detail/manage/admin grants; hidden fields remain owner/manager-only
+  ---
+  duration_ms: 816.294
+  ...
+# Subtest: private title/notes/type/owner/custom filters do not become calendar/report search oracles
+ok 2 - private title/notes/type/owner/custom filters do not become calendar/report search oracles
+  ---
+  duration_ms: 355.3906
+  ...
+# Subtest: authorised employee search finds title, notes, type and persisted organiser identity within area-local dates
+ok 3 - authorised employee search finds title, notes, type and persisted organiser identity within area-local dates
+  ---
+  duration_ms: 113.9333
+  ...
+# Subtest: all six actual report formats redact before projection/export; parsed XLSX and emitted PDF text contain Busy without private content
+ok 4 - all six actual report formats redact before projection/export; parsed XLSX and emitted PDF text contain Busy without private content
+  ---
+  duration_ms: 293.5819
+  ...
+# Subtest: same JWT group removal changes details, custom filters and report/calendar export immediately
+ok 5 - same JWT group removal changes details, custom filters and report/calendar export immediately
+  ---
+  duration_ms: 116.8344
+  ...
+# Subtest: area and room restrictions are both required; grants are not trusted from the token or inferred from editor role
+ok 6 - area and room restrictions are both required; grants are not trusted from the token or inferred from editor role
+  ---
+  duration_ms: 106.7984
+  ...
+# Subtest: calendar subscription resolves current detail and availability groups, revocation and account status on every request
+ok 7 - calendar subscription resolves current detail and availability groups, revocation and account status on every request
+  ---
+  duration_ms: 121.9345
+  ...
+# Subtest: direct private booking writes/approvals and management endpoints remain denied without ownership or explicit permission
+ok 8 - direct private booking writes/approvals and management endpoints remain denied without ownership or explicit permission
+  ---
+  duration_ms: 130.9923
+  ...
+# Subtest: MRBS mandatory privacy truth table must preserve forced-public default and enabled-mode administrator choice
+ok 9 - MRBS mandatory privacy truth table must preserve forced-public default and enabled-mode administrator choice
+  ---
+  duration_ms: 153.6943
+  ...
+# Subtest: authorised employee search must match stored visible custom-field values just as pinned MRBS character-field search does
+ok 10 - authorised employee search must match stored visible custom-field values just as pinned MRBS character-field search does
+  ---
+  duration_ms: 63.37
+  ...
+# Subtest: private_override is accepted and round-trips through area policy API for all three values
+ok 11 - private_override is accepted and round-trips through area policy API for all three values
+  ---
+  duration_ms: 123.3915
+  ...
+# Subtest: MRBS private_enabled has a native configurable equivalent rather than being silently dropped
+ok 12 - MRBS private_enabled has a native configurable equivalent rather than being silently dropped
+  ---
+  duration_ms: 10.2805
+  ...
+# Subtest: existing-entry override is read-only: effective direct/report/feed privacy changes while persisted flags and reservation revisions stay unchanged
+ok 13 - existing-entry override is read-only: effective direct/report/feed privacy changes while persisted flags and reservation revisions stay unchanged
+  ---
+  duration_ms: 2085.1832
+  ...
+# Subtest: disabled privacy mode applies mandatory/default rules identically to employees, explicit room managers and administrators
+ok 14 - disabled privacy mode applies mandatory/default rules identically to employees, explicit room managers and administrators
+  ---
+  duration_ms: 229.8964
+  ...
+# Subtest: preserved-series employee edits obey the current mandatory default in both directions without replacing dates or owners
+ok 15 - preserved-series employee edits obey the current mandatory default in both directions without replacing dates or owners
+  ---
+  duration_ms: 172.1301
+  ...
+# Subtest: enabled mandatory privacy permits an explicitly granted room manager to choose public for another owner, and revocation denies further series edits
+ok 16 - enabled mandatory privacy permits an explicitly granted room manager to choose public for another owner, and revocation denies further series edits
+  ---
+  duration_ms: 91.096
+  ...
+# Subtest: visible custom search indexes values, never field keys or currently hidden values, with same-session detail revocation
+ok 17 - visible custom search indexes values, never field keys or currently hidden values, with same-session detail revocation
+  ---
+  duration_ms: 262.3926
+  ...
+# Subtest: manager iCalendar import preserves source CLASS flags independently of editor privacy settings; overrides affect read-time privacy only
+ok 18 - manager iCalendar import preserves source CLASS flags independently of editor privacy settings; overrides affect read-time privacy only
+  ---
+  duration_ms: 1030.8954
+  ...
+# Subtest: MRBS data migration retains raw entry privacy bits and imports disabled/enforced privacy settings without rewriting historical flags
+ok 19 - MRBS data migration retains raw entry privacy bits and imports disabled/enforced privacy settings without rewriting historical flags
+  ---
+  duration_ms: 68.6126
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10273.8384
