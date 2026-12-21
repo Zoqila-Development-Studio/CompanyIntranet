@@ -1,0 +1,15 @@
+{
+  "nodeVersion": "v22.12.0",
+  "mariadbVersion": "12.2.2-MariaDB",
+  "databaseName": "company_intranet_quota_independent_test",
+  "port": 3317,
+  "actors": {
+    "total": 6,
+    "active": "0"
+  },
+  "areas": {
+    "total": 35,
+    "unrestricted": "0"
+  },
+  "productionRequests": 0
+}

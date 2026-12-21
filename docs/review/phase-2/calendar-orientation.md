@@ -1,0 +1,32 @@
+# MRBS timetable orientation and labels
+
+Booking runtime `142f3b4` adds the optional MRBS time-across-the-top timetable to the native calendar. Day has a row for each authorised room; single-room Week has a row for each visible date. Areas keep independent orientation, including mixed-area Day views. Traditional time-down-the-side calendars remain the default. Phones retain the compact agenda and tablets scroll inside the timetable.
+
+Admin Panel → Boardroom → Room setup now exposes the area orientation. Global calendar settings provide a default for **new areas only**, slot start/end labels, row labels on both sides and column labels at both ends. Opening the new-area form loads the current default; an explicit open draft survives a later default change. Server-side area creation snapshots an omitted orientation, preserves an explicit false value and rejects room-level/global booking-policy orientation overrides. Configuration changes retain existing admin-only permissions, revision checks and audit history. No schema or dependency change is required for this batch.
+
+Both orientations use the same authorised lanes, actual UTC interval geometry and room-locked booking writes. Mouse/pen selection follows the time axis, including atomic multi-room Day selection and daily recurring Week selection. Left/Right keyboard controls resize horizontal bookings; Up/Down remains available in the traditional view. Resizes clamp to adjacent bookings and retain the confirmed reservation until the server acknowledges the change. Failure/retry and stale revision/group checks use the existing write path. Changing orientation during an active gesture cancels the old coordinates and suppresses the release click; a fresh pointer-down starts a new deliberate interaction. Private reservations remain Busy with reserved times only.
+
+## Pinned comparison
+
+The local MRBS 1.13.2 baseline is pinned at `87e8b90a77554915cf0386fae1abd343e01969b3`. Source references: `web/areadefaults.inc.php`, `CalendarMultislotDay.php`, `CalendarMultislotWeek.php`, `CalendarMultidayMultiroom.php`, `CalendarMonthOneRoom.php`, `functions.inc` (`mrbsAddArea`) and `js/resizable.js.php`.
+
+Thirteen real browser comparisons exercise both axes, time spans, Day multi-room selection, Week daily recurrence, slot end labels, duplicate labels, All-room Week/Month and new-area defaults. The source's All-room Week/Month renders weekday and date in two separate header rows; the native matrix combines them in one cell and repeats the complete heading at the footer. Single-room Month ignores the day/week header-repeat settings in both applications. Existing source area overrides remain unchanged when the configuration default changes. Original source configuration was restored byte for byte and only owned source fixtures were removed.
+
+See [source results](baseline-calendar-orientation-results.json), [source output](baseline-calendar-orientation-output.txt), [source Day](source-horizontal-day.png) and [source repeated labels](source-horizontal-labels.png). Production MRBS was not modified; this comparison does not establish production configuration drift since the known December 8 snapshot.
+
+## Verification
+
+- All **130 backend groups** pass (128 booking, two authentication/group validation), with no skips. New HTTP checks cover inherited/explicit area orientation, permissions, invalid overrides, default changes and MRBS dry-run/apply/idempotent rerun mapping of `times_along_top`.
+- **21 browser flows pass in each of the company and saved Dark Professional themes**. They include active-drag cancellation, exact slot selection, multi-room/recurring selection, adjacency, keyboard controls, delayed/failing writes, private Busy visibility, mixed areas, overnight duration and mobile containment.
+- Traditional regressions pass: **18 grid, 18 gesture, eight edge and six freshness checks**. The edge harness now explicitly selects Day because the preceding suite can save Week for the same synthetic account. The initial assertion failure reflected that retained preference, not an overnight query failure; the corrected Day review passes all eight checks.
+- **16 repeated Chromium/Edge frames** pass across desktop/tablet and both palettes. No blank captures or console errors; screenshots show visible keyboard focus on the resize control. TypeScript and the Vite production build run separately on minimum supported Node 22.12; all **12 calendar model tests** pass.
+
+Evidence: [build checks](calendar-orientation-checks.json), [backend output](calendar-orientation-backend-tests.txt), [TypeScript](calendar-orientation-typescript.txt), [Vite](calendar-orientation-vite.txt), [models](calendar-orientation-models.txt), [company flows](calendar-orientation-native-browser-results.json), [saved-dark flows](calendar-orientation-dark-browser-results.json), [visual manifest](calendar-orientation-visual-results.json), [grid](calendar-orientation-grid-regressions.json), [gestures](calendar-orientation-gestures-regressions.json), [edges](calendar-orientation-edges-regressions.json), [freshness](calendar-orientation-freshness-regressions.json).
+
+Review [desktop](orientation-company-1440-playwright.png), [tablet](orientation-company-820-puppeteer.png), [dark desktop](orientation-dark-1440-puppeteer.png), [dark tablet](orientation-dark-820-playwright.png) and [phone agenda](horizontal-agenda-mobile.png). The [combined checkpoint](../integration/calendar-orientation-checkpoint.md) verifies coexistence after Excalidraw's styles have loaded in the same page.
+
+All review databases/APIs are isolated loopback services. Native configuration is restored; owned synthetic users are deactivated and fixture areas restricted with future history retained. Browser profiles, HAR and private local configuration remain in ignored temporary directories. No production booking write, import, deployment or feature-PR merge occurred.
+
+## Open parity
+
+CAL-04 and CAL-05 remain **in progress**. This batch does not complete named-period gestures/presentation, cross-room/day/corner resizing, extreme-resolution/DST scale comparisons, Year matrix fidelity, remaining monthly detail/clipping/autoscroll options, label overrides, DataTables state or full role/policy combinations. Source DataTables `state_save` remains distinct from native owner calendar preferences. The matrix still has 58 rows: 11 verified, 35 in progress, nine pending and three blocked (47 unresolved). The PR stays draft.

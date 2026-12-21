@@ -1,0 +1,29 @@
+{
+  "initialCommit": "ee45a6d32d418b9dbf94195bf560c05341478ddd",
+  "fixedCommit": "b9ea50433b9f1e32c9aa51c094b906667ee2be22",
+  "initialBooking": {
+    "passed": 256,
+    "failed": 1
+  },
+  "fixedBooking": {
+    "passed": 257,
+    "failed": 0
+  },
+  "fixedAuth": 2,
+  "fixedModels": 68,
+  "separateTypescriptAndVite": true,
+  "database": "company_intranet_custom_choice_review",
+  "dbPort": 3317,
+  "files": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "auth.txt": "e08f33423a6f57544621700a1ba674351f79149f24c3dce839c5a29529ffb752",
+    "booking.txt": "d2b23ddd81e3b52cdb685c2c961c73346c8c78b5ceed2a999fd2490c0fa89a50",
+    "fixed-manifest.json": "ef054184dadffa3c10f4d430f54877cd9a427e2ba1d1c9cb45709b4d358dd659",
+    "initial-all-booking.txt": "0c4c2a789564edd81c857fe9cb9eea3b4f1c5560f07ddbee48a465f6de4eb37e",
+    "initial-manifest.json": "93e0f78a47e7f881f638f7f818fb5e6430fc770ea2314ec021930a07e07acbc3",
+    "models.txt": "c2ea6f9d8fc3c0f4c87bb8cd910ff78b721e88cc12fe4b92d59a788825fd6523",
+    "report-core.txt": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c",
+    "typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vite.txt": "6c467cfbb11be89da18918ac539d155968504becf61be3bf464b9930120bffa1"
+  }
+}

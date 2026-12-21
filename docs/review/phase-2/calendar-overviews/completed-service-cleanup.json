@@ -1,0 +1,28 @@
+﻿{
+    "Resources":  [
+                      {
+                          "Port":  3222,
+                          "Kind":  "native",
+                          "Pid":  37412,
+                          "Executable":  "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+                          "CommandLine":  "\"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\..\\node-runtime\\node-v22.12.0.exe\" src/index.js",
+                          "ParentPid":  17740,
+                          "ParentCommandLine":  "\"C:\\Users\\tiaan\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe\" tmp/calendar-overviews/serve.py",
+                          "IdentityVerified":  true
+                      },
+                      {
+                          "Port":  8197,
+                          "Kind":  "source",
+                          "Pid":  25884,
+                          "Executable":  "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-print\\tmp\\privacy-source-readonly\\php-runtime\\php.exe",
+                          "CommandLine":  "\"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\..\\calendar-print\\tmp\\privacy-source-readonly\\php-runtime\\php.exe\" -n -d \"extension_dir=\\\"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\..\\calendar-print\\tmp\\privacy-source-readonly\\php-runtime\\ext\\\"\" -d extension=mbstring -d extension=intl -d extension=mysqli -d extension=pdo_mysql -d extension=openssl -d extension=fileinfo -d \"session.save_path=\\\"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\calendar-overviews-source\\sessions\\\"\" -d display_errors=0 -d log_errors=1 -d \"error_log=\\\"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\calendar-overviews-source\\php-error.log\\\"\" -S 127.0.0.1:8197 -t \"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents \u0026 Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-overviews\\tmp\\calendar-overviews-source\\runtime\\web\"",
+                          "ParentPid":  3000,
+                          "ParentCommandLine":  "\"C:\\Users\\tiaan\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe\" tmp/calendar-overviews-source/serve.py",
+                          "IdentityVerified":  true
+                      }
+                  ],
+    "ListenerAbsenceVerified":  true,
+    "DatabaseHistoryConfigsRuntimeEvidencePreserved":  true,
+    "OtherServicesTouched":  false,
+    "ProductionRequests":  0
+}

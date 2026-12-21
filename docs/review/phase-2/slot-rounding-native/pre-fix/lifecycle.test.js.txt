@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: future review includes every active reservation beyond one year, in area time, and denies other employees
+ok 1 - future review includes every active reservation beyond one year, in area time, and denies other employees
+  ---
+  duration_ms: 394.4439
+  ...
+# Subtest: room moves require administrator authority and complete future review, preserve UTC/series IDs, and apply destination grants
+ok 2 - room moves require administrator authority and complete future review, preserve UTC/series IDs, and apply destination grants
+  ---
+  duration_ms: 301.4725
+  ...
+# Subtest: area changes require all future rooms to be reviewed and reject a stale list after a new reservation
+ok 3 - area changes require all future rooms to be reviewed and reject a stale list after a new reservation
+  ---
+  duration_ms: 131.4456
+  ...
+# Subtest: room names must be unique within their destination area, including concurrent creates and moves
+ok 4 - room names must be unique within their destination area, including concurrent creates and moves
+  ---
+  duration_ms: 77.0619
+  ...
+# Subtest: deletion retains any booking history and requires an explicit confirmation for an eligible empty room
+ok 5 - deletion retains any booking history and requires an explicit confirmation for an eligible empty room
+  ---
+  duration_ms: 225.8661
+  ...
+# Subtest: simultaneous empty-room deletion and booking creation leave no orphan or lost reservation
+ok 6 - simultaneous empty-room deletion and booking creation leave no orphan or lost reservation
+  ---
+  duration_ms: 79.9517
+  ...
+# Subtest: simultaneous area deletion and room creation resolve without a foreign-key server error
+ok 7 - simultaneous area deletion and room creation resolve without a foreign-key server error
+  ---
+  duration_ms: 34.3544
+  ...
+# Subtest: a simultaneous room move and booking either rechecks destination access or demands a new future review
+ok 8 - a simultaneous room move and booking either rechecks destination access or demands a new future review
+  ---
+  duration_ms: 77.2922
+  ...
+# Subtest: approval and metadata contention follows global-area-room lock order
+ok 9 - approval and metadata contention follows global-area-room lock order
+  ---
+  duration_ms: 71.2987
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4225.7597

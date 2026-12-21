@@ -1,0 +1,33 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "saveCases": 48,
+  "existingOverrideAndEditChecks": 64,
+  "existingEditWrites": 8,
+  "detailViews": 24,
+  "searchViews": 24,
+  "dayCalendars": 8,
+  "qualifiedImportResults": 88,
+  "qualifiedImportPolicyCombinations": 8,
+  "actualBrowserChecks": 3,
+  "browserFrames": 3,
+  "nativeParserComparisons": 11,
+  "nativeParserDifferences": [
+    "lowercase",
+    "x0after",
+    "x1after"
+  ],
+  "phpWarningsAfterFixtureSetup": 0,
+  "sourceFunctionMocks": 0,
+  "productionRequests": 0,
+  "externalBlockedPrivacyCases": [],
+  "preliminaryCorrections": [
+    "trusted URL and nullable area default setup",
+    "HTML checkbox no-value serializes as on; area5 flags restored and verified",
+    "source occurrence edits replace IDs; reconcile stable UID/title",
+    "11 area5 imports superseded after actual policy read-back",
+    "browser authentication marker and return URL waits corrected; preliminary browser-created rows retained",
+    "native parser fingerprint comparison normalizes checkout CRLF before comparing canonical Git blob"
+  ],
+  "sourceEndpointAdaptation": "Authenticated ajax=1 omission clears raw private flag. Native editor/pointer full writes send explicit stored_private; no arbitrary native omitted-PUT/PATCH equivalence claimed.",
+  "importMappingBoundary": "Three actual parser differences remain applicable to import/calendar parity, especially CLASS PUBLIC followed by X-MRBS-PRIVATE:1."
+}

@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "check": "typescript",
+      "exitCode": 0
+    },
+    {
+      "check": "vite",
+      "exitCode": 0
+    },
+    {
+      "check": "models",
+      "exitCode": 0
+    }
+  ],
+  "backendTests": 128,
+  "modelTests": 12,
+  "settingsBrowserFlows": 18,
+  "adminBrowserFlows": 11,
+  "sourceComparisons": 10,
+  "visualFrames": 8,
+  "productionRequests": 0
+}

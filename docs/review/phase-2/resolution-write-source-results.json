@@ -1,0 +1,33 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "role": "administrator",
+  "checks": [
+    {
+      "check": "Submitted 09:07-09:33 at20min rounds outward before storage",
+      "local": [
+        "09:00:00",
+        "09:40:00"
+      ]
+    },
+    {
+      "check": "Edited 10:07-10:33 rounds outward to10:00-10:40",
+      "local": [
+        "10:00:00",
+        "10:40:00"
+      ]
+    },
+    {
+      "check": "Zero-duration aligned request becomes one complete slot",
+      "local": [
+        "09:20:00",
+        "09:40:00"
+      ]
+    },
+    {
+      "check": "Conflict validation runs against rounded range; no partial conflicting entry"
+    }
+  ],
+  "configChanged": false,
+  "fixtureCleanup": true,
+  "nativeParityVerified": false
+}

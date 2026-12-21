@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: effective slot windows match pinned clock and overnight calendars, with period exclusion and unchanged raw policy
+ok 1 - effective slot windows match pinned clock and overnight calendars, with period exclusion and unchanged raw policy
+  ---
+  duration_ms: 8272.8484
+  ...
+# Subtest: shared resolution is admin-only, strictly validated, revision checked, and exposes no global payload in room responses
+ok 2 - shared resolution is admin-only, strictly validated, revision checked, and exposes no global payload in room responses
+  ---
+  duration_ms: 1221.0214
+  ...
+# Subtest: title-only edits preserve off-grid confirmed times while changed ranges use the current shared schedule
+ok 3 - title-only edits preserve off-grid confirmed times while changed ranges use the current shared schedule
+  ---
+  duration_ms: 558.6438
+  ...
+# Subtest: shared-resolution simultaneous singles, adjacency and conflicting recurrence retain room-locked atomicity
+ok 4 - shared-resolution simultaneous singles, adjacency and conflicting recurrence retain room-locked atomicity
+  ---
+  duration_ms: 306.7305
+  ...
+# Subtest: named periods and timezone-aware overnight windows retain their own bounds under the shared clock override
+ok 5 - named periods and timezone-aware overnight windows retain their own bounds under the shared clock override
+  ---
+  duration_ms: 524.8283
+  ...
+# Subtest: configuration and room writers wait on the same global lock, then validate the committed settings
+ok 6 - configuration and room writers wait on the same global lock, then validate the committed settings
+  ---
+  duration_ms: 128.6531
+  ...
+# Subtest: current group removal revokes shared-resolution reads and writes without editor-role bypass
+ok 7 - current group removal revokes shared-resolution reads and writes without editor-role bypass
+  ---
+  duration_ms: 501.6756
+  ...
+# Subtest: pending approvals preserve held off-grid times and require explicit current approval permission
+ok 8 - pending approvals preserve held off-grid times and require explicit current approval permission
+  ---
+  duration_ms: 235.4779
+  ...
+# Subtest: authorised maintenance may span outside shared hours but preserves exact times and serializes against employee reservations
+ok 9 - authorised maintenance may span outside shared hours but preserves exact times and serializes against employee reservations
+  ---
+  duration_ms: 147.6179
+  ...
+# Subtest: private reports retain Busy and confirmed timestamps; wall status uses effective bounds without meeting details
+ok 10 - private reports retain Busy and confirmed timestamps; wall status uses effective bounds without meeting details
+  ---
+  duration_ms: 328.8799
+  ...
+# Subtest: MRBS imports retain source slot policy and exact historical timestamps under shared slots
+ok 11 - MRBS imports retain source slot policy and exact historical timestamps under shared slots
+  ---
+  duration_ms: 127.5151
+  ...
+# Subtest: simultaneous administrator setting changes allow one revision winner and preserve the winner's complete policy
+ok 12 - simultaneous administrator setting changes allow one revision winner and preserve the winner's complete policy
+  ---
+  duration_ms: 117.6483
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15924.5095

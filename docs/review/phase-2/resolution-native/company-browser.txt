@@ -1,0 +1,12 @@
+(node:6060) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS Saved thirty-minute timetable is used before the administrator enables shared slots
+PASS Admin Boardroom controls save shared twenty-minute slots with keyboard-reachable control and confirmed status
+PASS Authorised rooms expose one effective schedule while raw thirty/forty-five-minute policies stay stored and periods remain excluded
+PASS Ninety-minute default rounds to one hundred minutes and All Day uses the same sixteen-twenty closing boundary
+PASS Existing off-grid interval remains visible and title-only save preserves exact confirmed start and end
+PASS Forty-five-minute saved area uses calendar-consistent final boundary in the form rather than the source form discrepancy
+PASS Overnight All Day crosses the area-local date boundary and ends at one-forty consistently
+PASS Named-period form retains three-unit defaults and four-unit All Day despite the shared clock override
+PASS Week timetable and tablet layout render the effective schedule without page overflow
+PASS Disabling the override restores saved schedule values without rewriting reservation timestamps

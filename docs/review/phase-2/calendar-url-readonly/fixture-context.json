@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "default_view": "day",
+    "default_view_all": true,
+    "default_room": 0,
+    "always_offer_view_all": false,
+    "hidden_days": [],
+    "timezone": "Africa/Johannesburg"
+  },
+  "areas": [
+    {
+      "id": 2,
+      "area_name": "Annex",
+      "sort_key": "Annex",
+      "timezone": "Etc/UTC",
+      "disabled": 0
+    },
+    {
+      "id": 1,
+      "area_name": "Main Building",
+      "sort_key": "Main Building",
+      "timezone": "Etc/UTC",
+      "disabled": 0
+    },
+    {
+      "id": 3,
+      "area_name": "Periods Wing",
+      "sort_key": "Periods Wing",
+      "timezone": "Etc/UTC",
+      "disabled": 0
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "area_id": 1,
+      "room_name": "Room A",
+      "sort_key": "Room A",
+      "disabled": 0
+    },
+    {
+      "id": 2,
+      "area_id": 1,
+      "room_name": "Room B",
+      "sort_key": "Room B",
+      "disabled": 0
+    },
+    {
+      "id": 3,
+      "area_id": 2,
+      "room_name": "Room C",
+      "sort_key": "Room C",
+      "disabled": 0
+    },
+    {
+      "id": 4,
+      "area_id": 3,
+      "room_name": "Room D",
+      "sort_key": "Room D",
+      "disabled": 0
+    }
+  ],
+  "scope": "Whitelist-only local public scheduling settings and synthetic fixture metadata; READ ONLY SELECT transaction rolled back; no credentials emitted"
+}

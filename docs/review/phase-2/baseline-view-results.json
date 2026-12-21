@@ -1,0 +1,16 @@
+{
+  "source": "Pinned MRBS 1.13.2 commit 87e8b90a77554915cf0386fae1abd343e01969b3",
+  "command": "MRBS_URL=http://127.0.0.1:8187/ python -m pytest test/ci/test_views.py -q",
+  "passed": 7,
+  "failed": 0,
+  "runtimeCases": [
+    "Day includes the selected area and date only",
+    "Changing area excludes the earlier area",
+    "Single-room week excludes other rooms and weeks",
+    "Single-room month includes its dates and excludes other rooms",
+    "Empty month excludes earlier reservations",
+    "Booking detail view",
+    "Other-user detail view under the source fixture permissions"
+  ],
+  "nativeEquivalence": "CAL-02 basic filters/mobile agenda are independently exercised by native permission tests, metadata/freshness/inactive browser checks and screenshots. Source default/presentation settings are separate CAL-04 backlog, not verified by these seven tests."
+}

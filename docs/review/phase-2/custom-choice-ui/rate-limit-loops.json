@@ -1,0 +1,12 @@
+{
+  "status": 429,
+  "headers": {
+    "date": "Mon, 21 Dec 2026 09:52:01 GMT",
+    "retry-after": "239",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "0",
+    "x-ratelimit-reset": "1797846961"
+  },
+  "body": "Too many requests, please try again later.",
+  "observed": "2026-12-21T09:52:01.528Z"
+}

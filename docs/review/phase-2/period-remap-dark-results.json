@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Real saved Dark Professional preferences apply to the new review",
+    "Period selector labels meet 4.5:1 text contrast and native date icons use the saved dark palette",
+    "Desktop/tablet dark review fits and keyboard focus remains visible",
+    "Theme review performs no room, area or reservation writes"
+  ],
+  "errors": [],
+  "contrast": 14.481508292066573,
+  "bookingWrites": 0,
+  "productionRequests": 0
+}

@@ -1,0 +1,153 @@
+{
+  "scope": "Independent expected fixtures for implementation acceptance; not executed native feature tests",
+  "entryField": "catering",
+  "mappedOptions": [
+    {
+      "value": "",
+      "label": "Please select one option"
+    },
+    {
+      "value": "zzq",
+      "label": "Coffee"
+    },
+    {
+      "value": "sand",
+      "label": "Sandwiches"
+    },
+    {
+      "value": "accent",
+      "label": "CAFÉ"
+    }
+  ],
+  "cases": [
+    {
+      "id": "choice-create",
+      "input": "zzq",
+      "expectedStored": "zzq",
+      "expectedDisplay": "Coffee"
+    },
+    {
+      "id": "label-search",
+      "query": "coffee",
+      "stored": "zzq",
+      "expectedMatch": true
+    },
+    {
+      "id": "raw-key-search",
+      "query": "zzq",
+      "stored": "zzq",
+      "expectedSourceMatch": false,
+      "nativeRequiresExplicitMappingIfAlsoSearchingRaw": true
+    },
+    {
+      "id": "label-rename",
+      "beforeLabel": "Coffee",
+      "afterLabel": "Coffee, Tea and Biscuits",
+      "stored": "zzq",
+      "expectedStoredUnchanged": true,
+      "query": "biscuits",
+      "expectedMatch": true
+    },
+    {
+      "id": "unicode",
+      "query": "café",
+      "stored": "accent",
+      "expectedMatch": true
+    },
+    {
+      "id": "accent-not-folded-source",
+      "query": "cafe",
+      "stored": "accent",
+      "expectedMatch": false
+    },
+    {
+      "id": "empty-placeholder",
+      "stored": "",
+      "query": "Please select",
+      "expectedSourceSearchMatch": false,
+      "requiredSubmitRejected": true
+    },
+    {
+      "id": "numeric-php-keys",
+      "sourceOptions": {
+        "2": "Coffee",
+        "4": "Sandwiches"
+      },
+      "sourceMode": "simple",
+      "expectedSubmittedStored": "Coffee",
+      "numericKeyIsNotStored": true
+    },
+    {
+      "id": "leading-zero-keys",
+      "sourceOptions": {
+        "02": "Coffee",
+        "04": "Sandwiches"
+      },
+      "sourceMode": "mapped",
+      "expectedSubmittedStored": "02"
+    },
+    {
+      "id": "mixed-numeric-and-string-keys",
+      "sourceOptions": {
+        "": "Please choose",
+        "2": "Coffee",
+        "sand": "Sandwiches"
+      },
+      "sourceMode": "simple",
+      "expectedSubmittedStored": "Coffee"
+    },
+    {
+      "id": "history-choice-removal",
+      "stored": "retired_code",
+      "expectedSourceDetailReport": "retired_code",
+      "expectedSourceSearchMatch": false,
+      "expectedSourceEditorNoSelectedOption": true,
+      "nativeSuggestedEquivalent": "Preserve existing raw historical value on unrelated edit/import, expose explicit unavailable historical option to authorised actor; reject arbitrary new values"
+    },
+    {
+      "id": "hidden-value-and-label",
+      "actors": [
+        "owner",
+        "manager",
+        "detailViewer",
+        "availabilityOnly"
+      ],
+      "nativeExpectedSearchMatches": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "sameJWTGrantRemovalExpectedImmediate": true
+    },
+    {
+      "id": "private-value-and-label",
+      "actor": "availabilityOnly",
+      "expectedDirectTitle": "Busy",
+      "searchRawKeyMatch": false,
+      "searchLabelMatch": false,
+      "reportFieldFilterMatch": false,
+      "exportFieldPresent": false
+    },
+    {
+      "id": "calendar-roundtrip",
+      "stored": "zzq",
+      "expectedSourceProperty": "X-MRBS-CATERING:zzq",
+      "expectedImportedRaw": "zzq",
+      "doNotImportDisplayedLabelAsRaw": true
+    },
+    {
+      "id": "migration-config",
+      "expectedSourceData": [
+        "raw entries",
+        "source schema/type/length/default",
+        "select_options map/mode",
+        "mandatory rules",
+        "private field rules",
+        "field labels/localisation"
+      ],
+      "requiresDataOnlyMetadataSidecar": true,
+      "neverExecutePHPConfig": true
+    }
+  ]
+}

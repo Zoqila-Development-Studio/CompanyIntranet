@@ -1,0 +1,23 @@
+{
+  "frontendCommit": "818991f6c1ab26741c8e79b42f11c89a20e63b42",
+  "backendCommit": "b045c43ff0fbbbe3f4196b2165f1c5a59d287058",
+  "harnessCommit": "897547438303372b7d3e8b733027f30d48ea982c",
+  "checks": 5,
+  "exitCode": 0,
+  "inspectedFrames": 4,
+  "database": "company_intranet_rounding_ui_review",
+  "api": "http://127.0.0.1:3198/api",
+  "frontend": "http://127.0.0.1:5198",
+  "productionWrites": 0,
+  "sha256": {
+    "admin-rounding-desktop.png": "419c9e8cec39a7227248642e49799d182b2959e8e7dc68429ab8924c33c69484",
+    "browser.txt": "818d49afb5125bf571a16fe7d17cc7670b9c1c0cf97768606f6b6ca34d21af45",
+    "cleanup.json": "7abe1731f8866df6599ac6dccdaa1518b3cea6f5c39110c4e280411aea7557c3",
+    "employee-preview-dark-desktop.png": "d000116df66eba7cbd56b34af9379170c69f8fdb34e002c6da122ac7d5975a9b",
+    "employee-preview-dark-phone.png": "5f463e30a74c4d8dcdd417081ad8818ccca7feb0f1454917f94cd74248d2d631",
+    "employee-preview-desktop.png": "dc105ac2850e3d4323c814b57d12f4cdc6eeba9fab1c201ac1f3d6c5ed402e81",
+    "phone-geometry.json": "32dd34e1b47f53d9369fb9e821469a4663c9e043a14e9edfd09e3255ce281956",
+    "results.json": "f0a3a5782fb968e8ce66abedbb36b58d01fc3de4b00716d6ce3274523e1323ee"
+  },
+  "harnessSha256": "07477bac9af1fb9b56702080a24299e443684135f60d75ef001c62fb6bea70cc"
+}

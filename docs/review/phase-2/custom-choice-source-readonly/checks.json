@@ -1,0 +1,11 @@
+{
+  "configurations": 10,
+  "actualSelectRenders": 50,
+  "actualSearchPredicates": 90,
+  "actualReportPredicates": 90,
+  "zeroDatabaseConnections": true,
+  "zeroBrowserRequests": true,
+  "unchangedSourceFiles": 13,
+  "unchangedNativeFiles": 8,
+  "explicitExpectedContractAssertions": "all passed"
+}

@@ -1,0 +1,15 @@
+TAP version 13
+# Subtest: Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+ok 1 - Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+  ---
+  duration_ms: 4.9784
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1813.1903

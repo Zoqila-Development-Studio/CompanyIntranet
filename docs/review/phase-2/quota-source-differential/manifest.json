@@ -1,0 +1,46 @@
+{
+  "caseCount": 65,
+  "matchingArithmeticCases": 64,
+  "intentionalPeriodDifferenceCases": 1,
+  "unexpectedMismatches": 0,
+  "decisionCount": 68,
+  "sourceWindowComparisons": 81,
+  "sourceConfigurationUnchanged": true,
+  "files": [
+    {
+      "path": "cases.json",
+      "bytes": 22999,
+      "sha256": "7f4bfe569655abe2150fb17f46a2278adb2dca907ed86106ca62243c97d6e5e6"
+    },
+    {
+      "path": "compare-native.cjs",
+      "bytes": 5739,
+      "sha256": "633f4da14ed2da41a7955c027722494bea553568662daa9a926f9c9cc74cee6b"
+    },
+    {
+      "path": "native-results.json",
+      "bytes": 58489,
+      "sha256": "936a1888b1e8030de0ed52f33a280ddf496220003681345b1f8d095cd959390e"
+    },
+    {
+      "path": "pins.json",
+      "bytes": 816,
+      "sha256": "ae200324f0547c87d36dee5ee7182f3b28148a09c64d811b6d56c1591793ce34"
+    },
+    {
+      "path": "reproduce.py",
+      "bytes": 5566,
+      "sha256": "c80d3dcb032641a16f959dacc7315308b65de28569a8131ed43ce7ace82ddb92"
+    },
+    {
+      "path": "source-probe.php",
+      "bytes": 3840,
+      "sha256": "3969ea8d6bdcaac196c2a6249617e9371126d20688f321fb5294f8a7d805bc31"
+    },
+    {
+      "path": "source-results.json",
+      "bytes": 281542,
+      "sha256": "3e64c5a88f324d714efaf3d1eca34dba75a00fe1ed78cdd39b05bb8fbcd04c9f"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "caseCount": 9,
+  "applicationWrites": 0,
+  "databaseConnections": 0,
+  "sourceConfigLoaded": false,
+  "cases": [
+    {
+      "case": {
+        "query": {
+          "view": "day",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          6
+        ]
+      },
+      "selected": {
+        "view": "day",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 21,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "day",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "selected": {
+        "view": "day",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 20,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "week",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          6
+        ]
+      },
+      "selected": {
+        "view": "week",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 21,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "week",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "selected": {
+        "view": "week",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 20,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "month",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          6
+        ]
+      },
+      "selected": {
+        "view": "month",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 21,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "month",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "selected": {
+        "view": "month",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 20,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "year",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          6
+        ]
+      },
+      "selected": {
+        "view": "year",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 21,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "year",
+          "year": 2030,
+          "month": 1,
+          "day": 20
+        },
+        "hidden": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "selected": {
+        "view": "year",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 20,
+        "area": 1,
+        "room": 1,
+        "timezone": "UTC"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    },
+    {
+      "case": {
+        "query": {
+          "view": "year",
+          "year": 2030,
+          "month": 1,
+          "day": 20,
+          "page_date": "2030-01-26"
+        },
+        "hidden": [
+          0,
+          6
+        ],
+        "zone": "Africa/Johannesburg"
+      },
+      "selected": {
+        "view": "year",
+        "view_all": 1,
+        "year": 2030,
+        "month": 1,
+        "day": 28,
+        "area": 1,
+        "room": 1,
+        "timezone": "Africa/Johannesburg"
+      },
+      "scope": "Actual standard_vars with explicit prevalidated-input/default-area/room/settings stubs; no source handler, DB lookup or native claim"
+    }
+  ]
+}

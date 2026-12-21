@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "nativeCommit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "files": {
+    "docs/review/phase-2/ownership-copy-repeat-readonly/checks.json": "38cd9644c25abf8eee66c327cf87e34959f2a34957b58442837f35c3f7637e21",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/execution.json": "08d4bf102c20130e97c56543ef51d0c8bf2c49fa8b48c0fa5e3d97f4e3f92364",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/expected-fixtures.json": "55a6b0aa80d9574d4108b9b51004b847b8e756de66ec771a674288dc018a2550",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/native-probe.cjs": "f32c5ab5c03e8d83eaf0e6d23e9f429975db9c42088be32001808ce13d7e1380",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/native-results.json": "b6ac5e865fb86deab6f68d69a537005d77f3079d77f4b800c883d5ee1365df11",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/probe-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/probe-stdout.txt": "bc423690e7a34d4f2df7df3b46eb7cd0c95b0c6e86d6d1dc71a2fd56fa378fa3",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/probe.php": "0b7fc1fcd8006ae76b515a76d6a48ab35e0ec0df4e76276f43b3e2a6795ad17e",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/reproduce.py": "9f78a3ee9f02ed832d602e678d03ddca27b1e99f148816858aad0209de6207e8",
+    "docs/review/phase-2/ownership-copy-repeat-readonly/results.json": "cebfdb9a25f1245afc6241475dd0038e5ca667c00bb3e8e20005f66904329bb9",
+    "docs/review/phase-2/ownership-copy-repeat-readonly.md": "231f3894b7e4ccf90a3f43d134047dc52abd9d0eb31633768b8c2eefada980e0"
+  },
+  "databaseConnections": 0,
+  "browserRequests": 0,
+  "productWrites": 0
+}

@@ -9,6 +9,19 @@ const { logAudit } = require('../middleware/audit');
 
 const router = express.Router();
 
+// These values are consumed before sign-in or by the shared intranet layout.
+// New settings are private by default; email configuration has its own admin routes.
+const publicSettingKeys = new Set([
+  'site_name', 'site_description', 'admin_email', 'allow_registration',
+  'maintenance_mode', 'articles_per_page', 'welcome_message', 'welcome_subtext',
+  'login_hero_title', 'login_hero_subtitle', 'theme_palette', 'show_welcome',
+  'copyright_text', 'logo_url', 'logo_size', 'favicon_url',
+  'role_permissions', 'custom_roles', 'theme_primary', 'theme_secondary',
+  'theme_accent', 'theme_background', 'theme_foreground', 'theme_header_bg',
+  'theme_header_text', 'theme_sidebar_bg', 'theme_sidebar_text',
+  'quick_access_resource_ids'
+]);
+
 // Configure multer for logo/favicon uploads
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -93,14 +106,20 @@ const attachmentUpload = multer({
   }
 });
 
-// Get all settings
+// Get public settings. Credentials and other private configuration are excluded.
 router.get('/', async (req, res) => {
   try {
-    const settings = await query('SELECT * FROM settings');
+    const keys = [...publicSettingKeys];
+    const settings = await query(
+      `SELECT setting_key, setting_value, setting_type FROM settings WHERE setting_key IN (${keys.map(() => '?').join(', ')})`,
+      keys
+    );
     
     // Convert to key-value object
     const settingsObj = {};
     for (const setting of settings) {
+      // MariaDB collations can compare different key spellings as equal.
+      if (!publicSettingKeys.has(setting.setting_key)) continue;
       let value = setting.setting_value;
       // Parse based on type
       if (setting.setting_type === 'number') {
@@ -412,12 +431,15 @@ router.put('/email/templates', verifyToken, requireRole('admin'), async (req, re
   }
 });
 
-// Get single setting
+// Get a single public setting. Use the dedicated admin routes for private settings.
 router.get('/:key', async (req, res) => {
   try {
+    if (!publicSettingKeys.has(req.params.key)) {
+      return res.status(404).json({ success: false, message: 'Setting not found' });
+    }
     const settings = await query('SELECT * FROM settings WHERE setting_key = ?', [req.params.key]);
 
-    if (settings.length === 0) {
+    if (settings.length === 0 || !publicSettingKeys.has(settings[0].setting_key)) {
       return res.status(404).json({ success: false, message: 'Setting not found' });
     }
 

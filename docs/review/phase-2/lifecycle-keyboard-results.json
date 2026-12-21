@@ -1,0 +1,19 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": [
+    "Keyboard focus reaches the future review list",
+    "End scrolls the overflowing list on a narrow screen",
+    "Tab reaches acknowledgement and Space checks it",
+    "Save becomes enabled after keyboard review",
+    "No horizontal viewport overflow"
+  ],
+  "scroll": {
+    "focused": true,
+    "scrollTop": 3,
+    "scrollHeight": 240,
+    "height": 160
+  }
+}

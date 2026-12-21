@@ -1,0 +1,23 @@
+{
+  "database": "company_intranet_global_search_acceptance_v2_review",
+  "loopbackPort": 3317,
+  "counts": {
+    "users": {
+      "total": 24,
+      "retired": 24
+    },
+    "booking_areas": {
+      "total": 16,
+      "retired": 16
+    },
+    "booking_rooms": {
+      "total": 16,
+      "retired": 16
+    },
+    "sessions": 0,
+    "user_groups": 0,
+    "booking_grants": 0,
+    "booking_reservations": 647
+  },
+  "historyRetained": true
+}

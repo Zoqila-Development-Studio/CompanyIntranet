@@ -1,0 +1,46 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Actual pre-rename Search Biscuits zero,post-rename current label returns every permitted unchanged zzq key",
+    "Actual details update current label without DB change and fall back to raw key after formerly valid option retirement",
+    "Retired formerly-valid key editor has no selected current option;no editor save submitted",
+    "Actual report current-label filter follows rename;removed label/raw retired key no longer match configured mapped field"
+  ],
+  "beforeConfigSha256": "71581ab402a6114823916a3fe28634f01c05129a38dceb621a119c633672c69b",
+  "afterConfigSha256": "9549fd32a5d4392c2cfd0693ffdca270dfe33d14aa4836468c1a9b12167d54ff",
+  "onlySyntheticConfigChanged": [
+    "zzq label Coffee to Coffee, Tea and Biscuits",
+    "sand option retired"
+  ],
+  "entriesBeforeAndAfterSha256": "98d1d35b59df30f7415bf5d19fcdfc2ff15ee347ec9dd807310b06dfadc856cd",
+  "entryRowsUnchanged": true,
+  "searchMatches": [
+    1,
+    7,
+    9,
+    10,
+    13
+  ],
+  "reports": [
+    {
+      "query": "Biscuits",
+      "matches": [
+        1,
+        7,
+        9,
+        10,
+        13
+      ]
+    },
+    {
+      "query": "Sandwiches",
+      "matches": []
+    },
+    {
+      "query": "sand",
+      "matches": []
+    }
+  ],
+  "sourceHandlersModified": 0,
+  "existingPrivacyInstanceModified": false
+}

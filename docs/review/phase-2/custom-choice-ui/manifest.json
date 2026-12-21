@@ -1,0 +1,323 @@
+{
+  "testedCommit": "262fdc112f2f8aedc2743daf2e91d0595e9e359e",
+  "leadCandidate": "e2ece66",
+  "frontendTree": "65c157f8fe92392ceac9d2d840ef1abb36b46f03",
+  "backendTree": "3990667e01bc11be8fa256e6e3cdfbdad46a8f44",
+  "workflows": 11,
+  "additionalStableReadonly": 1,
+  "repeatedFrames": 24,
+  "individuallyInspectedRepeatedFrames": 24,
+  "browserContextsClosed": true,
+  "files": [
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/README.md",
+      "bytes": 11221,
+      "sha256": "5a1269caa0cf20fff59db265e0c7c71a1bed821f51a180253f0a27fdd4715a69"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/candidate-full-results.json",
+      "bytes": 3412,
+      "sha256": "9077c4eaf27a73a2c120855d04245ccbb53d76ec0771b8992c999688367c1813"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/candidate-full.log",
+      "bytes": 2552,
+      "sha256": "76151573eca252e809d41de3d198e63d402e9185d78fdb58df5b37d8cfbb88c4"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/cleanup.json",
+      "bytes": 150,
+      "sha256": "7162de152e27cf78fe2cf541f038d33fb039d8862dca105b0ae9828870ff42c5"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-dark-phone-console.jsonl",
+      "bytes": 22996,
+      "sha256": "25b7decfad75c961fc54b61f6803231750c209d9ce796905a7319222659f30cd"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-dark-phone-playwright-01.png",
+      "bytes": 36770,
+      "sha256": "4adf33d61415b5a0a3bab42296361bbbf75ddd7abe855dd68395809e06909453"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-dark-phone-playwright-02.png",
+      "bytes": 36770,
+      "sha256": "4adf33d61415b5a0a3bab42296361bbbf75ddd7abe855dd68395809e06909453"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-dark-phone-puppeteer-01.png",
+      "bytes": 36770,
+      "sha256": "4adf33d61415b5a0a3bab42296361bbbf75ddd7abe855dd68395809e06909453"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-dark-phone-puppeteer-02.png",
+      "bytes": 36770,
+      "sha256": "4adf33d61415b5a0a3bab42296361bbbf75ddd7abe855dd68395809e06909453"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-desktop-console.jsonl",
+      "bytes": 23594,
+      "sha256": "05c3f11e7be85253338031e45128535e2e4864357524db0acf59fd61dbcf9914"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-desktop-playwright-01.png",
+      "bytes": 118722,
+      "sha256": "b0ea760740daa08b1d33a323e6951a0fa82097083d104ba695e7261dd31ef7f2"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-desktop-playwright-02.png",
+      "bytes": 118722,
+      "sha256": "b0ea760740daa08b1d33a323e6951a0fa82097083d104ba695e7261dd31ef7f2"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-desktop-puppeteer-01.png",
+      "bytes": 118722,
+      "sha256": "b0ea760740daa08b1d33a323e6951a0fa82097083d104ba695e7261dd31ef7f2"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-desktop-puppeteer-02.png",
+      "bytes": 118722,
+      "sha256": "b0ea760740daa08b1d33a323e6951a0fa82097083d104ba695e7261dd31ef7f2"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-historical-form.png",
+      "bytes": 117465,
+      "sha256": "ed00be188e9759a9fde77f40c5cbd1659013918180a5426e4fbe774017f76f03"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-tablet-console.jsonl",
+      "bytes": 23838,
+      "sha256": "1381fad7ecd6f5601afdb58109a361cfd8ed6a094738c6a01193a6d21baf156e"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-tablet-playwright-01.png",
+      "bytes": 70332,
+      "sha256": "6d4f54345f38610b460b2aa919a8d942e6c89d9d0371aba77935aa5ee36aff5f"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-tablet-playwright-02.png",
+      "bytes": 70332,
+      "sha256": "6d4f54345f38610b460b2aa919a8d942e6c89d9d0371aba77935aa5ee36aff5f"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-tablet-puppeteer-01.png",
+      "bytes": 70332,
+      "sha256": "6d4f54345f38610b460b2aa919a8d942e6c89d9d0371aba77935aa5ee36aff5f"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/employee-tablet-puppeteer-02.png",
+      "bytes": 70332,
+      "sha256": "6d4f54345f38610b460b2aa919a8d942e6c89d9d0371aba77935aa5ee36aff5f"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/generated-core.txt",
+      "bytes": 134,
+      "sha256": "fcf48942e8752d86bf204d81377747e65c460960798938161066df7b168e5848"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/loop-responsive-selector.log",
+      "bytes": 6224,
+      "sha256": "5b77662c9532e0443e9b2eef69f1007adae6ba675f099ee30e9db9972eea32c1"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/loop-results.json",
+      "bytes": 1963,
+      "sha256": "ea80700091a64f396563867c1e8680dd30f70ac4b742e28de768563c51584849"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/loop-setup-socket.log",
+      "bytes": 3218,
+      "sha256": "4fe9b9dbd2ba081ca03678538d2fbcac427cef4f3f6e2a6eade5dbd2509b39a4"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/loops-final-qualified.log",
+      "bytes": 226,
+      "sha256": "7cf6d13609776a5632035f2b0f42e8f23539dae41071db38e55154f221f5d6ed"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/loops-rate-limited.log",
+      "bytes": 5068,
+      "sha256": "24b36369345ae12495d36a05b24fe2f64fa68a6f242eb7f365b36b66a0983ed6"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/models.txt",
+      "bytes": 40018,
+      "sha256": "5746f55d43be5392d6844e709ad1243990750f18a7c7f6a840e8c07c5a8d778d"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/preliminary-dc89-results.json",
+      "bytes": 3935,
+      "sha256": "7a0e8f5f68b6be133049ac1d10a24332345209741314712ba3fe7920470195db"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/preliminary-dc89.log",
+      "bytes": 2836,
+      "sha256": "6c69f836a4d63e2993c26ec7892c2af6717e1fd75446d98261ef0feb2d6b3acb"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/qualified-affected-results.json",
+      "bytes": 988,
+      "sha256": "85b9531eee7647902c1f9b20147ab738ed4f9e5ad640dedc77f28cfd10f26797"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/qualified-affected.log",
+      "bytes": 544,
+      "sha256": "f416d5a6fb8253c1f813d05a7f2a58a15273a2785a8f418387a0866234ac47cd"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/qualified-workflows.json",
+      "bytes": 2084,
+      "sha256": "7f7b109da24a524167d571442126e2bcec2879e70fd571b95b26b4ab4f4f2606"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/rate-limit-first.json",
+      "bytes": 314,
+      "sha256": "6136f49701712bc3d8b405a2621dd50a0d20f36e902d30b2814dec0a2465e211"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/rate-limit-loops.json",
+      "bytes": 314,
+      "sha256": "d3f45f1eba5527e2260460ae883db13b5c438f82563bf7eaed9482701f194c4f"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/rate-limited-affected.log",
+      "bytes": 818,
+      "sha256": "82024b433fb026f8fd3895e401980c15956d770a3a04eb615ac3f16cbbf2406f"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/reader-desktop-stable.png",
+      "bytes": 100252,
+      "sha256": "469a7413e4d2a43c11bb6f9721293676c559a6343ab0ae22194297b9af78407f"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-dark-phone-console.jsonl",
+      "bytes": 45950,
+      "sha256": "046071ba1cbc95161b760da1e7d99a7da96c5e9a11e293777c1ef445cf5aaa00"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-dark-phone-playwright-01.png",
+      "bytes": 34873,
+      "sha256": "7fac54068a1303075772ca56ec1de2816625ed632c885a89175fb989b5c50d3b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-dark-phone-playwright-02.png",
+      "bytes": 34873,
+      "sha256": "7fac54068a1303075772ca56ec1de2816625ed632c885a89175fb989b5c50d3b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-dark-phone-puppeteer-01.png",
+      "bytes": 34873,
+      "sha256": "7fac54068a1303075772ca56ec1de2816625ed632c885a89175fb989b5c50d3b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-dark-phone-puppeteer-02.png",
+      "bytes": 34873,
+      "sha256": "7fac54068a1303075772ca56ec1de2816625ed632c885a89175fb989b5c50d3b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-desktop-console.jsonl",
+      "bytes": 47733,
+      "sha256": "b4b3d6b7db437ada8124aa37f1301ef6ea497ddba43b6392a8df05e2ff892452"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-desktop-playwright-01.png",
+      "bytes": 110911,
+      "sha256": "8d2219d984a6fbb6f9c0eeb6d13293ba8418d91db05ae809811ca5ad4019e050"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-desktop-playwright-02.png",
+      "bytes": 110911,
+      "sha256": "8d2219d984a6fbb6f9c0eeb6d13293ba8418d91db05ae809811ca5ad4019e050"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-desktop-puppeteer-01.png",
+      "bytes": 110911,
+      "sha256": "8d2219d984a6fbb6f9c0eeb6d13293ba8418d91db05ae809811ca5ad4019e050"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-desktop-puppeteer-02.png",
+      "bytes": 110911,
+      "sha256": "8d2219d984a6fbb6f9c0eeb6d13293ba8418d91db05ae809811ca5ad4019e050"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-tablet-console.jsonl",
+      "bytes": 48356,
+      "sha256": "1492d1537b4b1690f2cd1e91314502887e663ecb3fe9a236e78f2bb413d534b8"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-tablet-playwright-01.png",
+      "bytes": 74563,
+      "sha256": "5b4503008b9ecdd7f874fa79a6a42208b4d117e721ee7522cf82412371bab49b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-tablet-playwright-02.png",
+      "bytes": 74563,
+      "sha256": "5b4503008b9ecdd7f874fa79a6a42208b4d117e721ee7522cf82412371bab49b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-tablet-puppeteer-01.png",
+      "bytes": 74563,
+      "sha256": "5b4503008b9ecdd7f874fa79a6a42208b4d117e721ee7522cf82412371bab49b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/report-tablet-puppeteer-02.png",
+      "bytes": 74563,
+      "sha256": "5b4503008b9ecdd7f874fa79a6a42208b4d117e721ee7522cf82412371bab49b"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/runtime.json",
+      "bytes": 330,
+      "sha256": "a63d5d48b093bb4f6eb7380d63bb1a2d730b6f3470c5c24d6ff2ed421cabfb54"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/server-identity.json",
+      "bytes": 1466,
+      "sha256": "a8f643330899071f6299684017d016a6a79a9c60ef18e937adc1eb153e9df3ba"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/typescript.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/vite-build.txt",
+      "bytes": 2882,
+      "sha256": "25062c517fa98723f432b6ace71f4ca0a8b762676508a82eecb4a903ec1f4632"
+    },
+    {
+      "path": "docs/review/phase-2/custom-choice-ui/vite-owned.config.mjs",
+      "bytes": 385,
+      "sha256": "5e456d102ff67f22badedce9373b236b2497975ef8a15e03a25c62785817083a"
+    },
+    {
+      "path": "scripts/review/custom-choice-screenshot-loop.mjs",
+      "bytes": 6050,
+      "sha256": "ac9d6ddea7e5684fdff7a7b24fc392904572904ce92bbc792e44bd87b991f95c"
+    },
+    {
+      "path": "scripts/review/custom-choice-ui-browser.mjs",
+      "bytes": 15945,
+      "sha256": "acd598754fca8b8c38436f3417d5c37a5f3bd047456c8f5514959048547a0fed"
+    },
+    {
+      "path": "scripts/review/custom-choice-ui-fixture.cjs",
+      "bytes": 6367,
+      "sha256": "734a0029755f7c83f80b8055c536ba5b4d32776647d5fa4f8eae943b2269c1fd"
+    },
+    {
+      "path": "scripts/review/custom-choice-ui-loop-setup.mjs",
+      "bytes": 3194,
+      "sha256": "30d9f7771a0f3f228f5309fb8d6f2fc700722c5dbf66cbcc3c504e1f23c957a5"
+    },
+    {
+      "path": "scripts/review/custom-choice-ui-loops.mjs",
+      "bytes": 2939,
+      "sha256": "e074efd77e43b24df4d4818374d4cab37ff48d917fd43e6d7f3e6506a50666ec"
+    }
+  ]
+}

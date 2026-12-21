@@ -1,0 +1,21 @@
+PASS Actual sign-in, personal library and Excalidraw rectangle save are confirmed by the combined API
+PASS Other employees and administrators cannot read or list the owner canvas
+PASS Saved Excalidraw CSS coexists with actual single-room Year occupancy and authorised private period details
+PASS Year day drilldown opens the correct named-period schedule without opening a booking dialog
+PASS All-room Year occupancy opens the selected room and month through its actual drilldown
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('heading', { name: 'Booking reports', exact: true }) to be visible[22m
+
+    at C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\scripts\review\year-rounding-workspace.mjs:52:133 {
+  log: [
+    "  - waiting for getByRole('heading', { name: 'Booking reports', exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

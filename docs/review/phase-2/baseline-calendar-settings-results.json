@@ -1,0 +1,16 @@
+{
+  "upstream": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Configured default month/single-room view selects the default room and its area without location parameters",
+    "Disabled mini calendars are not rendered",
+    "Monday weeks omit the configured Saturday and Sunday columns",
+    "Locale-compatible week numbers and administrator hidden-date styling appear in the two mini calendars",
+    "Configured mini calendars move above the main calendar on a tall tablet viewport",
+    "Main month calendars include week numbers for a matching configured locale/week start",
+    "A directly requested hidden Sunday advances to the next visible Monday",
+    "April year start selects the preceding April through March for a March anchor",
+    "Zero year start means a rolling twelve months beginning in the selected month",
+    "Hiding all seven days still permits a selected Day view without advancing indefinitely"
+  ],
+  "productionRequests": 0
+}

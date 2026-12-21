@@ -1,0 +1,216 @@
+Date: Mon, 21 Dec 2026 12:39:33 +0200
+To: global-admin@example.invalid, area-old@example.invalid, room-old@example.invalid, Mail employee <mail_employee@example.invalid>
+From: no-reply@example.invalid
+Reply-To: Mail employee <mail_employee@example.invalid>
+Subject: MailRun 26d2b6d9 created
+Message-ID: <ztboDkwJpTJyDsJkpK6wbddvdipQVjcYmLQGJVSFYwo@127.0.0.1>
+X-Mailer: PHPMailer 7.5.0 (https://github.com/PHPMailer/PHPMailer)
+Auto-Submitted: auto-generated
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_925a7c8feedf097aa813fff465043ee8"; charset=utf-8
+
+--=_925a7c8feedf097aa813fff465043ee8
+Content-Transfer-Encoding: 8bit
+Content-Type: multipart/alternative;
+ boundary="=_d91d8b67fb7b80c5246d934dfb7a250b"
+
+--=_d91d8b67fb7b80c5246d934dfb7a250b
+Content-ID: <MRBS-6b2901e50b414-09d771a1@127.0.0.1>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+
+A new entry has been booked by Mail employee, here are the details:
+
+http://127.0.0.1:8198/view_entry.php?id=1
+
+
+Brief description: MailRun 26d2b6d9 created
+Description: Original mail description
+Room: Synthetic mail - Mail source
+Start time: Saturday, January 1, 2033 at 9:00 AM
+Duration: 1 hour
+End time: Saturday, January 1, 2033 at 10:00 AM
+Type: External
+Created by: Mail employee
+Last updated: Monday, December 21, 2026 at 12:39 PM
+Repeat type: None
+
+--=_d91d8b67fb7b80c5246d934dfb7a250b
+Content-Transfer-Encoding: 8bit
+Content-ID: <MRBS-6b2901e50b430-869c0d8c@127.0.0.1>
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Synthetic mail handler review</title>
+<style type="text/css">
+
+body#mrbs {
+background-color: #f9fbfc;
+color: #0B263B;
+font-family: Arial, 'Arial Unicode MS', Verdana, sans-serif;
+margin: 0;
+padding: 0;
+}
+div#header {
+width: 100%;
+background-color: #1976D2;
+color: #ffffff;
+margin: 0;
+padding: 10px;
+}
+div#contents {
+width: 100%;
+padding: 10px;
+margin-bottom: 1em;
+}
+#mrbs a:link {
+color: #0B263B;
+text-decoration: none;
+font-weight: bold;
+}
+#mrbs a:visited {
+color: #0B263B;
+text-decoration: none;
+font-weight: bold;
+}
+#mrbs a:hover {
+color: #ff0066;
+text-decoration: underline;
+font-weight: bold;
+}
+#mrbs tr {
+padding: 0;
+margin: 0;
+}
+#mrbs th, #mrbs td {
+text-align: left;
+padding: 1px 1em;
+margin: 0;
+}
+</style>
+</head>
+<body id="mrbs">
+<div id="header">Synthetic mail handler review - Meeting Room Booking System</div>
+<div id="contents">
+<p>A new entry has been booked by Mail employee, here are the details:</p><p><a target="_blank" href="http://127.0.0.1:8198/view_entry.php?id=1">MailRun 26d2b6d9 created</a></p>
+<table>
+<tbody>
+<tr>
+<td>Brief description: </td>
+<td>MailRun 26d2b6d9 created</td>
+</tr>
+<tr>
+<td>Description: </td>
+<td>Original mail description</td>
+</tr>
+<tr>
+<td>Room: </td>
+<td>Synthetic mail - Mail source</td>
+</tr>
+<tr>
+<td>Start time: </td>
+<td>Saturday, January 1, 2033 at 9:00 AM</td>
+</tr>
+<tr>
+<td>Duration: </td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td>End time: </td>
+<td>Saturday, January 1, 2033 at 10:00 AM</td>
+</tr>
+<tr>
+<td>Type: </td>
+<td>External</td>
+</tr>
+<tr>
+<td>Created by: </td>
+<td>Mail employee</td>
+</tr>
+<tr>
+<td>Last updated: </td>
+<td>Monday, December 21, 2026 at 12:39 PM</td>
+</tr>
+<tr>
+<td>Repeat type: </td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
+
+--=_d91d8b67fb7b80c5246d934dfb7a250b
+Content-Transfer-Encoding: base64
+Content-Type: text/calendar; method=REQUEST; charset=utf-8
+
+QkVHSU46VkNBTEVOREFSDQpQUk9ESUQ6LS8vTVJCUy8vTk9OU0dNTCBNUkJTIDEuMTMuMitnaXQg
+KHJldmlldy9tYWlsLWhhbmRsZXItYmFzZWxpbmUgZDZlNzANCiAwZCkvL0VODQpWRVJTSU9OOjIu
+MA0KQ0FMU0NBTEU6R1JFR09SSUFODQpNRVRIT0Q6UkVRVUVTVA0KQkVHSU46VlRJTUVaT05FDQpU
+WklEOkFmcmljYS9Kb2hhbm5lc2J1cmcNCkxBU1QtTU9ESUZJRUQ6MjAyNTEyMTFUMDk0NzMwWg0K
+VFpVUkw6aHR0cHM6Ly93d3cudHp1cmwub3JnL3pvbmVpbmZvLW91dGxvb2svQWZyaWNhL0pvaGFu
+bmVzYnVyZw0KWC1MSUMtTE9DQVRJT046QWZyaWNhL0pvaGFubmVzYnVyZw0KQkVHSU46U1RBTkRB
+UkQNClRaTkFNRTpTQVNUDQpUWk9GRlNFVEZST006KzAyMDANClRaT0ZGU0VUVE86KzAyMDANCkRU
+U1RBUlQ6MTk3MDAxMDFUMDAwMDAwDQpFTkQ6U1RBTkRBUkQNCkVORDpWVElNRVpPTkUNCkJFR0lO
+OlZFVkVOVA0KVUlEOk1SQlMtNmIyOTAxZTRiMmFiMS1mM2M4MWU0NUAxMjcuMC4wLjENCkRUU1RB
+TVA6MjAyNjEyMjFUMTAzOTMzWg0KTEFTVC1NT0RJRklFRDoyMDI2MTIyMVQxMDM5MzNaDQpEVFNU
+QVJUO1RaSUQ9QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwMVQwOTAwMDANCkRURU5EO1RaSUQ9
+QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwMVQxMDAwMDANClNVTU1BUlk6TWFpbFJ1biAyNmQy
+YjZkOSBjcmVhdGVkDQpERVNDUklQVElPTjpPcmlnaW5hbCBtYWlsIGRlc2NyaXB0aW9uDQpMT0NB
+VElPTjpTeW50aGV0aWMgbWFpbC9NYWlsIHNvdXJjZQ0KU0VRVUVOQ0U6MA0KU1RBVFVTOkNPTkZJ
+Uk1FRA0KT1JHQU5JWkVSO0NOPU1lZXRpbmcgUm9vbSBCb29raW5nIFN5c3RlbTptYWlsdG86Y2Fs
+ZW5kYXJAZXhhbXBsZS5pbnZhbGlkDQpBVFRFTkRFRTtST0xFPVJFUS1QQVJUSUNJUEFOVDtQQVJU
+U1RBVD1ORUVEUy1BQ1RJT046bWFpbHRvOmdsb2JhbC1hZG1pbkBleGENCiBtcGxlLmludmFsaWQN
+CkFUVEVOREVFO1JPTEU9UkVRLVBBUlRJQ0lQQU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWls
+dG86YXJlYS1vbGRAZXhhbXBsZQ0KIC5pbnZhbGlkDQpBVFRFTkRFRTtST0xFPVJFUS1QQVJUSUNJ
+UEFOVDtQQVJUU1RBVD1ORUVEUy1BQ1RJT046bWFpbHRvOnJvb20tb2xkQGV4YW1wbGUNCiAuaW52
+YWxpZA0KQVRURU5ERUU7Q049TWFpbCBlbXBsb3llZTtST0xFPVJFUS1QQVJUSUNJUEFOVDtQQVJU
+U1RBVD1ORUVEUy1BQ1RJT046bWFpbHRvDQogOm1haWxfZW1wbG95ZWVAZXhhbXBsZS5pbnZhbGlk
+DQpYLU1SQlMtVFlQRTpFeHRlcm5hbA0KWC1NUkJTLUFMTE9XLVJFR0lTVFJBVElPTjowDQpYLU1S
+QlMtUkVHSVNUUkFOVC1MSU1JVDoNClgtTVJCUy1SRUdJU1RSQU5ULUxJTUlULUVOQUJMRUQ6MA0K
+WC1NUkJTLVJFR0lTVFJBVElPTi1PUEVOUzoNClgtTVJCUy1SRUdJU1RSQVRJT04tT1BFTlMtRU5B
+QkxFRDowDQpYLU1SQlMtUkVHSVNUUkFUSU9OLUNMT1NFUzoNClgtTVJCUy1SRUdJU1RSQVRJT04t
+Q0xPU0VTLUVOQUJMRUQ6MA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K
+--=_d91d8b67fb7b80c5246d934dfb7a250b--
+
+--=_925a7c8feedf097aa813fff465043ee8
+Content-Transfer-Encoding: base64
+Content-Type: application/ics;
+ name=booking.ics
+Content-Disposition: attachment;
+ filename=booking.ics;
+ size=1527
+
+QkVHSU46VkNBTEVOREFSDQpQUk9ESUQ6LS8vTVJCUy8vTk9OU0dNTCBNUkJTIDEuMTMuMitnaXQg
+KHJldmlldy9tYWlsLWhhbmRsZXItYmFzZWxpbmUgZDZlNzANCiAwZCkvL0VODQpWRVJTSU9OOjIu
+MA0KQ0FMU0NBTEU6R1JFR09SSUFODQpNRVRIT0Q6UkVRVUVTVA0KQkVHSU46VlRJTUVaT05FDQpU
+WklEOkFmcmljYS9Kb2hhbm5lc2J1cmcNCkxBU1QtTU9ESUZJRUQ6MjAyNTEyMTFUMDk0NzMwWg0K
+VFpVUkw6aHR0cHM6Ly93d3cudHp1cmwub3JnL3pvbmVpbmZvLW91dGxvb2svQWZyaWNhL0pvaGFu
+bmVzYnVyZw0KWC1MSUMtTE9DQVRJT046QWZyaWNhL0pvaGFubmVzYnVyZw0KQkVHSU46U1RBTkRB
+UkQNClRaTkFNRTpTQVNUDQpUWk9GRlNFVEZST006KzAyMDANClRaT0ZGU0VUVE86KzAyMDANCkRU
+U1RBUlQ6MTk3MDAxMDFUMDAwMDAwDQpFTkQ6U1RBTkRBUkQNCkVORDpWVElNRVpPTkUNCkJFR0lO
+OlZFVkVOVA0KVUlEOk1SQlMtNmIyOTAxZTRiMmFiMS1mM2M4MWU0NUAxMjcuMC4wLjENCkRUU1RB
+TVA6MjAyNjEyMjFUMTAzOTMzWg0KTEFTVC1NT0RJRklFRDoyMDI2MTIyMVQxMDM5MzNaDQpEVFNU
+QVJUO1RaSUQ9QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwMVQwOTAwMDANCkRURU5EO1RaSUQ9
+QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwMVQxMDAwMDANClNVTU1BUlk6TWFpbFJ1biAyNmQy
+YjZkOSBjcmVhdGVkDQpERVNDUklQVElPTjpPcmlnaW5hbCBtYWlsIGRlc2NyaXB0aW9uDQpMT0NB
+VElPTjpTeW50aGV0aWMgbWFpbC9NYWlsIHNvdXJjZQ0KU0VRVUVOQ0U6MA0KU1RBVFVTOkNPTkZJ
+Uk1FRA0KT1JHQU5JWkVSO0NOPU1lZXRpbmcgUm9vbSBCb29raW5nIFN5c3RlbTptYWlsdG86Y2Fs
+ZW5kYXJAZXhhbXBsZS5pbnZhbGlkDQpBVFRFTkRFRTtST0xFPVJFUS1QQVJUSUNJUEFOVDtQQVJU
+U1RBVD1ORUVEUy1BQ1RJT046bWFpbHRvOmdsb2JhbC1hZG1pbkBleGENCiBtcGxlLmludmFsaWQN
+CkFUVEVOREVFO1JPTEU9UkVRLVBBUlRJQ0lQQU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWls
+dG86YXJlYS1vbGRAZXhhbXBsZQ0KIC5pbnZhbGlkDQpBVFRFTkRFRTtST0xFPVJFUS1QQVJUSUNJ
+UEFOVDtQQVJUU1RBVD1ORUVEUy1BQ1RJT046bWFpbHRvOnJvb20tb2xkQGV4YW1wbGUNCiAuaW52
+YWxpZA0KQVRURU5ERUU7Q049TWFpbCBlbXBsb3llZTtST0xFPVJFUS1QQVJUSUNJUEFOVDtQQVJU
+U1RBVD1ORUVEUy1BQ1RJT046bWFpbHRvDQogOm1haWxfZW1wbG95ZWVAZXhhbXBsZS5pbnZhbGlk
+DQpYLU1SQlMtVFlQRTpFeHRlcm5hbA0KWC1NUkJTLUFMTE9XLVJFR0lTVFJBVElPTjowDQpYLU1S
+QlMtUkVHSVNUUkFOVC1MSU1JVDoNClgtTVJCUy1SRUdJU1RSQU5ULUxJTUlULUVOQUJMRUQ6MA0K
+WC1NUkJTLVJFR0lTVFJBVElPTi1PUEVOUzoNClgtTVJCUy1SRUdJU1RSQVRJT04tT1BFTlMtRU5B
+QkxFRDowDQpYLU1SQlMtUkVHSVNUUkFUSU9OLUNMT1NFUzoNClgtTVJCUy1SRUdJU1RSQVRJT04t
+Q0xPU0VTLUVOQUJMRUQ6MA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K
+--=_925a7c8feedf097aa813fff465043ee8--
+

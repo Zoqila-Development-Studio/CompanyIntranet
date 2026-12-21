@@ -1,0 +1,159 @@
+{
+  "testedCommit": "9fef329d95c2a858b6476f7a19b42cf7749b95c9",
+  "api": "Unchanged local API3197 from isolated Year review",
+  "checks": [
+    "Selected four-period room offers Year despite high-slot rooms in its area and another area",
+    "Above-threshold selected room hides optional Year in outer selector and calendar navigation",
+    "All rooms in a mixed-slot area do not offer Year when one room exceeds the threshold",
+    "Zero threshold hides optional Year even for an eligible four-period room",
+    "Current Year selection remains visible and renders after its optional navigation is disabled",
+    "Configured Year above the threshold survives reload while its shortcut stays hidden",
+    "Owner-persisted Year/date/room override defaults after reload despite zero threshold",
+    "Phone retains saved Year in its compact agenda without offering a Year shortcut or page overflow",
+    "Phone hides optional Year in the outer native select when a different timescale is active",
+    "My Bookings retains all timescales, status filtering and date navigation independently of Year availability limits",
+    "Effective next-day closing extends the Year query through January2 and includes the final December31 operating tail",
+    "No uncaught exceptions in the integrated workspace"
+  ],
+  "errors": [],
+  "cleanup": true,
+  "requests": [
+    {
+      "start": "2026-12-15",
+      "end": "2026-12-16",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-15",
+      "end": "2030-01-16",
+      "room": "38001103-f538-44fa-b57b-979298e38e1d",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-15",
+      "end": "2030-01-16",
+      "room": null,
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-15",
+      "end": "2030-01-16",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-15",
+      "end": "2030-01-16",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-15",
+      "end": "2030-01-16",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-01",
+      "end": "2031-01-01",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-01",
+      "end": "2031-01-01",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2026-01-01",
+      "end": "2027-01-01",
+      "room": "38001103-f538-44fa-b57b-979298e38e1d",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-01",
+      "end": "2031-01-01",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-01",
+      "end": "2031-01-01",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-15",
+      "end": "2030-01-16",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-15",
+      "end": "2030-01-16",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2031-01-01",
+      "end": "2032-01-01",
+      "room": "37365e60-58ae-4ef8-bca7-78a6b1413381",
+      "mine": "true",
+      "filterStatus": "approved",
+      "status": 200
+    },
+    {
+      "start": "2026-01-01",
+      "end": "2027-01-02",
+      "room": "63b72e4a-dae0-4ce3-8e97-2575e8e05618",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2026-01-01",
+      "end": "2027-01-02",
+      "room": null,
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    },
+    {
+      "start": "2030-01-01",
+      "end": "2031-01-02",
+      "room": "63b72e4a-dae0-4ce3-8e97-2575e8e05618",
+      "mine": null,
+      "filterStatus": null,
+      "status": 200
+    }
+  ],
+  "scope": "Actual SPA with current/configured/owner-saved Year selections; incoming calendar URLs remain unqualified."
+}

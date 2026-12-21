@@ -1,0 +1,22 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reviewBase": "d6e700da6870d5e822538e8af6d84c3345b6bb93",
+  "node": "v22.12.0",
+  "php": "PHP 8.4.29 (cli) (built: Dec 15 2026 21:31:14) (NTS Visual C++ 2022 x64)",
+  "python": "Python 3.13.14",
+  "sourceRuntimeFilesVerified": 2095,
+  "phpServer": "127.0.0.1:8198",
+  "smtpSink": "127.0.0.1:1028",
+  "database": "mrbs_mail_handlers_review",
+  "databasePort": 3317,
+  "reviewHelperPoolSize": 1,
+  "sharedConnectionLimitUnchanged": 151,
+  "workflowGroups": 28,
+  "smtpMessages": 23,
+  "stubbedTransport": false,
+  "externalConnectionsBySink": 0,
+  "browserRun": false,
+  "viteRun": false,
+  "nativeProductChanges": 0,
+  "matrixChanges": 0
+}

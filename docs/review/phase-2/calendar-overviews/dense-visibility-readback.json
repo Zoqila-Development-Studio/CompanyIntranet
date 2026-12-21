@@ -1,0 +1,33 @@
+{
+  "scope": "Dense fixture is stored public but employee has availability/book without details; server correctly returns Busy. No expectation changed to suppress a native privacy failure.",
+  "rows": [
+    {
+      "slotMinutes": 0.016666666666666666,
+      "permissions": {
+        "availability": true,
+        "details": false,
+        "book": true,
+        "approve": false,
+        "manage": false
+      },
+      "returnedTitles": [
+        "Busy"
+      ],
+      "storedPrivate": false
+    },
+    {
+      "slotMinutes": 0.5,
+      "permissions": {
+        "availability": true,
+        "details": false,
+        "book": true,
+        "approve": false,
+        "manage": false
+      },
+      "returnedTitles": [
+        "Busy"
+      ],
+      "storedPrivate": false
+    }
+  ]
+}

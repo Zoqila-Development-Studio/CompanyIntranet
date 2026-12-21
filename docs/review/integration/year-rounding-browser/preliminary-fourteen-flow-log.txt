@@ -1,0 +1,28 @@
+PASS Actual sign-in, personal library and Excalidraw rectangle save are confirmed by the combined API
+PASS Other employees and administrators cannot read or list the owner canvas
+PASS Saved Excalidraw CSS coexists with actual single-room Year occupancy and authorised private period details
+PASS Year day drilldown opens the correct named-period schedule without opening a booking dialog
+PASS All-room Year occupancy opens the selected room and month through its actual drilldown
+PASS Current Boardroom Admin Panel reports work after editor and Year navigation with report-only date controls
+PASS Removing the details group on the same session clears the private report and fresh results show Busy only
+PASS Report controls and redacted results remain reachable on a narrow phone viewport
+PASS The combined clock form previews both outward-rounded boundaries through the keyboard without writing a reservation
+PASS Save interruption preserves the draft and retry stores exactly the previewed UTC interval
+PASS A rounding-induced conflict is visible and leaves the confirmed reservation unchanged
+PASS Year occupancy also redacts removed detail access and retains keyboard-reachable date navigation
+PASS Year timetable scrolls within the page without document overflow on phone
+PASS Saved Dark Professional Year occupancy remains usable on desktop and phone
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"top":-76.75,"bottom":920.75,"height":997.5,"viewport":844}
+    at file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/phase2-parity/scripts/review/year-rounding-workspace.mjs:61:489 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.12.0

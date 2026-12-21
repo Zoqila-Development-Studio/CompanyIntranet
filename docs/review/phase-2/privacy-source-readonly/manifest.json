@@ -1,0 +1,45 @@
+{
+  "mode": "Read-only source execution, not handler/database E2E",
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "row": "BOOK-05",
+  "rowVerified": false,
+  "artifactHashBasis": "Canonical committed Git blob bytes (LF for these text files)",
+  "artifacts": {
+    "checks.json": {
+      "bytes": 10225,
+      "sha256": "4c3c42c9339f7c19bb85dcbb6b6806f1f392c3c778619836fc7fc001433b81eb"
+    },
+    "probe.php": {
+      "bytes": 11402,
+      "sha256": "9ec1058238dee4474268c2c7b0bf55c07924afae361b4436eddbc6815a1a00d5"
+    },
+    "process-event-version.diff": {
+      "bytes": 913,
+      "sha256": "af6a3a5549d2ac7d3434cd8a42853ee4f00f369d29d2641011a83bbb605970b6"
+    },
+    "provenance.json": {
+      "bytes": 3206,
+      "sha256": "4af206fe3478fcd45c71d276363c0a7c19f52ec010bd5b6ea2bdcea028092394"
+    },
+    "reproduce.py": {
+      "bytes": 5726,
+      "sha256": "bc004bbb53f870a5ffc43095a69abf75ea446e54ba2e81e6de9fd04dbc68cc7b"
+    },
+    "results.json": {
+      "bytes": 135017,
+      "sha256": "d65ca6d777c9476aec556d9cbcbcaac8375f0e1221db8c0c040ac7f948c516a7"
+    },
+    "runtime-download.json": {
+      "bytes": 359,
+      "sha256": "242b2f4a3591e6affe8c61f188d6df1c23a30024e12c68b908ad3cc050f743e1"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "version-comparison.json": {
+      "bytes": 2649,
+      "sha256": "94b674cc65254962b0cafd7050aa3e7d6942c93228b4c926fefb807fe381fc32"
+    }
+  }
+}

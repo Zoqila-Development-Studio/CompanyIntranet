@@ -1,0 +1,61 @@
+{
+  "pin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "mode": "Static canonical-LF source-fragment comparison only; older release not run as an application",
+  "comparisons": [
+    {
+      "fragment": "save_branch",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "9936606e6345cf5c31547f57559ba402ac035f0cc206ef9af06b1d03cec5c0a7",
+      "olderSHA256": "9936606e6345cf5c31547f57559ba402ac035f0cc206ef9af06b1d03cec5c0a7"
+    },
+    {
+      "fragment": "effective_helper",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "1aedac9daa7adc4694d01211317b282b102f7ff7a7da0477034a0f442fe8306c",
+      "olderSHA256": "1aedac9daa7adc4694d01211317b282b102f7ff7a7da0477034a0f442fe8306c"
+    },
+    {
+      "fragment": "form_privacy_control",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "18501f0790d102f3c1a011c47482d51bf9e3a18b056ede49be6f378486595d42",
+      "olderSHA256": "18501f0790d102f3c1a011c47482d51bf9e3a18b056ede49be6f378486595d42"
+    },
+    {
+      "fragment": "existing_form_value",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "81389b9871b5cdb2ec399cffb177b1196b006415df5d3f3dbcd8bb1b7da7fb21",
+      "olderSHA256": "81389b9871b5cdb2ec399cffb177b1196b006415df5d3f3dbcd8bb1b7da7fb21"
+    },
+    {
+      "fragment": "import_process_event",
+      "identicalCanonicalLF": false,
+      "pinnedSHA256": "439bd8af00db7cc70b8a646bd56fed3f4e0411c3e3c15e5222b53393fd773dd6",
+      "olderSHA256": "a5f02c1b5e1385d0b391dd2279dc485c7c24c6f63bfead620fb038efbb5d0fe5"
+    },
+    {
+      "fragment": "pack_status",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "d7da6b0f0ad0104b2156baf745be3885a307cc7d85c2e594ea0d975c73e01092",
+      "olderSHA256": "d7da6b0f0ad0104b2156baf745be3885a307cc7d85c2e594ea0d975c73e01092"
+    },
+    {
+      "fragment": "unpack_status",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "a56a110e89b50682bb66cb7e83ddb112d3e54dba8f170480d9aed53c56562871",
+      "olderSHA256": "a56a110e89b50682bb66cb7e83ddb112d3e54dba8f170480d9aed53c56562871"
+    },
+    {
+      "fragment": "import_class_mapping",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "008a82d1bd75da38e0a246a7615753464247aabce0eb1fc865aca45fedbe632a",
+      "olderSHA256": "008a82d1bd75da38e0a246a7615753464247aabce0eb1fc865aca45fedbe632a"
+    },
+    {
+      "fragment": "import_private_default",
+      "identicalCanonicalLF": true,
+      "pinnedSHA256": "eb74848a3540f5f36b9df9db862ccc19cdd94ca5655a24acd1a9ff58965ce2e8",
+      "olderSHA256": "eb74848a3540f5f36b9df9db862ccc19cdd94ca5655a24acd1a9ff58965ce2e8"
+    }
+  ]
+}

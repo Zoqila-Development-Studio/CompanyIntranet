@@ -1,0 +1,68 @@
+{
+  "recommendation": "BOOK-05 verified for exact configured private-flag/save/visibility obligations after integrating native47b8493 and the reviewed evidence; no matrix edit by verifier",
+  "integrationCommit": "51daf99d94392b91f7072484e77107c5370fa54c",
+  "integratedSourceArtifactBytesMatch": true,
+  "integratedNativePrivacyModuleBytesMatch": [
+    "backend/src/booking/privacy.js",
+    "backend/src/booking/service.js",
+    "backend/src/booking/importer.js",
+    "backend/src/booking/routes.js",
+    "src/components/BookingAdmin.tsx",
+    "backend/src/middleware/auth.js"
+  ],
+  "sourceEvidenceCommit": "8bb2986e2a16b9311af3ff03e485baea7545335e",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "sourceCanonicalManifestSHA256": "de572a9a234bd0e10c083528361f4f557df30f910e868c97e34f3daaaecc7048",
+  "sourceArtifactsVerified": 40,
+  "sourceReadmeSHA256": "b45e9b9e588a1de6a8af538edbbc81a0f1b87afdb83d13771498da0d96d00651",
+  "sourceCounts": {
+    "createTruthTable": 48,
+    "edit": 8,
+    "detail": 24,
+    "search": 24,
+    "day": 8,
+    "qualifiedImports": 88,
+    "actualBrowser": 3
+  },
+  "nativeEvidence": {
+    "privacy-search-acceptance": {
+      "files": 11,
+      "manifestSha256": "bdb4e92669030af9335e0f0183bba6ccea5c6e9ee72f3bae3b56a2a9a2c9d096"
+    },
+    "privacy-search-fix-acceptance": {
+      "files": 36,
+      "manifestSha256": "36684085b324c0851fb162ad98a55d2996380efc512bde0580820a3e0797cf50"
+    },
+    "privacy-policy-ui": {
+      "files": 33,
+      "manifestSha256": "8d2976b506fa5056b7204510747090231155eae081d3a784453d95dcb5bee43b"
+    },
+    "privacy-occurrence-edit-acceptance": {
+      "files": 6,
+      "manifestSha256": "f304b61af3f2005938f13862080057af7196cc5b9488c846816c85bcd3aaa793"
+    }
+  },
+  "nativeCommit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "nativeCounts": {
+    "independentRoutes": 19,
+    "registeredBookingAndAuth": 248,
+    "functionalUI": 11,
+    "realUICreates": 7,
+    "repeatFrames": 8,
+    "ordinaryOccurrenceEdits": 11
+  },
+  "unresolvedBOOK05Obligations": [],
+  "separateImportParserDifferences": [
+    "lowercase",
+    "x0after",
+    "x1after"
+  ],
+  "sourceAjaxOmissionQuirkDeliberatelyNotCopied": true,
+  "fullPutNotPatchMapping": true,
+  "productionConfigVerified": false,
+  "allParityVerified": false,
+  "productWrites": 0,
+  "matrixWrites": 0,
+  "browserRequests": 0,
+  "reviewScriptSHA256": "9e5c248c711ae0d76fd45730d9716541e2ee4596355091c49df2d078be1a86e5"
+}

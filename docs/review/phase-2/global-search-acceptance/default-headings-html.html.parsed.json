@@ -1,0 +1,24 @@
+{
+  "rows": [
+    [
+      "Brief description",
+      "Created by",
+      "Start time",
+      "Description"
+    ],
+    [
+      "GSe5962725ExportA<script>alert(1)</script>",
+      "Fixture Owner",
+      "2034-01-11T10:00:00.000+02:00",
+      "exportPick one"
+    ],
+    [
+      "GSe5962725ExportB",
+      "Fixture Owner",
+      "2034-01-11T10:00:00.000+02:00",
+      "exportPick two"
+    ]
+  ],
+  "scriptTags": 0,
+  "text": "Boardroom booking search Boardroom booking search Detailed reservations. Dates use each area\ufffds timezone. Print report Permitted reservations Brief description Created by Start time Description GSe5962725ExportA<script>alert(1)</script> Fixture Owner 2034-01-11T10:00:00.000+02:00 exportPick one GSe5962725ExportB Fixture Owner 2034-01-11T10:00:00.000+02:00 exportPick two"
+}

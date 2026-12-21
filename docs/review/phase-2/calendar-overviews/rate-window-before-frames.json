@@ -1,0 +1,8 @@
+{
+  "time": "2026-12-21T10:49:24.375Z",
+  "headers": {
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "113",
+    "x-ratelimit-reset": "1797850243"
+  }
+}

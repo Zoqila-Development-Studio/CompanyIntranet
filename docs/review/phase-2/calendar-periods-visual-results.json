@@ -1,0 +1,202 @@
+[
+  {
+    "palette": "company",
+    "engine": "playwright",
+    "iteration": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "company",
+    "engine": "playwright",
+    "iteration": 2,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-company-1440-playwright.png"
+  },
+  {
+    "palette": "company",
+    "engine": "puppeteer",
+    "iteration": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "company",
+    "engine": "puppeteer",
+    "iteration": 2,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-company-1440-puppeteer.png"
+  },
+  {
+    "palette": "company",
+    "engine": "playwright",
+    "iteration": 1,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "company",
+    "engine": "playwright",
+    "iteration": 2,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-company-820-playwright.png"
+  },
+  {
+    "palette": "company",
+    "engine": "puppeteer",
+    "iteration": 1,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "company",
+    "engine": "puppeteer",
+    "iteration": 2,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-company-820-puppeteer.png"
+  },
+  {
+    "palette": "dark",
+    "engine": "playwright",
+    "iteration": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "dark",
+    "engine": "playwright",
+    "iteration": 2,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-dark-1440-playwright.png"
+  },
+  {
+    "palette": "dark",
+    "engine": "puppeteer",
+    "iteration": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "dark",
+    "engine": "puppeteer",
+    "iteration": 2,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-dark-1440-puppeteer.png"
+  },
+  {
+    "palette": "dark",
+    "engine": "playwright",
+    "iteration": 1,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "dark",
+    "engine": "playwright",
+    "iteration": 2,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-dark-820-playwright.png"
+  },
+  {
+    "palette": "dark",
+    "engine": "puppeteer",
+    "iteration": 1,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)"
+  },
+  {
+    "palette": "dark",
+    "engine": "puppeteer",
+    "iteration": 2,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "blank": false,
+    "consoleErrors": 0,
+    "calendarUiRuntime": "9bc8648 (unchanged by 8a18c29 history/future-review follow-up)",
+    "reviewScreenshot": "periods-dark-820-puppeteer.png"
+  }
+]

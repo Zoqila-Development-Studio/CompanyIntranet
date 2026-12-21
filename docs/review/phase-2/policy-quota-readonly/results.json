@@ -1,0 +1,2518 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "scope": "Actual pinned policy/query helper execution with process-local settings, read-only PDO transaction/SELECT-only adapter and explicit is_book_admin role stub; no HTTP role, handler-write, concurrent-write or native qualification",
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "applicationDataWrites": 0,
+  "count": 54,
+  "results": [
+    {
+      "case": {
+        "name": "existing-overnight-clipped-75600",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 75600,
+        "seconds": true,
+        "owner": "admin",
+        "bookings": [
+          {
+            "start": "2030-02-16 11:00",
+            "end": "2030-02-16 12:00"
+          }
+        ],
+        "expect": [
+          false
+        ]
+      },
+      "actual": {
+        "name": "existing-overnight-clipped-75600",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "admin",
+              "start_time": 1897470000,
+              "end_time": 1897473600,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1897430400,
+              ":create_by": "admin",
+              ":interval_end": 1897516800
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "existing-overnight-clipped-72000",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 72000,
+        "seconds": true,
+        "owner": "admin",
+        "bookings": [
+          {
+            "start": "2030-02-16 11:00",
+            "end": "2030-02-16 12:00"
+          }
+        ],
+        "expect": [
+          true
+        ]
+      },
+      "actual": {
+        "name": "existing-overnight-clipped-72000",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "admin",
+              "start_time": 1897470000,
+              "end_time": 1897473600,
+              "type": "I"
+            },
+            "violation": "The maximum total length of bookings per day per user across the whole system is 20 hours"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1897430400,
+              ":create_by": "admin",
+              ":interval_end": 1897516800
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "existing-overnight-count-3",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 3,
+        "owner": "admin",
+        "areaOnly": true,
+        "bookings": [
+          {
+            "start": "2030-02-16 11:00",
+            "end": "2030-02-16 12:00"
+          }
+        ],
+        "expect": [
+          false
+        ]
+      },
+      "actual": {
+        "name": "existing-overnight-count-3",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "admin",
+              "start_time": 1897470000,
+              "end_time": 1897473600,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND R.area_id = :area_id",
+            "params": {
+              ":interval_start": 1897430400,
+              ":create_by": "admin",
+              ":interval_end": 1897516800,
+              ":area_id": 1
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "existing-overnight-count-2",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 2,
+        "owner": "admin",
+        "areaOnly": true,
+        "bookings": [
+          {
+            "start": "2030-02-16 11:00",
+            "end": "2030-02-16 12:00"
+          }
+        ],
+        "expect": [
+          true
+        ]
+      },
+      "actual": {
+        "name": "existing-overnight-count-2",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "admin",
+              "start_time": 1897470000,
+              "end_time": 1897473600,
+              "type": "I"
+            },
+            "violation": "The maximum number of bookings per day per user in this area is 2"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND R.area_id = :area_id",
+            "params": {
+              ":interval_start": 1897430400,
+              ":create_by": "admin",
+              ":interval_end": 1897516800,
+              ":area_id": 1
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "proposed-month-duration-exact",
+        "kind": "quota",
+        "interval": "month",
+        "limit": 3600,
+        "bookings": [
+          {
+            "start": "2030-01-31 23:00",
+            "end": "2030-02-01 01:00"
+          }
+        ],
+        "expect": [
+          false
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true
+      },
+      "actual": {
+        "name": "proposed-month-duration-exact",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1896130800,
+              "end_time": 1896138000,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1893456000,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1896134400
+            }
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1896134400,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1898553600
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "proposed-month-duration-over",
+        "kind": "quota",
+        "interval": "month",
+        "limit": 3599,
+        "bookings": [
+          {
+            "start": "2030-01-31 23:00",
+            "end": "2030-02-01 01:00"
+          }
+        ],
+        "expect": [
+          true
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true
+      },
+      "actual": {
+        "name": "proposed-month-duration-over",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1896130800,
+              "end_time": 1896138000,
+              "type": "I"
+            },
+            "violation": "The maximum total length of bookings per month per user across the whole system is 3599 seconds"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1893456000,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1896134400
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "proposed-year-duration-exact",
+        "kind": "quota",
+        "interval": "year",
+        "limit": 3600,
+        "bookings": [
+          {
+            "start": "2030-12-31 23:00",
+            "end": "2031-01-01 01:00"
+          }
+        ],
+        "expect": [
+          false
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true
+      },
+      "actual": {
+        "name": "proposed-year-duration-exact",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1924988400,
+              "end_time": 1924995600,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1893456000,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1924992000
+            }
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1924992000,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1956528000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "proposed-series-count-accumulates",
+        "kind": "quota",
+        "interval": "month",
+        "limit": 1,
+        "bookings": [
+          {
+            "start": "2030-01-31 22:00",
+            "end": "2030-02-01 00:00"
+          },
+          {
+            "start": "2030-01-31 23:00",
+            "end": "2030-02-01 01:00",
+            "room": 2
+          }
+        ],
+        "expect": [
+          false,
+          true
+        ],
+        "owner": "quota-readonly-no-account"
+      },
+      "actual": {
+        "name": "proposed-series-count-accumulates",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1896127200,
+              "end_time": 1896134400,
+              "type": "I"
+            },
+            "violation": null
+          },
+          {
+            "booking": {
+              "room_id": 2,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1896130800,
+              "end_time": 1896138000,
+              "type": "I"
+            },
+            "violation": "The maximum number of bookings per month per user across the whole system is 1"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1893456000,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1896134400
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "spring-day-23h-exact",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 82800,
+        "bookings": [
+          {
+            "start": "2030-03-31 00:00",
+            "end": "2030-04-01 00:00"
+          }
+        ],
+        "expect": [
+          false
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true,
+        "zone": "Europe/London"
+      },
+      "actual": {
+        "name": "spring-day-23h-exact",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1901145600,
+              "end_time": 1901228400,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1901145600,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1901228400
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "spring-day-23h-over",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 82799,
+        "bookings": [
+          {
+            "start": "2030-03-31 00:00",
+            "end": "2030-04-01 00:00"
+          }
+        ],
+        "expect": [
+          true
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true,
+        "zone": "Europe/London"
+      },
+      "actual": {
+        "name": "spring-day-23h-over",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1901145600,
+              "end_time": 1901228400,
+              "type": "I"
+            },
+            "violation": "The maximum total length of bookings per day per user across the whole system is 82799 seconds"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1901145600,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1901228400
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "future-ongoing-proposal-clipped",
+        "kind": "quota",
+        "interval": "future",
+        "limit": 3600,
+        "bookings": [
+          {
+            "startOffset": -3600,
+            "endOffset": 3600
+          }
+        ],
+        "expect": [
+          false
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true
+      },
+      "actual": {
+        "name": "future-ongoing-proposal-clipped",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1797317282,
+              "end_time": 1797324482,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1797320882,
+              ":create_by": "quota-readonly-no-account"
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "future-ongoing-proposal-over",
+        "kind": "quota",
+        "interval": "future",
+        "limit": 3590,
+        "bookings": [
+          {
+            "startOffset": -3600,
+            "endOffset": 3600
+          }
+        ],
+        "expect": [
+          true
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true
+      },
+      "actual": {
+        "name": "future-ongoing-proposal-over",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1797317283,
+              "end_time": 1797324483,
+              "type": "I"
+            },
+            "violation": "The maximum total length of outstanding bookings per user across the whole system is 3590 seconds"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1797320883,
+              ":create_by": "quota-readonly-no-account"
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "weekstarts-0",
+        "kind": "quota",
+        "owner": "alice",
+        "interval": "week",
+        "limit": 1,
+        "weekstarts": 0,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00"
+          }
+        ],
+        "expect": [
+          false
+        ]
+      },
+      "actual": {
+        "name": "weekstarts-0",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "alice",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1895097600,
+              ":create_by": "alice",
+              ":interval_end": 1895702400
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "weekstarts-1",
+        "kind": "quota",
+        "owner": "alice",
+        "interval": "week",
+        "limit": 1,
+        "weekstarts": 1,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00"
+          }
+        ],
+        "expect": [
+          true
+        ]
+      },
+      "actual": {
+        "name": "weekstarts-1",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "alice",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "I"
+            },
+            "violation": "The maximum number of bookings per week per user across the whole system is 1"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1894579200,
+              ":create_by": "alice",
+              ":interval_end": 1895184000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "existing-periods-excluded-from-time",
+        "kind": "quota",
+        "owner": "alice",
+        "interval": "day",
+        "seconds": true,
+        "limit": 3600,
+        "bookings": [
+          {
+            "start": "2030-01-15 13:00",
+            "end": "2030-01-15 14:00"
+          }
+        ],
+        "expect": [
+          false
+        ]
+      },
+      "actual": {
+        "name": "existing-periods-excluded-from-time",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "alice",
+              "start_time": 1894712400,
+              "end_time": 1894716000,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1894665600,
+              ":create_by": "alice",
+              ":interval_end": 1894752000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "existing-periods-included-in-count",
+        "kind": "quota",
+        "owner": "alice",
+        "interval": "day",
+        "limit": 1,
+        "bookings": [
+          {
+            "start": "2030-01-15 13:00",
+            "end": "2030-01-15 14:00"
+          }
+        ],
+        "expect": [
+          true
+        ]
+      },
+      "actual": {
+        "name": "existing-periods-included-in-count",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "alice",
+              "start_time": 1894712400,
+              "end_time": 1894716000,
+              "type": "I"
+            },
+            "violation": "The maximum number of bookings per day per user across the whole system is 1"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1894665600,
+              ":create_by": "alice",
+              ":interval_end": 1894752000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "midnight-adjacent-excluded",
+        "kind": "quota",
+        "owner": "alice",
+        "interval": "day",
+        "limit": 1,
+        "bookings": [
+          {
+            "start": "2030-02-14 00:00",
+            "end": "2030-02-14 01:00"
+          }
+        ],
+        "expect": [
+          false
+        ]
+      },
+      "actual": {
+        "name": "midnight-adjacent-excluded",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "alice",
+              "start_time": 1897257600,
+              "end_time": 1897261200,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1897257600,
+              ":create_by": "alice",
+              ":interval_end": 1897344000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "existing-type-exemption",
+        "kind": "quota",
+        "owner": "alice",
+        "interval": "day",
+        "limit": 1,
+        "ignoreTypes": [
+          "E"
+        ],
+        "bookings": [
+          {
+            "start": "2030-01-14 15:00",
+            "end": "2030-01-14 16:00"
+          }
+        ],
+        "expect": [
+          false
+        ]
+      },
+      "actual": {
+        "name": "existing-type-exemption",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "alice",
+              "start_time": 1894633200,
+              "end_time": 1894636800,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND E.type NOT IN ('E')",
+            "params": {
+              ":interval_start": 1894579200,
+              ":create_by": "alice",
+              ":interval_end": 1894665600
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "proposed-type-exemption",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 0,
+        "bookings": [
+          {
+            "start": "2030-01-14 15:00",
+            "end": "2030-01-14 16:00",
+            "type": "E"
+          }
+        ],
+        "expect": [
+          false
+        ],
+        "owner": "quota-readonly-no-account",
+        "ignoreTypes": [
+          "E"
+        ]
+      },
+      "actual": {
+        "name": "proposed-type-exemption",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1894633200,
+              "end_time": 1894636800,
+              "type": "E"
+            },
+            "violation": null
+          }
+        ],
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "actual-query-exclude-periods",
+        "kind": "query",
+        "owner": "alice",
+        "start": "2030-01-15",
+        "end": "2030-01-16",
+        "excludePeriods": true,
+        "expectRows": 0
+      },
+      "actual": {
+        "name": "actual-query-exclude-periods",
+        "rows": [],
+        "queries": [
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1894665600,
+              ":create_by": "alice",
+              ":interval_end": 1894752000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "actual-query-include-periods",
+        "kind": "query",
+        "owner": "alice",
+        "start": "2030-01-15",
+        "end": "2030-01-16",
+        "excludePeriods": false,
+        "expectRows": 1
+      },
+      "actual": {
+        "name": "actual-query-include-periods",
+        "rows": [
+          {
+            "start_time": 1894708860,
+            "end_time": 1894708920
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1894665600,
+              ":create_by": "alice",
+              ":interval_end": 1894752000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "actual-query-ignore-entry",
+        "kind": "query",
+        "owner": "alice",
+        "start": "2030-01-14",
+        "end": "2030-01-15",
+        "ignoreEntry": 1,
+        "expectRows": 1
+      },
+      "actual": {
+        "name": "actual-query-ignore-entry",
+        "rows": [
+          {
+            "start_time": 1894626000,
+            "end_time": 1894629600
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND E.id <> :ignore_entry_id",
+            "params": {
+              ":interval_start": 1894579200,
+              ":create_by": "alice",
+              ":interval_end": 1894665600,
+              ":ignore_entry_id": 1
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "period-adjust-signed",
+        "kind": "adjust",
+        "periods": true
+      },
+      "actual": {
+        "name": "period-adjust-signed",
+        "values": [
+          {
+            "input": 86401,
+            "actual": 86400
+          },
+          {
+            "input": 86399,
+            "actual": 0
+          },
+          {
+            "input": 1,
+            "actual": 0
+          },
+          {
+            "input": -1,
+            "actual": 0
+          },
+          {
+            "input": -86399,
+            "actual": 0
+          },
+          {
+            "input": -86401,
+            "actual": -86400
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "min-create-exact",
+        "kind": "policy",
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "startOffset": 60,
+        "endOffset": 120
+      },
+      "actual": {
+        "name": "min-create-exact",
+        "now": 1797320886,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320946,
+          "end_time": 1797321006,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "min-create-one-second-short",
+        "kind": "policy",
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "startOffset": 59,
+        "endOffset": 120
+      },
+      "actual": {
+        "name": "min-create-one-second-short",
+        "now": 1797320886,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320945,
+          "end_time": 1797321006,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "You cannot create a booking which starts in less than 1 minute"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "min-create-negative-exact",
+        "kind": "policy",
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": -300
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "startOffset": -300,
+        "endOffset": 60
+      },
+      "actual": {
+        "name": "min-create-negative-exact",
+        "now": 1797320887,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320587,
+          "end_time": 1797320947,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": -300
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "min-create-negative-over",
+        "kind": "policy",
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": -300
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "startOffset": -301,
+        "endOffset": 60
+      },
+      "actual": {
+        "name": "min-create-negative-over",
+        "now": 1797320887,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320586,
+          "end_time": 1797320947,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": -300
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "You cannot create a booking which starts in less than -5 minutes"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "max-create-default-end",
+        "kind": "policy",
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 3600
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "startOffset": 3599,
+        "endOffset": 3601
+      },
+      "actual": {
+        "name": "max-create-default-end",
+        "now": 1797320887,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797324486,
+          "end_time": 1797324488,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 3600
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "You cannot create a booking which ends in more than 1 hour"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "max-create-start-option",
+        "kind": "policy",
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 3600,
+          "measure_max_to_start_time": true
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "startOffset": 3599,
+        "endOffset": 3601
+      },
+      "actual": {
+        "name": "max-create-start-option",
+        "now": 1797320888,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797324487,
+          "end_time": 1797324489,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 3600,
+          "measure_max_to_start_time": true
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "min-delete-negative-exact",
+        "kind": "policy",
+        "settings": {
+          "min_delete_ahead_enabled": true,
+          "min_delete_ahead_secs": -300
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "delete": true,
+        "startOffset": -300,
+        "endOffset": 60
+      },
+      "actual": {
+        "name": "min-delete-negative-exact",
+        "now": 1797320888,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320588,
+          "end_time": 1797320948,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_delete_ahead_enabled": true,
+          "min_delete_ahead_secs": -300
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "min-delete-negative-over",
+        "kind": "policy",
+        "settings": {
+          "min_delete_ahead_enabled": true,
+          "min_delete_ahead_secs": -300
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "delete": true,
+        "startOffset": -301,
+        "endOffset": 60
+      },
+      "actual": {
+        "name": "min-delete-negative-over",
+        "now": 1797320888,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320587,
+          "end_time": 1797320948,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_delete_ahead_enabled": true,
+          "min_delete_ahead_secs": -300
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "You cannot edit or delete a booking which starts in less than -5 minutes"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "max-delete-default-end",
+        "kind": "policy",
+        "settings": {
+          "max_delete_ahead_enabled": true,
+          "max_delete_ahead_secs": 3600
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "delete": true,
+        "startOffset": 3599,
+        "endOffset": 3601
+      },
+      "actual": {
+        "name": "max-delete-default-end",
+        "now": 1797320889,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797324488,
+          "end_time": 1797324490,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_delete_ahead_enabled": true,
+          "max_delete_ahead_secs": 3600
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "You cannot edit or delete a booking which ends in more than 1 hour"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "max-delete-start-option",
+        "kind": "policy",
+        "settings": {
+          "max_delete_ahead_enabled": true,
+          "max_delete_ahead_secs": 3600,
+          "measure_max_to_start_time": true
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "delete": true,
+        "startOffset": 3599,
+        "endOffset": 3601
+      },
+      "actual": {
+        "name": "max-delete-start-option",
+        "now": 1797320889,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797324488,
+          "end_time": 1797324490,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_delete_ahead_enabled": true,
+          "max_delete_ahead_secs": 3600,
+          "measure_max_to_start_time": true
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "admin-policy-notice",
+        "kind": "policy",
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "expectErrors": 0,
+        "expectNotices": 1,
+        "admin": true,
+        "startOffset": 59,
+        "endOffset": 120
+      },
+      "actual": {
+        "name": "admin-policy-notice",
+        "now": 1797320889,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320948,
+          "end_time": 1797321009,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": true,
+        "result": {
+          "notices": [
+            "You cannot create a booking which starts in less than 1 minute"
+          ],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "admin-obeys-policy-error",
+        "kind": "policy",
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "admin": true,
+        "adminObeys": true,
+        "startOffset": 59,
+        "endOffset": 120
+      },
+      "actual": {
+        "name": "admin-obeys-policy-error",
+        "now": 1797320890,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797320949,
+          "end_time": 1797321010,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_create_ahead_enabled": true,
+          "min_create_ahead_secs": 60
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": true,
+        "result": {
+          "notices": [],
+          "errors": [
+            "You cannot create a booking which starts in less than 1 minute"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "approved-change-refused",
+        "kind": "policy",
+        "settings": {
+          "approval_enabled": true,
+          "approved_bookings_cannot_be_changed": true
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "delete": true,
+        "startOffset": 3600,
+        "endOffset": 7200
+      },
+      "actual": {
+        "name": "approved-change-refused",
+        "now": 1797320890,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797324490,
+          "end_time": 1797328090,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "approval_enabled": true,
+          "approved_bookings_cannot_be_changed": true
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "Bookings that have been approved cannot be edited or deleted"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "pending-change-permitted",
+        "kind": "policy",
+        "settings": {
+          "approval_enabled": true,
+          "approved_bookings_cannot_be_changed": true
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "delete": true,
+        "pending": true,
+        "startOffset": 3600,
+        "endOffset": 7200
+      },
+      "actual": {
+        "name": "pending-change-permitted",
+        "now": 1797320890,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797324490,
+          "end_time": 1797328090,
+          "type": "I",
+          "awaiting_approval": true
+        },
+        "periods": false,
+        "settings": {
+          "approval_enabled": true,
+          "approved_bookings_cannot_be_changed": true
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "duration-exact",
+        "kind": "policy",
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_secs": 3600
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "start": "2030-01-01 09:00",
+        "end": "2030-01-01 10:00"
+      },
+      "actual": {
+        "name": "duration-exact",
+        "now": 1797320891,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893488400,
+          "end_time": 1893492000,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_secs": 3600
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "duration-one-second-over",
+        "kind": "policy",
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_secs": 3600
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "start": "2030-01-01 09:00",
+        "end": "2030-01-01 10:00:01"
+      },
+      "actual": {
+        "name": "duration-one-second-over",
+        "now": 1797320891,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893488400,
+          "end_time": 1893492001,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_secs": 3600
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "The maximum duration of a booking is 1 hour"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "duration-type-exempt",
+        "kind": "policy",
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_secs": 3600,
+          "exempt_types": {
+            "max_duration_secs": [
+              "E"
+            ]
+          }
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "type": "E",
+        "start": "2030-01-01 09:00",
+        "end": "2030-01-01 10:00:01"
+      },
+      "actual": {
+        "name": "duration-type-exempt",
+        "now": 1797320891,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893488400,
+          "end_time": 1893492001,
+          "type": "E",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_secs": 3600,
+          "exempt_types": {
+            "max_duration_secs": [
+              "E"
+            ]
+          }
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "period-duration-overnight-exact",
+        "kind": "policy",
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_periods": 2
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "periods": true,
+        "start": "2030-01-01 12:07",
+        "end": "2030-01-02 12:01"
+      },
+      "actual": {
+        "name": "period-duration-overnight-exact",
+        "now": 1797320892,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893499620,
+          "end_time": 1893585660,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": true,
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_periods": 2
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "period-duration-overnight-over",
+        "kind": "policy",
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_periods": 2
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "periods": true,
+        "start": "2030-01-01 12:07",
+        "end": "2030-01-02 12:02"
+      },
+      "actual": {
+        "name": "period-duration-overnight-over",
+        "now": 1797320892,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893499620,
+          "end_time": 1893585720,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": true,
+        "settings": {
+          "max_duration_enabled": true,
+          "max_duration_periods": 2
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "The maximum duration of a booking is 2 periods"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "absolute-date-min-exact",
+        "kind": "policy",
+        "settings": {
+          "min_booking_date_enabled": true,
+          "min_booking_date": "2030-01-01"
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "start": "2030-01-01 00:00",
+        "end": "2030-01-01 01:00"
+      },
+      "actual": {
+        "name": "absolute-date-min-exact",
+        "now": 1797320892,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893456000,
+          "end_time": 1893459600,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_booking_date_enabled": true,
+          "min_booking_date": "2030-01-01"
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "absolute-date-min-before",
+        "kind": "policy",
+        "settings": {
+          "min_booking_date_enabled": true,
+          "min_booking_date": "2030-01-01"
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "start": "2029-12-31 23:59:59",
+        "end": "2030-01-01 01:00"
+      },
+      "actual": {
+        "name": "absolute-date-min-before",
+        "now": 1797320893,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893455999,
+          "end_time": 1893459600,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "min_booking_date_enabled": true,
+          "min_booking_date": "2030-01-01"
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "The earliest booking date is Tuesday, January 1, 2030"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "absolute-date-max-exact",
+        "kind": "policy",
+        "settings": {
+          "max_booking_date_enabled": true,
+          "max_booking_date": "2030-01-01"
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "start": "2030-01-01 23:00",
+        "end": "2030-01-02 00:00"
+      },
+      "actual": {
+        "name": "absolute-date-max-exact",
+        "now": 1797320893,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893538800,
+          "end_time": 1893542400,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_booking_date_enabled": true,
+          "max_booking_date": "2030-01-01"
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "absolute-date-max-after",
+        "kind": "policy",
+        "settings": {
+          "max_booking_date_enabled": true,
+          "max_booking_date": "2030-01-01"
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "start": "2030-01-01 23:00",
+        "end": "2030-01-02 00:00:01"
+      },
+      "actual": {
+        "name": "absolute-date-max-after",
+        "now": 1797320893,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1893538800,
+          "end_time": 1893542401,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_booking_date_enabled": true,
+          "max_booking_date": "2030-01-01"
+        },
+        "fixedOpening": null,
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "The latest booking date is Tuesday, January 1, 2030"
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "fixed-opening-already-open",
+        "kind": "policy",
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 172800
+        },
+        "expectErrors": 0,
+        "expectNotices": 0,
+        "openingOffsetMinutes": -2,
+        "startOffset": 0,
+        "endOffset": 60
+      },
+      "actual": {
+        "name": "fixed-opening-already-open",
+        "now": 1797320893,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797498000,
+          "end_time": 1797501600,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 172800
+        },
+        "fixedOpening": "07:46",
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": []
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "fixed-opening-not-yet-open",
+        "kind": "policy",
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 172800
+        },
+        "expectErrors": 1,
+        "expectNotices": 0,
+        "openingOffsetMinutes": 2,
+        "startOffset": 0,
+        "endOffset": 60
+      },
+      "actual": {
+        "name": "fixed-opening-not-yet-open",
+        "now": 1797320894,
+        "sameSecond": true,
+        "zone": "UTC",
+        "booking": {
+          "room_id": 1,
+          "create_by": "quota-readonly-no-account",
+          "start_time": 1797498000,
+          "end_time": 1797501600,
+          "type": "I",
+          "awaiting_approval": false
+        },
+        "periods": false,
+        "settings": {
+          "max_create_ahead_enabled": true,
+          "max_create_ahead_secs": 172800
+        },
+        "fixedOpening": "07:50",
+        "roleStubAdmin": false,
+        "result": {
+          "notices": [],
+          "errors": [
+            "You cannot create a booking which ends in more than 2 days. Bookings open at 7:50\u202fAM each day."
+          ]
+        },
+        "queries": []
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "area-global-distinction-False",
+        "kind": "quota",
+        "owner": "bob",
+        "interval": "month",
+        "limit": 2,
+        "areaOnly": false,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00"
+          }
+        ],
+        "expect": [
+          true
+        ]
+      },
+      "actual": {
+        "name": "area-global-distinction-False",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "bob",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "I"
+            },
+            "violation": "The maximum number of bookings per month per user across the whole system is 2"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1893456000,
+              ":create_by": "bob",
+              ":interval_end": 1896134400
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "area-global-distinction-True",
+        "kind": "quota",
+        "owner": "bob",
+        "interval": "month",
+        "limit": 2,
+        "areaOnly": true,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00"
+          }
+        ],
+        "expect": [
+          false
+        ]
+      },
+      "actual": {
+        "name": "area-global-distinction-True",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "bob",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "I"
+            },
+            "violation": null
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND R.area_id = :area_id",
+            "params": {
+              ":interval_start": 1893456000,
+              ":create_by": "bob",
+              ":interval_end": 1896134400,
+              ":area_id": 1
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "zero-count-is-real-limit",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 0,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00"
+          }
+        ],
+        "expect": [
+          true
+        ],
+        "owner": "quota-readonly-no-account"
+      },
+      "actual": {
+        "name": "zero-count-is-real-limit",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "I"
+            },
+            "violation": "The maximum number of bookings per day per user across the whole system is 0"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1895097600,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1895184000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "zero-duration-is-real-limit",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 0,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00"
+          }
+        ],
+        "expect": [
+          true
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true
+      },
+      "actual": {
+        "name": "zero-duration-is-real-limit",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "I"
+            },
+            "violation": "The maximum total length of bookings per day per user across the whole system is 0 seconds"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1895097600,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1895184000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "number-exemption-does-not-exempt-duration",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 0,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00",
+            "type": "E"
+          }
+        ],
+        "expect": [
+          true
+        ],
+        "owner": "quota-readonly-no-account",
+        "seconds": true,
+        "ignoreNumberTypes": [
+          "E"
+        ]
+      },
+      "actual": {
+        "name": "number-exemption-does-not-exempt-duration",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "E"
+            },
+            "violation": "The maximum total length of bookings per day per user across the whole system is 0 seconds"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end AND A.enable_periods=0",
+            "params": {
+              ":interval_start": 1895097600,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1895184000
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "name": "duration-exemption-does-not-exempt-count",
+        "kind": "quota",
+        "interval": "day",
+        "limit": 0,
+        "bookings": [
+          {
+            "start": "2030-01-20 09:00",
+            "end": "2030-01-20 10:00",
+            "type": "E"
+          }
+        ],
+        "expect": [
+          true
+        ],
+        "owner": "quota-readonly-no-account",
+        "ignoreLengthTypes": [
+          "E"
+        ]
+      },
+      "actual": {
+        "name": "duration-exemption-does-not-exempt-count",
+        "decisions": [
+          {
+            "booking": {
+              "room_id": 1,
+              "create_by": "quota-readonly-no-account",
+              "start_time": 1895130000,
+              "end_time": 1895133600,
+              "type": "E"
+            },
+            "violation": "The maximum number of bookings per day per user across the whole system is 0"
+          }
+        ],
+        "queries": [
+          {
+            "sql": "SELECT area_id\n            FROM mrbs_room\n           WHERE id=?\n           LIMIT 1",
+            "params": [
+              1
+            ]
+          },
+          {
+            "sql": "SELECT E.start_time, E.end_time\n                FROM mrbs_entry E, mrbs_room R, mrbs_area A\n               WHERE E.end_time > :interval_start\n                 AND E.create_by = :create_by\n                 AND E.room_id = R.id\n                 AND R.area_id = A.id\n                 AND R.disabled = 0\n                 AND A.disabled = 0 AND E.start_time < :interval_end",
+            "params": {
+              ":interval_start": 1895097600,
+              ":create_by": "quota-readonly-no-account",
+              ":interval_end": 1895184000
+            }
+          }
+        ]
+      },
+      "pass": true
+    }
+  ]
+}

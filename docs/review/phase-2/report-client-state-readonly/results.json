@@ -1,0 +1,1015 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Actual detailed table loads all baseline rows client-side, defaults to 25 and offers 10/25/50/100/All",
+    "Actual report explicitly disables state saving and applies form-defined initial multi-column ordering",
+    "Actual report offers one global search input and no per-column search controls",
+    "Actual CSV from page two exports matching rows from every page, not only the displayed page",
+    "Actual global search matches case-insensitively and resets pagination",
+    "Actual client CSV respects global search and hidden columns while preserving the matching row",
+    "Actual global search still matches text in a column hidden through the column menu",
+    "Actual Copy uses filtered rows and visible columns",
+    "Actual Print window contains filtered matching row and visible columns",
+    "Actual filtered Excel includes matching row/visible columns and configured portrait A4 paper",
+    "Actual filtered PDF includes matching row/visible columns and configured portrait A4 paper",
+    "Actual server CSV ignores browser-only search/hidden columns and exports all rows matching the report form",
+    "Actual reload resets page size/search/visibility/manual sort; report state override wins over global persistence",
+    "Actual header click descending title sort is retained in client CSV and formula-like title is escaped",
+    "Actual pointer drag reorders report columns despite stale upstream comments claiming reordering disabled",
+    "Actual start-date form sort overrides manual order and starts with Start/Area/Room ascending",
+    "Actual HTML summary is a static cross-tab without detailed-table search/paging/client export buttons",
+    "Actual ordinary room table uses indefinite localStorage and restores page length/global search on reload",
+    "Actual default state key contains table ID/path but no account ID, room, area or query string",
+    "Source configuration unchanged; only browser-local report presentation and read-only report requests changed"
+  ],
+  "observations": {
+    "defaults": {
+      "page": {
+        "page": 0,
+        "pages": 1,
+        "start": 0,
+        "end": 12,
+        "length": 25,
+        "recordsTotal": 12,
+        "recordsDisplay": 12,
+        "serverSide": false
+      },
+      "order": [
+        [
+          1,
+          "asc"
+        ],
+        [
+          2,
+          "asc"
+        ],
+        [
+          3,
+          "asc"
+        ]
+      ],
+      "search": "",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        1,
+        2,
+        3
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "secondPage": {
+      "page": {
+        "page": 1,
+        "pages": 2,
+        "start": 10,
+        "end": 12,
+        "length": 10,
+        "recordsTotal": 12,
+        "recordsDisplay": 12,
+        "serverSide": false
+      },
+      "order": [
+        [
+          1,
+          "asc"
+        ],
+        [
+          2,
+          "asc"
+        ],
+        [
+          3,
+          "asc"
+        ]
+      ],
+      "search": "",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        1,
+        2,
+        3
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "allPagesCsv": {
+      "size": 2984,
+      "sha256": "01d435749839efee6ee6fafa8830fcb7f69ddcd75093563cfb662bc55a09b8c0",
+      "containsFirst": true,
+      "containsLast": true,
+      "lines": 13
+    },
+    "filtered": {
+      "page": {
+        "page": 0,
+        "pages": 1,
+        "start": 0,
+        "end": 1,
+        "length": 10,
+        "recordsTotal": 12,
+        "recordsDisplay": 1,
+        "serverSide": false
+      },
+      "order": [
+        [
+          1,
+          "asc"
+        ],
+        [
+          2,
+          "asc"
+        ],
+        [
+          3,
+          "asc"
+        ]
+      ],
+      "search": "team STANDUP",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        1,
+        2,
+        3
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "hiddenIndex": 6,
+    "filteredCsv": {
+      "size": 332,
+      "sha256": "b4e8bc5d2485b3baf407358fac46d704f66a72b7f771caf274d25da827557eab",
+      "text": "\"Brief description\",\"Area\",\"Room\",\"Start time\",\"End time\",\"Duration\",\"Type\",\"Created by\",\"Confirmation status\",\"Last updated\"\r\n\"Team Standup\",\"Main Building\",\"Room A\",\"Monday, 14 January 2030 at 09:00\",\"Monday, 14 January 2030 at 10:00\",\"1 hour\",\"External\",\"alice (Alice Example)\",\"Confirmed\",\"Friday, 11 December 2026 at 09:40\"\r\n\r\n"
+    },
+    "clipboard": "Meeting Room Booking System\r\n\r\nBrief description\tArea\tRoom\tStart time\tEnd time\tDuration\tType\tCreated by\tConfirmation status\tLast updated\r\nTeam Standup\tMain Building\tRoom A\tMonday, 14 January 2030 at 09:00\tMonday, 14 January 2030 at 10:00\t1 hour\tExternal\talice (Alice Example)\tConfirmed\tFriday, 11 December 2026 at 09:40\r\n\r\n",
+    "print": {
+      "rowCount": 1,
+      "text": "Meeting Room Booking System\nBrief description\tArea\tRoom\tStart time\tEnd time\tDuration\tType\tCreated by\tConfirmation status\tLast updated\nTeam Standup\tMain Building\tRoom A\tMonday, 14 January 2030 at 09:00\tMonday, 14 January 2030 at 10:00\t1 hour\tExternal\talice (Alice Example)\tConfirmed\tFriday, 11 December 2026 at 09:40"
+    },
+    "client-filtered-hidden.xlsx": {
+      "size": 3840,
+      "sha256": "13867345fecc3cb7a5dc0345ae4c861acec62e69c4f9b61fb690750ad24b0deb",
+      "rows": 3,
+      "cells": [
+        "Meeting Room Booking System",
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated",
+        "Team Standup",
+        "Main Building",
+        "Room A",
+        "Monday, 14 January 2030 at 09:00",
+        "Monday, 14 January 2030 at 10:00",
+        "1 hour",
+        "External",
+        "alice (Alice Example)",
+        "Confirmed",
+        "Friday, 11 December 2026 at 09:40"
+      ],
+      "pageSetup": {
+        "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId1",
+        "orientation": "portrait",
+        "paperSize": "9"
+      }
+    },
+    "client-filtered-hidden.pdf": {
+      "size": [
+        0,
+        0,
+        595.280029296875,
+        841.8900146484375
+      ],
+      "sha256": "ff9836104f8b3d7ead2d66c28fdc8ebedadaf4cbdaaca9a94ee38b9fb817006b",
+      "pages": 1,
+      "text": "Meeting Room Booking System\nBrief \ndescription\nArea\nRoom\nStart \ntime\nEnd \ntime\nDuration\nType\nCreated \nby\nConfirmation \nstatus\nLast \nupdated\nTeam \nStandup\nMain \nBuilding\nRoom \nA\nMonday, \n14 \nJanuary \n2030 at \n09:00\nMonday, \n14 \nJanuary \n2030 at \n10:00\n1 hour\nExternal\nalice \n(Alice \nExample)\nConfirmed\nFriday, 11 \nDecember \n2026 at \n09:40\n"
+    },
+    "serverCsv": {
+      "status": 200,
+      "lines": 13,
+      "containsHiddenTitle": true,
+      "containsOtherRow": true,
+      "prefixHex": "224272"
+    },
+    "columnMenu": "Area\nRoom\nStart time\nEnd time\nDuration\nFull Description\nType\nCreated by\nConfirmation status\nLast updated",
+    "changed": {
+      "page": {
+        "page": 0,
+        "pages": 2,
+        "start": 0,
+        "end": 10,
+        "length": 10,
+        "recordsTotal": 12,
+        "recordsDisplay": 12,
+        "serverSide": false
+      },
+      "order": [
+        [
+          1,
+          "desc"
+        ]
+      ],
+      "search": "",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        1,
+        2,
+        3
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "reloaded": {
+      "page": {
+        "page": 0,
+        "pages": 1,
+        "start": 0,
+        "end": 12,
+        "length": 25,
+        "recordsTotal": 12,
+        "recordsDisplay": 12,
+        "serverSide": false
+      },
+      "order": [
+        [
+          1,
+          "asc"
+        ],
+        [
+          2,
+          "asc"
+        ],
+        [
+          3,
+          "asc"
+        ]
+      ],
+      "search": "",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        1,
+        2,
+        3
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "pointerSort": {
+      "page": {
+        "page": 0,
+        "pages": 1,
+        "start": 0,
+        "end": 12,
+        "length": 25,
+        "recordsTotal": 12,
+        "recordsDisplay": 12,
+        "serverSide": false
+      },
+      "order": [
+        [
+          0,
+          "desc"
+        ]
+      ],
+      "search": "",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        1,
+        2,
+        3
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "sortedExportTitles": [
+      "Training Session",
+      "Team Standup",
+      "Project Review",
+      "Period Lesson",
+      "Night comparison e6948b73eac6450c928e08cd5f3bb8b0",
+      "Native comparison c8e84950bab34339a718bae27e1dc3a0",
+      "Native comparison c8e84950bab34339a718bae27e1dc3a0",
+      "Midnight comparison 57e6f18ad5ba43eba17f77d2fb2f89dd",
+      "Late January Workshop",
+      "Board Meeting",
+      "Approval comparison 4087e5981a804579b21fa17fed316008",
+      "'=1+1 Formula Check"
+    ],
+    "afterPointerReorder": {
+      "page": {
+        "page": 0,
+        "pages": 1,
+        "start": 0,
+        "end": 12,
+        "length": 25,
+        "recordsTotal": 12,
+        "recordsDisplay": 12,
+        "serverSide": false
+      },
+      "order": [
+        [
+          0,
+          "desc"
+        ]
+      ],
+      "search": "",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Room",
+        "Area",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        1,
+        2,
+        3
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "reorderOrder": [
+      0,
+      2,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "startDateSort": {
+      "page": {
+        "page": 0,
+        "pages": 1,
+        "start": 0,
+        "end": 12,
+        "length": 25,
+        "recordsTotal": 12,
+        "recordsDisplay": 12,
+        "serverSide": false
+      },
+      "order": [
+        [
+          3,
+          "asc"
+        ],
+        [
+          1,
+          "asc"
+        ],
+        [
+          2,
+          "asc"
+        ]
+      ],
+      "search": "",
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "headers": [
+        "Brief description",
+        "Area",
+        "Room",
+        "Start time",
+        "End time",
+        "Duration",
+        "Full Description",
+        "Type",
+        "Created by",
+        "Confirmation status",
+        "Last updated"
+      ],
+      "stateSave": false,
+      "stateDuration": 0,
+      "serverSide": false,
+      "sortColumns": [
+        3,
+        1,
+        2
+      ],
+      "colReorder": true,
+      "columnSearchInputs": 0,
+      "searchInputs": [
+        {
+          "type": "search",
+          "placeholder": ""
+        }
+      ],
+      "lengthMenu": [
+        {
+          "value": "10",
+          "text": "10"
+        },
+        {
+          "value": "25",
+          "text": "25"
+        },
+        {
+          "value": "50",
+          "text": "50"
+        },
+        {
+          "value": "100",
+          "text": "100"
+        },
+        {
+          "value": "-1",
+          "text": "All"
+        }
+      ],
+      "storageKeys": []
+    },
+    "summary": {
+      "dataTableCount": 0,
+      "searchCount": 0,
+      "buttons": 0,
+      "text": "Summary of (Entries) Hours/Periods\n\tAnnex\nRoom C\tMain Building\nRoom A\tMain Building\nRoom B\tPeriods Wing\nRoom D\tTotal (Times)\tTotal (Periods)\nentries\thours\tentries\thours\tentries\thours\tentries\tperiods\tentries\thours\tentries\tperiods\nTotal\t(1)\t1.50\t(8)\t36.50\t(2)\t27.00\t(1)\t1\t(11)\t65.00\t(1)\t1\n=1+1 Formula Check\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nApproval comparison 4087e5981a804579b21fa17fed316008\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nBoard Meeting\t \t \t \t \t(1)\t2.00\t \t \t(1)\t2.00\t(0)\t0\nLate January Workshop\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nMidnight comparison 57e6f18ad5ba43eba17f77d2fb2f89dd\t \t \t(1)\t0.50\t \t \t \t \t(1)\t0.50\t(0)\t0\nNative comparison c8e84950bab34339a718bae27e1dc3a0\t \t \t(1)\t25.00\t(1)\t25.00\t \t \t(2)\t50.00\t(0)\t0\nNight comparison e6948b73eac6450c928e08cd5f3bb8b0\t \t \t(1)\t6.00\t \t \t \t \t(1)\t6.00\t(0)\t0\nPeriod Lesson\t \t \t \t \t \t \t(1)\t1\t(0)\t0.00\t(1)\t1\nProject Review\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nTeam Standup\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nTraining Session\t(1)\t1.50\t \t \t \t \t \t \t(1)\t1.50\t(0)\t0"
+    },
+    "genericState": {
+      "enabled": true,
+      "duration": 0,
+      "tableId": "rooms_table",
+      "keys": [
+        "DataTables_rooms_table_/admin.php"
+      ]
+    },
+    "genericSaved": {
+      "key": "DataTables_rooms_table_/admin.php",
+      "value": {
+        "columns": [
+          {
+            "name": "",
+            "visible": true,
+            "search": {
+              "boundary": false,
+              "caseInsensitive": true,
+              "columns": [
+                0
+              ],
+              "exact": false,
+              "regex": false,
+              "return": false,
+              "search": "",
+              "smart": true
+            }
+          },
+          {
+            "name": "",
+            "visible": true,
+            "search": {
+              "boundary": false,
+              "caseInsensitive": true,
+              "columns": [
+                1
+              ],
+              "exact": false,
+              "regex": false,
+              "return": false,
+              "search": "",
+              "smart": true
+            }
+          },
+          {
+            "name": "",
+            "visible": true,
+            "search": {
+              "boundary": false,
+              "caseInsensitive": true,
+              "columns": [
+                2
+              ],
+              "exact": false,
+              "regex": false,
+              "return": false,
+              "search": "",
+              "smart": true
+            }
+          },
+          {
+            "name": "",
+            "visible": true,
+            "search": {
+              "boundary": false,
+              "caseInsensitive": true,
+              "columns": [
+                3
+              ],
+              "exact": false,
+              "regex": false,
+              "return": false,
+              "search": "",
+              "smart": true
+            }
+          },
+          {
+            "name": "",
+            "visible": true,
+            "search": {
+              "boundary": false,
+              "caseInsensitive": true,
+              "columns": [
+                4
+              ],
+              "exact": false,
+              "regex": false,
+              "return": false,
+              "search": "",
+              "smart": true
+            }
+          },
+          {
+            "name": "",
+            "visible": true,
+            "search": {
+              "boundary": false,
+              "caseInsensitive": true,
+              "columns": [
+                5
+              ],
+              "exact": false,
+              "regex": false,
+              "return": false,
+              "search": "",
+              "smart": true
+            }
+          },
+          {
+            "name": "",
+            "visible": true,
+            "search": {
+              "boundary": false,
+              "caseInsensitive": true,
+              "columns": [
+                6
+              ],
+              "exact": false,
+              "regex": false,
+              "return": false,
+              "search": "",
+              "smart": true
+            }
+          }
+        ],
+        "length": 10,
+        "order": [
+          [
+            0,
+            "asc"
+          ]
+        ],
+        "search": {
+          "boundary": false,
+          "caseInsensitive": true,
+          "columns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "exact": false,
+          "regex": false,
+          "return": false,
+          "search": "Room B",
+          "smart": true
+        },
+        "searchGroups": [],
+        "start": 0,
+        "time": 1797320028761,
+        "childRows": [],
+        "colReorder": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "genericRestored": {
+      "length": 10,
+      "search": "Room B",
+      "count": 1
+    }
+  },
+  "applicationDataWrites": 0,
+  "nativeVerification": false,
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728"
+}

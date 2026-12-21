@@ -1,0 +1,45 @@
+{
+  "candidate": "fd0ec1b97eb55c513398c3c2b1203bf388b39b29",
+  "files": [
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/README.md",
+      "bytes": 3637,
+      "sha256": "4536ffa18f5909c37b2fccde02cfb15b07d63140f358eaa668fe432acc4e0edc"
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/booking-migration.txt",
+      "bytes": 80,
+      "sha256": "bd067e3fda9f70e80df2fae5c0a39a49e5a0a858452e99b5218799f567d8274d"
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/calendar-settings-tests.txt",
+      "bytes": 5368,
+      "sha256": "207fd2fb8c2c88e79f64f12dcdf0de9bdfce847f5f0695967d5d8a39c9b1252d"
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/checks.json",
+      "bytes": 856,
+      "sha256": "3c6d51a5cff411c25eab587ead65104d7f22436badc5b1e6d89ec9531f3a1734"
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/models.txt",
+      "bytes": 39994,
+      "sha256": "2d3189401c2c17b0d8ba0ae4494510797cc92372e9b8120e190cf48268d54650"
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/native-migration.txt",
+      "bytes": 4006,
+      "sha256": "5a81ad3aed6e98305b875901f9824ce1138d9c36f3f8bd21809517395c3b7968"
+    },
+    {
+      "path": "docs/review/phase-2/calendar-overview-settings/typescript.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "Administrator configures all eight types, source mappings, exact bounds, precision, nullability and defaults through the UI",
+    "Invalid decimal rejects the entire save and preserves the unsaved room form",
+    "Overlong text is explicitly rejected without truncating the draft or changing persisted values",
+    "Server-confirmed save retains false, exact large integer/decimal, escaped text, multiline notes and date/time precision",
+    "Nullable controls persist and reopen null distinctly from empty text, false and zero",
+    "Employees see literal metadata and cannot edit it through navigation or direct API requests",
+    "Long metadata values wrap without desktop or narrow-screen page overflow",
+    "Incompatible constraint changes preserve every room value and the administrator draft",
+    "A stale definition revision cannot overwrite another administrator and confirmed reload recovers the saved configuration",
+    "Administrator reordering persists and changed defaults apply to new rooms without replacing existing values",
+    "Retiring a field hides it from employees while retaining manager-visible history",
+    "Stale room configuration preserves unsaved work; confirmed field reload retains unrelated room settings",
+    "Typed room controls and retired values remain usable in desktop and tablet dialogs",
+    "Editor role alone grants no administration; explicit current group management permits room values and group removal revokes UI/direct writes",
+    "Eight repeated desktop/tablet editor captures pass across Playwright and Puppeteer",
+    "No uncaught page errors, injected markup or external metadata image requests"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "environment": "Isolated local fields database; no production requests"
+}

@@ -1,0 +1,20 @@
+TAP version 13
+# Subtest: simultaneous same-second sign-ins create independent sessions for the same stable user
+ok 1 - simultaneous same-second sign-ins create independent sessions for the same stable user
+  ---
+  duration_ms: 452.7347
+  ...
+# Subtest: group membership rejects malformed/missing references without SQL failures and preserves valid administrator-only operations
+ok 2 - group membership rejects malformed/missing references without SQL failures and preserves valid administrator-only operations
+  ---
+  duration_ms: 426.9908
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2064.5015

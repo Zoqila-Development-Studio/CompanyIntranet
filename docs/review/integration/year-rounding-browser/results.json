@@ -1,0 +1,25 @@
+{
+  "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+  "checks": [
+    "Actual sign-in, personal library and Excalidraw rectangle save are confirmed by the combined API",
+    "Other employees and administrators cannot read or list the owner canvas",
+    "Saved Excalidraw CSS coexists with actual single-room Year occupancy and authorised private period details",
+    "Year day drilldown opens the correct named-period schedule without opening a booking dialog",
+    "All-room Year occupancy opens the selected room and month through its actual drilldown",
+    "Current Boardroom Admin Panel reports work after editor and Year navigation with report-only date controls",
+    "Removing the details group on the same session clears the private report and fresh results show Busy only",
+    "Report controls and redacted results remain reachable on a narrow phone viewport",
+    "The combined clock form previews both outward-rounded boundaries through the keyboard without writing a reservation",
+    "Save interruption preserves the draft and retry stores exactly the previewed UTC interval",
+    "A rounding-induced conflict is visible and leaves the confirmed reservation unchanged",
+    "Year occupancy also redacts removed detail access and retains keyboard-reachable date navigation",
+    "Year switches to a readable mobile booking agenda without document overflow",
+    "Saved Dark Professional Year occupancy remains usable on desktop and phone",
+    "Saved-dark rounded preview and keyboard controls fit the phone viewport after Year navigation",
+    "Editor role alone still cannot manage the restricted room"
+  ],
+  "errors": [],
+  "externalOrigins": [],
+  "minimumRemaining": 792,
+  "productionWrites": 0
+}

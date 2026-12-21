@@ -1,0 +1,13 @@
+{
+  "frontendCommit": "818991f6c1ab26741c8e79b42f11c89a20e63b42",
+  "backendCommit": "b045c43ff0fbbbe3f4196b2165f1c5a59d287058",
+  "checks": [
+    "Admin Panel room policy saves outward rounding with legacy strict enforcement disabled",
+    "Keyboard preview shows both normalized boundaries, retains the draft, and writes no reservation",
+    "Failed save preserves off-grid work; retry reserves exactly the previewed interval",
+    "Rounding-induced conflict is visible in the actual form and preserves the confirmed reservation",
+    "Saved Dark Professional preview and keyboard focus remain readable on desktop and phone without document overflow"
+  ],
+  "errors": [],
+  "productionWrites": 0
+}

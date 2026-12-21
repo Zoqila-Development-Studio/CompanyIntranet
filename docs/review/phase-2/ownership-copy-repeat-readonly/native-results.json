@@ -1,0 +1,82 @@
+{
+  "commit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "mode": "Actual native pure schemas/expansion with throwing DB facade; no HTTP/browser claim",
+  "ownerFields": [
+    {
+      "key": "owner_id",
+      "rejected": true,
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "owner_id"
+          ],
+          "path": [],
+          "message": "Unrecognized key(s) in object: 'owner_id'"
+        }
+      ]
+    },
+    {
+      "key": "create_by",
+      "rejected": true,
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "create_by"
+          ],
+          "path": [],
+          "message": "Unrecognized key(s) in object: 'create_by'"
+        }
+      ]
+    },
+    {
+      "key": "copy_from_id",
+      "rejected": true,
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "copy_from_id"
+          ],
+          "path": [],
+          "message": "Unrecognized key(s) in object: 'copy_from_id'"
+        }
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "count": 365,
+      "accepted": true,
+      "expanded": 365
+    },
+    {
+      "count": 366,
+      "accepted": true,
+      "expanded": 366
+    },
+    {
+      "count": 367,
+      "accepted": false,
+      "issues": [
+        {
+          "code": "too_big",
+          "maximum": 366,
+          "type": "number",
+          "inclusive": true,
+          "exact": false,
+          "message": "Number must be less than or equal to 366",
+          "path": [
+            "recurrence",
+            "count"
+          ]
+        }
+      ]
+    }
+  ],
+  "configurationKeysSupported": false,
+  "databaseCalls": 0,
+  "sourceSha256Before": "795c1b7d2717979af3522f5709dd77ab1562a2dd112570421e518ef62f8732ab",
+  "sourceSha256After": "795c1b7d2717979af3522f5709dd77ab1562a2dd112570421e518ef62f8732ab"
+}

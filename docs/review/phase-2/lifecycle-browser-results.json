@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Room settings review all reservations more than a year ahead before enabling a save",
+    "Move review shows current/proposed area-local dates, timezone and inherited access/policy warning on desktop/tablet",
+    "Confirmed move applies destination area while keeping reservation IDs and UTC instants",
+    "Area settings prefetch all future rooms and preview timezone changes before acknowledgement",
+    "Deleting an empty area requires confirmation and supports cancellation",
+    "Historical cancelled bookings block room deletion and remain accessible",
+    "An eligible empty room is removed after confirmation and its audit remains available to admins",
+    "An area containing a retained room cannot be deleted",
+    "No uncaught browser errors"
+  ],
+  "errors": []
+}

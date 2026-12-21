@@ -1,0 +1,17 @@
+{
+  "scope": "Complete fresh synthetic area defaults before any booking requests succeed; previous null-period setup failure not a source feature defect",
+  "changes": {
+    "min_create_ahead_enabled": false,
+    "min_create_ahead_secs": 0,
+    "max_create_ahead_enabled": false,
+    "max_create_ahead_secs": 604800,
+    "min_delete_ahead_enabled": false,
+    "min_delete_ahead_secs": 0,
+    "max_delete_ahead_enabled": false,
+    "max_delete_ahead_secs": 604800,
+    "reminders_enabled": true,
+    "periods": "[\"Period 1\",\"Period 2\"]",
+    "confirmed_default": true
+  },
+  "existingPrivacyInstanceModified": false
+}

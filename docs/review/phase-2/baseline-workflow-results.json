@@ -1,0 +1,18 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Local Docker fixture, not live MRBS",
+  "checks": [
+    "Administrator creates the same booking in two rooms",
+    "Multiday end date preserves a 25-hour reserved interval in each room",
+    "Approval-enabled area creates pending user booking",
+    "Scoped admin information request stores note without approval",
+    "Admin approval clears pending status"
+  ],
+  "nativeEvidence": [
+    "backend/test/batch.test.js",
+    "backend/test/approvals.test.js",
+    "docs/review/phase-2/workflow-browser-results.json"
+  ],
+  "sourceSettings": "Temporary approval_enabled=1 for area 1, restored afterwards; no SMTP delivery enabled",
+  "gate": "Only these scenarios compared; remaining matrix rows remain open"
+}

@@ -1,0 +1,205 @@
+{
+  "registeredCommit": "c8e97f78af36cc5084cafb5b0137f3e40540dad2",
+  "serviceFixCommit": "8ec83c94c280792944b68a0cdb8bb1aebf11c097",
+  "uiAndFrontendChecksCommit": "5637d171d087311857f9206fa642c4809e712974",
+  "registeredChecks": 232,
+  "independentChecks": 15,
+  "actualUiChecks": 7,
+  "files": [
+    {
+      "path": "approvals.test.js.txt",
+      "bytes": 794,
+      "sha256": "12a444c79fbca5d8f43e3e6fd943ec597f539c42b1345d171e9fb0cb5991b17e"
+    },
+    {
+      "path": "batch.test.js.txt",
+      "bytes": 2202,
+      "sha256": "36b22d24e176e0ad5fc3ddcfae606a85dc170a002f0df069e9a3a0b63cd29567"
+    },
+    {
+      "path": "booking-http.test.js.txt",
+      "bytes": 2102,
+      "sha256": "0409e489484787ab702b7bd81207a8092ecc0af5778dabe9fccd1e90e2159962"
+    },
+    {
+      "path": "booking.test.js.txt",
+      "bytes": 3255,
+      "sha256": "69d3d2cf975af9756456243221ee8e93b77de527358eb1ca0562e77595d48a8f"
+    },
+    {
+      "path": "browser/area-quotas-dark-desktop.png",
+      "bytes": 106359,
+      "sha256": "4e89be174182adf90c7a91c7ba825359e38a719f6def4a900da47a749e55612b"
+    },
+    {
+      "path": "browser/area-quotas-dark-phone.png",
+      "bytes": 28140,
+      "sha256": "64f5e7d899668c1e2f5993d71947040c5c6b5330659ed157bef3c5aeb6d05401"
+    },
+    {
+      "path": "browser/browser.txt",
+      "bytes": 880,
+      "sha256": "e6cb97486d4f1e653e1a5ecf56203bd607be3675ff53479d6a36f3b89ec6d34d"
+    },
+    {
+      "path": "browser/cleanup.json",
+      "bytes": 122,
+      "sha256": "4674c59317b5225c016e8479623e8a6f0a5f504e5a5aee1fb5a877298b53624a"
+    },
+    {
+      "path": "browser/employee-quota-preview-desktop.png",
+      "bytes": 106035,
+      "sha256": "a1cd7938af36d4e530df52278c9c11f995e9d6dc03a9a4393fa8f8a658c17786"
+    },
+    {
+      "path": "browser/global-quotas-desktop.png",
+      "bytes": 76640,
+      "sha256": "b6da474415115f49f1b89b495f0e7a3988d30bdf9b58663946f422b640ae58c7"
+    },
+    {
+      "path": "browser/phone-geometry.json",
+      "bytes": 190,
+      "sha256": "23a579bb4f2a92d79390a2328a460e07718b8b25691f5c98ba69d7a5b90c9d4c"
+    },
+    {
+      "path": "browser/results.json",
+      "bytes": 898,
+      "sha256": "aef6a9b03dc588285af7f4e9220647596bdf055d624463dfc50ab086bbfa0726"
+    },
+    {
+      "path": "calendar-settings.test.js.txt",
+      "bytes": 2373,
+      "sha256": "16385ddca4a9f01ff73858bffff8e5f7985891ecc7cba0e3a9375f342b2a2bd6"
+    },
+    {
+      "path": "calendar.test.js.txt",
+      "bytes": 2145,
+      "sha256": "55d0ca54018926f7a9e183898ebe5d2e10eca43a7cb2c35c4793f1c79775241e"
+    },
+    {
+      "path": "display.test.js.txt",
+      "bytes": 1248,
+      "sha256": "0ad433667f6caafbbcbbde94b37beb18543317f2a2021abdda9c30e7fc3abd72"
+    },
+    {
+      "path": "frontend-results.json",
+      "bytes": 351,
+      "sha256": "a244292e5ce0b054a9977f98d1eb134bbc6882a05fe721a1d8e208f3f3385959"
+    },
+    {
+      "path": "inactive.test.js.txt",
+      "bytes": 1282,
+      "sha256": "e2dc517d175c2692dd221ba16bcf321a0e8ccafc81376a736810bc1e7d03446e"
+    },
+    {
+      "path": "lifecycle.test.js.txt",
+      "bytes": 2358,
+      "sha256": "59add0c1e1aa56ba4e31e8208b18efca6756c6277c165f781fc21a587b42fdf5"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 13926,
+      "sha256": "2021e18503f0a9188786660f9b4d92a4152c6ce799f1963bd0ccb515c32ae0a2"
+    },
+    {
+      "path": "metadata.test.js.txt",
+      "bytes": 2078,
+      "sha256": "d666cfaeaf81f7f2381999b388daea3e56993798ed00f1e01965c80677cd272b"
+    },
+    {
+      "path": "migration-booking.txt",
+      "bytes": 38,
+      "sha256": "a7310fde8f7d95061f29f687e02d83214d3cd3719d5fed622a75cfe02978734a"
+    },
+    {
+      "path": "migration-main.txt",
+      "bytes": 1965,
+      "sha256": "e42dbe824e4bcf0a34304e9dca0d6cd1242215dd5435b1f9d368a9da3e1f0c2d"
+    },
+    {
+      "path": "mrbs-import.test.js.txt",
+      "bytes": 2470,
+      "sha256": "ae7c5c610725733209c3a4d5e65870f555908b2c788308a7817535e5a79c3089"
+    },
+    {
+      "path": "notice.test.js.txt",
+      "bytes": 1090,
+      "sha256": "d4fc38300e3ff0ec8de32ab9d24b289f80ac79d87f07d8f08fe07f5246583afb"
+    },
+    {
+      "path": "periods.test.js.txt",
+      "bytes": 7873,
+      "sha256": "44fbe09bc43276e1c9a8c36e73c1dd6f5a435bb5fc22ec9e2d5bac4f1fabb5d0"
+    },
+    {
+      "path": "policy.test.js.txt",
+      "bytes": 2127,
+      "sha256": "9ff3a4fceb9e6b73c3d83d5730ce3f956c040b3d8a8428337f3e61c00148d918"
+    },
+    {
+      "path": "quota-http.test.js.txt",
+      "bytes": 4523,
+      "sha256": "0f2e21245b8b70390387ce68bc6a30ea22c10a412260d50c094eee6eed4474b0"
+    },
+    {
+      "path": "quota-intervals.test.js.txt",
+      "bytes": 1419,
+      "sha256": "f73ca1bc8d1070dd671f1882c9fb7227bdd6e76f1e1d13afba5a812e85d4b37f"
+    },
+    {
+      "path": "reports-advanced.test.js.txt",
+      "bytes": 2179,
+      "sha256": "d845936da02cd5668e5ef8770b1d4b1e6506cf94d998c6dae2cc7e0531e6287d"
+    },
+    {
+      "path": "reports.test.js.txt",
+      "bytes": 336,
+      "sha256": "1083c26524125ffbc81c8a79b65313e825575dcbc7c40cfda65213893c9d3c61"
+    },
+    {
+      "path": "resolution-boundaries.test.js.txt",
+      "bytes": 671,
+      "sha256": "c12556b7be26b3dc24c276220211ee3e3482cd5821f15c0c31c5febf9b824edf"
+    },
+    {
+      "path": "resolution.test.js.txt",
+      "bytes": 3319,
+      "sha256": "4e18d1a6dc066ad40b495ab6caa403c89ee05f14207269760bfb411e95bee3fe"
+    },
+    {
+      "path": "room-fields.test.js.txt",
+      "bytes": 1720,
+      "sha256": "19fdf483b12cf65318c77b7677ba3ec5bb520e0a14247fee0b3968e7a043b013"
+    },
+    {
+      "path": "series-integrity.test.js.txt",
+      "bytes": 4374,
+      "sha256": "cba5dd0630bca9d1ddc02b694a808541dd30ad38d5ff1fcd4ef32542e0ce91e2"
+    },
+    {
+      "path": "slot-rounding-http.test.js.txt",
+      "bytes": 4247,
+      "sha256": "35c97426b05dae1ca0b5cec9f2c1bd3499d82198ef290db4012264c941859ffb"
+    },
+    {
+      "path": "slot-rounding.test.js.txt",
+      "bytes": 1794,
+      "sha256": "33a38e591c96c0a6ca9c774acc44ef61d920eba3a6660bf1a428dd21ac7aa372"
+    },
+    {
+      "path": "typescript-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vite-final.txt",
+      "bytes": 1232,
+      "sha256": "77f3df29208f7d29a413c141f3c11635f78843ba7c6b44fca615e99ee63dbcb1"
+    },
+    {
+      "path": "year-settings.test.js.txt",
+      "bytes": 569,
+      "sha256": "21c52f3341fef77a37de452b3a1d4a8cc22663ca7645302b2a992cab248ea750"
+    }
+  ]
+}

@@ -1,0 +1,1131 @@
+{
+    "phpVersion": "8.4.29",
+    "mode": "actual pure helpers/form class and extracted SQL builders; no DB/browser/handler execution",
+    "cases": [
+        {
+            "name": "string-map",
+            "phpKeys": [
+                "",
+                "zzq",
+                "s",
+                "u"
+            ],
+            "associative": true,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"\">Please choose</option>\n<option value=\"zzq\" selected>Coffee</option>\n<option value=\"s\">Sandwiches</option>\n<option value=\"u\">CAFÉ</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"\">Please choose</option>\n<option value=\"zzq\">Coffee</option>\n<option value=\"s\">Sandwiches</option>\n<option value=\"u\">CAFÉ</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"\">Please choose</option>\n<option value=\"zzq\">Coffee</option>\n<option value=\"s\">Sandwiches</option>\n<option value=\"u\">CAFÉ</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"\" selected>Please choose</option>\n<option value=\"zzq\">Coffee</option>\n<option value=\"s\">Sandwiches</option>\n<option value=\"u\">CAFÉ</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"\" selected>Please choose</option>\n<option value=\"zzq\">Coffee</option>\n<option value=\"s\">Sandwiches</option>\n<option value=\"u\">CAFÉ</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "zzq"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "zzq"
+                    ]
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "u"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "u"
+                    ]
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "s"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "s"
+                    ]
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "2",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                }
+            ]
+        },
+        {
+            "name": "numeric-looking",
+            "phpKeys": [
+                2,
+                4,
+                5
+            ],
+            "associative": false,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n<option value=\"Hot Lunch\">Hot Lunch</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"Coffee\" selected>Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n<option value=\"Hot Lunch\">Hot Lunch</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n<option value=\"Hot Lunch\">Hot Lunch</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n<option value=\"Hot Lunch\">Hot Lunch</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n<option value=\"Hot Lunch\">Hot Lunch</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%coffee%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%coffee%"
+                    ]
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%zzq%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%zzq%"
+                    ]
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%CAFÉ%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%CAFÉ%"
+                    ]
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%cafe%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%cafe%"
+                    ]
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Please choose%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Please choose%"
+                    ]
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%missing_historical%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%missing_historical%"
+                    ]
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Sand%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Sand%"
+                    ]
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%label.001%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%label.001%"
+                    ]
+                },
+                {
+                    "query": "2",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%2%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%2%"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "mixed-numeric-string",
+            "phpKeys": [
+                "",
+                2,
+                "s"
+            ],
+            "associative": false,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"Please choose\">Please choose</option>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"Please choose\">Please choose</option>\n<option value=\"Coffee\" selected>Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"Please choose\">Please choose</option>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"Please choose\">Please choose</option>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"Please choose\">Please choose</option>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%coffee%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%coffee%"
+                    ]
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%zzq%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%zzq%"
+                    ]
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%CAFÉ%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%CAFÉ%"
+                    ]
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%cafe%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%cafe%"
+                    ]
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Please choose%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Please choose%"
+                    ]
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%missing_historical%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%missing_historical%"
+                    ]
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Sand%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Sand%"
+                    ]
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%label.001%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%label.001%"
+                    ]
+                },
+                {
+                    "query": "2",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%2%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%2%"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "leading-zero-string",
+            "phpKeys": [
+                "02",
+                "04"
+            ],
+            "associative": true,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"02\">Coffee</option>\n<option value=\"04\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"02\">Coffee</option>\n<option value=\"04\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"02\">Coffee</option>\n<option value=\"04\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"02\">Coffee</option>\n<option value=\"04\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"02\">Coffee</option>\n<option value=\"04\">Sandwiches</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "02"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "02"
+                    ]
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "04"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "04"
+                    ]
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "2",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                }
+            ]
+        },
+        {
+            "name": "plus-sign-string",
+            "phpKeys": [
+                "+2",
+                "+4"
+            ],
+            "associative": true,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"+2\">Coffee</option>\n<option value=\"+4\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"+2\">Coffee</option>\n<option value=\"+4\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"+2\">Coffee</option>\n<option value=\"+4\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"+2\">Coffee</option>\n<option value=\"+4\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"+2\">Coffee</option>\n<option value=\"+4\">Sandwiches</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "+2"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "+2"
+                    ]
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "+4"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "+4"
+                    ]
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "2",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                }
+            ]
+        },
+        {
+            "name": "negative-numeric",
+            "phpKeys": [
+                -2,
+                -4
+            ],
+            "associative": false,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"Coffee\" selected>Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%coffee%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%coffee%"
+                    ]
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%zzq%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%zzq%"
+                    ]
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%CAFÉ%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%CAFÉ%"
+                    ]
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%cafe%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%cafe%"
+                    ]
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Please choose%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Please choose%"
+                    ]
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%missing_historical%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%missing_historical%"
+                    ]
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Sand%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Sand%"
+                    ]
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%label.001%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%label.001%"
+                    ]
+                },
+                {
+                    "query": "2",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%2%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%2%"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "simple-list",
+            "phpKeys": [
+                0,
+                1
+            ],
+            "associative": false,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"Coffee\" selected>Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"Coffee\">Coffee</option>\n<option value=\"Sandwiches\">Sandwiches</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%coffee%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%coffee%"
+                    ]
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%zzq%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%zzq%"
+                    ]
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%CAFÉ%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%CAFÉ%"
+                    ]
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%cafe%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%cafe%"
+                    ]
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Please choose%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Please choose%"
+                    ]
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%missing_historical%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%missing_historical%"
+                    ]
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%Sand%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%Sand%"
+                    ]
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%label.001%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%label.001%"
+                    ]
+                },
+                {
+                    "query": "2",
+                    "searchSQL": " OR (LOWER(E.`catering`) LIKE LOWER(?))",
+                    "searchParams": [
+                        "%2%"
+                    ],
+                    "reportSQL": " AND LOWER(E.catering) LIKE LOWER(?)",
+                    "reportParams": [
+                        "%2%"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "empty-placeholder-only",
+            "phpKeys": [
+                ""
+            ],
+            "associative": true,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"\">Please choose</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"\">Please choose</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"\">Please choose</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"\" selected>Please choose</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"\" selected>Please choose</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "2",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                }
+            ]
+        },
+        {
+            "name": "literal-vocab-label",
+            "phpKeys": [
+                "zzq"
+            ],
+            "associative": true,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select>\n<option value=\"zzq\" selected>catering.label.001</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select>\n<option value=\"zzq\">catering.label.001</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select>\n<option value=\"zzq\">catering.label.001</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select>\n<option value=\"zzq\">catering.label.001</option>\n</select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select>\n<option value=\"zzq\">catering.label.001</option>\n</select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": " OR (E.`catering`=?)",
+                    "searchParams": [
+                        "zzq"
+                    ],
+                    "reportSQL": " AND (E.catering=?)",
+                    "reportParams": [
+                        "zzq"
+                    ]
+                },
+                {
+                    "query": "2",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                }
+            ]
+        },
+        {
+            "name": "empty-array",
+            "phpKeys": [],
+            "associative": true,
+            "forms": [
+                {
+                    "selectedInput": "zzq",
+                    "html": "<select></select>\n"
+                },
+                {
+                    "selectedInput": "Coffee",
+                    "html": "<select></select>\n"
+                },
+                {
+                    "selectedInput": "missing_historical",
+                    "html": "<select></select>\n"
+                },
+                {
+                    "selectedInput": "",
+                    "html": "<select></select>\n"
+                },
+                {
+                    "selectedInput": null,
+                    "html": "<select></select>\n"
+                }
+            ],
+            "queries": [
+                {
+                    "query": "coffee",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "zzq",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "CAFÉ",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "cafe",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Please choose",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "missing_historical",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "Sand",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "label.001",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                },
+                {
+                    "query": "2",
+                    "searchSQL": "",
+                    "searchParams": [],
+                    "reportSQL": " AND FALSE",
+                    "reportParams": []
+                }
+            ]
+        }
+    ]
+}

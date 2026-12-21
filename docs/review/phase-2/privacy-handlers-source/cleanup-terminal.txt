@@ -1,0 +1,1 @@
+Owned source fixture cleanup verified: passwords rotated, sessions archived, old session no booking editor;151 entries retained

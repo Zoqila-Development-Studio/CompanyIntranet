@@ -1,0 +1,31 @@
+{
+  "kind": "read-only source/native policy mapping; no runtime writes or tests",
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "nativeCommit": "262fdc112f2f8aedc2743daf2e91d0595e9e359e",
+  "matrixRows": [
+    "ADMIN-10",
+    "REPORT-01",
+    "REPORT-04"
+  ],
+  "crossRowGap": "ADMIN-03 admin_must_obey_policies",
+  "source": {
+    "web/systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+    "web/mrbs_auth.inc": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+    "web/js/report.js.php": "e7317a2f6df6d2daadb5155c60f99b2f804ebf650f05ff5cce8869e02cd65b65",
+    "web/ajax/del_entries.php": "bd290799b7aabf4d82f83c829fc7fb45cb84346a693c68814d4739dd3000eb47",
+    "web/del_entry.php": "3746bbbe5d88f2a70fe13c8aa334a1388e1c3d9f5248db4f79771b75e0717a6b",
+    "web/mrbs_sql.inc": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965"
+  },
+  "native": {
+    "backend/src/booking/routes.js": "d1160bb9e363129cf651766eb4dcfe3636b2255cb44ae3d8067fafd5e4660d9b",
+    "backend/src/booking/batch.js": "95195b208ed37ea02c4d2ff84a5a9e0a737e2fac78b5151c5097314d320fae87",
+    "backend/src/booking/service.js": "c9ceba6c0bf480594a14ace38b8f62183703432e830ede0cd2967663d6644627",
+    "backend/test/batch.test.js": "43f364b893446fe79af45ed749faed54a08d7134da959d753ee02186a1d198f4",
+    "src/components/BookingRegister.tsx": "4ecd359ad42537de3db6f782dbc2ce1a2a44010186323f7d2cbc4efa6794893b",
+    "src/components/BookingReports.tsx": "c292a127aaaae149f582cf16c353caccd62b2e6d9995a221cad8d4884a84de74",
+    "src/components/BookingReportTable.tsx": "8b5f534047c58c4ef559bf70fdd6703a13dfb21f430ab6343ebf894e300d53ae",
+    "src/lib/booking-report-table.ts": "ddf8788e2c6b6d0742a116904b331c18aa0712089b775ad05270e127184f8d3c"
+  },
+  "runtimeEvidence": "Existing report-interactions11 browser/3 helper source packet reused; no new source/native cancellation submitted",
+  "statusChanges": false
+}

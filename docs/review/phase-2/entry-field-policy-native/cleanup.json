@@ -1,0 +1,78 @@
+{
+  "user": {
+    "id": "0394c866-61c9-48ef-9632-97c31298feba",
+    "status": "inactive"
+  },
+  "room": {
+    "id": "41e12d8c-c6d0-4baa-b192-9ebdf38d0238",
+    "active": 0,
+    "restricted": 1,
+    "policy": {}
+  },
+  "area": {
+    "id": "0979c35a-c8fc-4e5f-bae0-2c98a392c4b1",
+    "active": 0,
+    "restricted": 1,
+    "policy": {
+      "open": "08:00",
+      "close": "17:00",
+      "slotMinutes": 30,
+      "timesAlongTop": true,
+      "holidays": [
+        "2031-01-02"
+      ],
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "customFields": [
+        {
+          "key": "field_a5a4247a550a2e4fa37b6f16",
+          "label": "Suggested location phone",
+          "required": true,
+          "hidden": true,
+          "type": "datalist",
+          "options": [
+            {
+              "value": "option_131842003fe4b61f131b80fd",
+              "label": "New choice"
+            },
+            {
+              "value": "option_22dbc0f0c6a46b789cbdff76",
+              "label": "Office"
+            }
+          ],
+          "default": "Unlisted suggestion",
+          "help": "Saved from phone"
+        },
+        {
+          "key": "service",
+          "label": "Service",
+          "required": false,
+          "type": "select",
+          "options": [
+            {
+              "value": "milk",
+              "label": "Milk renamed"
+            },
+            {
+              "value": "option_0e0c08217ca5092c3c6cf11a",
+              "label": "Yoghurt"
+            }
+          ],
+          "default": "option_0e0c08217ca5092c3c6cf11a"
+        }
+      ]
+    }
+  },
+  "passwordRotated": true,
+  "oldTokenDeniedStatus": 401,
+  "noBookingsDeleted": true,
+  "servicesStopped": false,
+  "sharedSettingsChanged": false
+}

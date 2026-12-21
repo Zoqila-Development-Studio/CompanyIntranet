@@ -1,0 +1,19 @@
+python : Traceback (most recent call last):
+At line:13 char:1
++ python tmp/privacy-handler-source/ajax-omission.py *> tmp/privacy-han ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & 
+Other\Github\CompanyIntranet\tmp\phase-review\calendar-url-selection\tmp\privacy-handler-source\ajax-omission.py", 
+line 6, in <module>
+    r=owner.get(base+'edit_entry.php',params={'id':e['entryId']},timeout=25);f=next(f for f in 
+BeautifulSoup(r.text,'html.parser').find_all('form')if'edit_entry_handler'in f.get('action',''));data=[(k,v)for k,v in 
+fields(f)if k!='private']+[('ajax','1'),('save_button','Save')];r=owner.post(urljoin(base,f['action']),data=data,timeou
+t=35);after=query('SELECT id,status FROM mrbs_entry WHERE id=?',[e['entryId']])[0]
+                                                                                                                       
+                                                                                                                       
+                                                                                                           
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

@@ -1,0 +1,30 @@
+{
+  "canonicalAnchor": {
+    "checks": [
+      "Explicit schedule replacement uses original anchor when first monthly date is skipped",
+      "Monthly day-of-month and skipped dates reopen correctly",
+      "Switching back to occurrence restores original occurrence start/end",
+      "Occurrence scope clears repeat mode",
+      "Title-only series save retains exactly the original dates and duration",
+      "Fifth-weekday monthly option is available",
+      "Backward monthly ordinals preview successfully through the server",
+      "Changing frequency does not submit stale weekday/monthly constraints",
+      "Desktop and tablet editor fit viewport"
+    ],
+    "errors": []
+  },
+  "shortMonths": {
+    "checks": [
+      "Monthly creation defaults to last-day behaviour",
+      "Preview includes clamped February and April dates",
+      "Saved server records match the preview",
+      "Cancelled clamped occurrence becomes an explicit skip date",
+      "Clearing the skip restores the occurrence through atomic whole-series save",
+      "Explicit skip mode previews and saves RFC-style dates",
+      "Saved overflow choice reopens correctly",
+      "New yearly preview resets to the default and recovers leap day",
+      "Desktop and tablet editor fit viewport"
+    ],
+    "errors": []
+  }
+}

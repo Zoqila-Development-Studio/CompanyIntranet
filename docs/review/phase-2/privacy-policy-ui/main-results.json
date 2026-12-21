@@ -1,0 +1,1134 @@
+{
+  "commit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "checks": [
+    "Actual Admin Boardroom controls save all six selection/default/mandatory/override policies and reopen with server-confirmed values",
+    "Employee choice checkbox state and real preview/create persist the correct private flag",
+    "Employee disabledPublic checkbox state and real preview/create persist the correct private flag",
+    "Employee disabledPrivate checkbox state and real preview/create persist the correct private flag",
+    "Employee mandatoryPublic checkbox state and real preview/create persist the correct private flag",
+    "Employee mandatoryPrivate checkbox state and real preview/create persist the correct private flag",
+    "Opening and saving an existing effectively-private booking preserves its original public stored choice",
+    "Actual calendar pointer resize preserves stored_private while the room display override remains effective",
+    "Actual employee calendar search finds the permitted custom-field value",
+    "Explicitly granted editor/room manager can choose public despite the employee mandatory-private default",
+    "Saved dark phone layout supports the mandatory-public checkbox, real save and permitted custom search without page overflow"
+  ],
+  "errors": [],
+  "statuses": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/categories",
+      "status": 200
+    },
+    {
+      "path": "/api/groups",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/users",
+      "status": 200
+    },
+    {
+      "path": "/api/articles",
+      "status": 200
+    },
+    {
+      "path": "/api/url-categories",
+      "status": 200
+    },
+    {
+      "path": "/api/categories",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/groups",
+      "status": 200
+    },
+    {
+      "path": "/api/url-categories",
+      "status": 200
+    },
+    {
+      "path": "/api/articles",
+      "status": 200
+    },
+    {
+      "path": "/api/users",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/global-policy",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/configuration",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/global-policy",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/configuration",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/directory",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/directory",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/8491521e-d8c6-4d5e-8380-d5e9366c8a31/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/8491521e-d8c6-4d5e-8380-d5e9366c8a31",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/8491521e-d8c6-4d5e-8380-d5e9366c8a31/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/4475c7c5-1d2f-447d-8150-8d1259ba5f10/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/4475c7c5-1d2f-447d-8150-8d1259ba5f10",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/4475c7c5-1d2f-447d-8150-8d1259ba5f10/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/9210bd4e-3480-415a-a6af-1f1671e4c676/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/9210bd4e-3480-415a-a6af-1f1671e4c676",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/9210bd4e-3480-415a-a6af-1f1671e4c676/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/f7019b27-ca77-4126-a547-5c7ea8eb2847/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/f7019b27-ca77-4126-a547-5c7ea8eb2847",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/f7019b27-ca77-4126-a547-5c7ea8eb2847/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/1d8425aa-124b-4749-af2a-8fdfda17cb50/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/1d8425aa-124b-4749-af2a-8fdfda17cb50",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/1d8425aa-124b-4749-af2a-8fdfda17cb50/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/381d34ea-e9de-4cbb-8df1-21c036dcc608/future",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/381d34ea-e9de-4cbb-8df1-21c036dcc608",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/areas",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/room-fields",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms/381d34ea-e9de-4cbb-8df1-21c036dcc608/future",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/categories",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations/33f45de1-df8c-48b9-a45d-f772a7def544",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations/33f45de1-df8c-48b9-a45d-f772a7def544",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations/2f90f3d2-9362-4390-8b21-fc21a10d9295",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations/2f90f3d2-9362-4390-8b21-fc21a10d9295",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/categories",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/url-categories",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/url-categories",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/notice",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/selection",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/calendar/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/booking/reservations",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "admin-privacy-desktop.png",
+      "geometry": {
+        "width": 1440,
+        "height": 1050,
+        "documentWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "override-editor-desktop.png",
+      "geometry": {
+        "width": 1440,
+        "height": 1050,
+        "documentWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "custom-search-desktop.png",
+      "geometry": {
+        "width": 1440,
+        "height": 1050,
+        "documentWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "mandatory-public-phone.png",
+      "geometry": {
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "name": "custom-search-phone.png",
+      "geometry": {
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "bodyWidth": 390
+      }
+    }
+  ],
+  "actualUiCreates": 7,
+  "noApiRestart": true,
+  "unchangedGlobalLimit": 1000,
+  "productionRequests": 0
+}

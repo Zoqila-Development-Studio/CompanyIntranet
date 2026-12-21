@@ -1,0 +1,78 @@
+Command: ../node-runtime/node-v22.12.0.exe --experimental-strip-types --test scripts/review/calendar-links.test.ts
+Exit: 0
+node-v22.12.0.exe : (node:35444) ExperimentalWarning: Type Stripping is an experimental feature and might change at 
+any time
+At line:2 char:1
++ & ../node-runtime/node-v22.12.0.exe --experimental-strip-types --test ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:35444) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:36020) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: an incoming room/date/view overrides asynchronous owner preferences coherently
+ok 1 - an incoming room/date/view overrides asynchronous owner preferences coherently
+  ---
+  duration_ms: 7.2947
+  ...
+# Subtest: explicit all-room and all-area selections remain distinct from absent selection
+ok 2 - explicit all-room and all-area selections remain distinct from absent selection
+  ---
+  duration_ms: 3.8312
+  ...
+# Subtest: area changes choose an allowed default or first room only when necessary
+ok 3 - area changes choose an allowed default or first room only when necessary
+  ---
+  duration_ms: 1.5707
+  ...
+# Subtest: private, revoked, inactive and unknown room IDs never become selected resources
+ok 4 - private, revoked, inactive and unknown room IDs never become selected resources
+  ---
+  duration_ms: 1.456
+  ...
+# Subtest: reopening a link after group removal or room relocation resolves current resources
+ok 5 - reopening a link after group removal or room relocation resolves current resources
+  ---
+  duration_ms: 1.3582
+  ...
+# Subtest: native date, source page_date and complete numeric date have explicit precedence
+ok 6 - native date, source page_date and complete numeric date have explicit precedence
+  ---
+  duration_ms: 2.4065
+  ...
+# Subtest: invalid real dates, partial components, extended years and ambiguous duplicates are ignored
+ok 7 - invalid real dates, partial components, extended years and ambiguous duplicates are ignored
+  ---
+  duration_ms: 2.4031
+  ...
+# Subtest: unknown or wrong-case views fall back while direct Year remains valid at a zero navigation threshold
+ok 8 - unknown or wrong-case views fall back while direct Year remains valid at a zero navigation threshold
+  ---
+  duration_ms: 0.9733
+  ...
+# Subtest: hidden-day normalization applies to every incoming view and handles seven hidden days
+ok 9 - hidden-day normalization applies to every incoming view and handles seven hidden days
+  ---
+  duration_ms: 4.7383
+  ...
+# Subtest: fresh linked locations derive today in the selected area timezone across UTC midnight
+ok 10 - fresh linked locations derive today in the selected area timezone across UTC midnight
+  ---
+  duration_ms: 1.8501
+  ...
+# Subtest: empty grants produce an empty selection and kiosk parameters cannot grant room access
+ok 11 - empty grants produce an empty selection and kiosk parameters cannot grant room access
+  ---
+  duration_ms: 0.57
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 336.6413

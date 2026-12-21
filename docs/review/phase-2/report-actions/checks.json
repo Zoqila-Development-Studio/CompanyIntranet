@@ -1,0 +1,78 @@
+{
+  "product_commit": "c1d139c1683ff5516a08e92a97e3e1d132a58b05",
+  "base": "d20ea90",
+  "upstream": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "qualified_rows": [
+    "REPORT-01 detail interaction subset",
+    "REPORT-04 organiser email-copy subset"
+  ],
+  "whole_rows_closed": [],
+  "models": {
+    "passed": 7,
+    "exit": 0
+  },
+  "browser": {
+    "passed": 17,
+    "exit": 0,
+    "pageErrors": 0,
+    "expected503ConsoleEntries": 2,
+    "bootstrapResource404": 1,
+    "nativeClipboardSuccess": true
+  },
+  "repeated_visual": {
+    "passed": 12,
+    "severeConsoleErrors": 0,
+    "inspected": 12
+  },
+  "typescript": {
+    "exit": 0,
+    "command": "node ../../node_modules/typescript/bin/tsc --noEmit"
+  },
+  "vite": {
+    "exit": 0,
+    "seconds": 50.28,
+    "command": "node --no-experimental-require-module ../../node_modules/vite/bin/vite.js build"
+  },
+  "database": "company_intranet_report_actions_review",
+  "database_port": 3317,
+  "api": "http://127.0.0.1:3214/api",
+  "vite_url": "http://127.0.0.1:5214",
+  "source_sha256_canonical_git": {
+    "src/components/BookingReports.tsx": "4a5e4fc678f84c48dd62b23f615b8c3f438a5dcff0c3f6813cd379af426a70f0",
+    "src/components/BookingReportTable.tsx": "c3e03eeca563acda00a663e24bd49f47793ab21dde59125edd2acacfa4b18d27",
+    "src/components/BookingReportDetails.tsx": "62f2b8d58220c6bbabee8c9b2ac5566e445eaf0bf166a16912c1d38b6ae2afcc",
+    "src/lib/booking-report-actions.ts": "3caa43fa244951034cfcbba11240e093602e66a67a842e167c8f6cf030daf2e4",
+    "backend/src/booking/routes.js": "2da4dc0b8a76933e4412f8f983081f53a6ba92fa41b4613d8014634f0a69bf9a",
+    "backend/src/booking/service.js": "b85e03f32e98ed79a0e5643d9863d74e2ed1df8573b4bc01b3d8e4a8fd9d5882",
+    "backend/src/booking/reports.js": "f529af9ec18b0a4f06f316409d55899e854d3196337b6097caf0b5ed23ad9148",
+    "backend/src/booking/report-options.js": "ffe11ab0542d81a1219af27b185916c68297be9bfddcc1af7274ae848142d476",
+    "backend/src/routes/auth.js": "2897937b7e21a3384de3b429cf2748b154b8f62ff8edc3fb2628e939cadccc4c",
+    "backend/src/middleware/auth.js": "7b00541b126c9dee52f174c9533b0350e651429b039044b3d34921248c19cf7a"
+  },
+  "source_sha256_executed_worktree": {
+    "src/components/BookingReports.tsx": "4a5e4fc678f84c48dd62b23f615b8c3f438a5dcff0c3f6813cd379af426a70f0",
+    "src/components/BookingReportTable.tsx": "c3e03eeca563acda00a663e24bd49f47793ab21dde59125edd2acacfa4b18d27",
+    "src/components/BookingReportDetails.tsx": "62f2b8d58220c6bbabee8c9b2ac5566e445eaf0bf166a16912c1d38b6ae2afcc",
+    "src/lib/booking-report-actions.ts": "3caa43fa244951034cfcbba11240e093602e66a67a842e167c8f6cf030daf2e4",
+    "backend/src/booking/routes.js": "d1160bb9e363129cf651766eb4dcfe3636b2255cb44ae3d8067fafd5e4660d9b",
+    "backend/src/booking/service.js": "795c1b7d2717979af3522f5709dd77ab1562a2dd112570421e518ef62f8732ab",
+    "backend/src/booking/reports.js": "36059c574efbf23dc40cb109c881dd0c33a6cf158372f1ef6f19570110628874",
+    "backend/src/booking/report-options.js": "cb4014f4e066a00d0e549011cd01816c47ca11a03abb00a87dd8566c31d1d268",
+    "backend/src/routes/auth.js": "470ec434668ddb6c6f822e8dfa6b4b58e70826c4554306ce28ffb2e8a98ed527",
+    "backend/src/middleware/auth.js": "93a59e5abe57582e19cc552de528d7eb194259427dc2c2cdb301e66f534c79db",
+    "scripts/review/report-actions-browser.mjs": "69ab9ecd36fd7406fac8bc4ec77bb4c306139f0effa9e76fcbf29e428042056f",
+    "scripts/review/report-actions-fixture.cjs": "bf8aa205c7b80168409d1da4de7af354aab5d63621f47ffe21e3ce780475abff",
+    "scripts/review/report-actions-loop-setup.mjs": "09b8ae37abd1965b030f7a934f21a144b0a8b805e853435b290bfe2b715a4798",
+    "scripts/review/report-actions.test.ts": "b5a0b7d84467342c97fc810bb8829bfd705fee6b2eabf2430065e3d44b41e274"
+  },
+  "upstream_sha256_local": {
+    "web/report.php": "f91b7658037b264aa278b3776d5ba94e149fb7ea7f6a274137f3392dd2dc1484",
+    "web/js/report.js.php": "e7317a2f6df6d2daadb5155c60f99b2f804ebf650f05ff5cce8869e02cd65b65",
+    "web/js/datatables.js.php": "eb8a60d506287e157043c0801eb7e039a8d0615b0c82d98b2bb52764e43ab81e",
+    "web/view_entry.php": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e"
+  },
+  "request_limits_changed": false,
+  "backend_product_changes": false,
+  "production_access": false,
+  "contexts_closed": true
+}

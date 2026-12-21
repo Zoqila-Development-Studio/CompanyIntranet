@@ -1,0 +1,38 @@
+[
+  {
+    "file": "day-clock.pdf",
+    "pages": 4,
+    "textCharacters": 5720,
+    "privateAndForbiddenAbsent": true
+  },
+  {
+    "file": "month-all-rooms.pdf",
+    "pages": 8,
+    "textCharacters": 7034,
+    "privateAndForbiddenAbsent": true
+  },
+  {
+    "file": "month-dense-saved-dark.pdf",
+    "pages": 6,
+    "textCharacters": 5812,
+    "privateAndForbiddenAbsent": true
+  },
+  {
+    "file": "month-dense.pdf",
+    "pages": 6,
+    "textCharacters": 5812,
+    "privateAndForbiddenAbsent": true
+  },
+  {
+    "file": "week-period-horizontal.pdf",
+    "pages": 2,
+    "textCharacters": 808,
+    "privateAndForbiddenAbsent": true
+  },
+  {
+    "file": "year-occupancy.pdf",
+    "pages": 4,
+    "textCharacters": 4790,
+    "privateAndForbiddenAbsent": true
+  }
+]

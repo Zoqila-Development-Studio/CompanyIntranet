@@ -1,0 +1,17 @@
+file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/node_modules/puppeteer-core/lib/puppeteer/node/BrowserLauncher.js:319
+            throw new Error(`Could not find ${getBrowserTypeDisplayName(browserType)} (ver. ${browserVersion}). This can occur if either\n` +
+                  ^
+
+Error: Could not find Chrome (ver. 151.0.7922.47). This can occur if either
+ 1. you did not perform an installation before running the script (e.g. `npx puppeteer browsers install chrome`) or
+ 2. your cache path is incorrectly configured (which is: C:\Users\tiaan\.cache\puppeteer).
+For (2), check out our guide on configuring puppeteer at https://pptr.dev/guides/configuration.
+    at ChromeLauncher.resolveExecutablePath (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/node_modules/puppeteer-core/lib/puppeteer/node/BrowserLauncher.js:319:19)
+    at async ChromeLauncher.computeLaunchArguments (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/node_modules/puppeteer-core/lib/puppeteer/node/ChromeLauncher.js:92:19)
+    at async ChromeLauncher.launch (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/node_modules/puppeteer-core/lib/puppeteer/node/BrowserLauncher.js:67:28)
+    at async ChromeLauncher.launch (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/node_modules/puppeteer-core/lib/puppeteer/node/ChromeLauncher.js:39:16)
+    at async PuppeteerNode.launch (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/node_modules/puppeteer-core/lib/puppeteer/node/PuppeteerNode.js:120:16)
+    at async runPuppeteer (file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/scripts/screenshot-loop.mjs:64:19)
+    at async file:///C:/Users/tiaan/.codex/skills/screenshot-loop-testing/scripts/screenshot-loop.mjs:32:1
+
+Node.js v22.12.0

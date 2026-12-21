@@ -1,0 +1,51 @@
+{
+  "pin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "sourceFiles": 2095,
+  "archiveSha256": "b40f0c6f503e4acaf6a93507a23a30397ab510f3811cbd0a8f2a67147d654f48",
+  "sourceStatus": "",
+  "database": "mrbs_ownership_handlers_review",
+  "dbPort": 3317,
+  "phpPort": 8196,
+  "users": [
+    {
+      "role": "admin",
+      "level": 2,
+      "name": "ownership_admin",
+      "id": 1
+    },
+    {
+      "role": "employee",
+      "level": 1,
+      "name": "ownership_employee",
+      "id": 2
+    },
+    {
+      "role": "viewer",
+      "level": 1,
+      "name": "ownership_viewer",
+      "id": 3
+    }
+  ],
+  "area": 1,
+  "rooms": [
+    1,
+    2
+  ],
+  "initializedAreaDefaults": {
+    "min_create_ahead_enabled": false,
+    "min_create_ahead_secs": 0,
+    "max_create_ahead_enabled": false,
+    "max_create_ahead_secs": 604800,
+    "min_delete_ahead_enabled": false,
+    "min_delete_ahead_secs": 0,
+    "max_delete_ahead_enabled": false,
+    "max_delete_ahead_secs": 604800,
+    "reminders_enabled": true,
+    "periods": "[\"Period 1\",\"Period 2\"]",
+    "confirmed_default": true
+  },
+  "mailDisabled": true,
+  "privateConfigHash": "3c4fcb6fd851a961e323f1aab4a70647899af2ee436d0e6440d7a90309cc96f6",
+  "productionRequests": 0,
+  "existingRuntimeChanges": 0
+}

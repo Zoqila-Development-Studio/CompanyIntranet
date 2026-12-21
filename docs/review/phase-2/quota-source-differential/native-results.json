@@ -1,0 +1,2352 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "nativeCommit": "5637d171d087311857f9206fa642c4809e712974",
+  "nativeExecutionHead": "5637d171d087311857f9206fa642c4809e712974",
+  "nativeModuleMatchesFrozenBlob": true,
+  "nativeModuleSha256": "89a5fd85a47da5d14453559a46184cf66fdb4a879c02134b131f2ae72e9e079f",
+  "scope": "Actual native pure windows/usage versus actual source check_interval static-state arithmetic and SELECT rows; no native service/API/auth/concurrency claim",
+  "caseCount": 65,
+  "decisionCount": 68,
+  "comparedSourceWindows": 81,
+  "mismatches": [],
+  "intentionalDifferences": [
+    {
+      "case": "period-clock-duration-intentional-difference",
+      "reason": "Native excludes named-period proposal coordinates from clock-duration quotas; source helper adds raw ordinal seconds despite clock-only UI",
+      "differences": [
+        {
+          "case": "period-clock-duration-intentional-difference",
+          "index": 0,
+          "kind": "decision",
+          "nativeViolation": false,
+          "sourceViolation": true
+        },
+        {
+          "case": "period-clock-duration-intentional-difference",
+          "index": 0,
+          "kind": "window-usage",
+          "source": {
+            "start": 1894665600000,
+            "end": 1894752000000,
+            "existing": 0,
+            "proposed": 60000
+          },
+          "native": {
+            "start": 1894665600000,
+            "end": 1894752000000,
+            "existing": 0,
+            "proposed": 0
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "case": "original-existing-overnight-clipped-75600",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 72000000,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 72000000,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-existing-overnight-clipped-72000",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 72000000,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 72000000,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-existing-overnight-count-3",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": true,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-existing-overnight-count-2",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": true,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1897430400000,
+              "end": 1897516800000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-proposed-month-duration-exact",
+      "interval": "month",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1896134400000,
+              "end": 1898553600000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1896134400000,
+              "end": 1898553600000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-proposed-month-duration-over",
+      "interval": "month",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1896134400000,
+              "end": 1898553600000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-proposed-year-duration-exact",
+      "interval": "year",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1924992000000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924992000000,
+              "end": 1956528000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1924992000000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924992000000,
+              "end": 1956528000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-proposed-series-count-accumulates",
+      "interval": "month",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 2
+            },
+            {
+              "start": 1896134400000,
+              "end": 1898553600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-spring-day-23h-exact",
+      "interval": "day",
+      "zone": "Europe/London",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1901145600000,
+              "end": 1901228400000,
+              "existing": 0,
+              "proposed": 82800000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1901145600000,
+              "end": 1901228400000,
+              "existing": 0,
+              "proposed": 82800000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-spring-day-23h-over",
+      "interval": "day",
+      "zone": "Europe/London",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1901145600000,
+              "end": 1901228400000,
+              "existing": 0,
+              "proposed": 82800000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1901145600000,
+              "end": 1901228400000,
+              "existing": 0,
+              "proposed": 82800000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-future-ongoing-proposal-clipped",
+      "interval": "future",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1797336000000,
+              "end": 8640000000000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1797336000000,
+              "end": 8640000000000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-future-ongoing-proposal-over",
+      "interval": "future",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1797336000000,
+              "end": 8640000000000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1797336000000,
+              "end": 8640000000000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-weekstarts-0",
+      "interval": "week",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895097600000,
+              "end": 1895702400000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895097600000,
+              "end": 1895702400000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-weekstarts-1",
+      "interval": "week",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894579200000,
+              "end": 1895184000000,
+              "existing": 4,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894579200000,
+              "end": 1895184000000,
+              "existing": 4,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-existing-periods-excluded-from-time",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-existing-periods-included-in-count",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 1,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 1,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-midnight-adjacent-excluded",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1897257600000,
+              "end": 1897344000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1897257600000,
+              "end": 1897344000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-existing-type-exemption",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-proposed-type-exemption",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": true,
+          "windows": [],
+          "sourceWindows": []
+        }
+      ]
+    },
+    {
+      "case": "original-area-global-distinction-False",
+      "interval": "month",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-area-global-distinction-True",
+      "interval": "month",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": true,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 1,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 1,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-zero-count-is-real-limit",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-zero-duration-is-real-limit",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-number-exemption-does-not-exempt-duration",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "original-duration-exemption-does-not-exempt-count",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": true,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895097600000,
+              "end": 1895184000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Europe-London-day",
+      "interval": "day",
+      "zone": "Europe/London",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1919286000000,
+              "end": 1919376000000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1919286000000,
+              "end": 1919376000000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Europe-London-week",
+      "interval": "week",
+      "zone": "Europe/London",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1919286000000,
+              "end": 1919894400000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1919286000000,
+              "end": 1919894400000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Europe-London-month",
+      "interval": "month",
+      "zone": "Europe/London",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1917039600000,
+              "end": 1919721600000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1917039600000,
+              "end": 1919721600000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Europe-London-year",
+      "interval": "year",
+      "zone": "Europe/London",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1924992000000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1924992000000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-day",
+      "interval": "day",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1917437400000,
+              "end": 1917522000000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1917437400000,
+              "end": 1917522000000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-week",
+      "interval": "week",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1917437400000,
+              "end": 1918040400000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1917437400000,
+              "end": 1918040400000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-month",
+      "interval": "month",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1917005400000,
+              "end": 1919682000000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1917005400000,
+              "end": 1919682000000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-year",
+      "interval": "year",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893416400000,
+              "end": 1924952400000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893416400000,
+              "end": 1924952400000,
+              "existing": 0,
+              "proposed": 84600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-day",
+      "interval": "day",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1901710800000,
+              "end": 1901799000000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1901710800000,
+              "end": 1901799000000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-week",
+      "interval": "week",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1901710800000,
+              "end": 1902317400000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1901710800000,
+              "end": 1902317400000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-month",
+      "interval": "month",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1901192400000,
+              "end": 1903786200000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1901192400000,
+              "end": 1903786200000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Australia-Lord_Howe-year",
+      "interval": "year",
+      "zone": "Australia/Lord_Howe",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893416400000,
+              "end": 1924952400000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893416400000,
+              "end": 1924952400000,
+              "existing": 0,
+              "proposed": 88200000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Africa-Johannesburg-day",
+      "interval": "day",
+      "zone": "Africa/Johannesburg",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1924898400000,
+              "end": 1924984800000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924984800000,
+              "end": 1925071200000,
+              "existing": 0,
+              "proposed": 86400000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1924898400000,
+              "end": 1924984800000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924984800000,
+              "end": 1925071200000,
+              "existing": 0,
+              "proposed": 86400000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Africa-Johannesburg-week",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1924725600000,
+              "end": 1925330400000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1924725600000,
+              "end": 1925330400000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Africa-Johannesburg-month",
+      "interval": "month",
+      "zone": "Africa/Johannesburg",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1922306400000,
+              "end": 1924984800000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924984800000,
+              "end": 1927663200000,
+              "existing": 0,
+              "proposed": 86400000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1922306400000,
+              "end": 1924984800000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924984800000,
+              "end": 1927663200000,
+              "existing": 0,
+              "proposed": 86400000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "civil-Africa-Johannesburg-year",
+      "interval": "year",
+      "zone": "Africa/Johannesburg",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893448800000,
+              "end": 1924984800000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924984800000,
+              "end": 1956520800000,
+              "existing": 0,
+              "proposed": 86400000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893448800000,
+              "end": 1924984800000,
+              "existing": 0,
+              "proposed": 3600000
+            },
+            {
+              "start": 1924984800000,
+              "end": 1956520800000,
+              "existing": 0,
+              "proposed": 86400000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "all-seven-weekstarts-0",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895090400000,
+              "end": 1895695200000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895695200000,
+              "end": 1896300000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895090400000,
+              "end": 1895695200000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895695200000,
+              "end": 1896300000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "all-seven-weekstarts-1",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894572000000,
+              "end": 1895176800000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895176800000,
+              "end": 1895781600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894572000000,
+              "end": 1895176800000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895176800000,
+              "end": 1895781600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "all-seven-weekstarts-2",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894658400000,
+              "end": 1895263200000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895263200000,
+              "end": 1895868000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894658400000,
+              "end": 1895263200000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895263200000,
+              "end": 1895868000000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "all-seven-weekstarts-3",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894744800000,
+              "end": 1895349600000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895349600000,
+              "end": 1895954400000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894744800000,
+              "end": 1895349600000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895349600000,
+              "end": 1895954400000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "all-seven-weekstarts-4",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894831200000,
+              "end": 1895436000000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895436000000,
+              "end": 1896040800000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894831200000,
+              "end": 1895436000000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895436000000,
+              "end": 1896040800000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "all-seven-weekstarts-5",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894917600000,
+              "end": 1895522400000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895522400000,
+              "end": 1896127200000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894917600000,
+              "end": 1895522400000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895522400000,
+              "end": 1896127200000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "all-seven-weekstarts-6",
+      "interval": "week",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895004000000,
+              "end": 1895608800000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895608800000,
+              "end": 1896213600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895004000000,
+              "end": 1895608800000,
+              "existing": 0,
+              "proposed": 1
+            },
+            {
+              "start": 1895608800000,
+              "end": 1896213600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "existing-ongoing-future-False",
+      "interval": "future",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1897387200000,
+              "end": 8640000000000000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1897387200000,
+              "end": 8640000000000000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "history-only-future-False",
+      "interval": "future",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [],
+          "sourceWindows": []
+        }
+      ]
+    },
+    {
+      "case": "existing-ongoing-future-True",
+      "interval": "future",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1897387200000,
+              "end": 8640000000000000,
+              "existing": 158400000,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1897387200000,
+              "end": 8640000000000000,
+              "existing": 158400000,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "history-only-future-True",
+      "interval": "future",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [],
+          "sourceWindows": []
+        }
+      ]
+    },
+    {
+      "case": "global-owner-mixed-area-UTC-False",
+      "interval": "month",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "global-owner-mixed-area-Africa-Johannesburg-False",
+      "interval": "month",
+      "zone": "Africa/Johannesburg",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893448800000,
+              "end": 1896127200000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893448800000,
+              "end": 1896127200000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "global-owner-mixed-area-America-New_York-False",
+      "interval": "month",
+      "zone": "America/New_York",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893474000000,
+              "end": 1896152400000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893474000000,
+              "end": 1896152400000,
+              "existing": 2,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "ignore-existing-entry-False",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 1,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 1,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "independent-existing-exemptions-False",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": false,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "global-owner-mixed-area-UTC-True",
+      "interval": "month",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 12600000,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893456000000,
+              "end": 1896134400000,
+              "existing": 12600000,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "global-owner-mixed-area-Africa-Johannesburg-True",
+      "interval": "month",
+      "zone": "Africa/Johannesburg",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893448800000,
+              "end": 1896127200000,
+              "existing": 12600000,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893448800000,
+              "end": 1896127200000,
+              "existing": 12600000,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "global-owner-mixed-area-America-New_York-True",
+      "interval": "month",
+      "zone": "America/New_York",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1893474000000,
+              "end": 1896152400000,
+              "existing": 12600000,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1893474000000,
+              "end": 1896152400000,
+              "existing": 12600000,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "ignore-existing-entry-True",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 3600000,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 3600000,
+              "proposed": 3600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "independent-existing-exemptions-True",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": true,
+          "windows": [],
+          "sourceWindows": []
+        }
+      ]
+    },
+    {
+      "case": "series-multiday-prefix",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895961600000,
+              "end": 1896048000000,
+              "existing": 0,
+              "proposed": 7200000
+            },
+            {
+              "start": 1896048000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 86400000
+            },
+            {
+              "start": 1896134400000,
+              "end": 1896220800000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895961600000,
+              "end": 1896048000000,
+              "existing": 0,
+              "proposed": 7200000
+            },
+            {
+              "start": 1896048000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 86400000
+            },
+            {
+              "start": 1896134400000,
+              "end": 1896220800000,
+              "existing": 0,
+              "proposed": 3600000
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1895961600000,
+              "end": 1896048000000,
+              "existing": 0,
+              "proposed": 7200000
+            },
+            {
+              "start": 1896048000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 90000000
+            },
+            {
+              "start": 1896134400000,
+              "end": 1896220800000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1895961600000,
+              "end": 1896048000000,
+              "existing": 0,
+              "proposed": 7200000
+            },
+            {
+              "start": 1896048000000,
+              "end": 1896134400000,
+              "existing": 0,
+              "proposed": 90000000
+            },
+            {
+              "start": 1896134400000,
+              "end": 1896220800000,
+              "existing": 0,
+              "proposed": 90000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "second-exact-adjacent",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": null,
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1000
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "sourceViolation": false,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1000
+            },
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 0,
+              "proposed": 1000
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894579200000,
+              "end": 1894665600000,
+              "existing": 0,
+              "proposed": 1000
+            },
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 0,
+              "proposed": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "period-clock-duration-intentional-difference",
+      "interval": "day",
+      "zone": "UTC",
+      "seconds": true,
+      "areaOnly": false,
+      "expectedDifference": "Native excludes named-period proposal coordinates from clock-duration quotas; source helper adds raw ordinal seconds despite clock-only UI",
+      "decisions": [
+        {
+          "index": 0,
+          "sourceViolation": true,
+          "nativeViolation": false,
+          "checkSkipped": false,
+          "windows": [
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 0,
+              "proposed": 0
+            }
+          ],
+          "sourceWindows": [
+            {
+              "start": 1894665600000,
+              "end": 1894752000000,
+              "existing": 0,
+              "proposed": 60000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

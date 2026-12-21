@@ -1,0 +1,24 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Global default_duration_periods applies three inclusive units in an existing period area",
+    "A default duration reaching beyond the period day clamps to its last unit",
+    "Explicit dragged endpoints retain their single unit instead of adopting the default duration",
+    "Existing clock areas use their stored ninety-minute duration rather than the configured new-area default",
+    "Clock All Day selects the full operating day, disables time selectors and restores the previous range when cleared",
+    "Period All Day includes every named unit and restores the previous inclusive range",
+    "Stored default All Day also applies to period areas; its cleared initial values are recorded",
+    "Pinned duration clamp mixes seconds and period counts: a three-unit default with a two-unit limit becomes one; All Day is hidden",
+    "The configured scheduling mode becomes the default only for newly created areas",
+    "New-area creation copies configured clock duration and All Day preference as well as scheduling mode"
+  ],
+  "observations": {
+    "uncheckedDefaultAllDay": {
+      "start": "43200",
+      "end": "43320",
+      "allDay": false
+    },
+    "periodLimitDefect": "Pinned edit_entry.php compares seconds with a period count before rounding to one unit; native defaults use period units consistently."
+  },
+  "productionWrites": 0
+}

@@ -1,0 +1,107 @@
+{
+  "commit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "base": "http://127.0.0.1:5212",
+  "api": "http://127.0.0.1:3212/api",
+  "day": "2027-01-11",
+  "roomPolicies": {
+    "choice": {
+      "privateEnabled": true,
+      "privateDefault": true,
+      "privateMandatory": false,
+      "privateOverride": "none"
+    },
+    "disabledPublic": {
+      "privateEnabled": false,
+      "privateDefault": true,
+      "privateMandatory": false,
+      "privateOverride": "none"
+    },
+    "disabledPrivate": {
+      "privateEnabled": false,
+      "privateDefault": true,
+      "privateMandatory": true,
+      "privateOverride": "none"
+    },
+    "mandatoryPublic": {
+      "privateEnabled": true,
+      "privateDefault": false,
+      "privateMandatory": true,
+      "privateOverride": "none"
+    },
+    "mandatoryPrivate": {
+      "privateEnabled": true,
+      "privateDefault": true,
+      "privateMandatory": true,
+      "privateOverride": "none"
+    },
+    "override": {
+      "privateEnabled": true,
+      "privateDefault": false,
+      "privateMandatory": false,
+      "privateOverride": "private"
+    }
+  },
+  "roles": {
+    "admin": "admin",
+    "employee": "user",
+    "manager": "editor"
+  },
+  "explicitManageGrants": [
+    "mandatoryPublic",
+    "mandatoryPrivate"
+  ],
+  "privateFixtureSchema": {
+    "commit": "fixed source commit",
+    "base": "loopback frontend URL",
+    "api": "loopback API URL",
+    "day": "local ISO day",
+    "area": "owned area UUID",
+    "actors": {
+      "admin/employee/manager": {
+        "id": "stable user UUID",
+        "email": "synthetic login email",
+        "password": "random private credential",
+        "role": "persisted role",
+        "token": "actual login response token"
+      }
+    },
+    "rooms": {
+      "roomKey": {
+        "id": "room UUID",
+        "name": "display name",
+        "targetPolicy": "roomPolicies above"
+      }
+    },
+    "seed": "existing raw-public booking UUID",
+    "identity": "database identity"
+  },
+  "seed": {
+    "title": "Existing public privacy choice",
+    "room": "override",
+    "localStart": "10:00",
+    "localEnd": "11:00",
+    "private": false,
+    "fields": {
+      "project": "PVS-UI-VISIBLE-REFERENCE",
+      "internal": "PVS-UI-HIDDEN-REFERENCE"
+    }
+  },
+  "areaPolicy": {
+    "timezone": "Africa/Johannesburg",
+    "operatingHours": "08:00?18:00",
+    "slotMinutes": 30,
+    "advance/durationLimit": null,
+    "customFields": [
+      {
+        "name": "project",
+        "label": "Project reference",
+        "visible": true
+      },
+      {
+        "name": "internal",
+        "label": "Internal note",
+        "visible": false
+      }
+    ]
+  }
+}

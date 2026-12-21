@@ -1,0 +1,53 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated MRBS 1.13.2 Docker fixture; no live installation writes",
+  "checks": [
+    "Monthly day 31 uses the last day in short months and restores day 31 afterwards",
+    "Yearly 29 February uses 28 February in other years and recovers leap day",
+    "Two-month intervals retain the chosen day across short months"
+  ],
+  "observations": [
+    {
+      "frequency": "monthly",
+      "start": "2030-01-31",
+      "until": "2030-05-31",
+      "interval": 1,
+      "reservedDates": [
+        "2030-01-31",
+        "2030-02-28",
+        "2030-03-31",
+        "2030-04-30",
+        "2030-05-31"
+      ]
+    },
+    {
+      "frequency": "yearly",
+      "start": "2028-02-29",
+      "until": "2032-02-29",
+      "interval": 1,
+      "reservedDates": [
+        "2028-02-29",
+        "2029-02-28",
+        "2030-02-28",
+        "2031-02-28",
+        "2032-02-29"
+      ]
+    },
+    {
+      "frequency": "monthly",
+      "start": "2029-12-31",
+      "until": "2030-04-30",
+      "interval": 2,
+      "reservedDates": [
+        "2029-12-31",
+        "2030-02-28",
+        "2030-04-30"
+      ]
+    }
+  ],
+  "nativeEvidence": [
+    "short-month-tests.txt",
+    "short-month-browser-results.json"
+  ],
+  "scope": "These date-overflow cases only; remaining recurrence/policy cases stay in the matrix."
+}

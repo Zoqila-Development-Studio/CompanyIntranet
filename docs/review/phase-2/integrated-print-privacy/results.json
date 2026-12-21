@@ -1,0 +1,48 @@
+{
+  "commit": "c69be8046fb74b1759a97b0232ebe879ab2fadae",
+  "checks": [
+    {
+      "name": "report-core",
+      "exit": 0,
+      "command": [
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+        "scripts/review/sync-report-table.mjs",
+        "--check"
+      ]
+    },
+    {
+      "name": "models",
+      "exit": 0,
+      "command": [
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+        "--experimental-strip-types",
+        "--test",
+        "scripts/review/booking-calendar.test.ts",
+        "scripts/review/resolution-models.test.ts",
+        "scripts/review/booking-year.test.ts",
+        "scripts/review/slot-rounding-models.test.ts",
+        "scripts/review/report-table.test.ts",
+        "scripts/review/booking-calendar-print.test.ts"
+      ]
+    },
+    {
+      "name": "typescript",
+      "exit": 0,
+      "command": [
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ]
+    },
+    {
+      "name": "vite",
+      "exit": 0,
+      "command": [
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+        "--no-experimental-require-module",
+        "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\node_modules\\vite\\bin\\vite.js",
+        "build"
+      ]
+    }
+  ]
+}

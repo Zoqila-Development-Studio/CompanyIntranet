@@ -1,0 +1,200 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "cases": [
+    {
+      "acceptLanguage": "en-US",
+      "status": 200,
+      "htmlTags": [
+        "<html lang=\"en\" class=\"unsupported_browser\">",
+        "<html lang=\"en\">"
+      ],
+      "rtlStyles": [],
+      "printStyles": [
+        "css/mrbs-print.css.php?v=1796980274"
+      ],
+      "bookingPresent": true,
+      "localizedRoom": "Room",
+      "screenOnlyCount": 0,
+      "newBookingAria": [
+        "Go to",
+        "Go to week before",
+        "Go to day before",
+        "Go to today",
+        "Go to day after",
+        "Go to week after",
+        "Select area",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking"
+      ],
+      "bodySha256": "5e93a8cc020de878e3ece5724defec5961297ba6d69fa2f5218c9a3c1107b250"
+    },
+    {
+      "acceptLanguage": "fr-FR",
+      "status": 200,
+      "htmlTags": [
+        "<html lang=\"fr\" class=\"unsupported_browser\">",
+        "<html lang=\"fr\">"
+      ],
+      "rtlStyles": [],
+      "printStyles": [
+        "css/mrbs-print.css.php?v=1796980274"
+      ],
+      "bookingPresent": true,
+      "localizedRoom": "Salle",
+      "screenOnlyCount": 0,
+      "newBookingAria": [
+        "Afficher",
+        "Semaine précédente",
+        "Jour précédent",
+        "Aujourd'hui",
+        "Jour suivant",
+        "Semaine suivante",
+        "Choisir une zone",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation",
+        "CrÉer une nouvelle rÉservation"
+      ],
+      "bodySha256": "d683354a0c87cd6b1b41ed2e02bf74057eab00993f0f86ed121ce0236596feee"
+    },
+    {
+      "acceptLanguage": "he-IL",
+      "status": 200,
+      "htmlTags": [
+        "<html lang=\"he\" class=\"unsupported_browser\">",
+        "<html lang=\"he\">"
+      ],
+      "rtlStyles": [
+        "css/mrbs-rtl.css.php?v=1796980274",
+        "css/mrbs-ie-rtl.css?v=1796980274"
+      ],
+      "printStyles": [
+        "css/mrbs-print.css.php?v=1796980274"
+      ],
+      "bookingPresent": true,
+      "localizedRoom": "חדר",
+      "screenOnlyCount": 0,
+      "newBookingAria": [
+        "עבור ליום",
+        "עבור לשבוע הקודם",
+        "היום הקודם",
+        "היום",
+        "היום הבא",
+        "עבור לשבוע הבא",
+        "Select area",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking"
+      ],
+      "bodySha256": "90bc4146058436abb6bf727a87140a0e6c6cd66c8ccaa1199c10707d4d7bbd24"
+    },
+    {
+      "acceptLanguage": "af-ZA",
+      "status": 200,
+      "htmlTags": [
+        "<html lang=\"en\" class=\"unsupported_browser\">",
+        "<html lang=\"en\">"
+      ],
+      "rtlStyles": [],
+      "printStyles": [
+        "css/mrbs-print.css.php?v=1796980274"
+      ],
+      "bookingPresent": true,
+      "localizedRoom": "Room",
+      "screenOnlyCount": 0,
+      "newBookingAria": [
+        "Go to",
+        "Go to week before",
+        "Go to day before",
+        "Go to today",
+        "Go to day after",
+        "Go to week after",
+        "Select area",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking"
+      ],
+      "bodySha256": "341910d875dc76ccc553e57aa835fc88e5282cf0cb78c07e4939ab8b26088c9b"
+    },
+    {
+      "acceptLanguage": "ar-SA",
+      "status": 200,
+      "htmlTags": [
+        "<html lang=\"en\" class=\"unsupported_browser\">",
+        "<html lang=\"en\">"
+      ],
+      "rtlStyles": [],
+      "printStyles": [
+        "css/mrbs-print.css.php?v=1796980274"
+      ],
+      "bookingPresent": true,
+      "localizedRoom": "Room",
+      "screenOnlyCount": 0,
+      "newBookingAria": [
+        "Go to",
+        "Go to week before",
+        "Go to day before",
+        "Go to today",
+        "Go to day after",
+        "Go to week after",
+        "Select area",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking",
+        "Create a new booking"
+      ],
+      "bodySha256": "eb1149be72b7b478d084ddb9e482cc53e61c0179ea27407d7d1167decb62fa8c"
+    }
+  ],
+  "scope": "Read-only anonymous HTTP DOM; no browser/render/print workflow claim",
+  "checksPassed": 5
+}

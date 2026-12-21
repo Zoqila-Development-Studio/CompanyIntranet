@@ -1,0 +1,13 @@
+{
+  "negativeControlCommit": "57bec89",
+  "initialFormatterCommit": "54733ee9ee60a5e6c0dbecacf5073133bf42f468",
+  "finalFormatterCommit": "f6f3975794b50ebd116d0b0484eefd171e8c1412",
+  "node": "22.12.0",
+  "pypdf": "6.10.2",
+  "PyMuPDF": "1.28.2",
+  "renderedPairs": 6,
+  "geometryParsedFiles": 12,
+  "initialParserCorrection": "Unnormalized extracted lines split some repeated phrases. Both independent readers preserve all2200 phrases after ordinary whitespace normalization (1800 contiguous phrases before normalization). No PDF content expectation was weakened.",
+  "databaseLimitUnchanged": 151,
+  "connectionCleanup": "Completed owned3215/3217/3223/3224/3218/3219 API pools retired; preview3210 and active3222 preserved. No rate or database cap changed."
+}

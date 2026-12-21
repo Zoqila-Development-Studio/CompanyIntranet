@@ -1,0 +1,37 @@
+{
+  "testedCommit": "748813dca6fe131ce4bc6882ec430d8a852ba0a0",
+  "backendTests": {
+    "booking": 246,
+    "whiteboards": 7,
+    "auth": 2,
+    "total": 255,
+    "fail": 0,
+    "skip": 0
+  },
+  "models": {
+    "booking": 57,
+    "quickAccess": 5,
+    "total": 62
+  },
+  "typeScriptExitCode": 0,
+  "viteExitCode": 0,
+  "productionRequests": 0,
+  "database": "company_intranet_three_phase_quick_review",
+  "files": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "booking-models.txt": "68136b58d483ba6d7ce93d78d13e53ae0b436ac451dfce32e90d124fce014ce5",
+    "database.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "manifest.json": "976d28eddbf8a15fe3495e759206f95f4142f4b9cac1a7c699fcb8dc95178464",
+    "migrate-booking.txt": "a7310fde8f7d95061f29f687e02d83214d3cd3719d5fed622a75cfe02978734a",
+    "migrate-native.txt": "a72ecfc1e1bce11212ea7a1f312ff6a990903e39e2b20125d04675fb21ed63d8",
+    "migrate-whiteboards.txt": "92adc711d5b1da5cbc79dd523d268dfbfb03db7635fd3f74ec20fc59c764985d",
+    "quick-models.txt": "2e602cc82499dcc0669e0fab4bee33e2f59a7ab373aec4d30c7977bdb96349db",
+    "report-core.txt": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c",
+    "runner.py": "57fdf449664717f53dbdc3731c6a55e9bdd6084e96d23cd485d69eef240d0faa",
+    "test-auth.txt": "87e60eefddf25edc57ff426910603cb3a9d86589ddaa25ceb4d545079151af60",
+    "test-booking.txt": "bbda30257d8e845ff09f2300170e84e001c3ba6eeacdf194cadc585914705b12",
+    "test-whiteboards.txt": "8380e3921ca739e58efaccf4933f6c39893d26522522d7701a3821ef15f906b1",
+    "typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vite.txt": "f5b1ce91c4a66feea616b146b524d8f10e86bc5a962252527f8268d7c3d8dfbc"
+  }
+}

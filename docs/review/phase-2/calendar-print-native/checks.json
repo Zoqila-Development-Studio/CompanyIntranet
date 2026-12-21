@@ -1,0 +1,10 @@
+[
+  {
+    "check": "model",
+    "exitCode": 0
+  },
+  {
+    "check": "typescript",
+    "exitCode": 0
+  }
+]

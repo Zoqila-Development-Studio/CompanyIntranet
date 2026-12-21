@@ -1,0 +1,23 @@
+(node:20244) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS The area's horizontal setting puts times across the top and authorised rooms down the side
+PASS The current-time marker follows the horizontal axis and retains a visible label
+PASS Admin Panel area controls persist orientation and refresh the existing employee view
+PASS New-area defaults prefill the admin form and an open draft keeps its explicit orientation after a concurrent default change
+PASS Private bookings retain Busy/time-only visibility in the transposed timetable
+PASS Clicking horizontal free space snaps the start and applies the configured default duration
+PASS A horizontal rectangle creates both selected rooms through the existing atomic multi-room flow
+PASS The right resize edge snaps and stops exactly at the next private reservation
+PASS Left/Right keyboard resizing follows the horizontal time axis by one configured slot
+PASS Failed horizontal edits retain the confirmed revision and a subsequent retry succeeds
+PASS Horizontal pending edits disable controls and retain the server-confirmed occurrence until acknowledgement
+PASS Changing the axis during selection cancels stale pointer coordinates with visible feedback
+PASS Slot end times and repeated labels render at both ends of the horizontal grid
+PASS Single-room Week transposes dates into rows while keeping the same time scale
+PASS A horizontal Week rectangle creates the complete daily series across the selected date rows
+PASS All-room Week/Month retain their date matrices and repeat the configured room/date labels
+PASS Areas with different orientations keep independent layouts in the same Day view
+PASS Traditional time-down-the-side calendars retain repeated time and room labels
+PASS Overnight horizontal reservations retain their real two-hour duration across midnight
+PASS Tablet scrolling stays inside the calendar and phones retain the readable agenda
+PASS No uncaught browser errors

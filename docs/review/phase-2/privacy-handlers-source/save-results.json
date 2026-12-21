@@ -1,0 +1,1355 @@
+{
+  "run": "926f30f9",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "authenticatedLogin": true,
+  "csrfExtractedFromRealForm": true,
+  "mockedSourceFunctions": 0,
+  "results": [
+    {
+      "case": {
+        "label": "E0M0D0",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 0,
+        "area": 1,
+        "room": 1
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 1,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D0",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 0,
+        "area": 1,
+        "room": 1
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 2,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D0",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 0,
+        "area": 1,
+        "room": 1
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 3,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D1",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 1,
+        "area": 2,
+        "room": 2
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 4,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D1",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 1,
+        "area": 2,
+        "room": 2
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 5,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D1",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 1,
+        "area": 2,
+        "room": 2
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 6,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D0",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 0,
+        "area": 3,
+        "room": 3
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 7,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D0",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 0,
+        "area": 3,
+        "room": 3
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 8,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D0",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 0,
+        "area": 3,
+        "room": 3
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 9,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D1",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 1,
+        "area": 4,
+        "room": 4
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 10,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D1",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 1,
+        "area": 4,
+        "room": 4
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 11,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D1",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 1,
+        "area": 4,
+        "room": 4
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 12,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D0",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 0,
+        "area": 5,
+        "room": 5
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 13,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D0",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 0,
+        "area": 5,
+        "room": 5
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 14,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D0",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 0,
+        "area": 5,
+        "room": 5
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 15,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D1",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 1,
+        "area": 6,
+        "room": 6
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 16,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D1",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 1,
+        "area": 6,
+        "room": 6
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 17,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D1",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 1,
+        "area": 6,
+        "room": 6
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 18,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D0",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 0,
+        "area": 7,
+        "room": 7
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 19,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D0",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 0,
+        "area": 7,
+        "room": 7
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 20,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D0",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 0,
+        "area": 7,
+        "room": 7
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 21,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D1",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 1,
+        "area": 8,
+        "room": 8
+      },
+      "role": "admin",
+      "submitted": 0,
+      "entryId": 22,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D1",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 1,
+        "area": 8,
+        "room": 8
+      },
+      "role": "admin",
+      "submitted": 1,
+      "entryId": 23,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D1",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 1,
+        "area": 8,
+        "room": 8
+      },
+      "role": "admin",
+      "submitted": null,
+      "entryId": 24,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D0",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 0,
+        "area": 1,
+        "room": 1
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 25,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D0",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 0,
+        "area": 1,
+        "room": 1
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 26,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D0",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 0,
+        "area": 1,
+        "room": 1
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 27,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D1",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 1,
+        "area": 2,
+        "room": 2
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 28,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D1",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 1,
+        "area": 2,
+        "room": 2
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 29,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M0D1",
+        "enabled": 0,
+        "mandatory": 0,
+        "default": 1,
+        "area": 2,
+        "room": 2
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 30,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D0",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 0,
+        "area": 3,
+        "room": 3
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 31,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D0",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 0,
+        "area": 3,
+        "room": 3
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 32,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D0",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 0,
+        "area": 3,
+        "room": 3
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 33,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D1",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 1,
+        "area": 4,
+        "room": 4
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 34,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D1",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 1,
+        "area": 4,
+        "room": 4
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 35,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E0M1D1",
+        "enabled": 0,
+        "mandatory": 1,
+        "default": 1,
+        "area": 4,
+        "room": 4
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 36,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D0",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 0,
+        "area": 5,
+        "room": 5
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 37,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D0",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 0,
+        "area": 5,
+        "room": 5
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 38,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D0",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 0,
+        "area": 5,
+        "room": 5
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 39,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D1",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 1,
+        "area": 6,
+        "room": 6
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 40,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D1",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 1,
+        "area": 6,
+        "room": 6
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 41,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M0D1",
+        "enabled": 1,
+        "mandatory": 0,
+        "default": 1,
+        "area": 6,
+        "room": 6
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 42,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D0",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 0,
+        "area": 7,
+        "room": 7
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 43,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D0",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 0,
+        "area": 7,
+        "room": 7
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 44,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D0",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 0,
+        "area": 7,
+        "room": 7
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 45,
+      "expectedPrivate": false,
+      "storedPrivate": false,
+      "status": 0,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D1",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 1,
+        "area": 8,
+        "room": 8
+      },
+      "role": "employee",
+      "submitted": 0,
+      "entryId": 46,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D1",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 1,
+        "area": 8,
+        "room": 8
+      },
+      "role": "employee",
+      "submitted": 1,
+      "entryId": 47,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    },
+    {
+      "case": {
+        "label": "E1M1D1",
+        "enabled": 1,
+        "mandatory": 1,
+        "default": 1,
+        "area": 8,
+        "room": 8
+      },
+      "role": "employee",
+      "submitted": null,
+      "entryId": 48,
+      "expectedPrivate": true,
+      "storedPrivate": true,
+      "status": 1,
+      "handlerStatus": 302,
+      "finalPath": "/index.php",
+      "confirmedDatabaseWrite": true
+    }
+  ],
+  "forms": [
+    {
+      "role": 2,
+      "case": "E0M0D0",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M0D0",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M0D0",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M0D1",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M0D1",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M0D1",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M1D0",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M1D0",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M1D0",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M1D1",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M1D1",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E0M1D1",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 2,
+      "case": "E1M0D0",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M0D0",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M0D0",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M0D1",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M0D1",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M0D1",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M1D0",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M1D0",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M1D0",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M1D1",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M1D1",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 2,
+      "case": "E1M1D1",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E0M0D0",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M0D0",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M0D0",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M0D1",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M0D1",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M0D1",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M1D0",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M1D0",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M1D0",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M1D1",
+      "submitted": 0,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M1D1",
+      "submitted": 1,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E0M1D1",
+      "submitted": null,
+      "privacyInputs": 0,
+      "privacyDisabled": false,
+      "checked": []
+    },
+    {
+      "role": 1,
+      "case": "E1M0D0",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M0D0",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M0D0",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M0D1",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M0D1",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M0D1",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": false,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M1D0",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": true,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M1D0",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": true,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M1D0",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": true,
+      "checked": [
+        "0"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M1D1",
+      "submitted": 0,
+      "privacyInputs": 2,
+      "privacyDisabled": true,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M1D1",
+      "submitted": 1,
+      "privacyInputs": 2,
+      "privacyDisabled": true,
+      "checked": [
+        "1"
+      ]
+    },
+    {
+      "role": 1,
+      "case": "E1M1D1",
+      "submitted": null,
+      "privacyInputs": 2,
+      "privacyDisabled": true,
+      "checked": [
+        "1"
+      ]
+    }
+  ]
+}

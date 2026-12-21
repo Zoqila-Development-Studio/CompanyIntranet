@@ -1,0 +1,25 @@
+{
+  "commit": "5dae5ee9be122a72c7aba5b26838ed2512076d38",
+  "checks": [
+    "Actual authenticated Admin Panel opens persisted text and choice definitions",
+    "Advanced customFields draft immediately populates structured editor",
+    "Unrelated advanced JSON changes preserve staged field edits",
+    "Malformed advanced JSON disables field writes and retains structured draft",
+    "Repairing only JSON syntax retains staged custom fields",
+    "Repairing advanced JSON respects its latest customFields value",
+    "Stable keys/values, labels, multiline, required/hidden/help, ordered choices and default retirement work",
+    "Full Admin save persists structured choices and unrelated advanced policy",
+    "Persisted reload and explicit field retirement remove only definition",
+    "Room inherits area definitions and structured edit creates isolated override",
+    "Use area definitions removes room override without replacing unrelated policy",
+    "Explicit empty room definitions disable inherited fields",
+    "Empty room override can return to current area definitions",
+    "Unsupported advanced metadata is preserved and cannot be silently normalised away",
+    "desktop layout has reachable controls and no horizontal overflow",
+    "tablet layout has reachable controls and no horizontal overflow",
+    "phone layout has reachable controls and no horizontal overflow"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "minRemaining": 859
+}

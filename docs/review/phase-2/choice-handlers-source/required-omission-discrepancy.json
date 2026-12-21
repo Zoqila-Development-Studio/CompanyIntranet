@@ -1,0 +1,8 @@
+{
+  "initialExpected": "Omitted required custom field rejected",
+  "actual": "Actual authenticated form handler saved NULL",
+  "source": "edit_entry_handler.php:334-347 compares custom field strictly to empty string; get_form_var missing returnsNULL",
+  "nativeEquivalent": "Deliberately stricter validation rejects missing required new values",
+  "initialRunHaltedOnFailedExpectation": true,
+  "sourceOrNativeProductChanged": false
+}

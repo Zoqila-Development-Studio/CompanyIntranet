@@ -1,0 +1,107 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "scope": "Decoded actual MIME produced through transport stub; no delivery",
+  "messages": [
+    {
+      "subject": "Plain notification",
+      "to": "Owner <owner@example.invalid>",
+      "cc": "Admin <admin@example.invalid>",
+      "replyTo": "Actor <actor@example.invalid>",
+      "autoSubmitted": "auto-generated",
+      "mimeType": "multipart/alternative",
+      "parts": [
+        {
+          "type": "multipart/alternative",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": null
+        },
+        {
+          "type": "text/plain",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": "Plain synthetic content"
+        }
+      ]
+    },
+    {
+      "subject": "HTML calendar notification",
+      "to": "Owner <owner@example.invalid>",
+      "cc": "Admin <admin@example.invalid>",
+      "replyTo": "Actor <actor@example.invalid>",
+      "autoSubmitted": "auto-generated",
+      "mimeType": "multipart/mixed",
+      "parts": [
+        {
+          "type": "multipart/mixed",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": null
+        },
+        {
+          "type": "multipart/alternative",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": null
+        },
+        {
+          "type": "text/plain",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": "Plain calendar content"
+        },
+        {
+          "type": "text/html",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": "<p>HTML calendar content</p>"
+        },
+        {
+          "type": "text/calendar",
+          "method": "REQUEST",
+          "filename": null,
+          "disposition": null,
+          "content": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:stub@example.invalid\r\nDTSTAMP:20300101T000000Z\r\nDTSTART:20300114T070000Z\r\nDTEND:20300114T080000Z\r\nSUMMARY:Synthetic request\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+          "type": "application/ics",
+          "method": null,
+          "filename": "custom-booking.ics",
+          "disposition": "attachment",
+          "content": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:stub@example.invalid\r\nDTSTAMP:20300101T000000Z\r\nDTSTART:20300114T070000Z\r\nDTEND:20300114T080000Z\r\nSUMMARY:Synthetic request\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ]
+    },
+    {
+      "subject": "Flatten Cc notification",
+      "to": "Owner <owner@example.invalid>, Admin <admin@example.invalid>",
+      "cc": null,
+      "replyTo": "Actor <actor@example.invalid>",
+      "autoSubmitted": "auto-generated",
+      "mimeType": "multipart/alternative",
+      "parts": [
+        {
+          "type": "multipart/alternative",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": null
+        },
+        {
+          "type": "text/plain",
+          "method": null,
+          "filename": null,
+          "disposition": null,
+          "content": "Flattened recipients"
+        }
+      ]
+    }
+  ],
+  "sentMessages": 0
+}

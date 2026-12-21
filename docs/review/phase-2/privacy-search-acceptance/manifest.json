@@ -1,0 +1,23 @@
+{
+  "commit": "75e5593bfe295b4fec466a0f74025fd98cd2916c",
+  "command": [
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\node-runtime\\node-v22.12.0.exe",
+    "--env-file=C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\privacy-search-acceptance.env",
+    "--test",
+    "--test-concurrency=1",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\privacy-search-acceptance.cjs"
+  ],
+  "exitCode": 1,
+  "metrics": {
+    "tests": 12,
+    "pass": 9,
+    "fail": 3,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "scriptSha256": "6cfdc35de9e7c439deae9e6b51fd182574d62784c1a6ae850a7b68ae39544e9e",
+  "startedUtc": "2026-12-21T07:58:16.677855+00:00",
+  "completedUtc": "2026-12-21T07:58:22.782953+00:00",
+  "productionRequests": 0
+}

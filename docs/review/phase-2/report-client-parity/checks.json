@@ -1,0 +1,185 @@
+{
+  "testedCommit": "5c60c2dde5f03e306d808bf0e2a35db0fe6410ea",
+  "productCommits": [
+    "502216c",
+    "371d8e4",
+    "799296d",
+    "be8c423"
+  ],
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "localOnly": {
+    "database": "company_intranet_report_client_review",
+    "mariaDbPort": 3317,
+    "apiPort": 3203,
+    "spaPort": 5203
+  },
+  "checks": {
+    "modelGroups": 10,
+    "focusedApiGroups": 18,
+    "browserGroups": 23,
+    "typescriptExit": 0,
+    "generatedCoreCheckExit": 0,
+    "productionBuild": "Integrator runs separately"
+  },
+  "loops": [
+    {
+      "label": "company-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "loopsPerEngine": 2,
+      "consoleErrors": 0,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "file": "company-desktop-playwright-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "file": "company-desktop-playwright-loop-02.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "file": "company-desktop-puppeteer-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "file": "company-desktop-puppeteer-loop-02.png",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "label": "company-tablet",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "loopsPerEngine": 2,
+      "consoleErrors": 0,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "file": "company-tablet-playwright-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "file": "company-tablet-playwright-loop-02.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "file": "company-tablet-puppeteer-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "file": "company-tablet-puppeteer-loop-02.png",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "label": "dark-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "loopsPerEngine": 2,
+      "consoleErrors": 0,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "file": "dark-desktop-playwright-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "file": "dark-desktop-playwright-loop-02.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "file": "dark-desktop-puppeteer-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "file": "dark-desktop-puppeteer-loop-02.png",
+          "blank": false
+        }
+      ]
+    },
+    {
+      "label": "dark-tablet",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "loopsPerEngine": 2,
+      "consoleErrors": 0,
+      "frames": [
+        {
+          "engine": "playwright",
+          "index": 1,
+          "file": "dark-tablet-playwright-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "playwright",
+          "index": 2,
+          "file": "dark-tablet-playwright-loop-02.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 1,
+          "file": "dark-tablet-puppeteer-loop-01.png",
+          "blank": false
+        },
+        {
+          "engine": "puppeteer",
+          "index": 2,
+          "file": "dark-tablet-puppeteer-loop-02.png",
+          "blank": false
+        }
+      ]
+    }
+  ],
+  "qualifiedFrames": 16,
+  "excludedAttempts": [
+    {
+      "reason": "PowerShell stripped embedded quotes from the CLI CSS selector before any frame; corrected quoting-safe prefix selector",
+      "qualifiedFrames": 0
+    },
+    {
+      "reason": "First dark batch reached unchanged native1000/15min cap; health confirmed429/remaining0 and browser saw existing pre-CORS limiter errors; contexts closed normally. Only dark batches resumed after ordinary reset confirmed200/999",
+      "qualifiedFrames": 0
+    }
+  ],
+  "cleanup": true,
+  "privateArtifactsExcluded": [
+    "environment files",
+    "synthetic JWT fixture",
+    "browser profiles",
+    "HAR",
+    "full temporary console logs"
+  ]
+}

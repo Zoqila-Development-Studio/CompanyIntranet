@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: Reserved-name custom columns and filters require own values rather than inherited functions
+ok 1 - Reserved-name custom columns and filters require own values rather than inherited functions
+  ---
+  duration_ms: 113.9937
+  ...
+# Subtest: Strict table inputs reject unknown/internal columns, duplicate/oversized orders, summary and calendar misuse
+ok 2 - Strict table inputs reject unknown/internal columns, duplicate/oversized orders, summary and calendar misuse
+  ---
+  duration_ms: 2.4827
+  ...
+# Subtest: No table options preserves form output and original summary, while table rows project only visible fields
+ok 3 - No table options preserves form output and original summary, while table rows project only visible fields
+  ---
+  duration_ms: 155.1631
+  ...
+# Subtest: Source smart terms, quoted phrases, literal regex and normalization operate on redacted original columns
+ok 4 - Source smart terms, quoted phrases, literal regex and normalization operate on redacted original columns
+  ---
+  duration_ms: 229.8249
+  ...
+# Subtest: Current authorised table output is identical across JSON CSV XLSX PDF and escaped HTML
+ok 5 - Current authorised table output is identical across JSON CSV XLSX PDF and escaped HTML
+  ---
+  duration_ms: 647.2281
+  ...
+# Subtest: Server table filtering composes with form filters and cannot broaden permitted rooms
+ok 6 - Server table filtering composes with form filters and cannot broaden permitted rooms
+  ---
+  duration_ms: 76.1774
+  ...
+# Subtest: Same JWT detail-grant removal removes private/search/custom oracles in every table format
+ok 7 - Same JWT detail-grant removal removes private/search/custom oracles in every table format
+  ---
+  duration_ms: 818.6156
+  ...
+# Subtest: Same JWT group removal removes records before search/order/projection in all formats
+ok 8 - Same JWT group removal removes records before search/order/projection in all formats
+  ---
+  duration_ms: 530.8826
+  ...
+# Subtest: report summaries clip clock and multi-day named units, retain full detail and aggregate each group/room
+ok 9 - report summaries clip clock and multi-day named units, retain full detail and aggregate each group/room
+  ---
+  duration_ms: 273.6244
+  ...
+# Subtest: advanced filters use visible substring fields, exact multiple types and explicit booleans
+ok 10 - advanced filters use visible substring fields, exact multiple types and explicit booleans
+  ---
+  duration_ms: 161.4884
+  ...
+# Subtest: availability-only readers cannot filter or group by hidden private, organiser or custom values
+ok 11 - availability-only readers cannot filter or group by hidden private, organiser or custom values
+  ---
+  duration_ms: 897.5648
+  ...
+# Subtest: CSV selectable encoding, separator, BOM, rows and literal protection round trip
+ok 12 - CSV selectable encoding, separator, BOM, rows and literal protection round trip
+  ---
+  duration_ms: 103.5485
+  ...
+# Subtest: summary XLSX retains numeric totals, selected order, paper and landscape
+ok 13 - summary XLSX retains numeric totals, selected order, paper and landscape
+  ---
+  duration_ms: 482.8406
+  ...
+# Subtest: printable HTML escapes content and PDF applies selected presentation
+ok 14 - printable HTML escapes content and PDF applies selected presentation
+  ---
+  duration_ms: 58.3224
+  ...
+# Subtest: unsupported selectors, internal fields, invalid locale and summary calendar exports fail explicitly
+ok 15 - unsupported selectors, internal fields, invalid locale and summary calendar exports fail explicitly
+  ---
+  duration_ms: 82.3611
+  ...
+# Subtest: direct reports never include unauthorised rooms; group removal takes effect for every format and summary
+ok 16 - direct reports never include unauthorised rooms; group removal takes effect for every format and summary
+  ---
+  duration_ms: 538.1603
+  ...
+# Subtest: summary clipping uses actual elapsed UTC time across a DST transition
+ok 17 - summary clipping uses actual elapsed UTC time across a DST transition
+  ---
+  duration_ms: 0.7068
+  ...
+# Subtest: Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+ok 18 - Unicode iCalendar lines fold within 75 octets and round-trip without changing text
+  ---
+  duration_ms: 5.0439
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12477.4457

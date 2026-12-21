@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "v1.12.2",
+  "reportedProductionTagCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "scope": "Static source comparison; actual production drift not verified",
+  "nativeInspectedCommit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+  "files": [
+    {
+      "path": "web/functions_mail.inc",
+      "reportedTagSha256": "0dfb4a27646c01c6681276459c042f089c7d83e491fd0fbe14508960176caf0d",
+      "referenceSha256": "9355cab9ad3792fc782144df30f4231f26c2a6f8d23164bd19376f566178d818",
+      "identical": false
+    },
+    {
+      "path": "web/lib/MRBS/MailQueue.php",
+      "reportedTagSha256": "d2bca5c126d2d5c3bacf59cbe813cb225054710a64a34619b22cf512b5cb2573",
+      "referenceSha256": "d2bca5c126d2d5c3bacf59cbe813cb225054710a64a34619b22cf512b5cb2573",
+      "identical": true
+    },
+    {
+      "path": "web/lib/MRBS/Mailer.php",
+      "reportedTagSha256": "9e7b966a995e8a4e229f1cfae71842caeca130cd02b6edf4406e66338e0ff93a",
+      "referenceSha256": "7fe841d8888dbb7654bc02d41c788f9e253ff1944b3296e434474b7a5d2db947",
+      "identical": false
+    },
+    {
+      "path": "web/approve_entry_handler.php",
+      "reportedTagSha256": "d81985ea45135a61d8104e29f5b43090ba2cf0b4437ebf0c5c14d6e6116aeca7",
+      "referenceSha256": "00d5df0a70395e4a1298cb2ff50dffa4b1ee49c704425d5ae4913db17b0fc33f",
+      "identical": false
+    },
+    {
+      "path": "web/functions.inc",
+      "reportedTagSha256": "9c01801bc254ddbeeebc892d6769c63a20658a64e61bfeebbcbd907088624fc4",
+      "referenceSha256": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+      "identical": false
+    },
+    {
+      "path": "web/edit_entry_handler.php",
+      "reportedTagSha256": "0ef4591b06e5c185b95c119ccd5ca3f2a38006c420c0ac2d9c8dfaa5d4c715ab",
+      "referenceSha256": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+      "identical": false
+    },
+    {
+      "path": "web/systemdefaults.inc.php",
+      "reportedTagSha256": "c40c8bc61362b9c825ac16ea2af708411c19dc3876f8850840e1ec046c54b304",
+      "referenceSha256": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+      "identical": false
+    },
+    {
+      "path": "web/lib/MRBS/ICalendar/Event.php",
+      "reportedTagSha256": "2d2f840c6c28fff42d220834ecbb5be6f87771cc279e332fec5dca85d7867ee8",
+      "referenceSha256": "c95204af1530413c40f664015f12865b78adf03b584609aa143d7660628462da",
+      "identical": false
+    }
+  ],
+  "blocks": [
+    {
+      "path": "web/functions_mail.inc",
+      "function": "create_addresses",
+      "identicalIncludingFollowingComments": true,
+      "reportedTagSha256": "5cd14d9e90650e200bf43fa1745cedd56a8b8905d731599993493130bcee8e82",
+      "referenceSha256": "5cd14d9e90650e200bf43fa1745cedd56a8b8905d731599993493130bcee8e82"
+    },
+    {
+      "path": "web/functions_mail.inc",
+      "function": "need_to_send_mail",
+      "identicalIncludingFollowingComments": true,
+      "reportedTagSha256": "b9306be8a64cd20785824a053feb3cfaaab177b902012097dac522ceae75ded1",
+      "referenceSha256": "b9306be8a64cd20785824a053feb3cfaaab177b902012097dac522ceae75ded1"
+    },
+    {
+      "path": "web/functions.inc",
+      "function": "working_time_diff",
+      "identicalIncludingFollowingComments": true,
+      "reportedTagSha256": "3fbf9c310adaa4f175f1efdbac046cddc43b39c601a80f5678ef83ef1615bbfc",
+      "referenceSha256": "3fbf9c310adaa4f175f1efdbac046cddc43b39c601a80f5678ef83ef1615bbfc"
+    }
+  ],
+  "applicationDataWrites": 0,
+  "sentMessages": 0
+}

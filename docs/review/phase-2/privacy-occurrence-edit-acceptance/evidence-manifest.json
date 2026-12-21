@@ -1,0 +1,12 @@
+{
+  "commit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "files": {
+    "docs/review/phase-2/privacy-occurrence-edit-acceptance/acceptance.txt": "cedc5be8992ed022add0607545437bb36d67d4a4c180d0e6f1c320821aaa2f00",
+    "docs/review/phase-2/privacy-occurrence-edit-acceptance/initial-harness-error/acceptance.txt": "9b609021b8c70d8b101245c352e781f84f372a3c5ff6af1b6338048cd3923a1e",
+    "docs/review/phase-2/privacy-occurrence-edit-acceptance/initial-harness-error/source-cleanup-manifest.json": "9d123cafa67f0b23f848c5dad39d935cd9778e93a564352c68301ad88deb01b0",
+    "docs/review/phase-2/privacy-occurrence-edit-acceptance/source-cleanup-manifest.json": "8bfb3d2c4788eb399527243b6bfacfabecdeceab3e0e4037ee3b98826a0ad9cd",
+    "docs/review/phase-2/privacy-occurrence-edit-acceptance.md": "577f75c25010cec9e67456a452733493239e9805fb00c44705433878c094750b",
+    "scripts/review/privacy-occurrence-edit-acceptance.cjs": "43772bcfe99339730ec692c9353fe438c737d2ed573049a02ce96caaad9dfd93"
+  },
+  "privateCredentialsProfilesHARExcluded": true
+}

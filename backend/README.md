@@ -3,6 +3,26 @@
 Run these commands from this `backend` directory with Docker Desktop running.
 Compose starts MariaDB only. Run the API locally with Bun.
 
+## Phase 2 runtime qualification
+
+Boardroom Booking requires **Node.js 22.12 or newer**. Its maintained
+server-side HTML sanitizer uses native ESM dependencies. The package engine
+and root installer document this requirement; an existing older runtime is
+not upgraded automatically. Production runtime qualification remains part of
+the separate cutover decision. The Bun workflow below predates Phase 2 and
+has not been requalified for the booking modules.
+
+With a dedicated local environment, run the additive booking migration with
+`node --env-file=.env src/booking/migrate.js` and start the API with
+`node --env-file=.env src/index.js`. Booking tests require an isolated local
+database whose name contains `test` or `review`; do not run them on a live
+database. TypeScript checking and the frontend build must run separately.
+
+The additive migration also upgrades existing booking databases with area/room
+sort keys and contact lists, plus room descriptions. Run it before starting the
+updated API. The review migration has been repeated against the same isolated
+database to verify that existing bookings and metadata remain intact.
+
 ## First setup
 
 Copy `.env.example` to `.env` if you do not already have one:

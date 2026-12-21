@@ -1,0 +1,281 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Actual viewer Search zzq",
+    "Actual viewer Search retired_key",
+    "Actual viewer Search CAF\u00c9",
+    "Actual viewer Search cafe",
+    "Actual viewer Search Hidden special choice",
+    "Actual viewer Search Private hidden text",
+    "Owner and admin Search private raw text while other viewer cannot",
+    "Twelve actual details pages map current labels,render raw history/empty placeholder,and redact marked custom field on private viewer page",
+    "Seven actual admin report CSV field filters use mapped label substring/case semantics,raw numeric-mode values and freeform datalist suggestions;known keys renderlabels",
+    "Default source report role restriction denies level1viewer",
+    "Actual historical editor renders no selected current option for missing stored key;not saved"
+  ],
+  "observations": [
+    {
+      "path": "search",
+      "query": "zzq",
+      "entryIds": [],
+      "expectedIds": []
+    },
+    {
+      "path": "search",
+      "query": "retired_key",
+      "entryIds": [],
+      "expectedIds": []
+    },
+    {
+      "path": "search",
+      "query": "CAF\u00c9",
+      "entryIds": [
+        4,
+        5
+      ],
+      "expectedIds": [
+        4,
+        5
+      ]
+    },
+    {
+      "path": "search",
+      "query": "cafe",
+      "entryIds": [
+        5
+      ],
+      "expectedIds": [
+        5
+      ]
+    },
+    {
+      "path": "search",
+      "query": "Hidden special choice",
+      "entryIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "expectedIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "path": "search",
+      "query": "Private hidden text",
+      "entryIds": [],
+      "expectedIds": []
+    },
+    {
+      "path": "details",
+      "actor": "owner",
+      "case": "defaults",
+      "entryId": 1,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "owner",
+      "case": "unknown",
+      "entryId": 3,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": true,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "owner",
+      "case": "empty_optional",
+      "entryId": 6,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "owner",
+      "case": "private",
+      "entryId": 8,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": true
+    },
+    {
+      "path": "details",
+      "actor": "admin",
+      "case": "defaults",
+      "entryId": 1,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "admin",
+      "case": "unknown",
+      "entryId": 3,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": true,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "admin",
+      "case": "empty_optional",
+      "entryId": 6,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "admin",
+      "case": "private",
+      "entryId": 8,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": true
+    },
+    {
+      "path": "details",
+      "actor": "viewer",
+      "case": "defaults",
+      "entryId": 1,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "viewer",
+      "case": "unknown",
+      "entryId": 3,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": true,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "viewer",
+      "case": "empty_optional",
+      "entryId": 6,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": true,
+      "privateNotesVisible": false
+    },
+    {
+      "path": "details",
+      "actor": "viewer",
+      "case": "private",
+      "entryId": 8,
+      "mappedLabelVisible": true,
+      "historicalRawVisible": false,
+      "privateChoiceLabelVisible": false,
+      "privateNotesVisible": true
+    },
+    {
+      "path": "reportCsv",
+      "field": "mapped",
+      "query": "Coffee",
+      "entryIds": [
+        1,
+        7,
+        9
+      ],
+      "expectedIds": [
+        1,
+        7,
+        9
+      ],
+      "contentType": "text/csv; charset=utf-8"
+    },
+    {
+      "path": "reportCsv",
+      "field": "mapped",
+      "query": "zzq",
+      "entryIds": [],
+      "expectedIds": [],
+      "contentType": "text/csv; charset=utf-8"
+    },
+    {
+      "path": "reportCsv",
+      "field": "mapped",
+      "query": "retired_key",
+      "entryIds": [],
+      "expectedIds": [],
+      "contentType": "text/csv; charset=utf-8"
+    },
+    {
+      "path": "reportCsv",
+      "field": "mapped",
+      "query": "CAF\u00c9",
+      "entryIds": [
+        4
+      ],
+      "expectedIds": [
+        4
+      ],
+      "contentType": "text/csv; charset=utf-8"
+    },
+    {
+      "path": "reportCsv",
+      "field": "mapped",
+      "query": "cafe",
+      "entryIds": [],
+      "expectedIds": [],
+      "contentType": "text/csv; charset=utf-8"
+    },
+    {
+      "path": "reportCsv",
+      "field": "numeric_choice",
+      "query": "2",
+      "entryIds": [
+        3
+      ],
+      "expectedIds": [
+        3
+      ],
+      "contentType": "text/csv; charset=utf-8"
+    },
+    {
+      "path": "reportCsv",
+      "field": "suggestion",
+      "query": "Unlisted",
+      "entryIds": [
+        2
+      ],
+      "expectedIds": [
+        2
+      ],
+      "contentType": "text/csv; charset=utf-8"
+    }
+  ],
+  "dbBookingCount": 9,
+  "sourceWrites": 0,
+  "formsAndHandlersUnmodified": true
+}

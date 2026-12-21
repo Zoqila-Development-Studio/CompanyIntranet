@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: authenticated creation derives ownership and persists scene, settings and image bytes
+ok 1 - authenticated creation derives ownership and persists scene, settings and image bytes
+  ---
+  duration_ms: 367.2384
+  ...
+# Subtest: second users and administrators cannot list, read, mutate, duplicate, delete or download an owner board
+ok 2 - second users and administrators cannot list, read, mutate, duplicate, delete or download an owner board
+  ---
+  duration_ms: 159.3106
+  ...
+# Subtest: concurrent saves use compare-and-swap and return an explicit conflict
+ok 3 - concurrent saves use compare-and-swap and return an explicit conflict
+  ---
+  duration_ms: 180.1921
+  ...
+# Subtest: revision-checked renaming retains the drawing and duplication embeds independent images
+ok 4 - revision-checked renaming retains the drawing and duplication embeds independent images
+  ---
+  duration_ms: 129.2225
+  ...
+# Subtest: imports reject external files, SVG, mismatched image MIME, missing files and invalid geometry
+ok 5 - imports reject external files, SVG, mismatched image MIME, missing files and invalid geometry
+  ---
+  duration_ms: 101.4187
+  ...
+# Subtest: import and save enforce size, title, depth, unsafe keys and revision validation
+ok 6 - import and save enforce size, title, depth, unsafe keys and revision validation
+  ---
+  duration_ms: 191.7081
+  ...
+# Subtest: deactivating an owner revokes whiteboard and file access on existing tokens
+ok 7 - deactivating an owner revokes whiteboard and file access on existing tokens
+  ---
+  duration_ms: 93.2876
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1929.2108

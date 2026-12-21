@@ -1,0 +1,9 @@
+$select_options['entry.mapped']=[''=>'Please choose','zzq'=>'Coffee, Tea and Biscuits','accent'=>'CAFÉ'];
+$select_options['entry.numeric_choice']=['2'=>'Coffee','4'=>'Sandwiches'];
+$select_options['entry.mixed_choice']=[''=>'Choose','2'=>'Coffee','sand'=>'Sandwiches'];
+$select_options['entry.leading_choice']=['02'=>'Leading Coffee','04'=>'Leading Sandwiches'];
+$select_options['entry.required_choice']=[''=>'Please choose required','ok'=>'Required accepted'];
+$is_mandatory_field['entry.required_choice']=true;
+$datalist_options['entry.suggestion']=['Coffee','Tea'];
+$select_options['entry.private_choice']=['secret'=>'Hidden special choice','public'=>'Visible special choice'];
+$is_private_field['entry.private_choice']=true;

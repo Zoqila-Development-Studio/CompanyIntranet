@@ -1,0 +1,20 @@
+TAP version 13
+# Subtest: Year link policy defaults to four normal daily slots and validates its full integer range
+ok 1 - Year link policy defaults to four normal daily slots and validates its full integer range
+  ---
+  duration_ms: 1453.8852
+  ...
+# Subtest: only administrators update audited Year navigation settings with revision checks
+ok 2 - only administrators update audited Year navigation settings with revision checks
+  ---
+  duration_ms: 226.5595
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2447.8391

@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: whole-series metadata cannot convert exempt reservations into quota-charged reservations above zero limits
+not ok 1 - whole-series metadata cannot convert exempt reservations into quota-charged reservations above zero limits
+  ---
+  duration_ms: 4174.6632
+  location: 'C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\scripts\\review\\quota-acceptance.cjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    quotaError (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\scripts\review\quota-acceptance.cjs:24:31)
+    TestContext.<anonymous> (C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\scripts\review\quota-acceptance.cjs:31:204)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: series replacement excludes exactly the edited cohort while detached occurrences still consume future quota
+ok 2 - series replacement excludes exactly the edited cohort while detached occurrences still consume future quota
+  ---
+  duration_ms: 180.3542
+  ...
+# Subtest: simultaneous area writes across three rooms honor a two-booking quota without partial rows
+ok 3 - simultaneous area writes across three rooms honor a two-booking quota without partial rows
+  ---
+  duration_ms: 80.5362
+  ...
+# Subtest: simultaneous global writes in different areas serialize the same owner quota
+ok 4 - simultaneous global writes in different areas serialize the same owner quota
+  ---
+  duration_ms: 62.6093
+  ...
+# Subtest: pending approval and its subsequent edit retain one charged booking without double charging
+ok 5 - pending approval and its subsequent edit retain one charged booking without double charging
+  ---
+  duration_ms: 143.7587
+  ...
+# Subtest: lowered duration limits never charge named periods but count limits continue to apply
+ok 6 - lowered duration limits never charge named periods but count limits continue to apply
+  ---
+  duration_ms: 85.7578
+  ...
+# Subtest: separate explicit exemption lists override legacy fallback and never bypass the other quota
+ok 7 - separate explicit exemption lists override legacy fallback and never bypass the other quota
+  ---
+  duration_ms: 60.6158
+  ...
+# Subtest: global explicit empty exemptions charge a type previously exempt through room fallback
+ok 8 - global explicit empty exemptions charge a type previously exempt through room fallback
+  ---
+  duration_ms: 60.5006
+  ...
+# Subtest: actual half-hour DST day charges elapsed 1410 minutes and excludes adjacent midnight
+ok 9 - actual half-hour DST day charges elapsed 1410 minutes and excludes adjacent midnight
+  ---
+  duration_ms: 63.2918
+  ...
+# Subtest: weekly area quotas combine civil week starts with a spring DST change
+ok 10 - weekly area quotas combine civil week starts with a spring DST change
+  ---
+  duration_ms: 75.9718
+  ...
+# Subtest: global daily usage is clipped in the proposed area timezone across different sites
+ok 11 - global daily usage is clipped in the proposed area timezone across different sites
+  ---
+  duration_ms: 70.8669
+  ...
+# Subtest: the same editor JWT loses restricted-room quota writes and private details after group removal
+ok 12 - the same editor JWT loses restricted-room quota writes and private details after group removal
+  ---
+  duration_ms: 74.4651
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7513.4877

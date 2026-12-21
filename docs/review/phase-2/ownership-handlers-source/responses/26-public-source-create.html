@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!--[if lte IE 9]>
+<html lang="en" class="unsupported_browser">
+<![endif]-->
+<!--[if (!IE)|(gt IE 9)]><!-->
+<html lang="en">
+<!--<![endif]-->
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf_token" content="[REDACTED-CREDENTIAL]">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Meeting Room Booking System</title>
+<link rel="stylesheet" type="text/css" href="jquery/ui/css/jquery-ui.structure.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/ui/css/cupertino/jquery-ui.theme.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/datatables/datatables.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="js/flatpickr/css/flatpickr.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/select2/dist/css/select2.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="css/mrbs.css.php?v=1796837191">
+<link rel="stylesheet" type="text/css" href="css/mrbs-print.css.php?v=1796837191" media="print">
+<!--[if IE]>
+<link rel="stylesheet" type="text/css" href="css/mrbs-ie.css?v=1796837191">
+<![endif]-->
+<link rel="stylesheet" type="text/css" href="Themes/default/theme.css?v=1796837191">
+<script src="js/init.js.php?v=1796837191"></script>
+<script src="jquery/jquery-4.0.0.min.js"></script>
+<script src="jquery/jquery-migrate-4.0.2.min.js"></script>
+<script src="jquery/ui/jquery-ui.min.js?v=1796837191"></script>
+<script src="js/functions.js.php?area=1&amp;v=1796837191"></script>
+<script src="js/general.js.php?area=1&amp;v=1796837191"></script>
+<script src="js/flatpickr/flatpickr.min.js?v=1796837191"></script>
+<script src="js/flatpickr/l10n/en.js?v=1796837191"></script>
+<script src="js/datepicker.js.php?area=1&amp;lang=en&amp;v=1796837191"></script>
+<script src="jquery/select2/dist/js/select2.full.min.js?v=1796837191"></script>
+<script src="jquery/select2/dist/js/i18n/en.js?v=1796837191"></script>
+<script src="js/index.js.php?area=1&amp;v=1796837191"></script>
+<script src="js/refresh.js.php?area=1&amp;v=1796837191"></script>
+<script src="js/resizable.js.php?area=1&amp;v=1796837191"></script>
+<!--[if lte IE 8]>
+<script src="js/html5shiv.min.js?v=1796837191"></script>
+<![endif]-->
+</head>
+<body class="index logged_in" data-view="day" data-view_all="1" data-area="1" data-room="1" data-page="index" data-page-date="2032-03-23" data-is-admin="false" data-is-book-admin="false" data-lang-prefs="[&quot;en-us&quot;,&quot;en&quot;]" data-username="ownership_employee">
+<div class="unsupported_message">
+<header class="banner simple">
+<div class="company">
+<span>Synthetic ownership handler review</span><a href="index.php">Meeting Room Booking System</a>
+</div>
+</header>
+<div class="contents">
+<p>Unfortunately your browser isn't supported by MRBS.  You will need to upgrade to a more recent version, or else use another browser.</p>
+</div>
+</div>
+<header class="banner">
+<div class="company">
+<span>Synthetic ownership handler review</span><a href="index.php">Meeting Room Booking System</a>
+</div>
+<nav class="container">
+<nav>
+<nav class="menu">
+<a href="help.php?view=day&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Help</a>
+<a href="admin.php?view=day&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Rooms</a>
+<a href="edit_users.php?view=day&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Users</a>
+</nav>
+<nav class="logon">
+<form method="post" action="search.php" id="show_my_entries">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="search_str" value="ownership_employee">
+<input type="hidden" name="from_date" value="2026-12-21">
+<input type="submit" title="Click to display my upcoming entries" value="Ownership employee">
+</form>
+<form method="post" action="admin.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="target_url" value="index.php?view=day&amp;view_all=1&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1">
+<input type="hidden" name="action" value="SetName">
+<input type="hidden" name="username" value="">
+<input type="hidden" name="password" value="">
+<input type="submit" value="Log off">
+</form>
+</nav>
+</nav>
+<nav>
+<form method="get" id="form_nav" class="js_hidden" action="index.php">
+<input type="hidden" name="view" value="day">
+<input type="hidden" name="area" value="1">
+<input type="date" name="page_date" value="2032-03-23" class="navigation" aria-label="Go to" required data-submit="form_nav">
+<input type="submit" value="Go to">
+</form>
+<div>
+<form method="post" id="header_search" action="search.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="view" value="day">
+<input type="hidden" name="year" value="2032">
+<input type="hidden" name="month" value="3">
+<input type="hidden" name="day" value="23">
+<input type="hidden" name="from_date" value="2032-03-23">
+<input type="hidden" name="area" value="1">
+<input type="hidden" name="room" value="1">
+<input type="search" name="search_str" placeholder="Search" aria-label="Search" required>
+<input type="submit" value="Search" class="js_none">
+</form>
+</div>
+</nav>
+</nav>
+</header>
+<div class="contents">
+<div class="minicalendars">
+</div>
+<div class="view_container js_hidden">
+<div class="date_heading"><h2 class="date">Tuesday, March 23, 2032</h2></div><nav class="main_calendar">
+<nav class="arrow">
+<a class="prev week symbol prefetch" title="Go to week before" aria-label="Go to week before" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-16&amp;area=1&amp;room=1"></a><a class="prev symbol prefetch" title="Go to day before" aria-label="Go to day before" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-22&amp;area=1&amp;room=1"></a><a title= "Go to today" aria-label="Go to today" href="index.php?view=day&amp;view_all=1&amp;area=1&amp;room=1">Today</a><a class="next symbol prefetch" title="Go to day after" aria-label="Go to day after" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-24&amp;area=1&amp;room=1"></a><a class="next week symbol prefetch" title="Go to week after" aria-label="Go to week after" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-30&amp;area=1&amp;room=1"></a></nav><nav class="location js_hidden">
+</nav>
+<nav class="view"><div class="container"><a class="day selected" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Day</a><a class="week" href="index.php?view=week&amp;view_all=1&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Week</a><a class="month" href="index.php?view=month&amp;view_all=1&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Month</a></div></nav></nav>
+<div class="table_container">
+<table class="dwm_main" id="day_main" data-resolution="1800">
+<thead data-slots="[[[1963630800,1963632600],[1963632600,1963634400],[1963634400,1963636200],[1963636200,1963638000],[1963638000,1963639800],[1963639800,1963641600],[1963641600,1963643400],[1963643400,1963645200],[1963645200,1963647000],[1963647000,1963648800],[1963648800,1963650600],[1963650600,1963652400],[1963652400,1963654200],[1963654200,1963656000],[1963656000,1963657800],[1963657800,1963659600],[1963659600,1963661400],[1963661400,1963663200],[1963663200,1963665000],[1963665000,1963666800],[1963666800,1963668600],[1963668600,1963670400],[1963670400,1963672200],[1963672200,1963674000]]]" data-timeline-vertical="false" data-timeline-full="true">
+<tr>
+<th class="first_last">Time</th>
+<th data-room="1"><a href="index.php?view=week&amp;view_all=0&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1" title = "View Week
+
+">Ownership source<span class="capacity">12</span></a></th>
+<th data-room="2"><a href="index.php?view=week&amp;view_all=0&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2" title = "View Week
+
+">Copy destination<span class="capacity">12</span></a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th data-seconds="25200"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=25200"  title="Highlight this line">7:00 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=7&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=7&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="27000"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=27000"  title="Highlight this line">7:30 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=7&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=7&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="28800"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=28800"  title="Highlight this line">8:00 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=8&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=8&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="30600"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=30600"  title="Highlight this line">8:30 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=8&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=8&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="32400"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=32400"  title="Highlight this line">9:00 AM</a></th>
+<td class="booked" rowspan="2"><div class="E booking writable"><a href="view_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;id=15" title="Public source note" class="E" data-id="15" data-type="E">CopyRun df4e78cf public-source</a></div></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=9&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="34200"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=34200"  title="Highlight this line">9:30 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=9&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="36000"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=36000"  title="Highlight this line">10:00 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=10&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=10&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="37800"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=37800"  title="Highlight this line">10:30 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=10&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=10&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="39600"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=39600"  title="Highlight this line">11:00 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=11&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=11&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="41400"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=41400"  title="Highlight this line">11:30 AM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=11&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=11&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="43200"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=43200"  title="Highlight this line">12:00 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=12&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=12&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="45000"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=45000"  title="Highlight this line">12:30 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=12&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=12&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="46800"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=46800"  title="Highlight this line">1:00 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=13&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=13&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="48600"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=48600"  title="Highlight this line">1:30 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=13&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=13&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="50400"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=50400"  title="Highlight this line">2:00 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=14&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=14&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="52200"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=52200"  title="Highlight this line">2:30 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=14&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=14&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="54000"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=54000"  title="Highlight this line">3:00 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=15&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=15&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="55800"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=55800"  title="Highlight this line">3:30 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=15&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=15&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="57600"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=57600"  title="Highlight this line">4:00 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=16&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=16&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="59400"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=59400"  title="Highlight this line">4:30 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=16&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=16&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="61200"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=61200"  title="Highlight this line">5:00 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=17&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=17&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="63000"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=63000"  title="Highlight this line">5:30 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=17&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=17&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="64800"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=64800"  title="Highlight this line">6:00 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=18&amp;minute=0" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=18&amp;minute=0" aria-label="Create a new booking"></a></td>
+</tr>
+<tr>
+<th data-seconds="66600"><a href="index.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;timetohighlight=66600"  title="Highlight this line">6:30 PM</a></th>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=1&amp;hour=18&amp;minute=30" aria-label="Create a new booking"></a></td>
+<td class="new"><a href="edit_entry.php?view=day&amp;year=2032&amp;month=3&amp;day=23&amp;area=1&amp;room=2&amp;hour=18&amp;minute=30" aria-label="Create a new booking"></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<nav class="main_calendar js_hidden">
+<nav class="arrow">
+<a class="prev week symbol prefetch" title="Go to week before" aria-label="Go to week before" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-16&amp;area=1&amp;room=1"></a><a class="prev symbol prefetch" title="Go to day before" aria-label="Go to day before" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-22&amp;area=1&amp;room=1"></a><a title= "Go to today" aria-label="Go to today" href="index.php?view=day&amp;view_all=1&amp;area=1&amp;room=1">Today</a><a class="next symbol prefetch" title="Go to day after" aria-label="Go to day after" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-24&amp;area=1&amp;room=1"></a><a class="next week symbol prefetch" title="Go to week after" aria-label="Go to week after" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-30&amp;area=1&amp;room=1"></a></nav><nav class="location js_hidden">
+</nav>
+<nav class="view"><div class="container"><a class="day selected" href="index.php?view=day&amp;view_all=1&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Day</a><a class="week" href="index.php?view=week&amp;view_all=1&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Week</a><a class="month" href="index.php?view=month&amp;view_all=1&amp;page_date=2032-03-23&amp;area=1&amp;room=1">Month</a></div></nav></nav>
+<div class="color_key js_hidden">
+<div class="E">External</div>
+<div class="I">Internal</div>
+</div>
+</div>
+</div>
+</body>
+</html>

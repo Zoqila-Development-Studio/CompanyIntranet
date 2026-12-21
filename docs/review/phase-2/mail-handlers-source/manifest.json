@@ -1,0 +1,612 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "workflowGroups": 28,
+  "receivedSmtpMessages": 23,
+  "files": [
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/README.md",
+      "bytes": 13969,
+      "sha256": "2798a596d7f8199049f602a268539d390d9343c3f6befa759b0038492fd3f454"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/approvals-final.log",
+      "bytes": 414,
+      "sha256": "f7f0fd7fb2a53537c2571a79f34945ee98aa3eaf08906642446b1b38b6fa4904"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/capture-checks.json",
+      "bytes": 509,
+      "sha256": "5ae5882578cfb1eea085dc441158858574be67300293e6a5574e0ae057d56387"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/cleanup.json",
+      "bytes": 1082,
+      "sha256": "3cec9163a849f16e7f82d3126ebdf338baeae709b6e101b90f25aa32943bdaa3"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/cleanup.log",
+      "bytes": 238,
+      "sha256": "23ba3da8bbda785dcf69a0a6c4e13d9fbd571b94d3906953050d8d42d553425c"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/database-readback.json",
+      "bytes": 11755,
+      "sha256": "b532b33210ae28a7352a9e96a9f2cb7313a1401bbb59aa17c26bdd875670153d"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/execution.json",
+      "bytes": 702,
+      "sha256": "a729f1d8b67c3134a45e4217161c3fcbcc20544c8bbfe6528f0f3f88db30657e"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/http-events.json",
+      "bytes": 68222,
+      "sha256": "f53da52e13d326b40e9fea9a2bac7526fa236c8ba5591eb9d0be2c188e86efcf"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/options-final.log",
+      "bytes": 310,
+      "sha256": "a1555e86fe05c6a2c7d3f0f03605e7f1334f21527553e15e7cc2a8fd6312ffe7"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/parity-evidence-map.json",
+      "bytes": 4273,
+      "sha256": "c544862f4a0b64c9b563f4808374f7dcb4f911f03c145b0de48029032f6547f7"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/periods.log",
+      "bytes": 404,
+      "sha256": "d51bb7453086f58857f99df67926c1e6acc2a8708aafc9763f7d7d647da489d1"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/preliminary/approvals-auth-prompt.log",
+      "bytes": 9198,
+      "sha256": "54cfb1d6fcc6ee82e9d01e439ee99035ce69af79e742c5abf8f0312d8c0effa9"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/preliminary/approvals-connection-limit.log",
+      "bytes": 5470,
+      "sha256": "cb3f07f8d694b542ad90dff5aba2e20a39008b01b29eb1ae804059ba25945fd1"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/preliminary/approvals-phase2-get-failure.log",
+      "bytes": 7572,
+      "sha256": "c6a3cfda166ab6779c95adca9729f67fbe667fedffda4fd20e2ffbc1fd918977"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/preliminary/mail-helpers-before-explicit-login.py",
+      "bytes": 5075,
+      "sha256": "890a85c9c06677c41823b6ec63a134bff4a2499bde0f4039c60126ea02f27e70"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/preliminary/mail-helpers-preliminary.py",
+      "bytes": 4536,
+      "sha256": "6ddc2159171873aba31107934f1b2ad2f1c9b570532043d64d7334f79ea09b77"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/preliminary/options-duplicate-keyword.log",
+      "bytes": 5966,
+      "sha256": "f7f0f896e2c3a41716e2ba6c65d2a5252e8f55c72665476d92d570ad7449c094"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/preliminary/original-http-events.json",
+      "bytes": 64062,
+      "sha256": "da62682b7be61e6bc8295f501ebf9e98cd1018453bfd6dd47295380724ea5b7c"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/public-mail-config.php.txt",
+      "bytes": 914,
+      "sha256": "931e2e3ea2a3e98cbf4c63022752356da4136a7b34ce509fdf19d3f8369ec28f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/approvals.py",
+      "bytes": 6752,
+      "sha256": "ff2e03904b4482e8985b8f919669b96394e341f5ae1667e8b43d43aec52389e7"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/cleanup.cjs",
+      "bytes": 5065,
+      "sha256": "90afe143c3cffed43aa061daf0fad2355c9b6d6406ff0cc528640a11130dbac2"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/common.py",
+      "bytes": 5046,
+      "sha256": "1b69548d3b96132e671c4fd45910deda09d07648ab16eb9ceaeda9084456cb4e"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/db.cjs",
+      "bytes": 1866,
+      "sha256": "b3586b66b5902477154ef445ef5cfe144e42f66e6c7685fb50f9ef463c1f375a"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/mail_helpers.py",
+      "bytes": 5115,
+      "sha256": "0b2649a154794fc62814898b9ccce3a554045274a9f301c91c1602c309bfadcd"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/options.py",
+      "bytes": 5334,
+      "sha256": "8f918a8702a76b1006813f24f58cfe496c54dcf1301c77ebad088dad29914782"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/periods.py",
+      "bytes": 2329,
+      "sha256": "eed116cc51932cd9784ce406f75bc45d075ac2c15376ae77d79c2564ad66907d"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/serve.py",
+      "bytes": 701,
+      "sha256": "573edc80051324d747374c4c591d3c18508c2fb342df5d804c3421f6e3d57a9c"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/setup.cjs",
+      "bytes": 7797,
+      "sha256": "fe9d65952d338e311213b9558e37d6d6ef1b2214e313e09952c0b8c050c7d8a2"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/smtp_sink.py",
+      "bytes": 2724,
+      "sha256": "66de6609e8bee3811fb30e7ab4575f83277799c86d5984ad7384750af125e47f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/verify-evidence.cjs",
+      "bytes": 780,
+      "sha256": "ec2c43b5161d0fb48ef60116229d4f9b0faf01cd646dfafecb311a7e5a7d39af"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/reproduce/workflows.py",
+      "bytes": 2166,
+      "sha256": "ea8622150436f1316b904c5437c8a579d1fcae13a1ef35bcae9df254f34fa85e"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/resource-cleanup.json",
+      "bytes": 350,
+      "sha256": "9f35ab99d05b52df929134743c9675ea5ccb8a5f7827f60e02e09c4af60aaf16"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/01-created-form.html",
+      "bytes": 19678,
+      "sha256": "a992fb216924d962ae71d5fa832dac3200c6535995fe58219d07198a89b3527c"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/02-created.html",
+      "bytes": 19688,
+      "sha256": "ca9537048abc356f9c89f796d9e6c836c59365450f5a534b98ccdf02acb3463b"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/03-changed.html",
+      "bytes": 19693,
+      "sha256": "b6ca304efde85797f08e381d5cc5cccf7317b5b962cddcdb4f7843996aaa844b"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/04-moved-cross-area.html",
+      "bytes": 19698,
+      "sha256": "ac4e203cff5d3070114d9bf3c0b9b66a6cd5894da6bc42258cdd3a45e74a9f82"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/05-delete-form.html",
+      "bytes": 8866,
+      "sha256": "e38c09fc99fbe68ce2b02c14a985ba114b65bd1ce59c0eee3219e5f9ec97a6d9"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/06-cancelled.html",
+      "bytes": 19800,
+      "sha256": "2d95ed59887e4af0f9de1768ff2d351f5152c1942f7dc524f06c3753614c74ea"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/07-pending-approve-form.html",
+      "bytes": 19811,
+      "sha256": "f23c1b72b3fb44abcea6b3f375b1c011045a6fb698e4fe348893bb57b401dab1"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/08-pending-approve.html",
+      "bytes": 19680,
+      "sha256": "870d20b6198b7e0673b0b420e1d498b01360d3134c6b7b9022e28bbb22fbe106"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/09-approve-form.html",
+      "bytes": 10342,
+      "sha256": "73e89eb669599108a64eaea48839f76b27b22135d8f445c236fd3cf4dd563aa4"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/10-approved.html",
+      "bytes": 20123,
+      "sha256": "bd560799b04919794e0ea5d63102886661dc6bd114535788fcc41ed7bdffefd3"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/11-pending-information-form.html",
+      "bytes": 19893,
+      "sha256": "c1eec65b176573a0044268b12bddcb130ac1ef60dace2d0f7e72300fc274fa0f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/12-pending-information.html",
+      "bytes": 19682,
+      "sha256": "72256871329523d5fe43bac2c0784d7c6de454529942f6e2e53e292958f2a589"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/13-pending-information-form.html",
+      "bytes": 19820,
+      "sha256": "2d1ec0f7615cb21eb6de597224d82a76c88fe4f3412faa27a93937aef65d2a8b"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/14-more_info-button.html",
+      "bytes": 10342,
+      "sha256": "5f2863d67ee4f23ec4fa5df25350a94d3516c35bfe85325aed0c8fbd8dbf4a48"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/15-more_info-form-response.html",
+      "bytes": 9750,
+      "sha256": "e4cfdf54874d186f57669fdebd7d4ec23089e24265d307f7d77a4033c9c00159"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/16-more_info-form.html",
+      "bytes": 9750,
+      "sha256": "e4cfdf54874d186f57669fdebd7d4ec23089e24265d307f7d77a4033c9c00159"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/17-more-information.html",
+      "bytes": 20132,
+      "sha256": "69ab5277d8f88010aa2dbe8411f559009e7b47547af254e128fa55842e5a0957"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/18-owner-direct-more-info-denied.html",
+      "bytes": 5790,
+      "sha256": "f7871c0a1bfe0ee984cb79a12aef47795540a413910a00bffcb511ce59ad13dc"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/19-owner-response-edit.html",
+      "bytes": 1967,
+      "sha256": "99ab40234fe21278bcae13546c106fc431fc3a86cc9d46039af6f7bfc698c286"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/20-reject-button.html",
+      "bytes": 10574,
+      "sha256": "9c7008a46abc49a8f7028746a31f950e62be06ea5b4aabb4f027d32232a6acfa"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/21-reject-form-response.html",
+      "bytes": 9922,
+      "sha256": "2ec32e25cc285c7b84eb88672c1a07a07369f15c79061d0f53cc41b4921a1926"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/22-reject-form.html",
+      "bytes": 9922,
+      "sha256": "2ec32e25cc285c7b84eb88672c1a07a07369f15c79061d0f53cc41b4921a1926"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/23-rejected.html",
+      "bytes": 20123,
+      "sha256": "bd560799b04919794e0ea5d63102886661dc6bd114535788fcc41ed7bdffefd3"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/24-pending-reminder-form.html",
+      "bytes": 19811,
+      "sha256": "5fdd6b24e4623c10bca9da4fe033aa6b6b0459dcbc3b469640104320fa435b0d"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/25-pending-reminder.html",
+      "bytes": 19857,
+      "sha256": "e85aa6721783ee1803299a2872d95fde6f8c359609e1a4acc2e2fb9e05b26b74"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/26-reminder-hidden-by-current-settings.html",
+      "bytes": 8969,
+      "sha256": "de1ade7ae4267c6d80312d0137b1605ee9897b80b5c94d7618f0e4008ed8fa61"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/27-direct-owner-reminder-despite-disabled-setting.html",
+      "bytes": 19963,
+      "sha256": "6dbdee3f0d5156d2016530010e6d6a1bad413f681acdd6b5a48d060da3e405f9"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/28-other-owner-reminder-denied.html",
+      "bytes": 5766,
+      "sha256": "0f092e8eb87e4c79506415ee592ec6c60719da8dc29c571d52cf1cb0897b96df"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/29-fixed-from-reminder.html",
+      "bytes": 20119,
+      "sha256": "348ca87e76651efeec68b3f30315b186751837c5019b791260f579f504febb3b"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/30-forged-no-mail-denied-form.html",
+      "bytes": 19680,
+      "sha256": "3a00db27145b5fdd7c5703b49662e196431208204d795ba73e0f84336049af88"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/31-forged-no-mail-denied.html",
+      "bytes": 19576,
+      "sha256": "2071b04af4af9422298958fe4aff3e169f5996eeb2486a6de550e87136b99d88"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/32-employee-no-mail-authorized-form.html",
+      "bytes": 19843,
+      "sha256": "413d08a5f680861c630a9fd288aea0cea8592e9a5cb904ce3523f0e9f6467c63"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/33-employee-no-mail-authorized.html",
+      "bytes": 19584,
+      "sha256": "7c3e63640b26062d19d64f42b410bd37a1e0c9a79bfcd0ed183346a81671de25"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/34-admin-only-no-mail-employee-forgery-form.html",
+      "bytes": 19680,
+      "sha256": "ea3a2d10a0beb99df5314b378459b6d137d59b59b858b506f6f8cd4b82ceac8e"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/35-admin-only-no-mail-employee-forgery.html",
+      "bytes": 19593,
+      "sha256": "95dd4393be87de930fa5de05e19e7db8bc590ef2cbf248cde01411763658be10"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/36-admin-no-mail-authorized-form.html",
+      "bytes": 21684,
+      "sha256": "a40c46efd5c35db44789c7db55f0d4e6d2c39dc7e3fbe3bc8c3618fced80d87c"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/37-admin-no-mail-authorized.html",
+      "bytes": 19736,
+      "sha256": "ed267ebd2371b99b89f42ac85f8a7c435a784637a4309c9c97ed4bfef0f7412f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/38-global-disabled-form.html",
+      "bytes": 19680,
+      "sha256": "88cbbfd655762fe108d93bd0020e3e0fec1291f1deeb98f0e95d28ce0dd75c3e"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/39-global-disabled.html",
+      "bytes": 19749,
+      "sha256": "143f74fb041ee348a31ec2a7fded08172de057c58853eaad1282433dc59d906a"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/40-new-mail-disabled-form.html",
+      "bytes": 19680,
+      "sha256": "286cbaeaae3c7b1969633b0d106a516f4eef0eef7d19c64c605e0619126929af"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/41-new-mail-disabled.html",
+      "bytes": 19749,
+      "sha256": "157ef288e038eb10764aa3e8a44d331fe572495d3e013b7c35ea7b9f9bb82347"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/42-change-event-disabled.html",
+      "bytes": 19746,
+      "sha256": "334f8209e0a657d8978d2cc8c4d879dbdb7ff6d0c159a3539e4ab43f6c3d30e6"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/43-delete-form-response.html",
+      "bytes": 8869,
+      "sha256": "39daa091558b3a7bfbfefe8a10a9cba1d699b920a35fd53e5a289568377dc55f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/44-delete-form.html",
+      "bytes": 8869,
+      "sha256": "39daa091558b3a7bfbfefe8a10a9cba1d699b920a35fd53e5a289568377dc55f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/45-delete-event-disabled.html",
+      "bytes": 19845,
+      "sha256": "ae22cdcfdc7f45dc263ccd28ffa07423cda52109a7045927bb4a2c5ea83b4863"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/46-approval-switch-alone-form.html",
+      "bytes": 19822,
+      "sha256": "d24e838fd083bb2e2326b30dc25bf0e761e88f27b24c45875079bd758a789a17"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/47-approval-switch-alone.html",
+      "bytes": 19738,
+      "sha256": "7d77a2a92cba268f666de463fa875c768dbd76d0789812011df94b6480a8e99b"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/48-cc-flattened-form.html",
+      "bytes": 19680,
+      "sha256": "f4f7543a570fad8966263987eb44ade70fb6341d24e79f9c4cb74f7286b6b855"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/49-cc-flattened.html",
+      "bytes": 19569,
+      "sha256": "9d99a172287bd48d08d7ea9cef1cc070dceae5dc6fea484b9c792b8135fcdd67"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/50-private-title-disclosure-form.html",
+      "bytes": 19680,
+      "sha256": "d31e387e931fb706aa5dce9c2cbc2fa8d92557880d9a47d38abb5f16935b3d56"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/51-private-title-disclosure.html",
+      "bytes": 19594,
+      "sha256": "3034bdc8e11e8c6671e1250191f1ab3934a67107e18a6d310ad326e41763886f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/52-series-blocker-form.html",
+      "bytes": 19678,
+      "sha256": "b74b6a7a4e2ae7c8c4c726600c4b4224bd2f8497357d106e43f47268c59f6872"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/53-series-blocker.html",
+      "bytes": 19521,
+      "sha256": "06efe9417c2d12759fa995706dec0e9496e7a321177ddc60a04bb8e18cc0e723"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/54-series-with-exception.html",
+      "bytes": 19587,
+      "sha256": "c295c6f4a2a896796c35fd49efb66bbf45aef4eb3085f1c56d60d0f1beb20751"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/55-unmapped-period-period-form.html",
+      "bytes": 15865,
+      "sha256": "4cf77cbad96a2094eb21e0279fe06fafbd436ee204e18c8a50801be5cc9f5058"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/56-unmapped-period.html",
+      "bytes": 10929,
+      "sha256": "db78f8a26d311aa8564de777ab39568ad7938f162691b23d841fb61af4d04ba6"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/57-mapped-period-period-form.html",
+      "bytes": 15948,
+      "sha256": "af620944741c2cb06254546fa07d1794837062955943a370e84d3c8be7bfa8c8"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/58-mapped-period.html",
+      "bytes": 10925,
+      "sha256": "a67892f4dd9e803dc722b69e81aeb3e954f960ea07e4c43a77393019b9dd346f"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/59-discontinuous-periods-period-form.html",
+      "bytes": 15948,
+      "sha256": "47127787ca19a7beb19cc6d6077d8eee5750dcf07de7c7534eb3a7690399cb27"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/responses/60-discontinuous-periods.html",
+      "bytes": 10780,
+      "sha256": "26b9a648356149c464bbb564140b97ba11a6528a30bfd82a33817e90f583e0e0"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/setup.json",
+      "bytes": 1345,
+      "sha256": "bb359b339206971e664ba9fe18d62ecde692a5dcbaf86fb825ac51c87834a092"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp-events.jsonl",
+      "bytes": 9708,
+      "sha256": "d148e59cc7befe913fe3ec910113216bacf1c9163e91a81dfaae65d3edf4c71e"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-001.eml",
+      "bytes": 8092,
+      "sha256": "ba21992b043b090d965c29eb85714918aed6169db75052c426a9d7526cfb97a2"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-002.eml",
+      "bytes": 8475,
+      "sha256": "657241accb0f5be32c5728a03e8288020d6e03dd21a5d651782a132799fa8ca6"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-003.eml",
+      "bytes": 9002,
+      "sha256": "0257f115fbea24ef359d7fa2935cc152ca20c82fcca0cb0634aeb6ba46893b5b"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-004.eml",
+      "bytes": 8824,
+      "sha256": "665fde936e08b1ed90950676fdaf475a02cb290f267750dd228021201ed68381"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-005.eml",
+      "bytes": 8252,
+      "sha256": "4c2497e33916fd921519917da38a01be15a8718f0ebb67a532a0b9fee881f251"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-006.eml",
+      "bytes": 9349,
+      "sha256": "82b35277264e8d1ac6f1287ee4b90c3dee83fbd6b78a8f0625aacf9cbad3d656"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-007.eml",
+      "bytes": 8268,
+      "sha256": "9b631f7cd4687fa52aa51c63432b565e548f4270c9aabbe00e3bb0d8de7e46b3"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-008.eml",
+      "bytes": 3725,
+      "sha256": "e3661036bde52c798a61cd77d66abe35e81c285c7fd35b931f893fa157c45886"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-009.eml",
+      "bytes": 8683,
+      "sha256": "510d74962eca4a0b8644b6438961c7f795b8c5f77b7ab0422c257a3fb31749e6"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-010.eml",
+      "bytes": 9179,
+      "sha256": "5a7e7175171f11eb562baf5c6bb26e300d43e112cefa8dc4ba8532b60ba7301b"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-011.eml",
+      "bytes": 8255,
+      "sha256": "2d24f355b4983c21036a9a1bd88d47911102c3e6370841a8a5e7d97aa293d5d4"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-012.eml",
+      "bytes": 3540,
+      "sha256": "b2bd0c8c9df3d0d76a7faef68015a324a0da968a8735d6a9dca1a719f44bee69"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-013.eml",
+      "bytes": 3558,
+      "sha256": "2c7cf79d43a2bdf7187b3b9db94383a39f3acc785893224a7b98f5013d08c9a0"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-014.eml",
+      "bytes": 8190,
+      "sha256": "29164fc348aafd9a307fb478d2d09532eebf4a671e46f349011c3f4b9ea6fa72"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-015.eml",
+      "bytes": 8293,
+      "sha256": "b7de08c579d3efabd3b743b90af8499b62ef8433163dc49c9bd597be3d264ca1"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-016.eml",
+      "bytes": 8382,
+      "sha256": "943079f72cca8459e49577bc8cc5f9c8c11ff97fa9fe9089fd800e76bcc9ca3e"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-017.eml",
+      "bytes": 7321,
+      "sha256": "9fbc6a7779cdcfeabd88929d643a17345eba489d23fc7abc164a4980add577a4"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-018.eml",
+      "bytes": 8142,
+      "sha256": "5d73a618c2d87d744e4555fb847903db76742a5959b1b6676fe3e0590fe79bc3"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-019.eml",
+      "bytes": 9171,
+      "sha256": "fa04445e807b714cee98a6351a878244440a18e307273747b69127ca1dbe8755"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-020.eml",
+      "bytes": 3438,
+      "sha256": "257d293d0a75a7628ff5ccaf487359a97af5466cf875dfc7638db76102287506"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-021.eml",
+      "bytes": 8371,
+      "sha256": "6d23604b91788d0aa7257d19c3e81f1b0a7ee9d54bdfdd4e61fa1f7d243d4fa1"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-022.eml",
+      "bytes": 8418,
+      "sha256": "93a4373c7d124c74778994bfa6d59b19a51fc4d8dafe7e1e288055edc1fa8102"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/smtp/message-023.eml",
+      "bytes": 8420,
+      "sha256": "1b4a0377d9b6d203d7228b3614acae1e1ca6bc0566f3ee3434dc5b940c66f1dc"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/source-files.json",
+      "bytes": 300374,
+      "sha256": "503ce0d6ec2cb065d396408c5eb1e602874d00e88b840855e4cb9cdde164faf4"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/workflow-results.json",
+      "bytes": 203059,
+      "sha256": "7008d89672e4e099bfb87796db6b74888b80a5aea461394ff1b9afda24724e46"
+    },
+    {
+      "path": "docs/review/phase-2/mail-handlers-source/workflows-core.log",
+      "bytes": 358,
+      "sha256": "6b51e958a4d6658fab7017092fbf777cbbc85b67108762c3f36a6998312e0a76"
+    }
+  ]
+}

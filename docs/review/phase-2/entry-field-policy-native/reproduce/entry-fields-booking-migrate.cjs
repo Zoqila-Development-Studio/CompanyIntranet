@@ -1,0 +1,1 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');const env=JSON.parse(fs.readFileSync('tmp/entry-fields-private-env.json'));assert.equal(env.DB_NAME,'company_intranet_entry_fields_ui_review');assert.equal(env.DB_HOST,'127.0.0.1');assert.equal(env.DB_PORT,'3317');Object.assign(process.env,env);require('../backend/src/booking/migrate.js');

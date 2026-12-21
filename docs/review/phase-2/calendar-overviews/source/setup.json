@@ -1,0 +1,170 @@
+{
+  "pin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "database": "mrbs_calendar_overviews_review",
+  "port": 3317,
+  "phpPort": 8197,
+  "areas": [
+    {
+      "id": 1,
+      "name": "Clock four",
+      "rooms": [
+        1,
+        2
+      ],
+      "policy": {
+        "resolution": 1800,
+        "default_duration": 1800,
+        "morningstarts": 8,
+        "morningstarts_minutes": 0,
+        "eveningends": 9,
+        "eveningends_minutes": 30
+      }
+    },
+    {
+      "id": 2,
+      "name": "Clock single",
+      "rooms": [
+        3,
+        4
+      ],
+      "policy": {
+        "resolution": 7200,
+        "default_duration": 7200,
+        "morningstarts": 8,
+        "morningstarts_minutes": 0,
+        "eveningends": 8,
+        "eveningends_minutes": 0
+      }
+    },
+    {
+      "id": 3,
+      "name": "Period three",
+      "rooms": [
+        5,
+        6
+      ],
+      "policy": {
+        "enable_periods": 1,
+        "periods": "[\"Assembly\",\"Workshop\",\"Review\"]"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Period single",
+      "rooms": [
+        7,
+        8
+      ],
+      "policy": {
+        "enable_periods": 1,
+        "periods": "[\"All day\"]"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Overnight four",
+      "rooms": [
+        9,
+        10
+      ],
+      "policy": {
+        "resolution": 3600,
+        "default_duration": 3600,
+        "morningstarts": 22,
+        "morningstarts_minutes": 0,
+        "eveningends": 1,
+        "eveningends_minutes": 0
+      }
+    },
+    {
+      "id": 6,
+      "name": "Fractional second",
+      "rooms": [
+        11,
+        12
+      ],
+      "policy": {
+        "resolution": 30,
+        "default_duration": 30,
+        "morningstarts": 8,
+        "morningstarts_minutes": 0,
+        "eveningends": 8,
+        "eveningends_minutes": 1
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": 1,
+      "area": 1,
+      "room": 1,
+      "start": 1893996000,
+      "end": 1893997800,
+      "private": true
+    },
+    {
+      "id": 2,
+      "area": 2,
+      "room": 3,
+      "start": 1893996000,
+      "end": 1894003200,
+      "private": true
+    },
+    {
+      "id": 3,
+      "area": 3,
+      "room": 5,
+      "start": 1894010400,
+      "end": 1894010460,
+      "private": true
+    },
+    {
+      "id": 4,
+      "area": 4,
+      "room": 7,
+      "start": 1894010400,
+      "end": 1894010460,
+      "private": true
+    },
+    {
+      "id": 5,
+      "area": 5,
+      "room": 9,
+      "start": 1894057200,
+      "end": 1894060800,
+      "private": true
+    },
+    {
+      "id": 6,
+      "area": 6,
+      "room": 11,
+      "start": 1893996000,
+      "end": 1893996030,
+      "private": true
+    }
+  ],
+  "users": [
+    {
+      "role": "admin",
+      "level": 2,
+      "name": "overview_admin",
+      "id": 1
+    },
+    {
+      "role": "viewer",
+      "level": 1,
+      "name": "overview_viewer",
+      "id": 2
+    }
+  ],
+  "mailDisabled": true,
+  "hiddenDays": [
+    0,
+    6
+  ],
+  "rowLabelsBothSides": true,
+  "columnLabelsBothEnds": true,
+  "alwaysDay": false,
+  "productModified": 0,
+  "productionRequests": 0
+}

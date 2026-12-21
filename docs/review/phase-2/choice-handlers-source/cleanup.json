@@ -1,0 +1,35 @@
+{
+  "database": "mrbs_choice_handlers_review",
+  "loopbackPort": 3317,
+  "actors": [
+    {
+      "id": 1,
+      "name": "choice_admin",
+      "level": 0
+    },
+    {
+      "id": 2,
+      "name": "choice_employee",
+      "level": 0
+    },
+    {
+      "id": 3,
+      "name": "choice_viewer",
+      "level": 0
+    }
+  ],
+  "allActorPasswordsRotated": true,
+  "areaAndRoomInactive": true,
+  "historyPreserved": true,
+  "bookingCount": 16,
+  "entryRowsBeforeAfterSha256": "4d1711355d6635223a64d0116ee5dc61fc8775de6895ab60269642d4422d8735",
+  "ownSessionsArchived": 35,
+  "activeOwnSessionFiles": 0,
+  "renamedSyntheticConfigHash": "9549fd32a5d4392c2cfd0693ffdca270dfe33d14aa4836468c1a9b12167d54ff",
+  "existingPrivacyBookings": 151,
+  "existingPrivacyAreas": 8,
+  "existingPrivacyEntryHashUnchanged": true,
+  "existingPrivacyAreaHashUnchanged": true,
+  "existingPrivacySourceAndConfigFilesUnchanged": true,
+  "productionRequests": 0
+}

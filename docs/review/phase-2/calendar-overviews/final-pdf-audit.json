@@ -1,0 +1,42 @@
+{
+  "commit": "ff9e22714ff37bdbdfdb9da448deb3b7f7fe66ad",
+  "rows": [
+    {
+      "file": "final-week-landscape.pdf",
+      "sha256": "325fa2d4f219db8bcbdc09ff6d9cb5db0c1cb714cb4802b820ff733098b19c83",
+      "pages": 1,
+      "characters": [
+        894
+      ],
+      "busyPresent": true,
+      "privateNotesAbsent": true,
+      "reservedTimeListPresent": true,
+      "renders": [
+        "final-week-landscape-page1.png"
+      ],
+      "text": [
+        "January 6 \u2013 January 12, 2030\nAfrica/Johannesburg\nWeek / January 6 \u2013 January 12, 2030 / All rooms Week occupancy\nRoom Monday\nJan 7\nTuesday\nJan 8\nWednesday\nJan 9\nThursday\nJan 10\nFriday\nJan 11 Room\nDense late room (4) Busy Dense late room (4)\nRoom Monday\nJan 7\nTuesday\nJan 8\nWednesday\nJan 9\nThursday\nJan 10\nFriday\nJan 11 Room\nReserved Busy Closed Unshaded: unreserved. Open a day for individual times.\nExternal Internal Busy ? Pending / tentative\nReserved times - Week / January 6 \u2013 January 12, 2030\nTimes use each room's timezone. Busy entries retain reserved times without meeting details. This list preserves readable labels in dense calendars.\nReserved times - Week / January 6 \u2013 January 12, 2030\nDate / room Reserved time / periods Booking Type / state\nJanuary 7, 2030\nDense late room\nLocal overview review / Dense seconds\nAfrica/Johannesburg\n9:00:00 PM - Jan 8, 2030 12:00:00 AMBusy Reserved"
+      ]
+    },
+    {
+      "file": "final-month-landscape.pdf",
+      "sha256": "d0d449e77bcc9a2a0e89a7bb7426e5064062cdb015ad5fa52b8f8f3c97cf4236",
+      "pages": 2,
+      "characters": [
+        643,
+        678
+      ],
+      "busyPresent": true,
+      "privateNotesAbsent": true,
+      "reservedTimeListPresent": true,
+      "renders": [
+        "final-month-landscape-page1.png",
+        "final-month-landscape-page2.png"
+      ],
+      "text": [
+        "January 2030\nAfrica/Johannesburg\nMonth / January 2030 / All rooms Month occupancy\nRoom Tue\n1\nWed\n2\nThu\n3\nFri\n4\nMon\n7\nTue\n8\nWed\n9 Room\nDense late room (4) Bus Dense late room (4)\nRoom Tue\n1\nWed\n2\nThu\n3\nFri\n4\nMon\n7\nTue\n8\nWed\n9 Room\nMonth / January 2030 / All rooms Month occupancy\nRoom Thu\n10\nFri\n11\nMon\n14\nTue\n15\nWed\n16\nThu\n17\nFri\n18 Room\nDense late room (4) Dense late room (4)\nRoom Thu\n10\nFri\n11\nMon\n14\nTue\n15\nWed\n16\nThu\n17\nFri\n18 Room\nMonth / January 2030 / All rooms Month occupancy\nRoom Mon\n21\nTue\n22\nWed\n23\nThu\n24\nFri\n25\nMon\n28\nTue\n29 Room\nDense late room (4) Dense late room (4)\nRoom Mon\n21\nTue\n22\nWed\n23\nThu\n24\nFri\n25\nMon\n28\nTue\n29 Room",
+        "Month / January 2030 / All rooms Month occupancy\nRoom Wed\n30\nThu\n31 Room\nDense late room (4) Dense late room (4)\nRoom Wed\n30\nThu\n31 Room\nReserved Busy Closed Unshaded: unreserved. Open a day for individual times.\nExternal Internal Busy ? Pending / tentative\nReserved times - Month / January 2030\nTimes use each room's timezone. Busy entries retain reserved times without meeting details. This list preserves readable labels in dense calendars.\nReserved times - Month / January 2030\nDate / room Reserved time / periods Booking Type / state\nJanuary 7, 2030\nDense late room\nLocal overview review / Dense seconds\nAfrica/Johannesburg\n9:00:00 PM - Jan 8, 2030 12:00:00 AMBusy Reserved"
+      ]
+    }
+  ]
+}

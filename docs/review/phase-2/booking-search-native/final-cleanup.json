@@ -1,0 +1,26 @@
+{
+  "database": "company_intranet_booking_search_ui_review",
+  "totalReviewActorsRetired": 4,
+  "originalThreeNeverReactivated": true,
+  "newObserverRetired": true,
+  "newObserverGrantsRemoved": 15,
+  "allFourOldTokenStatuses": [
+    401,
+    401,
+    401,
+    401
+  ],
+  "roomsInactiveRestricted": 9,
+  "areasInactiveRestricted": 3,
+  "reservationStatusCountsRetained": [
+    {
+      "status": "approved",
+      "count": 35
+    },
+    {
+      "status": "cancelled",
+      "count": 1
+    }
+  ],
+  "noServicesStopped": true
+}

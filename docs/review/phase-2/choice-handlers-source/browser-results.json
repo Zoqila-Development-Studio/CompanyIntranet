@@ -1,0 +1,23 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Actual required select prevents browser Save and database remains unchanged",
+    "Actual browser select,datalist and freeform Save writes correct raw values through real handler",
+    "Actual saved details present mapped labels and unlisted datalist value"
+  ],
+  "entryId": 16,
+  "stored": {
+    "id": 16,
+    "mapped": "sand",
+    "numeric_choice": "Sandwiches",
+    "mixed_choice": "Choose",
+    "leading_choice": "04",
+    "required_choice": "ok",
+    "suggestion": "Browser unlisted suggestion",
+    "plain_text": "Browser freeform text"
+  },
+  "pageErrors": [],
+  "browser": "159.0.4402.72",
+  "contextsClosed": true,
+  "sourceWrites": 1
+}

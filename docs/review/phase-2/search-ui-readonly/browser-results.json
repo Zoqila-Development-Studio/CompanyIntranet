@@ -1,0 +1,442 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "accountId": 4,
+  "checks": [
+    "Real DataTables default title ascending,25/page,33 records,four columns,optional blank From,required keyword and full export controls",
+    "Real page-size selector and Next navigate ten-record pages",
+    "Real secondary table filter matches16 creator cells and date column sorts descending",
+    "Actual CSV button exports all16 locally filtered matches,not merely ten visible rows",
+    "Actual local saved state restores length,sort and secondary text filter after reload",
+    "Actual iCalendar button exports33 primary server-query matches,independent of16-match secondary table filter",
+    "Actual title opens booking details;date link carries calendar area,room and local date",
+    "Empty ordinary Search renders required keyword,blank From,error,and no results table"
+  ],
+  "observations": [
+    {
+      "step": "default",
+      "page": {
+        "page": 0,
+        "pages": 2,
+        "start": 0,
+        "end": 25,
+        "length": 25,
+        "recordsTotal": 33,
+        "recordsDisplay": 33,
+        "serverSide": false
+      },
+      "order": [
+        [
+          0,
+          "asc"
+        ]
+      ],
+      "head": [
+        "Brief description",
+        "Created by",
+        "Start time",
+        "Description"
+      ],
+      "buttons": [
+        "Show / hide columns▼",
+        ".ics",
+        "Copy",
+        "CSV",
+        "Excel",
+        "PDF",
+        "Print"
+      ],
+      "lengthOptions": [
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "25",
+          "label": "25"
+        },
+        {
+          "value": "50",
+          "label": "50"
+        },
+        {
+          "value": "100",
+          "label": "100"
+        },
+        {
+          "value": "-1",
+          "label": "All"
+        }
+      ],
+      "rows": [
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 1 0\" href=\"view_entry.php?id=25&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=1&amp;room=1\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 1 1\" href=\"view_entry.php?id=26&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=1&amp;room=1\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 1 None\" href=\"view_entry.php?id=27&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=1&amp;room=1\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 2 0\" href=\"view_entry.php?id=1&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 2 0</a>",
+          "reviewadmin",
+          "<span title=\"1900652400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=25&amp;area=1&amp;room=1\">Monday, March 25, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 2 1\" href=\"view_entry.php?id=2&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 2 1</a>",
+          "reviewadmin",
+          "<span title=\"1900738800\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=26&amp;area=1&amp;room=1\">Tuesday, March 26, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 2 None\" href=\"view_entry.php?id=3&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 2 None</a>",
+          "reviewadmin",
+          "<span title=\"1900825200\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=27&amp;area=1&amp;room=1\">Wednesday, March 27, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 1 0\" href=\"view_entry.php?id=28&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=2&amp;room=2\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 1 1\" href=\"view_entry.php?id=29&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=2&amp;room=2\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 1 None\" href=\"view_entry.php?id=30&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=2&amp;room=2\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 2 0\" href=\"view_entry.php?id=4&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 2 0</a>",
+          "reviewadmin",
+          "<span title=\"1900652400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=25&amp;area=2&amp;room=2\">Monday, March 25, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 2 1\" href=\"view_entry.php?id=5&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 2 1</a>",
+          "reviewadmin",
+          "<span title=\"1900738800\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=26&amp;area=2&amp;room=2\">Tuesday, March 26, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 2 None\" href=\"view_entry.php?id=6&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 2 None</a>",
+          "reviewadmin",
+          "<span title=\"1900825200\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=27&amp;area=2&amp;room=2\">Wednesday, March 27, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 1 0\" href=\"view_entry.php?id=31&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=3&amp;room=3\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 1 1\" href=\"view_entry.php?id=32&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=3&amp;room=3\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 1 None\" href=\"view_entry.php?id=33&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=3&amp;room=3\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 2 0\" href=\"view_entry.php?id=7&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 2 0</a>",
+          "reviewadmin",
+          "<span title=\"1900652400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=25&amp;area=3&amp;room=3\">Monday, March 25, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 2 1\" href=\"view_entry.php?id=8&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 2 1</a>",
+          "reviewadmin",
+          "<span title=\"1900738800\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=26&amp;area=3&amp;room=3\">Tuesday, March 26, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 2 None\" href=\"view_entry.php?id=9&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 2 None</a>",
+          "reviewadmin",
+          "<span title=\"1900825200\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=27&amp;area=3&amp;room=3\">Wednesday, March 27, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D0 1 0\" href=\"view_entry.php?id=149&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=5&amp;room=5\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D0 1 None\" href=\"view_entry.php?id=39&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=5&amp;room=5\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D0 2 0\" href=\"view_entry.php?id=13&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D0 2 0</a>",
+          "reviewadmin",
+          "<span title=\"1900652400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=25&amp;area=5&amp;room=5\">Monday, March 25, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D0 2 None\" href=\"view_entry.php?id=15&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D0 2 None</a>",
+          "reviewadmin",
+          "<span title=\"1900825200\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=27&amp;area=5&amp;room=5\">Wednesday, March 27, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D1 1 0\" href=\"view_entry.php?id=40&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D1 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=6&amp;room=6\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D1 1 None\" href=\"view_entry.php?id=42&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D1 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=6&amp;room=6\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D1 2 0\" href=\"view_entry.php?id=16&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D1 2 0</a>",
+          "reviewadmin",
+          "<span title=\"1900652400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=25&amp;area=6&amp;room=6\">Monday, March 25, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D1 2 None\" href=\"view_entry.php?id=18&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D1 2 None</a>",
+          "reviewadmin",
+          "<span title=\"1900825200\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=27&amp;area=6&amp;room=6\">Wednesday, March 27, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 1 0\" href=\"view_entry.php?id=43&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=7&amp;room=7\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 1 1\" href=\"view_entry.php?id=44&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=7&amp;room=7\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 1 None\" href=\"view_entry.php?id=45&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=7&amp;room=7\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 2 0\" href=\"view_entry.php?id=19&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 2 0</a>",
+          "reviewadmin",
+          "<span title=\"1900652400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=25&amp;area=7&amp;room=7\">Monday, March 25, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 2 None\" href=\"view_entry.php?id=21&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 2 None</a>",
+          "reviewadmin",
+          "<span title=\"1900825200\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=27&amp;area=7&amp;room=7\">Wednesday, March 27, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D1 2 0\" href=\"view_entry.php?id=22&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D1 2 0</a>",
+          "reviewadmin",
+          "<span title=\"1900652400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=25&amp;area=8&amp;room=8\">Monday, March 25, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D1 2 None\" href=\"view_entry.php?id=24&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D1 2 None</a>",
+          "reviewadmin",
+          "<span title=\"1900825200\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=27&amp;area=8&amp;room=8\">Wednesday, March 27, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ]
+      ],
+      "bodyRows": 25,
+      "fromDate": "",
+      "keywordRequired": true
+    },
+    {
+      "step": "secondaryFilter",
+      "page": {
+        "page": 0,
+        "pages": 2,
+        "start": 0,
+        "end": 10,
+        "length": 10,
+        "recordsTotal": 33,
+        "recordsDisplay": 16,
+        "serverSide": false
+      },
+      "order": [
+        [
+          2,
+          "desc"
+        ]
+      ],
+      "head": [
+        "Brief description",
+        "Created by",
+        "Start time",
+        "Description"
+      ],
+      "buttons": [
+        "Show / hide columns▼",
+        ".ics",
+        "Copy",
+        "CSV",
+        "Excel",
+        "PDF",
+        "Print"
+      ],
+      "lengthOptions": [
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "25",
+          "label": "25"
+        },
+        {
+          "value": "50",
+          "label": "50"
+        },
+        {
+          "value": "100",
+          "label": "100"
+        },
+        {
+          "value": "-1",
+          "label": "All"
+        }
+      ],
+      "rows": [
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 1 None\" href=\"view_entry.php?id=45&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=7&amp;room=7\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D1 1 None\" href=\"view_entry.php?id=42&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D1 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=6&amp;room=6\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D0 1 None\" href=\"view_entry.php?id=39&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=5&amp;room=5\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 1 None\" href=\"view_entry.php?id=33&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=3&amp;room=3\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 1 None\" href=\"view_entry.php?id=30&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=2&amp;room=2\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 1 None\" href=\"view_entry.php?id=27&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 1 None</a>",
+          "reviewemployee",
+          "<span title=\"1900220400\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=20&amp;area=1&amp;room=1\">Wednesday, March 20, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 1 1\" href=\"view_entry.php?id=44&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=7&amp;room=7\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 1 1\" href=\"view_entry.php?id=32&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=3&amp;room=3\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 1 1\" href=\"view_entry.php?id=29&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=2&amp;room=2\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 1 1\" href=\"view_entry.php?id=26&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 1 1</a>",
+          "reviewemployee",
+          "<span title=\"1900134000\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=19&amp;area=1&amp;room=1\">Tuesday, March 19, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M1D0 1 0\" href=\"view_entry.php?id=43&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M1D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=7&amp;room=7\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D1 1 0\" href=\"view_entry.php?id=40&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D1 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=6&amp;room=6\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E1M0D0 1 0\" href=\"view_entry.php?id=149&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E1M0D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=5&amp;room=5\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M1D0 1 0\" href=\"view_entry.php?id=31&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M1D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=3&amp;room=3\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D1 1 0\" href=\"view_entry.php?id=28&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D1 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=2&amp;room=2\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ],
+        [
+          "<a title=\"HTTP 926f30f9 E0M0D0 1 0\" href=\"view_entry.php?id=25&amp;returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D\">HTTP 926f30f9 E0M0D0 1 0</a>",
+          "reviewemployee",
+          "<span title=\"1900047600\"></span><a href=\"index.php?view=day&amp;year=2030&amp;month=3&amp;day=18&amp;area=1&amp;room=1\">Monday, March 18, 2030 at 9:00 AM</a>",
+          "Synthetic authenticated handler comparison"
+        ]
+      ],
+      "bodyRows": 10,
+      "fromDate": "",
+      "keywordRequired": true
+    },
+    {
+      "step": "links",
+      "titleHref": "view_entry.php?id=24&returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D",
+      "dateHref": "index.php?view=day&year=2030&month=3&day=27&area=8&room=8",
+      "detailUrl": "http://127.0.0.1:8193/view_entry.php?id=24&returl=search.php%3Fsearch_str%3DHTTP+926f30f9%26from_date%3D"
+    }
+  ],
+  "pageErrors": [],
+  "browser": "159.0.4402.72",
+  "sourceWrites": 0,
+  "contexts": 1
+}

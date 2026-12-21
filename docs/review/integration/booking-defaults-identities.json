@@ -1,0 +1,36 @@
+{
+  "bookingImplementation": "1eb9443",
+  "combinedImplementation": "1d1ec13",
+  "phase1": "99bed94",
+  "whiteboards": "a0e43c5",
+  "mrbs": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "runtime": "Node 22.12.0 / MariaDB 12.2 on loopback 3317",
+  "databaseIsolation": [
+    "company_intranet_orientation_review",
+    "company_intranet_fields_review",
+    "company_intranet_integration_review",
+    "company_intranet_integration_test"
+  ],
+  "verificationDates": [
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "productionWrites": 0,
+  "matchingRuntimeHashes": {
+    "backend/src/booking/calendar-settings.js": "4c3067894366510a03a88de2a21f441eb31e8128ca09383297450ed582108bfb",
+    "backend/src/booking/importer.js": "16bb3edd02c866ebe11543183454fc0f7c204967f6081ee95f460a174852eb75",
+    "backend/src/booking/routes.js": "0d4e45d909e0deeeb87de0a58049756587bf5daea6ad19a2729f9ad0a6edc90e",
+    "backend/src/booking/service.js": "41212e97b7cd2810d1ab1f4c296557f4d7b3dda831b0e94f93ab252925f99891",
+    "src/components/BookingAdmin.tsx": "09b399079546b7a3f946b441939ef5193cb4427f0e88d757a830602dda6b2b7a",
+    "src/components/BookingAllDayDates.tsx": "1d1bb8229f07ebcfee93b6b35feb77ed962ae109d2d626188a7b81730aa21548",
+    "src/components/BookingCalendar.tsx": "b0e805fae317ae227947dca556c6b002b9933ec79d02fde9ff5ffdaf6b5618b6",
+    "src/components/BookingCalendarSettings.tsx": "fbc952a1f92ee4761a63b34baa529f3898e3c65ced16075d5add4493c8f192fe",
+    "src/components/BookingNewAreaDefaults.tsx": "08823d3318d6a03c10607ad5f8f27b340cd8d14053b69f1ebe65a1ceb71b574f",
+    "src/components/BookingPeriodFields.tsx": "f72d70a8244e5f951bb2385002610a47075ba82a500d38d4d0ef15dd88f9e3e6",
+    "src/components/BookingPeriodPolicy.tsx": "ac4e864ba40e4e8419766fad560144994992caec473869ee9fafbaddea934405",
+    "src/lib/booking-calendar-settings.ts": "236a02e0c86068438360359b8dad6a68f77de7b7a195dc613c5b36f70e89551c",
+    "src/lib/booking-defaults.ts": "f9150815211d3aa06be66dbf8899ffaed5c1b60832cd214720a8e22f2ce337ef",
+    "src/pages/Boardrooms.tsx": "2630bacf8b6bd1bc477a0a937d297e281d1b8aea4564e14c1edb72c7ce72be0f"
+  },
+  "hashNormalization": "UTF-8 text with LF newlines; Windows checkout line endings differ"
+}

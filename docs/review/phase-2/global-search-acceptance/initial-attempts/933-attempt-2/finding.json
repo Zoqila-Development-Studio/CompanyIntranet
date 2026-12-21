@@ -1,0 +1,7 @@
+{
+  "kind": "ESM namespace harness mismatch",
+  "message": "Node22require returns ical.js namespace with default;ICAL.parse unavailable on namespace. CSV/XLSX/PDF/HTML empty-viewer exports qualified before parser stopped atICS.",
+  "groupsPassed": 7,
+  "fix": "Use actual default namespace export. Fresh owned actors,same3219service,cap unchanged,no429.",
+  "productFailure": false
+}

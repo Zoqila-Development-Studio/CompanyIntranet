@@ -1,0 +1,198 @@
+{
+  "commit": "933846c032f169a4f4d61c25d3bf4e0b72ccda86",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "run": "906df1a5",
+  "marker": "GS906df1a5",
+  "fullExpressApp": true,
+  "globalMiddlewareAndCapsUnchanged": true,
+  "checks": [
+    "Full application login creates persisted sessions and current groups",
+    "Unauthenticated,blank,oversized and unsupported search inputs reject",
+    "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+    "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+    "Creator name and email map persisted intranet accounts while type andowner IDs are not global content criteria",
+    "Fourteen source LIKE contracts execute through real authenticated Search",
+    "Mapped label case folds with accents distinct from plain collation and hides raw historical placeholder keys",
+    "Availability-only and ungranted editor have no content search oracle in every export",
+    "All exports project all secondary-filtered rows while ICS retains full primary query and raw current custom values",
+    "Default downloadable table headers map four source columns without changing JSON keys"
+  ],
+  "failures": [
+    {
+      "check": "Current persisted label rename affects only current choice matches and retains raw ICS",
+      "message": "Values have same structure but are not reference-equal:\n\n{\n  meal: 'KEYChoiceOnly'\n}\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:\n\n{\n  meal: 'KEYChoiceOnly'\n}\n\n    at C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance-v2\\scripts\\review\\global-search-acceptance.cjs:28:612\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async check (C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance-v2\\scripts\\review\\global-search-acceptance.cjs:10:46)\n    at async C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance-v2\\scripts\\review\\global-search-acceptance.cjs:28:1"
+    }
+  ],
+  "observations": [
+    {
+      "check": "Full application login creates persisted sessions and current groups",
+      "data": {
+        "actors": [
+          {
+            "id": "d747103a-9c7f-43d3-b584-3a7f5a6a5a41",
+            "role": "admin"
+          },
+          {
+            "id": "77d558fa-1423-4a9e-a35d-2368248326dc",
+            "role": "user"
+          },
+          {
+            "id": "e2324266-12f4-4e43-9703-396ac09e57d8",
+            "role": "user"
+          },
+          {
+            "id": "97803916-b87d-4fcf-aa94-552d935ce58f",
+            "role": "user"
+          },
+          {
+            "id": "1c184cec-8a80-4696-ba59-6726d7e4483a",
+            "role": "editor"
+          },
+          {
+            "id": "468b2f7c-9e0a-45b0-978a-29c39b3bf055",
+            "role": "user"
+          }
+        ],
+        "identity": {
+          "db": "company_intranet_global_search_acceptance_v2_review",
+          "port": 3317,
+          "version": "12.2.2-MariaDB"
+        }
+      }
+    },
+    {
+      "check": "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+      "data": {
+        "matchingRows": 32,
+        "defaultColumns": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ]
+      }
+    },
+    {
+      "check": "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+      "data": [
+        {
+          "title": "GS906df1a5NYCross",
+          "local_start": "2034-01-01T23:30:00.000-05:00",
+          "local_end": "2034-01-02T00:30:00.000-05:00"
+        },
+        {
+          "title": "GS906df1a5ZACross",
+          "local_start": "2034-01-01T23:30:00.000+02:00",
+          "local_end": "2034-01-02T00:30:00.000+02:00"
+        }
+      ]
+    },
+    {
+      "check": "Fourteen source LIKE contracts execute through real authenticated Search",
+      "data": [
+        {
+          "value": "CAFÉ",
+          "term": "cafe",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFÉ",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFE",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "Straße",
+          "term": "strasse",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Straße",
+          "term": "STRASSE",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "SS",
+          "term": "ß",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe room",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe  room",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "100% booked",
+          "term": "%",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "ordinary",
+          "term": "%",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "A_B",
+          "term": "_",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "AXB",
+          "term": "_",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "C:\\room",
+          "term": "\\",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "C:/room",
+          "term": "\\",
+          "expectedSourceLike": false,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "check": "All exports project all secondary-filtered rows while ICS retains full primary query and raw current custom values",
+      "data": {
+        "primary": 32,
+        "secondary": 2,
+        "formats": [
+          "json",
+          "csv",
+          "xlsx",
+          "pdf",
+          "html",
+          "ical"
+        ]
+      }
+    }
+  ],
+  "requests": 95,
+  "minRateRemaining": 769
+}

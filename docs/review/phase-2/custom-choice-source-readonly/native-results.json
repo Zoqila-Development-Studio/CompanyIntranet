@@ -1,0 +1,50 @@
+{
+  "commit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "mode": "Actual pure native schema/report/policy functions with a throwing DB facade; no route/browser claims",
+  "requested": {
+    "customFields": [
+      {
+        "key": "catering",
+        "label": "Catering",
+        "required": false,
+        "type": "select",
+        "options": [
+          {
+            "value": "zzq",
+            "label": "Coffee"
+          }
+        ]
+      }
+    ]
+  },
+  "parsed": {
+    "customFields": [
+      {
+        "key": "catering",
+        "label": "Catering",
+        "required": false
+      }
+    ]
+  },
+  "reportLabelVersusRaw": [
+    {
+      "term": "Coffee",
+      "count": 0
+    },
+    {
+      "term": "zzq",
+      "count": 1
+    }
+  ],
+  "reportCell": "zzq",
+  "unknownValueAcceptedByCurrentPolicy": true,
+  "databaseCalls": 0,
+  "beforeHashes": {
+    "backend/src/booking/service.js": "795c1b7d2717979af3522f5709dd77ab1562a2dd112570421e518ef62f8732ab",
+    "backend/src/booking/report-options.js": "cb4014f4e066a00d0e549011cd01816c47ca11a03abb00a87dd8566c31d1d268"
+  },
+  "afterHashes": {
+    "backend/src/booking/service.js": "795c1b7d2717979af3522f5709dd77ab1562a2dd112570421e518ef62f8732ab",
+    "backend/src/booking/report-options.js": "cb4014f4e066a00d0e549011cd01816c47ca11a03abb00a87dd8566c31d1d268"
+  }
+}

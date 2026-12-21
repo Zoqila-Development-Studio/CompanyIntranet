@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "applicationDataWrites": 0,
+  "nativeVerification": false,
+  "checks": [
+    {
+      "query": "Standup Team",
+      "count": 1,
+      "pass": true
+    },
+    {
+      "query": "\"Team Standup\"",
+      "count": 1,
+      "pass": true
+    },
+    {
+      "query": "!Standup",
+      "count": 11,
+      "pass": true
+    },
+    {
+      "query": "Team.*Standup",
+      "count": 0,
+      "pass": true
+    },
+    {
+      "query": "“Team Standup”",
+      "count": 1,
+      "pass": true
+    },
+    {
+      "query": "!A",
+      "count": 12,
+      "pass": true
+    }
+  ],
+  "configurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728"
+}

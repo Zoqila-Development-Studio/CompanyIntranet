@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "tree": "native",
+      "commit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+      "check": "typescript",
+      "exitCode": 0
+    },
+    {
+      "tree": "native",
+      "commit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+      "check": "models",
+      "exitCode": 0
+    },
+    {
+      "tree": "native",
+      "commit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+      "check": "vite",
+      "exitCode": 0
+    },
+    {
+      "tree": "combined",
+      "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+      "check": "typescript",
+      "exitCode": 0
+    },
+    {
+      "tree": "combined",
+      "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+      "check": "models",
+      "exitCode": 0
+    },
+    {
+      "tree": "combined",
+      "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+      "check": "vite",
+      "exitCode": 0
+    }
+  ],
+  "modelGroupsPerTree": 42,
+  "nodeVersion": "22.12.0",
+  "productionWrites": 0,
+  "notes": [
+    "TypeScript runs separately before Vite, without the package script semicolon behavior.",
+    "Native Vite6.2.3 and combined Vite6.4.5 use installed dependencies; existing chunk-size warning remains.",
+    "No browser was active in either built worktree."
+  ],
+  "sha256": {
+    "combined-models.txt": "a89581a116f1393e165504b4014977b52e17430aee78dcc81ff861ed0ab61d29",
+    "combined-results.json": "ae1096bd94e2b61cf8029e9da8d6b664bb9423666407a2db3ab6d1023beee654",
+    "combined-typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "combined-vite.txt": "b85869558807d80a056778e1e39a7c42cf28ab9c4b56e59bc9b8255d95c4baba",
+    "native-models.txt": "7e702a6660122365af97b3c77af51c012d75803afe9bded11ed96ec7148e1296",
+    "native-results.json": "d63a672215358a7522d521504b127b1914373963018f820a4ba48ce740c681dc",
+    "native-typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-vite.txt": "1057fcd95dac2f2fef8b13350afacae586b8a58a9d7be17b1a2cd4a083226a76"
+  }
+}

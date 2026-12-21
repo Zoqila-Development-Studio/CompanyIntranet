@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "files": [
+    {
+      "path": "web/report.php",
+      "pinnedSha256": "f91b7658037b264aa278b3776d5ba94e149fb7ea7f6a274137f3392dd2dc1484",
+      "reportedTagSha256": "5cd23b97bd06edd3dbdf11d18b82d8c86b83884612f4417c75b96a734514b304",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/js/report.js.php",
+      "pinnedSha256": "e7317a2f6df6d2daadb5155c60f99b2f804ebf650f05ff5cce8869e02cd65b65",
+      "reportedTagSha256": "3da27041158e9fbe2d86e98269aafcb764508a4bcf488816b680519bb66bba95",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/js/datatables.js.php",
+      "pinnedSha256": "eb8a60d506287e157043c0801eb7e039a8d0615b0c82d98b2bb52764e43ab81e",
+      "reportedTagSha256": "cff3c47e40daac513d324906c2beae2a08efa44cf45aa40b92bb9f506a725e28",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/ajax/del_entries.php",
+      "pinnedSha256": "bd290799b7aabf4d82f83c829fc7fb45cb84346a693c68814d4739dd3000eb47",
+      "reportedTagSha256": "cd83ac184850d127f2c93e0ca33e497af19c42261eed9e3dbdde26a732f32a70",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/view_entry.php",
+      "pinnedSha256": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e",
+      "reportedTagSha256": "f9ef55e021975bbe640075d76282bb4ba34620113fed923ec9997ab3189daf7e",
+      "identicalAcrossTags": true,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/mrbs_auth.inc",
+      "pinnedSha256": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+      "reportedTagSha256": "ebf719a192a853ed4ffc3de4f92a7d0667feee6a4d412b8d73dd61975cd7197c",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "web/systemdefaults.inc.php",
+      "pinnedSha256": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+      "reportedTagSha256": "c40c8bc61362b9c825ac16ea2af708411c19dc3876f8850840e1ec046c54b304",
+      "identicalAcrossTags": false,
+      "runtimeMatchesPinned": true
+    },
+    {
+      "path": "tables.my.sql",
+      "pinnedSha256": "bf7ae9cc17e5fef08d88f73e7401f54536398c6451cb992ca073610fa3ca23c3",
+      "reportedTagSha256": "bf7ae9cc17e5fef08d88f73e7401f54536398c6451cb992ca073610fa3ca23c3",
+      "identicalAcrossTags": true
+    }
+  ],
+  "scope": "Static tag comparison and actual runtime file checks; no older runtime/current production claim"
+}

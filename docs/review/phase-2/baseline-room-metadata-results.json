@@ -1,0 +1,16 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated Docker synthetic fixtures; no production writes or email delivery",
+  "checks": [
+    "Room metadata accepts a plain-text description, sort key and validated comma-separated contact addresses; exact duplicate addresses are removed",
+    "An invalid contact address rejects the entire room metadata update",
+    "Authorised ordinary users can see escaped room descriptions and contact metadata, and the room sort key takes precedence over its name",
+    "A contact email matching the signed-in user does not grant room-management authority",
+    "Area sort keys and contact lists persist, with exact duplicate addresses removed",
+    "Disabled rooms are omitted from the ordinary-user room listing; this presentation difference remains a native follow-up"
+  ],
+  "notes": [
+    "Contact-based recipient options are controlled separately by mail_settings.area_admin_on_bookings and room_admin_on_bookings; metadata alone does not confer access.",
+    "Source supports additional room database columns through its generic admin form; native custom room field equivalence needs explicit backlog coverage."
+  ]
+}

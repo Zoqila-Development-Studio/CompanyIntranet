@@ -1,0 +1,52 @@
+Date: Tue, 15 Dec 2026 08:01:46 +0000
+From: Portal <portal@example.invalid>
+Cc: Admin <admin@example.invalid>
+Reply-To: Actor <actor@example.invalid>
+Message-ID: <hF8U5VdX7Q2XAx3bRHu0499UPntyH2YtH4G8C1tjk@88ac2e6c0d6f>
+X-Mailer: PHPMailer 7.5.0 (https://github.com/PHPMailer/PHPMailer)
+Auto-Submitted: auto-generated
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_bfd7bd57aa16e71d5b4f0d2742ba36fe"; charset=utf-8
+To: Owner <owner@example.invalid>
+Subject: HTML calendar notification
+
+--=_bfd7bd57aa16e71d5b4f0d2742ba36fe
+Content-Transfer-Encoding: 8bit
+Content-Type: multipart/alternative;
+ boundary="=_a837cc0a29c7034b716f57d0c903efc0"
+
+--=_a837cc0a29c7034b716f57d0c903efc0
+Content-ID: <MRBS-6b20f3ea0720f-627c21b4@MRBS>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+
+Plain calendar content
+--=_a837cc0a29c7034b716f57d0c903efc0
+Content-Transfer-Encoding: 8bit
+Content-ID: <MRBS-6b20f3ea07217-00a6a102@MRBS>
+Content-Type: text/html; charset=utf-8
+
+<p>HTML calendar content</p>
+--=_a837cc0a29c7034b716f57d0c903efc0
+Content-Transfer-Encoding: base64
+Content-Type: text/calendar; method=REQUEST; charset=utf-8
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KTUVUSE9EOlJFUVVFU1QNCkJFR0lOOlZFVkVO
+VA0KVUlEOnN0dWJAZXhhbXBsZS5pbnZhbGlkDQpEVFNUQU1QOjIwMzAwMTAxVDAwMDAwMFoNCkRU
+U1RBUlQ6MjAzMDAxMTRUMDcwMDAwWg0KRFRFTkQ6MjAzMDAxMTRUMDgwMDAwWg0KU1VNTUFSWTpT
+eW50aGV0aWMgcmVxdWVzdA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K
+--=_a837cc0a29c7034b716f57d0c903efc0--
+
+--=_bfd7bd57aa16e71d5b4f0d2742ba36fe
+Content-Transfer-Encoding: base64
+Content-Type: application/ics;
+ name=custom-booking.ics
+Content-Disposition: attachment;
+ filename=custom-booking.ics;
+ size=216
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KTUVUSE9EOlJFUVVFU1QNCkJFR0lOOlZFVkVO
+VA0KVUlEOnN0dWJAZXhhbXBsZS5pbnZhbGlkDQpEVFNUQU1QOjIwMzAwMTAxVDAwMDAwMFoNCkRU
+U1RBUlQ6MjAzMDAxMTRUMDcwMDAwWg0KRFRFTkQ6MjAzMDAxMTRUMDgwMDAwWg0KU1VNTUFSWTpT
+eW50aGV0aWMgcmVxdWVzdA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K
+--=_bfd7bd57aa16e71d5b4f0d2742ba36fe--

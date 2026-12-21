@@ -1,0 +1,18 @@
+﻿[
+    {
+        "Port":  3218,
+        "Pid":  12856,
+        "ParentPid":  41708,
+        "VerifiedLauncher":  "global-search-acceptance/scripts/review/global-search-serve.py",
+        "StoppedOnlyOwnedCompletedNode":  true,
+        "DatabaseHistoryConfigPreserved":  true
+    },
+    {
+        "Port":  3219,
+        "Pid":  41292,
+        "ParentPid":  25832,
+        "VerifiedLauncher":  "global-search-acceptance-v2/scripts/review/global-search-serve.py",
+        "StoppedOnlyOwnedCompletedNode":  true,
+        "DatabaseHistoryConfigPreserved":  true
+    }
+]

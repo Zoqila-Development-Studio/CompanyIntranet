@@ -1,0 +1,34 @@
+{
+  "database": "company_intranet_booking_search_ui_review",
+  "actorsRetired": 3,
+  "passwordsRotated": true,
+  "oldTokens": [
+    {
+      "role": "admin",
+      "oldTokenStatus": 401
+    },
+    {
+      "role": "user",
+      "oldTokenStatus": 401
+    },
+    {
+      "role": "user",
+      "oldTokenStatus": 401
+    }
+  ],
+  "groupMembershipsRemoved": true,
+  "roomsRetired": 9,
+  "areasRetired": 3,
+  "reservationStatusCountsRetained": [
+    {
+      "status": "approved",
+      "count": 35
+    },
+    {
+      "status": "cancelled",
+      "count": 1
+    }
+  ],
+  "activeReviewActors": 0,
+  "noServicesStopped": true
+}

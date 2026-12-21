@@ -1,0 +1,9 @@
+{
+  "showBulkDelete": false,
+  "onlyAdminCanCopyOthersEntries": false,
+  "batchSize": 5000,
+  "parallelRequests": 2,
+  "globalAdminLevel": 2,
+  "bookingAdminLevel": 2,
+  "scope": "Whitelist-only read of local settings; no DB, session, handler or writes"
+}

@@ -1,0 +1,28 @@
+vite v6.2.3 building for production...
+transforming...
+node-v22.12.0.exe : Browserslist: caniuse-lite is outdated. Please run:
+At line:17 char:1
++ & '..\node-runtime\node-v22.12.0.exe' --no-experimental-require-modul ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Browserslist: c...ed. Please run::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Routes generated at 2026-12-21T10:44:30.189Z: 0
+WARNING: Empty routes array generated
+✓ 2628 modules transformed.
+rendering chunks...
+computing gzip size...
+tmp/calendar-overviews/build-normalized/index.html                          0.48 kB │ gzip:   0.31 kB
+tmp/calendar-overviews/build-normalized/assets/Boardrooms-6h-8Hvkt.css     19.55 kB │ gzip:   4.06 kB
+tmp/calendar-overviews/build-normalized/assets/index-DhQkRNCq.css          63.17 kB │ gzip:  11.72 kB
+tmp/calendar-overviews/build-normalized/assets/Boardrooms-8neeSX-J.js     347.56 kB │ gzip: 101.64 kB
+tmp/calendar-overviews/build-normalized/assets/index-C2Orl72-.js        1,558.06 kB │ gzip: 463.40 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking:
+https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 15.90s

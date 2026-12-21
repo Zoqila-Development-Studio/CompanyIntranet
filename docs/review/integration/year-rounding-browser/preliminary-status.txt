@@ -1,0 +1,19 @@
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"status":201,"message":"Group created successfully"}
+
+201 !== 200
+
+    at api (file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/phase2-parity/scripts/review/year-rounding-workspace.mjs:18:68)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///C:/Users/tiaan/My%20Drive/Tiaan/Personal/Documents%20&%20Other/Github/CompanyIntranet/tmp/phase-review/phase2-parity/scripts/review/year-rounding-workspace.mjs:32:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 201,
+  expected: 200,
+  operator: 'strictEqual'
+}
+
+Node.js v22.12.0

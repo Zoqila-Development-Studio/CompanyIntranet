@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": "desktop",
+    "engine": "playwright",
+    "pixelDifferenceBounds": null
+  },
+  {
+    "viewport": "desktop",
+    "engine": "puppeteer",
+    "pixelDifferenceBounds": null
+  },
+  {
+    "viewport": "tablet",
+    "engine": "playwright",
+    "pixelDifferenceBounds": null
+  },
+  {
+    "viewport": "tablet",
+    "engine": "puppeteer",
+    "pixelDifferenceBounds": null
+  }
+]

@@ -1,0 +1,23 @@
+PASS Detailed table defaults to25 with10/25/50/100/All and optional owner persistence off
+PASS First/previous/number/next/last paging and All use the complete authorised dataset
+PASS Smart search matches source word/phrase/exclusion/literal cases and native accent normalization
+PASS Hidden original columns remain searchable without being displayed
+PASS Actual header drag and keyboard move buttons reorder stable column identities
+PASS Heading sort cycles and Shift multi-sort expose accessible direction and priority
+PASS CSV on page2 includes all13 matching rows, current visible columns/order and formula protection
+PASS Filtered table CSV uses hidden-field search while omitting hidden output fields
+PASS Excel follows filtered/visible table data with independent Letter landscape settings
+PASS Actual PDF content and A4 portrait remain independent of Excel settings
+PASS Actual clipboard Copy uses the fresh filtered visible table records
+PASS Print opens escaped current-access HTML for all matching visible columns
+PASS Form CSV remains independent of local table search and visibility
+PASS Default report reload resets table search, layout, paging and manual sort like source stateSave=false
+PASS Opt-in owner layout restores preferences without storing rows, titles, search or credentials
+PASS Account switch isolates preferences and malformed owner storage safely resets
+PASS Denied browser preference storage reports failure without breaking authorised rows
+PASS Fresh export after same-session detail removal clears cached private content and private search matches
+PASS Auth-token changes discard a held private export before any file output
+PASS Ordinary Run report discards a held old-auth private response while clearing its own loading flag
+PASS Current group removal removes restricted report rows and all-page export content with the same JWT
+PASS Actual saved Dark Professional and company branding fit desktop/tablet/phone with table-contained scrolling
+PASS No uncaught browser exceptions

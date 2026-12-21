@@ -1,0 +1,16 @@
+{
+  "commit": "ede05faad8df187fd4fc05677624bbabf714aa9c",
+  "checks": [
+    "Preview sign-in and dashboard",
+    "Personal Quick Access controls in integrated profile",
+    "Personal selectors fit phone",
+    "Company Quick Access in Admin URLs",
+    "Boardroom Admin category retained",
+    "Integrated global Search reaches new API and returns confirmed empty result",
+    "Global Search controls fit phone",
+    "Preview serves normalized and print-compatible room overview module",
+    "Whiteboard library still opens"
+  ],
+  "errors": [],
+  "readOnly": true
+}

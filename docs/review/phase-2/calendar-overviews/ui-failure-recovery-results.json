@@ -1,0 +1,53 @@
+{
+  "commit": "7ed445799d6acb1c7f900441b67ef242b8069836",
+  "checks": [
+    "Failed latest calendar response withholds all occupancy until a successful ordinary refresh"
+  ],
+  "observations": [],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "httpErrors": [
+    {
+      "status": 503,
+      "url": "http://127.0.0.1:3222/api/booking/reservations?start_date=2030-01-06&end_date=2030-01-13&area=2e5bca4b-9838-459c-960f-4397324d39e5"
+    }
+  ],
+  "caps": [
+    390,
+    388,
+    387,
+    386,
+    384,
+    383,
+    382,
+    377,
+    376,
+    374,
+    375,
+    373,
+    372,
+    371,
+    369,
+    363,
+    362,
+    359,
+    365,
+    358,
+    357,
+    361,
+    366,
+    356,
+    355,
+    354,
+    352,
+    351,
+    349,
+    348,
+    347,
+    346,
+    345,
+    344
+  ],
+  "sourceFiles": 209
+}

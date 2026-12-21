@@ -1,0 +1,178 @@
+{
+  "commit": "eb7e09ff9c076145782e984ce96b411f1346aa5b",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "run": "1086b482",
+  "marker": "GS1086b482",
+  "fullExpressApp": true,
+  "globalMiddlewareAndCapsUnchanged": true,
+  "checks": [
+    "Full application login creates persisted sessions and current groups",
+    "Unauthenticated,blank,oversized and unsupported search inputs reject",
+    "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+    "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+    "Fourteen source LIKE contracts execute through real authenticated Search"
+  ],
+  "failures": [
+    {
+      "check": "Mapped label case folds with accents distinct from plain collation and hides raw historical placeholder keys",
+      "message": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance\\scripts\\review\\global-search-acceptance.cjs:23:418\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async check (C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance\\scripts\\review\\global-search-acceptance.cjs:10:46)\n    at async C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance\\scripts\\review\\global-search-acceptance.cjs:23:1"
+    }
+  ],
+  "observations": [
+    {
+      "check": "Full application login creates persisted sessions and current groups",
+      "data": {
+        "actors": [
+          {
+            "id": "65d3ec13-32d8-4a8c-99c6-104ca8e32837",
+            "role": "admin"
+          },
+          {
+            "id": "04a9fcf0-62e0-4812-b63f-27bb897c2aff",
+            "role": "user"
+          },
+          {
+            "id": "97e8a535-ecaf-4bbd-a9e8-b1dcfdd460da",
+            "role": "user"
+          },
+          {
+            "id": "2b8aeaf3-553e-4aba-9609-4a030e4e1ed9",
+            "role": "user"
+          },
+          {
+            "id": "4b309e10-a725-48e1-8c54-9ecb5e20e6cb",
+            "role": "editor"
+          },
+          {
+            "id": "e9646c0c-50c5-49b4-a00b-447fed27b113",
+            "role": "user"
+          }
+        ],
+        "identity": {
+          "db": "company_intranet_global_search_acceptance_review",
+          "port": 3317,
+          "version": "12.2.2-MariaDB"
+        }
+      }
+    },
+    {
+      "check": "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+      "data": {
+        "matchingRows": 32,
+        "defaultColumns": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ]
+      }
+    },
+    {
+      "check": "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+      "data": [
+        {
+          "title": "GS1086b482NYCross",
+          "local_start": "2034-01-01T23:30:00.000-05:00",
+          "local_end": "2034-01-02T00:30:00.000-05:00"
+        },
+        {
+          "title": "GS1086b482ZACross",
+          "local_start": "2034-01-01T23:30:00.000+02:00",
+          "local_end": "2034-01-02T00:30:00.000+02:00"
+        }
+      ]
+    },
+    {
+      "check": "Fourteen source LIKE contracts execute through real authenticated Search",
+      "data": [
+        {
+          "value": "CAFÉ",
+          "term": "cafe",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFÉ",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFE",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "Straße",
+          "term": "strasse",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Straße",
+          "term": "STRASSE",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "SS",
+          "term": "ß",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe room",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe  room",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "100% booked",
+          "term": "%",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "ordinary",
+          "term": "%",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "A_B",
+          "term": "_",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "AXB",
+          "term": "_",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "C:\\room",
+          "term": "\\",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "C:/room",
+          "term": "\\",
+          "expectedSourceLike": false,
+          "actual": false
+        }
+      ]
+    }
+  ],
+  "requests": 51,
+  "minRateRemaining": 0
+}

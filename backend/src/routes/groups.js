@@ -228,11 +228,21 @@ router.delete('/:id', verifyToken, requireRole('admin'), async (req, res) => {
 
 // Add member to group
 router.post('/:id/members', verifyToken, requireRole('admin'), [
+  param('id').isUUID(),
   body('userId').isUUID()
 ], async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ success: false, message: 'Choose a valid group and user', errors: errors.array() });
+  }
   try {
     const { id } = req.params;
     const { userId } = req.body;
+
+    const groups = await query('SELECT id FROM `groups` WHERE id = ?', [id]);
+    if (!groups.length) return res.status(404).json({ success: false, message: 'Group not found' });
+    const users = await query('SELECT id FROM users WHERE id = ?', [userId]);
+    if (!users.length) return res.status(404).json({ success: false, message: 'User not found' });
 
     // Check if already member
     const existing = await query(

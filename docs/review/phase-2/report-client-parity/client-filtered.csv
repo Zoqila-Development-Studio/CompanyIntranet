@@ -1,0 +1,2 @@
+"title","area_name","room_name","local_start","local_end","duration_minutes","period_count","timezone","type","status","owner_name","owner_email","private","confirmed"
+"Team Standup","Client report review","Client report room","2030-01-07T08:00:00.000+02:00","2030-01-07T08:30:00.000+02:00","30","","Africa/Johannesburg","Internal","approved","Client review admin","78f0feeb-eb47-40c6-b0d8-b72cfbf5b87d@example.invalid","false","true"

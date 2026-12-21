@@ -1,0 +1,6 @@
+{
+  "kind": "Harness serialization failure",
+  "message": "Result writer attempted JSON.stringify on MariaDBBigInt identity.port after real login/me/session assertions passed. No global Search assertion had run.",
+  "cleanup": "All6owned actors retired,areas restricted/inactive,sessions removed;history retained.",
+  "fix": "Convert identity.port to Number;fresh actors on unchanged full-app service/database;no cap reset."
+}

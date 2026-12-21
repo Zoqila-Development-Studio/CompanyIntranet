@@ -1,0 +1,105 @@
+{
+  "product": "3b0a6485454b066d1339132721da5b1b05372985",
+  "files": [
+    {
+      "path": "docs/review/phase-2/search-overview-integration/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/all-booking.txt",
+      "bytes": 64163,
+      "sha256": "06a15bb96abc280ddd78afb6dc7f4bf25694a17b752b7410972fa238023bf6c2"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/auth.txt",
+      "bytes": 650,
+      "sha256": "19a1e5ed89e37dbf8a56b9c1ec6e08184c5097084f9afc84c4754db1aa089b67"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/backend-checks.json",
+      "bytes": 22125,
+      "sha256": "43e88cd4480c859ba912f61cd11ecf6af361edb583de206d50632574c3a86834"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/check-search-overview-backend.py",
+      "bytes": 2695,
+      "sha256": "909ba22e1e229e41ef04c503dd914204932aa8a7bb596f0cbbccdab936852899"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/check-search-overview-integration.py",
+      "bytes": 1547,
+      "sha256": "feb9fe03891d8819968452c187e33bb6d256ad0a1144ca07036e6d95533535da"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/frontend-checks.json",
+      "bytes": 55460,
+      "sha256": "427a1c9e28b042c51078b05cc22cb83ecfe4b91c2f4ddb46666694986f5118f5"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/migrate-booking.txt",
+      "bytes": 38,
+      "sha256": "a7310fde8f7d95061f29f687e02d83214d3cd3719d5fed622a75cfe02978734a"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/migrate-native.txt",
+      "bytes": 2576,
+      "sha256": "0b0b40a00f3bd12fa34b3692547e652aa6d350ca949ea2f6e604129615aec373"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/models.txt",
+      "bytes": 22381,
+      "sha256": "1d722cf3ea3e1c35b083fa56c7c049b7fffd7bdedc78d3e0d9464779f840fe68"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/preview-admin-quick-access.png",
+      "bytes": 65014,
+      "sha256": "e672b43f4e7994b92db04b30f8488476b1df00f8d286fdb6bdad4019f09a42ca"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/preview-booking-search-desktop.png",
+      "bytes": 85404,
+      "sha256": "e3e89d24805746614f7e0dbd0fdd5d1d51379a2ae3b5e9916df03ee4c6b36403"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/preview-booking-search-phone.png",
+      "bytes": 49661,
+      "sha256": "dac7f88d6f1883045c951abcd1f73996f3930f293a621deceb9fa91ea35b7a80"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/preview-profile-phone.png",
+      "bytes": 41209,
+      "sha256": "e755c6d8d99d869f36d40a7ff6725addca82323402312a18488482447b2051f5"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/preview-profile-quick-access.png",
+      "bytes": 59297,
+      "sha256": "2dc360acb982a7ad422a0869db16113b95e45ccb11fa78b486243b98ef388bd8"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/preview-results.json",
+      "bytes": 564,
+      "sha256": "0ca99018daac2b259c264ac4d3e7192b9067d4a7d2360c718d02eb827ab8d606"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/README.md",
+      "bytes": 3674,
+      "sha256": "6efaff06ca416b307fc4ca6d8990ea5437169e882909d7e5f9081ea4bfa26395"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/report-core.txt",
+      "bytes": 65,
+      "sha256": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/typescript.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/review/phase-2/search-overview-integration/vite.txt",
+      "bytes": 1082,
+      "sha256": "9662c2cced47b83e727e5630ca9a49fec0e49b26e43f1f6360b2d80dfad2e5cf"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "case": "Wrong root tables",
+      "status": 400,
+      "success": false
+    },
+    {
+      "case": "Unexpected account table",
+      "status": 400,
+      "success": false
+    },
+    {
+      "case": "Null area table",
+      "status": 400,
+      "success": false
+    },
+    {
+      "case": "False entry table",
+      "status": 400,
+      "success": false
+    }
+  ],
+  "productionWrites": 0
+}

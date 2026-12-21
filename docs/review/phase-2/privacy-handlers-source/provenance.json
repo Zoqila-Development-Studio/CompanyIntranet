@@ -1,0 +1,64 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "1.12.2",
+  "productionCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "olderVersionScope": "prior packet static privacy-fragment comparison only; no older handler runtime claimed",
+  "archiveSha256": "a5af69cd10fe66757924d5981cafe2cd1314ca37f1569f61159790d435879d3e",
+  "pinnedFilesCompared": 2095,
+  "modifiedPinnedFiles": [],
+  "extraRuntimeFiles": [
+    "web/config.inc.php"
+  ],
+  "originalSourceWorkingTreeClean": true,
+  "runtime": "PHP8.4.29 NTS x64",
+  "phpExeSha256": "e934b76a6a8db298d85e724a712d84013589a0890d99cd7ef03a53653f4daaa2",
+  "extensions": [
+    "mbstring",
+    "intl",
+    "mysqli",
+    "pdo_mysql",
+    "openssl",
+    "fileinfo"
+  ],
+  "database": "mrbs_privacy_handler_review",
+  "databaseHost": "127.0.0.1",
+  "databasePort": 3317,
+  "httpHost": "127.0.0.1",
+  "httpPort": 8193,
+  "configSha256": "d84cab49e8b14883d3e896c60ac9cc134348b8f7228fae64ddcb87ce4db6cf0b",
+  "configDeviations": {
+    "newConfigOnly": true,
+    "timezone": "Africa/Johannesburg",
+    "dbsys": "mysql",
+    "tablePrefix": "mrbs_",
+    "authType": "db",
+    "sessionType": "php",
+    "internalPhpSessionHandler": true,
+    "sessionName": "MRBS_PRIVACY_HANDLER_REVIEW",
+    "urlBase": "http://127.0.0.1:8193",
+    "company": "Synthetic privacy handler review",
+    "mailDisabled": true,
+    "allMailBookingRecipientsAndEventsDisabled": true,
+    "externalAuthAdminAndUserArrays": [],
+    "credentials": "private local configuration; omitted from public packet"
+  },
+  "initialSetupCorrections": [
+    "configured required trusted url_base for DB-auth password-reset link",
+    "initialized nullable owned fixture area fields using pinned areadefaults.inc.php"
+  ],
+  "initialPhpLogBytes": 5068,
+  "initialPhpLogSha256": "642014b53b01c7e00b5bee82244710f15c42421f98bcd88de652f8c81ba40daa",
+  "productionRequests": 0,
+  "sourceFunctionMocks": 0,
+  "serviceStops": 0,
+  "rateCapChanges": 0,
+  "finalPinnedFilesCompared": 2095,
+  "finalPinnedFilesModified": 0,
+  "finalPhpLogSha256": "642014b53b01c7e00b5bee82244710f15c42421f98bcd88de652f8c81ba40daa",
+  "phpLogUnchangedSinceFixtureSetup": true,
+  "hostingDeviation": {
+    "server": "PHP built-in -S development server",
+    "missingStaticPathFallback": "A missing favicon.ico falls back to index.php and can populate the source previous-page return target. Browser writes were confirmed by DB; final URL was not asserted as an upstream URL contract.",
+    "handlerComparisons": "All request URLs are explicit .php endpoints; privacy assertions do not rely on missing-path fallback."
+  }
+}

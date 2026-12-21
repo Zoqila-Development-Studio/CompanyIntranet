@@ -1,0 +1,9 @@
+{
+  "ownedAreasDeactivated": 1,
+  "ownedActorsDeactivated": 1,
+  "originalGlobalPolicyUnchanged": true,
+  "areaQuotaStill90Seconds": true,
+  "productionRequests": 0,
+  "serviceRestarts": 0,
+  "rateLimitChanges": 0
+}

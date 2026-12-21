@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:5201/boardrooms",
+  "repo": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity",
+  "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\tmp\\screenshot-loop\\2026-12-15T08-08-32-477Z",
+  "loops": 2,
+  "viewport": {
+    "width": 1440,
+    "height": 1050
+  },
+  "selector": "[data-calendar-view]",
+  "playwright": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\tmp\\screenshot-loop\\2026-12-15T08-08-32-477Z\\playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\tmp\\screenshot-loop\\2026-12-15T08-08-32-477Z\\playwright-loop-02.png",
+      "blank": false
+    }
+  ],
+  "puppeteer": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\tmp\\screenshot-loop\\2026-12-15T08-08-32-477Z\\puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\phase2-parity\\tmp\\screenshot-loop\\2026-12-15T08-08-32-477Z\\puppeteer-loop-02.png",
+      "blank": false
+    }
+  ]
+}

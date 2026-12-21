@@ -1,0 +1,30 @@
+PASS Actual authenticated Admin Panel opens persisted text and choice definitions
+PASS Advanced customFields draft immediately populates structured editor
+PASS Unrelated advanced JSON changes preserve staged field edits
+PASS Malformed advanced JSON disables field writes and retains structured draft
+PASS Repairing advanced JSON respects its latest customFields value
+node-v22.12.0.exe : node:internal/modules/run_main:122
+At line:38 char:1
++ & ../node-runtime/node-v22.12.0.exe tmp/entry-fields-browser.mjs > tm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:122:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    triggerUncaughtException(
+    ^
+
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('details').filter({ has: locator('summary').filter({ hasText: /^Custom booking fields$/ })
+}).locator(':scope > fieldset > fieldset').first().getByLabel('Input type', { exact: true })[22m
+
+    at C:\Users\tiaan\My Drive\Tiaan\Personal\Documents &
+Other\Github\CompanyIntranet\tmp\phase-review\entry-field-policy-ui\tmp\entry-fields-browser.mjs:22:345 {
+  log: [
+    "  - waiting for locator('details').filter({ has: locator('summary').filter({ hasText: /^Custom booking fields$/
+}) }).locator(':scope > fieldset > fieldset').first().getByLabel('Input type', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

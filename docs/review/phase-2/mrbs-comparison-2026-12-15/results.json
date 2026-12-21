@@ -1,0 +1,456 @@
+{
+  "sourceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    "Actual report form exposes title/creator/type summary keys and room/start ordering",
+    "Read-only actual d summary request returns cross-tab count/hour output",
+    "Read-only actual c summary request returns cross-tab count/hour output",
+    "Read-only actual t summary request returns cross-tab count/hour output",
+    "Read-only actual CSV download uses UTF-8 with no BOM and comma-separated quoted fields",
+    "Read-only actual detailed iCalendar endpoint returns VCALENDAR",
+    "Summary plus iCalendar is refused as unsupported and returns report form",
+    "Detailed report retains two complete 25-hour intervals overlapping the selected day",
+    "Summary counts each overlapping interval once and clips two 25-hour intervals to ten hours each",
+    "Actual namematch filter yields 1 rows with case-insensitive substring matching",
+    "Actual descrmatch filter yields 1 rows with case-insensitive substring matching",
+    "Actual creatormatch filter yields 2 rows with case-insensitive substring matching",
+    "Actual roommatch filter yields 2 rows with case-insensitive substring matching",
+    "Actual areamatch filter yields 1 rows with case-insensitive substring matching",
+    "Actual typematch[] filter yields 0 rows",
+    "A booking ending exactly at from-date midnight is excluded by strict overlap bounds",
+    "Pinned default report access is administrator-only; authenticated standard user is refused",
+    "Default unauthenticated report request requires login rather than releasing calendar data",
+    "Default registration booking configuration is available to administrator",
+    "Default registration booking configuration is absent for standard booker",
+    "Actual client-side Excel download uses configured default portrait A4 paper",
+    "Actual client-side PDF download uses configured default portrait A4 paper",
+    "Actual print media hides new-booking controls and banner on Day schedule",
+    "Pinned local source configuration SHA-256 unchanged; no source/native writes performed"
+  ],
+  "observations": {
+    "fields": [
+      {
+        "tag": "INPUT",
+        "name": "MAX_FILE_SIZE",
+        "type": "hidden",
+        "value": "2097152",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "phase",
+        "type": "hidden",
+        "value": "2",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "from_date",
+        "type": "hidden",
+        "value": "2030-03-18",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "",
+        "type": "text",
+        "value": "18/03/2030",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "to_date",
+        "type": "hidden",
+        "value": "2030-05-17",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "",
+        "type": "text",
+        "value": "17/05/2030",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "areamatch",
+        "type": "hidden",
+        "value": "",
+        "checked": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "",
+        "type": "select-one",
+        "value": "Annex",
+        "options": [
+          {
+            "value": "Annex",
+            "text": ""
+          },
+          {
+            "value": "Main Building",
+            "text": ""
+          },
+          {
+            "value": "Periods Wing",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "name": "",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "roommatch",
+        "type": "hidden",
+        "value": "",
+        "checked": false
+      },
+      {
+        "tag": "SELECT",
+        "name": "",
+        "type": "select-one",
+        "value": "Room A",
+        "options": [
+          {
+            "value": "Room A",
+            "text": ""
+          },
+          {
+            "value": "Room B",
+            "text": ""
+          },
+          {
+            "value": "Room C",
+            "text": ""
+          },
+          {
+            "value": "Room D",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "name": "typematch[]",
+        "type": "select-multiple",
+        "value": "",
+        "options": [
+          {
+            "value": "E",
+            "text": "External"
+          },
+          {
+            "value": "I",
+            "text": "Internal"
+          }
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "name": "namematch",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "descrmatch",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "creatormatch",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "match_confirmed",
+        "type": "radio",
+        "value": "2",
+        "checked": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "match_confirmed",
+        "type": "radio",
+        "value": "1",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "match_confirmed",
+        "type": "radio",
+        "value": "0",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "output",
+        "type": "radio",
+        "value": "0",
+        "checked": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "output",
+        "type": "radio",
+        "value": "1",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "output_format",
+        "type": "radio",
+        "value": "0",
+        "checked": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "output_format",
+        "type": "radio",
+        "value": "1",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "output_format",
+        "type": "radio",
+        "value": "2",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "sortby",
+        "type": "radio",
+        "value": "r",
+        "checked": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "sortby",
+        "type": "radio",
+        "value": "s",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "sumby",
+        "type": "radio",
+        "value": "d",
+        "checked": true
+      },
+      {
+        "tag": "INPUT",
+        "name": "sumby",
+        "type": "radio",
+        "value": "c",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "sumby",
+        "type": "radio",
+        "value": "t",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "",
+        "type": "submit",
+        "value": "Run Report",
+        "checked": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "datatable",
+        "type": "hidden",
+        "value": "1",
+        "checked": false
+      }
+    ],
+    "summary_d": {
+      "status": 200,
+      "table": "Summary of (Entries) Hours/Periods\n\tAnnex\nRoom C\t\tMain Building\nRoom A\t\tMain Building\nRoom B\t\tPeriods Wing\nRoom D\t\tTotal (Times)\t\tTotal (Periods)\t\n\tentries\thours\tentries\thours\tentries\thours\tentries\tperiods\tentries\thours\tentries\tperiods\nTotal\t(1)\t1.50\t(8)\t36.50\t(2)\t27.00\t(1)\t1\t(11)\t65.00\t(1)\t1\n=1+1 Formula Check\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nApproval comparison 4087e5981a804579b21fa17fed316008\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nBoard Meeting\t \t \t \t \t(1)\t2.00\t \t \t(1)\t2.00\t(0)\t0\nLate January Workshop\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nMidnight comparison 57e6f18ad5ba43eba17f77d2fb2f89dd\t \t \t(1)\t0.50\t \t \t \t \t(1)\t0.50\t(0)\t0\nNative comparison c8e84950bab34339a718bae27e1dc3a0\t \t \t(1)\t25.00\t(1)\t25.00\t \t \t(2)\t50.00\t(0)\t0\nNight comparison e6948b73eac6450c928e08cd5f3bb8b0\t \t \t(1)\t6.00\t \t \t \t \t(1)\t6.00\t(0)\t0\nPeriod Lesson\t \t \t \t \t \t \t(1)\t1\t(0)\t0.00\t(1)\t1\nProject Review\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nTeam Standup\t \t \t(1)\t1.00\t \t \t \t \t(1)\t1.00\t(0)\t0\nTraining Session\t(1)\t1.50\t \t \t \t \t \t \t(1)\t1.50\t(0)\t0"
+    },
+    "summary_c": {
+      "status": 200,
+      "table": "Summary of (Entries) Hours/Periods\n\tAnnex\nRoom C\t\tMain Building\nRoom A\t\tMain Building\nRoom B\t\tPeriods Wing\nRoom D\t\tTotal (Times)\t\tTotal (Periods)\t\n\tentries\thours\tentries\thours\tentries\thours\tentries\tperiods\tentries\thours\tentries\tperiods\nTotal\t(1)\t1.50\t(8)\t36.50\t(2)\t27.00\t(1)\t1\t(11)\t65.00\t(1)\t1\nadmin\t \t \t(1)\t25.00\t(1)\t25.00\t \t \t(2)\t50.00\t(0)\t0\nalice\t \t \t(7)\t11.50\t \t \t(1)\t1\t(7)\t11.50\t(1)\t1\nbob\t(1)\t1.50\t \t \t(1)\t2.00\t \t \t(2)\t3.50\t(0)\t0"
+    },
+    "summary_t": {
+      "status": 200,
+      "table": "Summary of (Entries) Hours/Periods\n\tAnnex\nRoom C\t\tMain Building\nRoom A\t\tMain Building\nRoom B\t\tPeriods Wing\nRoom D\t\tTotal (Times)\t\tTotal (Periods)\t\n\tentries\thours\tentries\thours\tentries\thours\tentries\tperiods\tentries\thours\tentries\tperiods\nTotal\t(1)\t1.50\t(8)\t36.50\t(2)\t27.00\t(1)\t1\t(11)\t65.00\t(1)\t1\nExternal\t(1)\t1.50\t(8)\t36.50\t(2)\t27.00\t(1)\t1\t(11)\t65.00\t(1)\t1"
+    },
+    "csv": {
+      "status": 200,
+      "headers": {
+        "date": "Tue, 15 Dec 2026 06:31:48 GMT",
+        "server": "Apache/2.4.71 (Debian)",
+        "x-powered-by": "PHP/8.4.28",
+        "expires": "Mon, 26 Jul 1997 05:00:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-disposition": "attachment; filename=\"report.csv\"",
+        "content-length": "3089",
+        "keep-alive": "timeout=5, max=97",
+        "connection": "Keep-Alive",
+        "content-type": "text/csv; charset=utf-8"
+      },
+      "prefix": "224272",
+      "lines": 13,
+      "sample": [
+        "\"Brief description\",Area,Room,\"Start time\",\"End time\",Duration,\"Full Description\",Type,\"Created by\",\"Confirmation status\",\"Last updated\"",
+        "\"Team Standup\",\"Main Building\",\"Room A\",\"Monday, January 14, 2030 at 9:00 AM\",\"Monday, January 14, 2030 at 10:00 AM\",\"1 hour\",\"Daily sync\",External,\"alice (Alice Example)\",Confirmed,\"Friday, December 11, 2026 at 9:40 AM\"",
+        "\"'=1+1 Formula Check\",\"Main Building\",\"Room A\",\"Monday, January 14, 2030 at 1:00 PM\",\"Monday, January 14, 2030 at 2:00 PM\",\"1 hour\",\"CSV formula check\",External,\"alice (Alice Example)\",Confirmed,\"Friday, December 11, 2026 at 9:40 AM\""
+      ]
+    },
+    "ics": {
+      "status": 200,
+      "events": 11,
+      "contentType": "application/ics; charset=utf-8; name=\"report.ics\""
+    },
+    "summaryIcal": {
+      "status": 200,
+      "calendar": false,
+      "unsupported": "<p>This output is not supported in this format</p>"
+    },
+    "clipping_0": "\"Brief description\",Area,Room,\"Start time\",\"End time\",Duration,\"Full Description\",Type,\"Created by\",\"Confirmation status\",\"Last updated\"\n\"Native comparison c8e84950bab34339a718bae27e1dc3a0\",\"Main Building\",\"Room A\",\"Friday, February 15, 2030 at 9:00 AM\",\"Saturday, February 16, 2030 at 10:00 AM\",\"25 hours\",,External,\"admin (Admin User)\",Confirmed,\"Friday, December 11, 2026 at 11:41 AM\"\n\"Native comparison c8e84950bab34339a718bae27e1dc3a0\",\"Main Building\",\"Room B\",\"Friday, February 15, 2030 at 9:00 AM\",\"Saturday, February 16, 2030 at 10:00 AM\",\"25 hours\",,External,\"admin (Admin User)\",Confirmed,\"Friday, December 11, 2026 at 11:41 AM\"\n",
+    "clipping_1": ",\"Main Building/Room A\",,\"Main Building/Room B\",,\"Total (Times)\",,\"Total (Periods)\",\n,entries,hours,entries,hours,entries,hours,entries,periods\n\"Native comparison c8e84950bab34339a718bae27e1dc3a0\",1,10.00,1,10.00,2,20.00,0,0\nTotal,1,10.00,1,10.00,2,20.00,0,0\n",
+    "filter_namematch": {
+      "value": "team standUP",
+      "rows": 1
+    },
+    "filter_descrmatch": {
+      "value": "daily SYNC",
+      "rows": 1
+    },
+    "filter_creatormatch": {
+      "value": "bOb",
+      "rows": 2
+    },
+    "filter_roommatch": {
+      "value": "ROOM B",
+      "rows": 2
+    },
+    "filter_areamatch": {
+      "value": "anneX",
+      "rows": 1
+    },
+    "filter_typematch[]": {
+      "value": "does-not-exist",
+      "rows": 0
+    },
+    "staffReport": "Pinned MRBS baseline\nMeeting Room Booking System\nHelp\nRooms\nUsers\nAccess Denied\n\nYou do not have the necessary rights to view this page.\n\nReturn to previous page",
+    "registration_admin": [
+      {
+        "name": "allow_registration",
+        "value": "on",
+        "type": "checkbox",
+        "checked": false
+      },
+      {
+        "name": "registrant_limit_enabled",
+        "value": "on",
+        "type": "checkbox",
+        "checked": true
+      },
+      {
+        "name": "registrant_limit",
+        "value": "1",
+        "type": "number",
+        "checked": false
+      },
+      {
+        "name": "registration_opens_enabled",
+        "value": "on",
+        "type": "checkbox",
+        "checked": false
+      },
+      {
+        "name": "registration_opens_value",
+        "value": "2",
+        "type": "number",
+        "checked": false
+      },
+      {
+        "name": "registration_opens_units",
+        "value": "weeks",
+        "type": "select-one"
+      },
+      {
+        "name": "registration_closes_enabled",
+        "value": "on",
+        "type": "checkbox",
+        "checked": false
+      },
+      {
+        "name": "registration_closes_value",
+        "value": "0",
+        "type": "number",
+        "checked": false
+      },
+      {
+        "name": "registration_closes_units",
+        "value": "seconds",
+        "type": "select-one"
+      }
+    ],
+    "registration_standard": [],
+    "tableButtons": [
+      "Show / hide columns▼",
+      "Copy email addresses",
+      "Copy",
+      "CSV",
+      "Excel",
+      "PDF",
+      "Print"
+    ],
+    "report.xlsx": {
+      "size": 4841,
+      "sha256": "8e15d88f61150b920bc1bdf2d9378f1100df1e9cf9d2062d2ba67fd2a9cd377e",
+      "suggestedFilename": "Meeting Room Booking System.xlsx",
+      "pageSetup": "<pageSetup  r:id=\"rId1\" orientation=\"portrait\" paperSize=\"9\"/>"
+    },
+    "report.pdf": {
+      "size": 25333,
+      "sha256": "25542c5fc441ec5369ffede275e05d7db7a49edc127aeb8820756bde7db5599e",
+      "suggestedFilename": "Meeting Room Booking System.pdf",
+      "mediaBox": "0 0 595.28 841.89"
+    },
+    "print": {
+      "banner": "none",
+      "newLinks": true,
+      "tables": 1
+    }
+  },
+  "writes": 0,
+  "referenceVersion": "1.13.2",
+  "nativeVerification": false,
+  "parityRows": [
+    "REPORT-01",
+    "REPORT-02",
+    "REPORT-03",
+    "REPORT-04",
+    "REG-01",
+    "REG-02",
+    "CAL-03"
+  ],
+  "scope": "Read-only pinned local MRBS runtime and static source comparison. Authentication sessions only; no booking/configuration/native writes.",
+  "sourceConfigurationSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728"
+}

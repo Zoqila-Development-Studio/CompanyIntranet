@@ -1,0 +1,13 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated Docker synthetic source fixtures; no production writes or email",
+  "checks": [
+    "standard user: default day calendar omits disabled rooms",
+    "standard user: new-booking room and area choices omit disabled resources",
+    "standard user: management listing omits disabled rooms",
+    "administrator: default day calendar omits disabled rooms",
+    "administrator: new-booking room and area choices omit disabled resources",
+    "administrator: management listing retains disabled rooms"
+  ],
+  "nativeRequirement": "Preserve authorised historical bookings through My Bookings/reports and current-permission APIs; inactivity is an availability restriction, not deletion."
+}

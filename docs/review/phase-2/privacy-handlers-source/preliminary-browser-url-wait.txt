@@ -1,0 +1,21 @@
+node-v22.12.0.exe : node:internal/modules/run_main:122
+At line:6 char:1
++ & ../node-runtime/node-v22.12.0.exe tmp/privacy-handler-source/browse ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:122:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+page.waitForURL: Timeout 30000ms exceeded.
+=========================== logs ===========================
+waiting for navigation until "load"
+============================================================
+    at C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & 
+Other\Github\CompanyIntranet\tmp\phase-review\calendar-url-selection\tmp\privacy-handler-source\browser.mjs:7:515 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

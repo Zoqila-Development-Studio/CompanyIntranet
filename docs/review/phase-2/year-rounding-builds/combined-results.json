@@ -1,0 +1,20 @@
+[
+  {
+    "tree": "combined",
+    "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+    "check": "typescript",
+    "exitCode": 0
+  },
+  {
+    "tree": "combined",
+    "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+    "check": "models",
+    "exitCode": 0
+  },
+  {
+    "tree": "combined",
+    "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+    "check": "vite",
+    "exitCode": 0
+  }
+]

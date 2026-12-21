@@ -1,0 +1,28 @@
+{
+  "checks": [
+    "Single-room Year renders twelve month rows, 31 day columns and invalid-date padding",
+    "Year paints the actual occupied period with a unique room/date/reserved-time label",
+    "Single-room Year date opens Day without accidentally creating or editing a booking",
+    "Single-room month label drills down while retaining its authorised room",
+    "All-room Year renders room rows and twelve continuous month strips",
+    "A room/month strip opens that room’s Month",
+    "Year column month headings preserve All rooms",
+    "Year room heading opens single-room Year instead of switching timescale",
+    "Year retains every weekday even when all seven are hidden, with optional labels on both sides/ends",
+    "Fiscal Year boundaries retain hidden weekend dates",
+    "Rolling Year starts with the selected month and covers twelve complete months",
+    "Leap Year includes February 29 and preserves invalid-date padding",
+    "An above-threshold clock room suppresses Year navigation while its direct Year view still renders real occupancy",
+    "Admin Panel threshold control persists zero without forbidding configured Year views",
+    "Same-session detail-grant removal redacts private Year text, accessible names and tooltips",
+    "Current group removal removes the restricted room and its Year occupancy; permitted rooms remain available",
+    "Content search suppresses occupancy so filtered results never become claims of free time",
+    "Failed current availability hides the Year timetable until a successful retry",
+    "Saved Dark Professional overrides the company palette and tablet overflow stays inside the timetable",
+    "Phone retains compact agenda with Year shortcut hidden and no page overflow",
+    "No uncaught browser exceptions"
+  ],
+  "errors": [],
+  "remainingRequests": 423,
+  "scope": "Actual native SPA, authenticated local users, persisted settings and user theme preferences; source Year structures compared with independent pinned evidence."
+}

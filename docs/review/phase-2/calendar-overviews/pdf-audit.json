@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "file": "week-landscape.pdf",
+      "sha256": "169df982c9d58421b9e19c7408cc5a2f85adbe72861f61678b9eb83ccbdca88e",
+      "pages": 1,
+      "pageSizes": [
+        [
+          842.88,
+          595.91998
+        ]
+      ],
+      "characters": [
+        928
+      ],
+      "busyPresent": true,
+      "privateNotesAbsent": true,
+      "reservedTimeListPresent": true,
+      "renders": [
+        "week-landscape-page1.png"
+      ]
+    },
+    {
+      "file": "month-landscape.pdf",
+      "sha256": "0f83d727c99cc758785d7b2214f2525f40774cb58d6486e677b99ff5ac0dd1f8",
+      "pages": 4,
+      "pageSizes": [
+        [
+          842.88,
+          595.91998
+        ],
+        [
+          842.88,
+          595.91998
+        ],
+        [
+          842.88,
+          595.91998
+        ],
+        [
+          842.88,
+          595.91998
+        ]
+      ],
+      "characters": [
+        271,
+        457,
+        295,
+        527
+      ],
+      "busyPresent": true,
+      "privateNotesAbsent": true,
+      "reservedTimeListPresent": true,
+      "renders": [
+        "month-landscape-page1.png",
+        "month-landscape-page2.png",
+        "month-landscape-page3.png",
+        "month-landscape-page4.png"
+      ]
+    },
+    {
+      "file": "normalized-week-landscape.pdf",
+      "sha256": "524e6122cf815abec2744e98086443679f5efd9f0f81cba0bb422960f7efca82",
+      "pages": 1,
+      "pageSizes": [
+        [
+          842.88,
+          595.91998
+        ]
+      ],
+      "characters": [
+        894
+      ],
+      "busyPresent": true,
+      "privateNotesAbsent": true,
+      "reservedTimeListPresent": true,
+      "renders": [
+        "normalized-week-landscape-page1.png"
+      ]
+    },
+    {
+      "file": "normalized-month-landscape.pdf",
+      "sha256": "9cd83139efc6f929475ac128f55408c02e786fa4ff091285c5b167eaf038a3e4",
+      "pages": 3,
+      "pageSizes": [
+        [
+          842.88,
+          595.91998
+        ],
+        [
+          842.88,
+          595.91998
+        ],
+        [
+          842.88,
+          595.91998
+        ]
+      ],
+      "characters": [
+        428,
+        458,
+        420
+      ],
+      "busyPresent": true,
+      "privateNotesAbsent": true,
+      "reservedTimeListPresent": true,
+      "renders": [
+        "normalized-month-landscape-page1.png",
+        "normalized-month-landscape-page2.png",
+        "normalized-month-landscape-page3.png"
+      ]
+    }
+  ],
+  "scope": "Actual Chromium-generated PDF bytes parsed with pypdf and independently rendered with PyMuPDF. Page renders require visual inspection."
+}

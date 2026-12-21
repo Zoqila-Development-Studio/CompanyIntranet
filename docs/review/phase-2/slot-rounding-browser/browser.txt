@@ -1,0 +1,14 @@
+node-v22.12.0.exe : (node:23320) ExperimentalWarning: Type Stripping is an experimental feature and might change at 
+any time
+At line:3 char:1
++ & ../node-runtime/node-v22.12.0.exe --experimental-strip-types --env- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:23320) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS Admin Panel room policy saves outward rounding with legacy strict enforcement disabled
+PASS Keyboard preview shows both normalized boundaries, retains the draft, and writes no reservation
+PASS Failed save preserves off-grid work; retry reserves exactly the previewed interval
+PASS Rounding-induced conflict is visible in the actual form and preserves the confirmed reservation
+PASS Saved Dark Professional preview and keyboard focus remain readable on desktop and phone without document overflow

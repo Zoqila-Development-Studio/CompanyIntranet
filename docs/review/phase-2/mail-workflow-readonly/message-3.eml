@@ -1,0 +1,18 @@
+Date: Tue, 15 Dec 2026 08:01:46 +0000
+From: Portal <portal@example.invalid>
+Reply-To: Actor <actor@example.invalid>
+Message-ID: <RFWr2u5fJhJTDIENAb76ciTfWKLoUk52mJa1uRD8Q@88ac2e6c0d6f>
+X-Mailer: PHPMailer 7.5.0 (https://github.com/PHPMailer/PHPMailer)
+Auto-Submitted: auto-generated
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_f4ac2800d3e9e841d3345e78ccecd7b7"; charset=utf-8
+To: Owner <owner@example.invalid>, Admin <admin@example.invalid>
+Subject: Flatten Cc notification
+
+--=_f4ac2800d3e9e841d3345e78ccecd7b7
+Content-ID: <MRBS-6b20f3ea07346-847071f0@MRBS>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+
+Flattened recipients
+--=_f4ac2800d3e9e841d3345e78ccecd7b7--

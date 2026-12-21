@@ -1,0 +1,204 @@
+{
+  "commit": "933846c032f169a4f4d61c25d3bf4e0b72ccda86",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "run": "e5962725",
+  "marker": "GSe5962725",
+  "fullExpressApp": true,
+  "globalMiddlewareAndCapsUnchanged": true,
+  "checks": [
+    "Full application login creates persisted sessions and current groups",
+    "Unauthenticated,blank,oversized and unsupported search inputs reject",
+    "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+    "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+    "Creator name and email map persisted intranet accounts while type andowner IDs are not global content criteria",
+    "Fourteen source LIKE contracts execute through real authenticated Search",
+    "Mapped label case folds with accents distinct from plain collation and hides raw historical placeholder keys",
+    "Availability-only and ungranted editor have no content search oracle in every export",
+    "All exports project all secondary-filtered rows while ICS retains full primary query and raw current custom values",
+    "Default downloadable table headers map four source columns without changing JSON keys",
+    "Current persisted label rename affects only current choice matches and retains raw ICS",
+    "Cursor scan returns more than500 matching bookings without omission",
+    "Same JWT membership removal takes effect in me JSON direct URL and every export",
+    "Owner full-app booking creation and visible-range calendar remain functional",
+    "Persisted account deactivation invalidates unchanged JWT across all search formats"
+  ],
+  "failures": [],
+  "observations": [
+    {
+      "check": "Full application login creates persisted sessions and current groups",
+      "data": {
+        "actors": [
+          {
+            "id": "9365afee-1056-491d-81b6-d619952f1a67",
+            "role": "admin"
+          },
+          {
+            "id": "8303863a-fc02-4f17-9a89-9d9defa36a03",
+            "role": "user"
+          },
+          {
+            "id": "bafefb8f-3c42-44c1-8ca3-b10ab91fe2b4",
+            "role": "user"
+          },
+          {
+            "id": "7d7f5a56-db97-4366-9905-c28d57ca9a07",
+            "role": "user"
+          },
+          {
+            "id": "0f00a43b-c2fa-4a81-b0c3-12435e63e055",
+            "role": "editor"
+          },
+          {
+            "id": "aaa642b5-15ed-459c-b208-6125f7f435f9",
+            "role": "user"
+          }
+        ],
+        "identity": {
+          "db": "company_intranet_global_search_acceptance_v2_review",
+          "port": 3317,
+          "version": "12.2.2-MariaDB"
+        }
+      }
+    },
+    {
+      "check": "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+      "data": {
+        "matchingRows": 32,
+        "defaultColumns": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ]
+      }
+    },
+    {
+      "check": "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+      "data": [
+        {
+          "title": "GSe5962725NYCross",
+          "local_start": "2034-01-01T23:30:00.000-05:00",
+          "local_end": "2034-01-02T00:30:00.000-05:00"
+        },
+        {
+          "title": "GSe5962725ZACross",
+          "local_start": "2034-01-01T23:30:00.000+02:00",
+          "local_end": "2034-01-02T00:30:00.000+02:00"
+        }
+      ]
+    },
+    {
+      "check": "Fourteen source LIKE contracts execute through real authenticated Search",
+      "data": [
+        {
+          "value": "CAFÉ",
+          "term": "cafe",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFÉ",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFE",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "Straße",
+          "term": "strasse",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Straße",
+          "term": "STRASSE",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "SS",
+          "term": "ß",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe room",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe  room",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "100% booked",
+          "term": "%",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "ordinary",
+          "term": "%",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "A_B",
+          "term": "_",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "AXB",
+          "term": "_",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "C:\\room",
+          "term": "\\",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "C:/room",
+          "term": "\\",
+          "expectedSourceLike": false,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "check": "All exports project all secondary-filtered rows while ICS retains full primary query and raw current custom values",
+      "data": {
+        "primary": 32,
+        "secondary": 2,
+        "formats": [
+          "json",
+          "csv",
+          "xlsx",
+          "pdf",
+          "html",
+          "ical"
+        ]
+      }
+    },
+    {
+      "check": "Cursor scan returns more than500 matching bookings without omission",
+      "data": {
+        "rows": 510,
+        "uniqueIds": 510
+      }
+    }
+  ],
+  "requests": 116,
+  "minRateRemaining": 653
+}

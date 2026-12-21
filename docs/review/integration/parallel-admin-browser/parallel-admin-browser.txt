@@ -1,0 +1,16 @@
+(node:15564) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS Actual standard-user sign-in reaches Admin Panel Boardroom reports through explicit room management; report dates replace calendar Date and View
+PASS Individual availability plus current group details reveals the authorised private B report
+PASS An authorised old B response held across a room-scope change cannot repopulate the current A report
+PASS Same-JWT group removal and Refresh rooms clear already-rendered private data while room A retains Admin Panel access
+PASS Generating again after detail removal shows Busy and reserved times without hidden private content
+PASS Access-fingerprint change also discards an authorised pending response after same-session group removal
+PASS A failed report clears stale rows and the visible retry action obtains a fresh private-safe result
+PASS Keyboard Tab traverses native date segments into the next inclusive date control with a visible focus ring
+PASS Real Admin Panel summary totals use the inclusive single-day range and hidden detail remains Busy
+PASS Actual summary download honours UTF-16BE, separator and BOM and contains Busy instead of private detail
+PASS Combined company report renders on desktop and tablet without document overflow
+PASS Saved Dark Professional persists through a real page reload and retains readable report/date/focus controls on desktop and tablet
+PASS Editor role without explicit room grants cannot enter booking administration or mutate a room directly
+PASS General administrator news management and Boardroom category/report navigation coexist in the actual shared Admin Panel

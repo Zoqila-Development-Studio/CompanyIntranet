@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: calendar orientation belongs to the area, inherits on current rooms and remains administrator-only
+ok 1 - calendar orientation belongs to the area, inherits on current rooms and remains administrator-only
+  ---
+  duration_ms: 1055.7486
+  ...
+# Subtest: new-area orientation defaults preserve existing areas and explicit choices
+ok 2 - new-area orientation defaults preserve existing areas and explicit choices
+  ---
+  duration_ms: 534.1778
+  ...
+# Subtest: room descriptions and area/room contacts persist and remain visible only within current availability access
+ok 3 - room descriptions and area/room contacts persist and remain visible only within current availability access
+  ---
+  duration_ms: 1046.3414
+  ...
+# Subtest: area and room sort keys order the authorised lists before names, with stable ties
+ok 4 - area and room sort keys order the authorised lists before names, with stable ties
+  ---
+  duration_ms: 860.6962
+  ...
+# Subtest: omitted metadata survives updates; invalid contacts and oversized descriptions reject the complete change
+ok 5 - omitted metadata survives updates; invalid contacts and oversized descriptions reject the complete change
+  ---
+  duration_ms: 713.1973
+  ...
+# Subtest: MRBS metadata dry run validates and maps contacts/order/description and repeated apply retains source identity
+ok 6 - MRBS metadata dry run validates and maps contacts/order/description and repeated apply retains source identity
+  ---
+  duration_ms: 254.9651
+  ...
+# Subtest: root export envelopes reject omitted data and unexpected account/table fields
+ok 7 - root export envelopes reject omitted data and unexpected account/table fields
+  ---
+  duration_ms: 7.5404
+  ...
+# Subtest: repeating the additive metadata migration preserves existing rooms, contacts and recurring reservations
+ok 8 - repeating the additive metadata migration preserves existing rooms, contacts and recurring reservations
+  ---
+  duration_ms: 471.5099
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7666.9657

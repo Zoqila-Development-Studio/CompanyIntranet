@@ -1,0 +1,86 @@
+{
+  "testedCommit": "c1d139c1683ff5516a08e92a97e3e1d132a58b05",
+  "complete": true,
+  "passed": 17,
+  "groups": [
+    {
+      "name": "actual administrator clipboard contains exactly three persisted form-result organisers",
+      "passed": true
+    },
+    {
+      "name": "local search, hidden organiser column and second page preserve all-form-results email scope",
+      "passed": true
+    },
+    {
+      "name": "keyboard detail dialog returns focus and retains report page, filters, column order and sorting",
+      "passed": true
+    },
+    {
+      "name": "opening an old report row shows current server notes and newer revision feedback",
+      "passed": true
+    },
+    {
+      "name": "failed detail fetch clears old fields and explicit retry recovers",
+      "passed": true
+    },
+    {
+      "name": "older detail revision is rejected before fields render",
+      "passed": true
+    },
+    {
+      "name": "closing while an actual detail response is pending prevents late disclosure",
+      "passed": true
+    },
+    {
+      "name": "actual clipboard rejection displays retry and recovered copy uses native clipboard",
+      "passed": true
+    },
+    {
+      "name": "server form filter narrows recipients while table state survives copy",
+      "passed": true
+    },
+    {
+      "name": "editing the form while email refresh is pending aborts before clipboard write",
+      "passed": true
+    },
+    {
+      "name": "administrator demotion after report response prevents copying and clears stale records",
+      "passed": true
+    },
+    {
+      "name": "availability-only employee has Busy/time-only dialog and no organiser utility",
+      "passed": true
+    },
+    {
+      "name": "explicit room manager sees authorised details but never the administrator email utility",
+      "passed": true
+    },
+    {
+      "name": "direct grant revocation while a private response is held discards fields and retries as Busy",
+      "passed": true
+    },
+    {
+      "name": "named-period detail preserves area-local dates, labels and unit counts",
+      "passed": true
+    },
+    {
+      "name": "tablet detail fits the viewport and traps keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "saved dark theme and phone detail retain readable layout, focus and close controls",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "clipboardSuccessUsesNativeBrowser": true,
+  "clipboardFailureInjectedOnce": true,
+  "detailFailureAndStaleRevisionInjected": true,
+  "temporaryResponsesNotExported": true,
+  "contextsClosed": true
+}

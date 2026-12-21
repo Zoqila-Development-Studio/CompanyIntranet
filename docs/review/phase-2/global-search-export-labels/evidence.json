@@ -1,0 +1,15 @@
+{
+  ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "backend-all-booking.txt": "318feef41444b80c1d0f51323345da971e0a0ec8832cfb1982f242d6dd35f157",
+  "backend-auth.txt": "b341d105cc1609fbd93941c009bd257d9b2a30d150f10896713e457549d7e51f",
+  "backend-manifest.json": "a0d6690d258ea5e3b7b339b5ef929a1c9383fc7fd2ba00515344a1a73e8cfbfa",
+  "backend-models.txt": "aafd817ef1ea7d4a1d0127d8e5fc7b26a5813b8d4c480c1aca2ad26e0c0c62cb",
+  "backend-search-focused.txt": "6205f8da675b1f7529b50ac1565f1e72b8a48f53f1f9233e0520fc54202f51b7",
+  "frontend-models.txt": "53d454d59c4ff63e9fae155612f419ec26213583f2b59350c18cfc2a8860c76c",
+  "frontend-report-core.txt": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c",
+  "frontend-results.json": "bb2a4b7faa1981a3ef1e1fc53066624672ddf3eab2d6bf461764a9435bf0c3f4",
+  "frontend-typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "README.md": "3b7f0f460faf38f5ed31ecb66221cf7acc036bd365f063117bd5299a0661c9a5",
+  "reproduce-backend.py": "2c7a87831ec1d1ffa54ffb5d15a7ef7a150b00b9dac799710a8d61f0e24d65df",
+  "reproduce-models.py": "027a37d930090a83e6881d2082a83ba466d13ccb3599f5962370f0ad6c551297"
+}

@@ -1,0 +1,128 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "sourceMethod": "DB_mysql::syntax_caseless_contains (actual extracted unmodified method)",
+  "sourceFileSha256": "58474d6867ffe43a48938d6a63c914d067b4693ba95ec24f135767b390209968",
+  "collations": {
+    "server_collation": "utf8mb4_uca1400_ai_ci",
+    "db_collation": "utf8mb4_unicode_ci",
+    "connection_collation": "utf8mb4_unicode_ci",
+    "sql_mode": "IGNORE_SPACE,STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
+  },
+  "columns": [
+    {
+      "COLUMN_NAME": "create_by",
+      "COLLATION_NAME": "utf8mb4_unicode_ci"
+    },
+    {
+      "COLUMN_NAME": "name",
+      "COLLATION_NAME": "utf8mb4_unicode_ci"
+    },
+    {
+      "COLUMN_NAME": "description",
+      "COLLATION_NAME": "utf8mb4_unicode_ci"
+    }
+  ],
+  "results": [
+    {
+      "value": "CAFÉ",
+      "query": "cafe",
+      "sourceEscapedPattern": "%cafe%",
+      "sourceLiteralSelectMatch": true,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "CAFÉ",
+      "query": "café",
+      "sourceEscapedPattern": "%café%",
+      "sourceLiteralSelectMatch": true,
+      "nativeJsLowerIncludes": true
+    },
+    {
+      "value": "CAFE",
+      "query": "café",
+      "sourceEscapedPattern": "%café%",
+      "sourceLiteralSelectMatch": true,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "Straße",
+      "query": "strasse",
+      "sourceEscapedPattern": "%strasse%",
+      "sourceLiteralSelectMatch": false,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "Straße",
+      "query": "STRASSE",
+      "sourceEscapedPattern": "%STRASSE%",
+      "sourceLiteralSelectMatch": false,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "SS",
+      "query": "ß",
+      "sourceEscapedPattern": "%ß%",
+      "sourceLiteralSelectMatch": false,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "Cafe  room",
+      "query": "cafe room",
+      "sourceEscapedPattern": "%cafe room%",
+      "sourceLiteralSelectMatch": false,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "Cafe  room",
+      "query": "cafe  room",
+      "sourceEscapedPattern": "%cafe  room%",
+      "sourceLiteralSelectMatch": true,
+      "nativeJsLowerIncludes": true
+    },
+    {
+      "value": "100% booked",
+      "query": "%",
+      "sourceEscapedPattern": "%\\%%",
+      "sourceLiteralSelectMatch": true,
+      "nativeJsLowerIncludes": true
+    },
+    {
+      "value": "ordinary",
+      "query": "%",
+      "sourceEscapedPattern": "%\\%%",
+      "sourceLiteralSelectMatch": false,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "A_B",
+      "query": "_",
+      "sourceEscapedPattern": "%\\_%",
+      "sourceLiteralSelectMatch": true,
+      "nativeJsLowerIncludes": true
+    },
+    {
+      "value": "AXB",
+      "query": "_",
+      "sourceEscapedPattern": "%\\_%",
+      "sourceLiteralSelectMatch": false,
+      "nativeJsLowerIncludes": false
+    },
+    {
+      "value": "C:\\room",
+      "query": "\\",
+      "sourceEscapedPattern": "%\\\\%",
+      "sourceLiteralSelectMatch": true,
+      "nativeJsLowerIncludes": true
+    },
+    {
+      "value": "C:/room",
+      "query": "\\",
+      "sourceEscapedPattern": "%\\\\%",
+      "sourceLiteralSelectMatch": false,
+      "nativeJsLowerIncludes": false
+    }
+  ],
+  "scope": "Pure SELECT literal comparisons under actual entry text-column collation; no fixture booking insertion or end-to-end accent query claim",
+  "choiceLabels": "Separate mb_strtolower/mb_strpos policy: case-folded labels without SQL accent collation",
+  "sourceWrites": 0
+}

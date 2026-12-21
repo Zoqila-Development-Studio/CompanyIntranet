@@ -1,0 +1,86 @@
+[
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "iteration": 1,
+    "blank": false,
+    "consoleErrors": 0
+  },
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "iteration": 2,
+    "blank": false,
+    "consoleErrors": 0,
+    "reviewScreenshot": "period-remap-1440-playwright.png"
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "iteration": 1,
+    "blank": false,
+    "consoleErrors": 0
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "iteration": 2,
+    "blank": false,
+    "consoleErrors": 0,
+    "reviewScreenshot": "period-remap-1440-puppeteer.png"
+  },
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "iteration": 1,
+    "blank": false,
+    "consoleErrors": 0
+  },
+  {
+    "engine": "playwright",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "iteration": 2,
+    "blank": false,
+    "consoleErrors": 0,
+    "reviewScreenshot": "period-remap-820-playwright.png"
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "iteration": 1,
+    "blank": false,
+    "consoleErrors": 0
+  },
+  {
+    "engine": "puppeteer",
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "iteration": 2,
+    "blank": false,
+    "consoleErrors": 0,
+    "reviewScreenshot": "period-remap-820-puppeteer.png"
+  }
+]

@@ -1,0 +1,382 @@
+{
+  "pin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "workflowGroups": 22,
+  "sourceRuntimeFilesVerified": 2095,
+  "files": [
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/README.md",
+      "bytes": 12345,
+      "sha256": "7c11e3770b65cdc718f4ef8e22213ea8143cc949d6c7ed4b4cbad29e62abc519"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/cleanup.json",
+      "bytes": 805,
+      "sha256": "d57b6d72dcee2c7d0d07d2b3ed3310ce4443945a50e593bd0e64c1034bc189fb"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/cleanup.log",
+      "bytes": 198,
+      "sha256": "5bea1fdf39cc01d3e726e77608d640179c1d959e76b003c2e8271cb69bfea9a6"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/copy-repeat-final.log",
+      "bytes": 384,
+      "sha256": "0601f27bbf488f7277b1c7d9b38c8486cb714bf2265ba68a98ca9176da9804a3"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/copy-repeat-preliminary.log",
+      "bytes": 3468,
+      "sha256": "8c6782782fba07fd57b8534c71958dc2a206c0a906f1c6608b8fb535166f5e0a"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/copy-repeat-radio-preliminary.log",
+      "bytes": 5132,
+      "sha256": "12609e68dc32a0bb07536658de381a7d9bdbadb21060a247d76cdbe23ed54e04"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/copy-repeat-results.json",
+      "bytes": 20731,
+      "sha256": "d94c83bd3a2d74b5ea63c9deeb69ea8d8722d8ee090e47835a84227c1bd748fb"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/database-readback.json",
+      "bytes": 14318,
+      "sha256": "996a16f52bf0d9649357333b21f4fa81baaa9f39a0eefbe2bb79a6e1fe53026d"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/execution.json",
+      "bytes": 643,
+      "sha256": "09a356a4915a53732f616a2ef62f9d2758876fa55218708007c23e60a8d40f18"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/fixture-source-map.json",
+      "bytes": 4777,
+      "sha256": "dfccf0d597834efb15142a73cd8da6a263f4035664c4479acdee2722fa792bc2"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/harness-findings.json",
+      "bytes": 1174,
+      "sha256": "1f9d35da7e12992dea8e9eb2d40013df21774ec1ed146631fd6d1658f65ea8f3"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/http-events.json",
+      "bytes": 55079,
+      "sha256": "6377daddde0202e45f5bb34519c514f0ab4dc7be786331100968ef51393c64e8"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/ownership-results.json",
+      "bytes": 14275,
+      "sha256": "ea769f77dece202c660b146694d2ae4cca46ba5df8d7875f878b893b82b3d347"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/ownership-resumed.log",
+      "bytes": 524,
+      "sha256": "198cfe9df95c50a72b3a16505362bdcf9d54446bbefc63aea3596af7bba39a74"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/preliminary-on-behalf/http-events.json",
+      "bytes": 3008,
+      "sha256": "9644e03a6d26353d68ac2dfd8bb567b73b818d4446ff2abe59b74fa328a29c7d"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/preliminary-on-behalf/responses/01-admin-on-behalf-form.html",
+      "bytes": 18575,
+      "sha256": "b7052334a10e6794697eb8b8990103c7e2f67277992125bda31dfeb88a0e3c39"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/preliminary-on-behalf/responses/02-admin-on-behalf.html",
+      "bytes": 23310,
+      "sha256": "645b9c4c4c960b9534486d80e93c64c91730e271b92da3172629d22a2c02dfc1"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/preliminary-runners/copy-repeat-preliminary-runner.py",
+      "bytes": 10871,
+      "sha256": "5af0a286f140149b110f8997c8c0b871ea3fd2637c0b73e7461b2f26e9929b06"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/preliminary-runners/copy-repeat-radio-preliminary-runner.py",
+      "bytes": 11508,
+      "sha256": "5bb6ca3459bbbb6ee7eaa162e090f545c6d0858db195f542253ab1f749ae002d"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/cleanup.cjs",
+      "bytes": 4336,
+      "sha256": "83df9b34331251c57e5c32062fb9d0fb17b2687ba7da8634e591e3dd79c9cbbb"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/common.py",
+      "bytes": 4812,
+      "sha256": "3b96ca1f999f2ee4d2fd9ca4de9e452026db59351f46896be78f009b7157141d"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/copy_repeat.py",
+      "bytes": 11778,
+      "sha256": "c4a7c2a0a8da15992a0b8222334daf26c0d435c4f9e2570bdef6a983c4b6c6bf"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/db.cjs",
+      "bytes": 1527,
+      "sha256": "53e49668e862aa90047798ab67bb37a33da03abe4a84716c098e8a3efb34f031"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/ownership.py",
+      "bytes": 5895,
+      "sha256": "45f3a8f60bd7f30ca2177bfc38b1c29bb6fe1d313687bd4eb4e50524f5fa79ae"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/serve.py",
+      "bytes": 711,
+      "sha256": "a3cefe07e1e20187f6100349507fd75e6c2be8ac4452ad9f5bd8d6ddd3444840"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/setup.cjs",
+      "bytes": 6293,
+      "sha256": "0ce908bd305ac15146dac4ff582abc7106537f7e71f863233b18471d658c8362"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/reproduce/verify-evidence.cjs",
+      "bytes": 780,
+      "sha256": "ec2c43b5161d0fb48ef60116229d4f9b0faf01cd646dfafecb311a7e5a7d39af"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/01-admin-on-behalf-form.html",
+      "bytes": 18575,
+      "sha256": "570df40a0b18c581925fa983b9ea4a2203cffff3dc912fedc5fc9e28889df0d8"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/02-admin-on-behalf.html",
+      "bytes": 23677,
+      "sha256": "27cef4e52ae9c3de2020eb44acaaa733eb542052467ddbe199ff6297cba2174e"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/03-ordinary-owner-forgery-form.html",
+      "bytes": 16729,
+      "sha256": "00874778efcb0afc4e43a58167e427da48e04fd0a27e5bc082954b3370d94cca"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/04-ordinary-owner-forgery.html",
+      "bytes": 23526,
+      "sha256": "d6233e1fa3b833cbd9b9725c77136b1c8b42bf7cff9d0914cc76ac2a5e33323e"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/05-self-only-new-form.html",
+      "bytes": 18520,
+      "sha256": "6f844328bcc51b3b3171690fe66e941f170f6e52ea04a5520eba705b1f1cfb08"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/06-self-only-new.html",
+      "bytes": 23305,
+      "sha256": "cf845ff4ed7900ca16865e47b85991c24254e33359db2b5f56311a29cb126eaa"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/07-self-only-existing-form.html",
+      "bytes": 15160,
+      "sha256": "aab9e421b569b0a5d6abd09ec2df927c4db6111a000feb9971fbbf0765f93a50"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/08-self-only-existing-retained.html",
+      "bytes": 23677,
+      "sha256": "d7960bcffd19aa2dcf09f288bb1fe8419b5dff042f4bc455d79be159e4c77814"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/09-self-only-existing-transfer.html",
+      "bytes": 23680,
+      "sha256": "fff01fbf88d3bcb9e5861cdfffadc6f008064daa4d6ca665c17a894a35c741fc"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/10-ajax-omitted-creator-retained.html",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/11-ajax-omitted-creator-retained.html",
+      "bytes": 15677,
+      "sha256": "b24d2ab18582f060fb155730e576561f7e2955ed7d07b8fbfaa7fdaad27f7388"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/12-admin-unmatched-owner-string-form.html",
+      "bytes": 18667,
+      "sha256": "35e67ab7c59a5f8dd3855d2b9061f6dd754d7a7749c0c130b2a730b558127ee4"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/13-admin-unmatched-owner-string.html",
+      "bytes": 23321,
+      "sha256": "83d2101e8620ee4ded0b84af25d218f53f59be095ba3abcc47cefcd60e4a7ac7"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/14-quota-first-target-form.html",
+      "bytes": 18657,
+      "sha256": "7196f867add05cf4dce9c2d1356649d59320403d75ccfdb682658d829f7abdf5"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/15-quota-first-target.html",
+      "bytes": 23315,
+      "sha256": "8342653b2ebec25de739e91b3e6417b105d8806b24d1f39c01ed48026c5c098f"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/16-quota-same-target-rejected-form.html",
+      "bytes": 18658,
+      "sha256": "cd25bc054fd0f2994edd2253c99ed8ddf31ab460e7e38de5a21d4b3e5a1aa34f"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/17-quota-same-target-rejected.html",
+      "bytes": 8005,
+      "sha256": "e9a46c0aabcf09ab3966dd50014fbc5258d2cd7906590de6589f19bda89c7be6"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/18-quota-other-target-allowed-form.html",
+      "bytes": 18589,
+      "sha256": "c37b65dd489aad1d19e251c2778ffe4533ac43d98e64314ba5c76f424e47f932"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/19-quota-other-target-allowed.html",
+      "bytes": 23248,
+      "sha256": "9e661b8e71d43ed1d34ddeb777875dddd134b00c4cd4ab3975f073bb408288bf"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/20-quota-admin-policy-bypass-form.html",
+      "bytes": 18658,
+      "sha256": "fd8bff17d68294a50b8b3bbc2f1d16713ba523c2ab76671a28829e0635749c4c"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/21-quota-admin-policy-bypass.html",
+      "bytes": 23180,
+      "sha256": "4c1c2d66dc022668ef942521943e2e0cc1e9ee049e8bb2d125dcf59d6d4ebab6"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/22-private-source-create.html",
+      "bytes": 23583,
+      "sha256": "43d06fb82cc9c5905c63cee9f858e19d0388d4777316c37b6a77f9e82a9c5cf4"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/23-private-view-buttons.html",
+      "bytes": 7050,
+      "sha256": "4c720f56d7c9586058be641b2727ef657743f22cc9ac519b73e05ab1f46dbc41"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/24-private-copy-template.html",
+      "bytes": 13036,
+      "sha256": "b6ed0e08bcb3d7ea23b108af8af78f06481a536d9a2b7f9c935ab917b3fb4c7f"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/25-private-safe-copy-created.html",
+      "bytes": 23193,
+      "sha256": "8d968ba428b0026bccf73d7ade54e5c5f12243b09526d8ea68d2eb43e57df712"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/26-public-source-create.html",
+      "bytes": 23214,
+      "sha256": "89d2b1a991d711cf8c1c95ab7cd82d8df7e5dbda1ac493fbec8809029fbc8147"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/27-restricted-copy-buttons.html",
+      "bytes": 7270,
+      "sha256": "61a3bf280164fae4c7adf583f8d0da0ef937f5c1d5f9b1c1d741a20d32d09701"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/28-restricted-direct-copy-template.html",
+      "bytes": 13084,
+      "sha256": "488e255f6b749d208d1057804b732f7e2c8869e82b428fa62b4bd9c2b2e0806c"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/29-restricted-direct-copy-created.html",
+      "bytes": 23219,
+      "sha256": "f091b1c96e3f9bc8ff9f7754ba06a3916a9adc803d193e897a12cc10ec269aa9"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/30-inactive-source-view.html",
+      "bytes": 7782,
+      "sha256": "1eed0b495cd8b92c6f2a3c3aabcce48966e9b1ec16512e31e450096c9eebfe8b"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/31-inactive-source-copy-template.html",
+      "bytes": 12995,
+      "sha256": "b9743e4e6769877c22891a7423aa27eeb2646e278440172d602471eb4eb7817d"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/32-inactive-source-copy-created.html",
+      "bytes": 18716,
+      "sha256": "17c13fd977bf7dec23e7510163af5d0462f5ce9e4e23c4cfd0fd7881b2aa5ecd"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/33-three-daily-source-create.html",
+      "bytes": 23228,
+      "sha256": "d1c2bc576adb77719e2ce91deda62c42ac629b636653d9ea48fe562ce971af6c"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/34-source-occurrence-edited.html",
+      "bytes": 23151,
+      "sha256": "ff7fd38c9be544d4e8d7c190d1960b92c6975af04c8ed1163bac5455cbd5dd07"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/35-single-occurrence-copy-template.html",
+      "bytes": 13085,
+      "sha256": "54040fb7d8c31c98b7157a0deb567513a2fe0877ed0ec225c6e06004e41168b3"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/36-single-occurrence-copy-created.html",
+      "bytes": 23140,
+      "sha256": "504e129aa6b2a78eed5956f0af527f0b39ac3e69a91f536876652e844734041c"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/37-whole-series-copy-template.html",
+      "bytes": 16892,
+      "sha256": "7b40bc878ce3231bc9fa3ebb8d9db16afbfcde9b2ad36e6a47f9e20d91e1be4c"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/38-whole-series-copy-created.html",
+      "bytes": 23588,
+      "sha256": "633fa26c69e7685b5b4512076e313b0d36b69489e9c6e065dbec0d12019a144f"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/39-restricted-repeat-copy-buttons.html",
+      "bytes": 8448,
+      "sha256": "74de4ea2f65b559e4bcb6b1e758089f1f183e6262788f459a8a0c3d5e9459cf2"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/40-restricted-repeat-direct-template.html",
+      "bytes": 14005,
+      "sha256": "0aa3ce4ac65f268e75d4b2d1fef6d24807a7a4bdd23ef04267489396f4581aff"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/41-restricted-repeat-copy-buttons.html",
+      "bytes": 8323,
+      "sha256": "60a3968d65bdbe5d81f8de23030e40db2a6e1b5b7f72339cf8bb4790280c4108"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/42-restricted-repeat-direct-template.html",
+      "bytes": 14005,
+      "sha256": "0aa3ce4ac65f268e75d4b2d1fef6d24807a7a4bdd23ef04267489396f4581aff"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/43-restricted-repeat-direct-rejected.html",
+      "bytes": 5687,
+      "sha256": "f9fcff825e8c2e51a21346078da215f6eaa74a38c127531376027657e4b9996f"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/44-sentinel-four-ordinary-rejected.html",
+      "bytes": 7470,
+      "sha256": "a231de2648b2951ff4dcdd40fea3751e9fc83b43ce9b29dcf332879cda42cd3e"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/responses/45-sentinel-admin-preview.html",
+      "bytes": 125,
+      "sha256": "9138c1ac45e24de115a54653110252dc7f7e8a8bb6973d33ee5106e494326732"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/setup.json",
+      "bytes": 1255,
+      "sha256": "9045ee67782bddd904263595abd334c0cd2a20e072f4c57f6fecc96ea28a1ecf"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/source-files.json",
+      "bytes": 300374,
+      "sha256": "503ce0d6ec2cb065d396408c5eb1e602874d00e88b840855e4cb9cdde164faf4"
+    }
+  ]
+}

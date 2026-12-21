@@ -57,7 +57,7 @@ router.post('/login', [
     const token = jwt.sign(
       { userId: user.id, email: user.email, role: user.role },
       JWT_SECRET,
-      { expiresIn }
+      { expiresIn, jwtid: uuidv4() }
     );
 
     // Update last login

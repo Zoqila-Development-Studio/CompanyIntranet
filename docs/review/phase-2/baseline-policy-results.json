@@ -1,0 +1,15 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated Docker reference, synthetic data only",
+  "checks": [
+    "Ordinary user reserves 23:00 to 05:00 within one overnight operating day (last slot 05:30, close 06:00)",
+    "A 23:30 last slot permits a reservation ending at next midnight",
+    "Negative create/delete notice plus zero maximum delete notice permits a completed recent-past reservation and deletion; maximum is measured to end by default"
+  ],
+  "nativeEvidence": [
+    "backend/test/policy.test.js",
+    "docs/review/phase-2/policy-browser-results.json"
+  ],
+  "remaining": "Operating-day grouping in native calendar views still needs comparison for overnight areas. Native cancellation preserves history instead of physically deleting it as requested.",
+  "productionWrites": 0
+}

@@ -1,0 +1,802 @@
+{
+  "scope": "Harness expected reserved run first on every day; overnight fixture actually reserves last slot. Correct to any reserved run; unchanged source/native.",
+  "partial": {
+    "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+    "checks": [
+      "Clock four week: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction",
+      "Clock four month: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction",
+      "Clock single week: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction",
+      "Clock single month: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction",
+      "Period three week: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction",
+      "Period three month: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction",
+      "Period single week: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction",
+      "Period single month: room/date occupancy, normal scheduling runs, hidden days, repeated labels, room-view retention, exact cell destination, private redaction"
+    ],
+    "count": 8,
+    "responses": [
+      {
+        "area": 1,
+        "name": "Clock four",
+        "view": "week",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11"
+        ],
+        "mondayCells": [
+          {
+            "room": 1,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=1&room=1&view=day",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              },
+              {
+                "units": 3,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 2,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=1&room=2&view=day",
+            "runs": [
+              {
+                "units": 4,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": [
+          [
+            [
+              1893996000,
+              1894003200
+            ],
+            [
+              1894082400,
+              1894089600
+            ],
+            [
+              1894168800,
+              1894176000
+            ],
+            [
+              1894255200,
+              1894262400
+            ],
+            [
+              1894341600,
+              1894348800
+            ]
+          ]
+        ]
+      },
+      {
+        "area": 1,
+        "name": "Clock four",
+        "view": "month",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-01",
+          "2030-01-02",
+          "2030-01-03",
+          "2030-01-04",
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11",
+          "2030-01-14",
+          "2030-01-15",
+          "2030-01-16",
+          "2030-01-17",
+          "2030-01-18",
+          "2030-01-21",
+          "2030-01-22",
+          "2030-01-23",
+          "2030-01-24",
+          "2030-01-25",
+          "2030-01-28",
+          "2030-01-29",
+          "2030-01-30",
+          "2030-01-31"
+        ],
+        "mondayCells": [
+          {
+            "room": 1,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=1&room=1&view=day",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              },
+              {
+                "units": 3,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 2,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=1&room=2&view=day",
+            "runs": [
+              {
+                "units": 4,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": [
+          [
+            [
+              1893477600,
+              1893484800
+            ],
+            [
+              1893564000,
+              1893571200
+            ],
+            [
+              1893650400,
+              1893657600
+            ],
+            [
+              1893736800,
+              1893744000
+            ],
+            [
+              1893996000,
+              1894003200
+            ],
+            [
+              1894082400,
+              1894089600
+            ],
+            [
+              1894168800,
+              1894176000
+            ],
+            [
+              1894255200,
+              1894262400
+            ],
+            [
+              1894341600,
+              1894348800
+            ],
+            [
+              1894600800,
+              1894608000
+            ],
+            [
+              1894687200,
+              1894694400
+            ],
+            [
+              1894773600,
+              1894780800
+            ],
+            [
+              1894860000,
+              1894867200
+            ],
+            [
+              1894946400,
+              1894953600
+            ],
+            [
+              1895205600,
+              1895212800
+            ],
+            [
+              1895292000,
+              1895299200
+            ],
+            [
+              1895378400,
+              1895385600
+            ],
+            [
+              1895464800,
+              1895472000
+            ],
+            [
+              1895551200,
+              1895558400
+            ],
+            [
+              1895810400,
+              1895817600
+            ],
+            [
+              1895896800,
+              1895904000
+            ],
+            [
+              1895983200,
+              1895990400
+            ],
+            [
+              1896069600,
+              1896076800
+            ]
+          ]
+        ]
+      },
+      {
+        "area": 2,
+        "name": "Clock single",
+        "view": "week",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11"
+        ],
+        "mondayCells": [
+          {
+            "room": 3,
+            "date": "2030-01-07",
+            "href": "view_entry.php?view_all=1&page_date=2030-01-07&area=2&room=3&view=week&id=2",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 4,
+            "date": "2030-01-07",
+            "href": "edit_entry.php?view_all=1&page_date=2030-01-07&area=2&room=4&view=week",
+            "runs": [
+              {
+                "units": 1,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": [
+          [
+            [
+              1893996000,
+              1894003200
+            ],
+            [
+              1894082400,
+              1894089600
+            ],
+            [
+              1894168800,
+              1894176000
+            ],
+            [
+              1894255200,
+              1894262400
+            ],
+            [
+              1894341600,
+              1894348800
+            ]
+          ]
+        ]
+      },
+      {
+        "area": 2,
+        "name": "Clock single",
+        "view": "month",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-01",
+          "2030-01-02",
+          "2030-01-03",
+          "2030-01-04",
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11",
+          "2030-01-14",
+          "2030-01-15",
+          "2030-01-16",
+          "2030-01-17",
+          "2030-01-18",
+          "2030-01-21",
+          "2030-01-22",
+          "2030-01-23",
+          "2030-01-24",
+          "2030-01-25",
+          "2030-01-28",
+          "2030-01-29",
+          "2030-01-30",
+          "2030-01-31"
+        ],
+        "mondayCells": [
+          {
+            "room": 3,
+            "date": "2030-01-07",
+            "href": "view_entry.php?view_all=1&page_date=2030-01-07&area=2&room=3&view=month&id=2",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 4,
+            "date": "2030-01-07",
+            "href": "edit_entry.php?view_all=1&page_date=2030-01-07&area=2&room=4&view=month",
+            "runs": [
+              {
+                "units": 1,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": [
+          [
+            [
+              1893477600,
+              1893484800
+            ],
+            [
+              1893564000,
+              1893571200
+            ],
+            [
+              1893650400,
+              1893657600
+            ],
+            [
+              1893736800,
+              1893744000
+            ],
+            [
+              1893996000,
+              1894003200
+            ],
+            [
+              1894082400,
+              1894089600
+            ],
+            [
+              1894168800,
+              1894176000
+            ],
+            [
+              1894255200,
+              1894262400
+            ],
+            [
+              1894341600,
+              1894348800
+            ],
+            [
+              1894600800,
+              1894608000
+            ],
+            [
+              1894687200,
+              1894694400
+            ],
+            [
+              1894773600,
+              1894780800
+            ],
+            [
+              1894860000,
+              1894867200
+            ],
+            [
+              1894946400,
+              1894953600
+            ],
+            [
+              1895205600,
+              1895212800
+            ],
+            [
+              1895292000,
+              1895299200
+            ],
+            [
+              1895378400,
+              1895385600
+            ],
+            [
+              1895464800,
+              1895472000
+            ],
+            [
+              1895551200,
+              1895558400
+            ],
+            [
+              1895810400,
+              1895817600
+            ],
+            [
+              1895896800,
+              1895904000
+            ],
+            [
+              1895983200,
+              1895990400
+            ],
+            [
+              1896069600,
+              1896076800
+            ]
+          ]
+        ]
+      },
+      {
+        "area": 3,
+        "name": "Period three",
+        "view": "week",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11"
+        ],
+        "mondayCells": [
+          {
+            "room": 5,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=3&room=5&view=day",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              },
+              {
+                "units": 2,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 6,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=3&room=6&view=day",
+            "runs": [
+              {
+                "units": 3,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": null
+      },
+      {
+        "area": 3,
+        "name": "Period three",
+        "view": "month",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-01",
+          "2030-01-02",
+          "2030-01-03",
+          "2030-01-04",
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11",
+          "2030-01-14",
+          "2030-01-15",
+          "2030-01-16",
+          "2030-01-17",
+          "2030-01-18",
+          "2030-01-21",
+          "2030-01-22",
+          "2030-01-23",
+          "2030-01-24",
+          "2030-01-25",
+          "2030-01-28",
+          "2030-01-29",
+          "2030-01-30",
+          "2030-01-31"
+        ],
+        "mondayCells": [
+          {
+            "room": 5,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=3&room=5&view=day",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              },
+              {
+                "units": 2,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 6,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=3&room=6&view=day",
+            "runs": [
+              {
+                "units": 3,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": null
+      },
+      {
+        "area": 4,
+        "name": "Period single",
+        "view": "week",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11"
+        ],
+        "mondayCells": [
+          {
+            "room": 7,
+            "date": "2030-01-07",
+            "href": "view_entry.php?view_all=1&page_date=2030-01-07&area=4&room=7&view=week&id=4",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 8,
+            "date": "2030-01-07",
+            "href": "edit_entry.php?view_all=1&page_date=2030-01-07&area=4&room=8&view=week",
+            "runs": [
+              {
+                "units": 1,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": null
+      },
+      {
+        "area": 4,
+        "name": "Period single",
+        "view": "month",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-01",
+          "2030-01-02",
+          "2030-01-03",
+          "2030-01-04",
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11",
+          "2030-01-14",
+          "2030-01-15",
+          "2030-01-16",
+          "2030-01-17",
+          "2030-01-18",
+          "2030-01-21",
+          "2030-01-22",
+          "2030-01-23",
+          "2030-01-24",
+          "2030-01-25",
+          "2030-01-28",
+          "2030-01-29",
+          "2030-01-30",
+          "2030-01-31"
+        ],
+        "mondayCells": [
+          {
+            "room": 7,
+            "date": "2030-01-07",
+            "href": "view_entry.php?view_all=1&page_date=2030-01-07&area=4&room=7&view=month&id=4",
+            "runs": [
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 8,
+            "date": "2030-01-07",
+            "href": "edit_entry.php?view_all=1&page_date=2030-01-07&area=4&room=8&view=month",
+            "runs": [
+              {
+                "units": 1,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": null
+      },
+      {
+        "area": 5,
+        "name": "Overnight four",
+        "view": "week",
+        "forcedDay": false,
+        "role": "viewer",
+        "dates": [
+          "2030-01-07",
+          "2030-01-08",
+          "2030-01-09",
+          "2030-01-10",
+          "2030-01-11"
+        ],
+        "mondayCells": [
+          {
+            "room": 9,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=5&room=9&view=day",
+            "runs": [
+              {
+                "units": 3,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              },
+              {
+                "units": 1,
+                "text": "[Private]",
+                "classes": [
+                  "I",
+                  "private"
+                ]
+              }
+            ]
+          },
+          {
+            "room": 10,
+            "date": "2030-01-07",
+            "href": "index.php?view_all=1&page_date=2030-01-07&area=5&room=10&view=day",
+            "runs": [
+              {
+                "units": 4,
+                "text": "",
+                "classes": [
+                  "free"
+                ]
+              }
+            ]
+          }
+        ],
+        "timelineSlots": [
+          [
+            [
+              1894046400,
+              1894060800
+            ],
+            [
+              1894132800,
+              1894147200
+            ],
+            [
+              1894219200,
+              1894233600
+            ],
+            [
+              1894305600,
+              1894320000
+            ],
+            [
+              1894392000,
+              1894406400
+            ]
+          ]
+        ]
+      }
+    ],
+    "configRestored": true,
+    "productModified": false,
+    "productionRequests": 0
+  }
+}

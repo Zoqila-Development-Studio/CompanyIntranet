@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "S01 discoverable dedicated Search requires keyword, optional From starts blank and empty submit sends no request",
+    "S03/S06/S10 global unbounded Search returns33 authorised rows across7rooms including inactive history, defaults four labelled columns/titleasc/25 and excludes private detail oracle",
+    "S10/S11 secondary creator filter selects16,10/page and time sorting uses chronological values",
+    "S11 CSV downloads all16 filtered rows across pages with source-friendly headings",
+    "S11 Excel and PDF exports return complete filtered files with expected format/header"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "minRemaining": 781
+}

@@ -1,0 +1,14 @@
+{
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "engines": {
+    "playwright": 2,
+    "puppeteer": 2
+  },
+  "blankPages": 0,
+  "pageOrConsoleErrors": [],
+  "inspection": "Desktop/tablet viewport captures, both repeated engines, and narrow-screen keyboard review inspected. Loop camera clips the long synthetic background register to the viewport while the modal is open. Independent workflow screenshots use normal viewport captures.",
+  "earlierRuns": "One repeated loop reached the unchanged 1000-request local API window and returned 429 before CORS headers. Restarted only the owned isolated review API, then repeated both engines successfully. No production rate policy was changed."
+}

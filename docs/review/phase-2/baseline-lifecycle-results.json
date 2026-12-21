@@ -1,0 +1,15 @@
+{
+  "upstreamCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "environment": "Isolated Docker reference fixture; no production writes",
+  "checks": [
+    "Moving a room into an area that already contains its name is rejected",
+    "A cross-timezone area move preserves existing reservation IDs, repeat IDs and Unix instants",
+    "An area containing a room cannot be deleted",
+    "Confirmed the source room-deletion history purge; recorded the required retention-safe native equivalent",
+    "Empty rooms and areas can be deleted through authenticated administrator forms"
+  ],
+  "observations": {
+    "historyDeletion": "Pinned MRBS deletes all entries and repeats when deleting a room. Native deliberately rejects any historical/nonempty room deletion and offers deactivation to meet the intranet retention requirement."
+  },
+  "gate": "Only these lifecycle cases compared. Wider metadata/role/policy parity remains open."
+}

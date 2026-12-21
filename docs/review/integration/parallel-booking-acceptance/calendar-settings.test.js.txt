@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: calendar defaults are explicit and settings require administrators with atomic revision/audit checks
+ok 1 - calendar defaults are explicit and settings require administrators with atomic revision/audit checks
+  ---
+  duration_ms: 2302.5991
+  ...
+# Subtest: restricted defaults and remembered choices resolve current group membership without exposing revoked identifiers
+ok 2 - restricted defaults and remembered choices resolve current group membership without exposing revoked identifiers
+  ---
+  duration_ms: 156.7329
+  ...
+# Subtest: calendar selections are owner-scoped for employees and administrators and survive independent sessions
+ok 3 - calendar selections are owner-scoped for employees and administrators and survive independent sessions
+  ---
+  duration_ms: 137.5299
+  ...
+# Subtest: invalid settings and selections preserve all persisted configuration and audit data
+ok 4 - invalid settings and selections preserve all persisted configuration and audit data
+  ---
+  duration_ms: 142.1506
+  ...
+# Subtest: malformed data written through legacy preferences is ignored before querying room identifiers
+ok 5 - malformed data written through legacy preferences is ignored before querying room identifiers
+  ---
+  duration_ms: 80.4066
+  ...
+# Subtest: disabled remembering prevents reads/writes while reset only clears the authenticated user
+ok 6 - disabled remembering prevents reads/writes while reset only clears the authenticated user
+  ---
+  duration_ms: 114.3703
+  ...
+# Subtest: global period duration and new-area policy defaults are validated, revision checked and admin-only
+ok 7 - global period duration and new-area policy defaults are validated, revision checked and admin-only
+  ---
+  duration_ms: 200.9001
+  ...
+# Subtest: new areas copy configured policy defaults once, explicit controls override them and old areas remain unchanged
+ok 8 - new areas copy configured policy defaults once, explicit controls override them and old areas remain unchanged
+  ---
+  duration_ms: 132.3333
+  ...
+# Subtest: MRBS default duration and All Day metadata map independently of new-area intranet settings
+ok 9 - MRBS default duration and All Day metadata map independently of new-area intranet settings
+  ---
+  duration_ms: 4.5136
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4139.1381

@@ -1,0 +1,135 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "accountId": 4,
+  "accountUsage": "new level1 fixture; search/read/export only",
+  "checks": [
+    "Actual authenticated Search form has free text and optional From date, with no dedicated creator/type field",
+    "Actual non-Ajax pages use20 records and enumerate every currently permitted match without private records",
+    "Actual Ajax returns all filtered matches across seven permitted rooms (the eighth contains only private matches), ignoring selected calendar area/room and legacy pagination",
+    "Actual From filter uses end strictly after area-default local midnight; omitted/invalid date removes the lower bound and future date returns zero",
+    "Actual creator-username text search works; the type display label is not an independent source Search criterion",
+    "Actual source Search ICS exports the entire authorised result set rather than one page, with private entries excluded",
+    "Direct empty Ajax and ICS requests return every privacy-permitted entry although ordinary Search UI requires a keyword"
+  ],
+  "observations": [
+    {
+      "mode": "legacy",
+      "offset": 0,
+      "count": 20,
+      "entryIds": [
+        25,
+        28,
+        31,
+        149,
+        40,
+        43,
+        26,
+        29,
+        32,
+        44,
+        27,
+        30,
+        33,
+        39,
+        42,
+        45,
+        1,
+        4,
+        7,
+        13
+      ],
+      "httpStatus": 200,
+      "responseSha256": "b70536a02c44808c7da73e22d7f25201e48dca9f3a5cb0e811165f33343998c8",
+      "navigationText": "Records 1 through 20 of 33"
+    },
+    {
+      "mode": "legacy",
+      "offset": 20,
+      "count": 13,
+      "entryIds": [
+        16,
+        19,
+        22,
+        2,
+        5,
+        8,
+        3,
+        6,
+        9,
+        15,
+        18,
+        21,
+        24
+      ],
+      "httpStatus": 200,
+      "responseSha256": "67eae36832cf8f78cd62e8555121949f663e13933730de0e021e9945f83ced89",
+      "navigationText": "Records 21 through 33 of 33"
+    },
+    {
+      "fromDate": "2030-03-19",
+      "matches": 27,
+      "endStrictlyAfterLocalMidnight": true,
+      "invalidDateIgnored": false,
+      "httpStatus": 200
+    },
+    {
+      "fromDate": "2035-01-01",
+      "matches": 0,
+      "endStrictlyAfterLocalMidnight": true,
+      "invalidDateIgnored": false,
+      "httpStatus": 200
+    },
+    {
+      "fromDate": "2030-02-30",
+      "matches": 33,
+      "endStrictlyAfterLocalMidnight": true,
+      "invalidDateIgnored": true,
+      "httpStatus": 200
+    },
+    {
+      "query": "reviewemployee",
+      "sourceMatches": 17,
+      "expectedFromActualNameDescriptionCreator": 17
+    },
+    {
+      "query": "External",
+      "sourceMatches": 0,
+      "expectedFromActualNameDescriptionCreator": 0
+    },
+    {
+      "mode": "direct-empty-Ajax-and-ICS",
+      "matches": 100,
+      "ordinaryUIRequiresNonemptyKeyword": true,
+      "endpointQuirkNotRecommendedNativeRequirement": true
+    }
+  ],
+  "controls": [
+    {
+      "name": "MAX_FILE_SIZE",
+      "type": "hidden",
+      "label": null
+    },
+    {
+      "name": "search_str",
+      "type": "search",
+      "label": null
+    },
+    {
+      "name": "from_date",
+      "type": "date",
+      "label": null
+    },
+    {
+      "name": null,
+      "type": "submit",
+      "label": null
+    }
+  ],
+  "query": "HTTP 926f30f9",
+  "matchingPublicRecords": 33,
+  "matchingPrivateExcluded": 15,
+  "matchingAreaCount": 7,
+  "sourceRecordsWritten": 0,
+  "sourceConfigChanges": 0,
+  "productionRequests": 0
+}

@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: explicit manager bypasses area/global zero quotas, but editor does not; revocation is immediate and overlap stays forbidden
+ok 1 - explicit manager bypasses area/global zero quotas, but editor does not; revocation is immediate and overlap stays forbidden
+  ---
+  duration_ms: 2170.1327
+  ...
+# Subtest: approval-only permission does not bypass quotas; lowering quota does not charge a reserved pending slot twice on approval
+ok 2 - approval-only permission does not bypass quotas; lowering quota does not charge a reserved pending slot twice on approval
+  ---
+  duration_ms: 229.6043
+  ...
+# Subtest: manager calendar import bypass is explicit, dry run is read-only, imported recurrence charges mapped stable owner and current group removal denies more imports
+ok 3 - manager calendar import bypass is explicit, dry run is read-only, imported recurrence charges mapped stable owner and current group removal denies more imports
+  ---
+  duration_ms: 855.8474
+  ...
+# Subtest: MRBS migration is admin-only, dry-run never writes, isolated opt-in apply preserves source IDs and migrated owner usage consumes quotas
+ok 4 - MRBS migration is admin-only, dry-run never writes, isolated opt-in apply preserves source IDs and migrated owner usage consumes quotas
+  ---
+  duration_ms: 68.2019
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4646.3179

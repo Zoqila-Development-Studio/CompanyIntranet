@@ -1,0 +1,76 @@
+{
+  "commit": "fc14fef7c60986b9bbad7b8924468c785e379137",
+  "flows": 16,
+  "namedScreenshots": 9,
+  "loopScreenshots": 16,
+  "loops": [
+    {
+      "palette": "company",
+      "size": "desktop",
+      "exitCode": 0,
+      "frameworks": [
+        "playwright",
+        "puppeteer"
+      ],
+      "frames": 4,
+      "blank": false,
+      "unloadPolicyConsoleObservations": 4
+    },
+    {
+      "palette": "company",
+      "size": "phone",
+      "exitCode": 0,
+      "frameworks": [
+        "playwright",
+        "puppeteer"
+      ],
+      "frames": 4,
+      "blank": false,
+      "unloadPolicyConsoleObservations": 4
+    },
+    {
+      "palette": "dark",
+      "size": "desktop",
+      "exitCode": 0,
+      "frameworks": [
+        "playwright",
+        "puppeteer"
+      ],
+      "frames": 4,
+      "blank": false,
+      "unloadPolicyConsoleObservations": 4
+    },
+    {
+      "palette": "dark",
+      "size": "phone",
+      "exitCode": 0,
+      "frameworks": [
+        "playwright",
+        "puppeteer"
+      ],
+      "frames": 4,
+      "blank": false,
+      "unloadPolicyConsoleObservations": 4
+    }
+  ],
+  "errors": [],
+  "externalOrigins": [],
+  "cleanup": {
+    "configurationValuesRestored": true,
+    "restrictedOwnedAreas": 2,
+    "deactivatedOwnedActors": 3,
+    "deletedOwnedWhiteboard": true,
+    "allSyntheticActorsInactive": 18,
+    "allSyntheticAreasRestricted": 12,
+    "bookingHistoryRetained": true,
+    "productionWrites": 0
+  },
+  "scriptSha256": "75d2d335e3cce7b3a3d1b3eb36453f4dfda83b7488319cbe7560331a9ba8a3e7",
+  "loopSetupSha256": "4a94269440c4282b524630fd4eb4da5ba0b40aa883229ca487fe681d3cfa287c",
+  "productionWrites": 0,
+  "serviceRestarts": 0,
+  "rateLimitChanges": 0,
+  "physicalDeviceTests": 0,
+  "pageErrors": 0,
+  "unloadPolicyConsoleObservations": 16
+}

@@ -1,0 +1,124 @@
+{
+  "pinnedCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTagCommit": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "nativeInspectionCommit": "b608b85cf7dfdc4e33439e98b6bdedec92c0da72",
+  "files": [
+    {
+      "path": "LANGUAGE.md",
+      "pinnedSha256": "deb4fc1be9b3c680c533d36bc4559d9fef3ae63e2c53b6963c3dbf409f18cd84",
+      "reportedTagSha256": null,
+      "identicalAcrossTags": false
+    },
+    {
+      "path": "web/systemdefaults.inc.php",
+      "pinnedSha256": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+      "reportedTagSha256": "c40c8bc61362b9c825ac16ea2af708411c19dc3876f8850840e1ec046c54b304",
+      "identicalAcrossTags": false,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/functions.inc",
+      "pinnedSha256": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+      "reportedTagSha256": "9c01801bc254ddbeeebc892d6769c63a20658a64e61bfeebbcbd907088624fc4",
+      "identicalAcrossTags": false,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/lib/MRBS/Language.php",
+      "pinnedSha256": "aefcffa9052e5fbb536222029be1a9f0e6452a0c699f48787550b7c4963a0fc4",
+      "reportedTagSha256": "eeda83746b27f7f9bf8c33c2045792facbbd9fa773d40e6024b431a09af4ac50",
+      "identicalAcrossTags": false,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/lib/MRBS/Intl/Locale.php",
+      "pinnedSha256": "ec555cab80c42e4a975ffd0dd9baeec1f36e5a311c317d7f0090b6e2ef904169",
+      "reportedTagSha256": "ec555cab80c42e4a975ffd0dd9baeec1f36e5a311c317d7f0090b6e2ef904169",
+      "identicalAcrossTags": true,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/lib/MRBS/Intl/LocaleEmulator.php",
+      "pinnedSha256": "589eaddd14b75b2821cec3e6e6d472a1b39cbee713e2dd57b90140d1cfd24eda",
+      "reportedTagSha256": "589eaddd14b75b2821cec3e6e6d472a1b39cbee713e2dd57b90140d1cfd24eda",
+      "identicalAcrossTags": true,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/lib/MRBS/DateTime.php",
+      "pinnedSha256": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1",
+      "reportedTagSha256": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1",
+      "identicalAcrossTags": true,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/style.inc",
+      "pinnedSha256": "18898cc2c9bb03894ff9b3db2c9b37a4125249158590696281392e3dc34694c7",
+      "reportedTagSha256": "18898cc2c9bb03894ff9b3db2c9b37a4125249158590696281392e3dc34694c7",
+      "identicalAcrossTags": true,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/css/mrbs-print.css.php",
+      "pinnedSha256": "1499b91a8e5874cfb1b1635bb1d87b72076e79995e99b22e883088bac0089c81",
+      "reportedTagSha256": "e223d254b2697af61e5cdfcc1b7ccf45f6ee1a81f3cf7f503e32e9570579928e",
+      "identicalAcrossTags": false,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/css/mrbs-rtl.css.php",
+      "pinnedSha256": "155f391eb3f01d82ab7c621481069184199e6738be06ed3b87a943341f3ee03d",
+      "reportedTagSha256": "155f391eb3f01d82ab7c621481069184199e6738be06ed3b87a943341f3ee03d",
+      "identicalAcrossTags": true,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/js/datepicker.js.php",
+      "pinnedSha256": "3e407eb7887c32be76a834a6a01d612f93c699db09aaf8419e0015eae4b27453",
+      "reportedTagSha256": "61899b908c4a47b4f895d402e6ca3d7feac1e954b107b98a246470847d5d4fe3",
+      "identicalAcrossTags": false,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/lib/MRBS/Calendar/CalendarMultislot.php",
+      "pinnedSha256": "6c9add6d79484dcec40f4df0363fe7d7e47521606f5b8c9b2494eaf8b552addd",
+      "reportedTagSha256": "6c9add6d79484dcec40f4df0363fe7d7e47521606f5b8c9b2494eaf8b552addd",
+      "identicalAcrossTags": true,
+      "actualRuntimeMatchesPinned": true
+    },
+    {
+      "path": "web/lib/MRBS/Calendar/CalendarMonthOneRoom.php",
+      "pinnedSha256": "b9683d22437f64cc1423560e1d5b095952d9babbe764337af739826a90ca90e0",
+      "reportedTagSha256": "b9683d22437f64cc1423560e1d5b095952d9babbe764337af739826a90ca90e0",
+      "identicalAcrossTags": true,
+      "actualRuntimeMatchesPinned": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "datetime_format",
+      "identicalAcrossTags": true
+    },
+    {
+      "name": "is_ampm",
+      "identicalAcrossTags": true
+    },
+    {
+      "name": "hour_min",
+      "identicalAcrossTags": true
+    },
+    {
+      "name": "is_invalid_datetime",
+      "identicalAcrossTags": true
+    },
+    {
+      "name": "cross_dst",
+      "identicalAcrossTags": false
+    },
+    {
+      "name": "get_loc_field_name",
+      "identicalAcrossTags": true
+    }
+  ],
+  "note": "Tag comparison is static, not an older runtime or present production verification"
+}

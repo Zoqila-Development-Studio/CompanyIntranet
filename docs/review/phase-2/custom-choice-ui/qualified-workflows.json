@@ -1,0 +1,59 @@
+{
+  "candidate": "262fdc112f2f8aedc2743daf2e91d0595e9e359e",
+  "frontendTree": "65c157f8fe92392ceac9d2d840ef1abb36b46f03",
+  "backendTree": "3990667e01bc11be8fa256e6e3cdfbdad46a8f44",
+  "workflowGroups": [
+    {
+      "name": "employee select default, keyboard, required empty, datalist and explicit saved raw values",
+      "status": "passed"
+    },
+    {
+      "name": "changing new booking room presents the destination configured default",
+      "status": "passed"
+    },
+    {
+      "name": "copy starts independent per-room drafts and retains copied raw choice after room round trip",
+      "status": "passed"
+    },
+    {
+      "name": "non-editable detail viewer sees permitted mapped fields as read-only content",
+      "status": "passed"
+    },
+    {
+      "name": "availability-only employee details remain Busy without raw or mapped fields",
+      "status": "passed"
+    },
+    {
+      "name": "report suggestions allow substring and show labels while editable calendar download retains raw values",
+      "status": "passed"
+    },
+    {
+      "name": "current label rename reaches employee editor and report detail",
+      "status": "passed"
+    },
+    {
+      "name": "employee-tablet bounds, readable choices and keyboard focus",
+      "status": "passed"
+    },
+    {
+      "name": "employee-dark-phone bounds, readable choices and keyboard focus",
+      "status": "passed"
+    },
+    {
+      "name": "report detail same-session group revocation clears previous label and closes stale detail before refresh",
+      "status": "passed"
+    },
+    {
+      "name": "historical choice is explicit and survives an unrelated actual editor save",
+      "status": "passed"
+    }
+  ],
+  "additionalStableReadonly": {
+    "name": "stable read-only permitted fields screenshot after current group refresh",
+    "status": "passed"
+  },
+  "qualifiedWorkflowCount": 11,
+  "scope": "Nine passed workflow groups from retained full candidate run, plus two affected reruns; original full run also has two harness failures retained explicitly",
+  "pageErrors": [],
+  "consoleErrors": []
+}

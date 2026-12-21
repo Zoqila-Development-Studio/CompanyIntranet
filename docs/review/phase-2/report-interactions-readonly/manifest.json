@@ -1,0 +1,48 @@
+{
+  "browserChecks": 11,
+  "pureHelperChecks": 3,
+  "staticSourceFiles": 8,
+  "runtimePinnedFiles": 7,
+  "showBulkDelete": false,
+  "actualBulkDeleteExecuted": false,
+  "privateAddressesInBrowserArtifact": false,
+  "sourceConfigUnchanged": true,
+  "sourceConfigSha256": "38f95146886eb2098afe6168d47312e6162d93e89813647045a0058a680a1728",
+  "files": [
+    {
+      "path": "browser-results.json",
+      "bytes": 3543,
+      "sha256": "7b2ee0fea1e1919f5eb4f6b880e261904e867d8d2e60126264b0fa06bca9a01f"
+    },
+    {
+      "path": "pure-helper-results.json",
+      "bytes": 1387,
+      "sha256": "ed377825c7d6b9fea44f4c603c92bb020d8337e36e435a851abe3d05b491d9ba"
+    },
+    {
+      "path": "reproduce-browser.mjs",
+      "bytes": 9861,
+      "sha256": "58573897731e0c70cc5fa696732e6f2a2727202b770c514b1b40c55fb142a9b7"
+    },
+    {
+      "path": "reproduce-pure.cjs",
+      "bytes": 4548,
+      "sha256": "92864d43bcf0668d64edf8066c7d0ce507de31b37eeaf581b7879f07d95c669b"
+    },
+    {
+      "path": "settings-probe.php",
+      "bytes": 609,
+      "sha256": "244f078db95d5472affa2d98ecf395cd05cc2af86a7973bf958dcd86b695c43d"
+    },
+    {
+      "path": "settings.json",
+      "bytes": 265,
+      "sha256": "f1b2f57cf58d001d31cd8c5e2bb197aef55bf9692c43076ecb7081eeaffcd963"
+    },
+    {
+      "path": "source-digest.json",
+      "bytes": 2739,
+      "sha256": "5616fb4deae49a30fc309d4907cb2490cd67af523a5e1da37f244888c594dda9"
+    }
+  ]
+}

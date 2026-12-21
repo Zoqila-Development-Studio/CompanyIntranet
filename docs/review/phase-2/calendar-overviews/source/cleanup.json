@@ -1,0 +1,21 @@
+{
+  "database": "mrbs_calendar_overviews_review",
+  "actors": [
+    {
+      "id": 1,
+      "name": "overview_admin",
+      "level": 0
+    },
+    {
+      "id": 2,
+      "name": "overview_viewer",
+      "level": 0
+    }
+  ],
+  "retiredAreas": 6,
+  "retiredRooms": 12,
+  "historyRetained": 6,
+  "productionRequests": 0,
+  "otherSourceInstancesChanged": false,
+  "ownedSessionsArchived": 5
+}

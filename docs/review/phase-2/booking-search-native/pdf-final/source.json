@@ -1,0 +1,11 @@
+{
+  "testedCommit": "6b2873cf626dcf8e1664919de45776f7f06d5bbf",
+  "formatterDependencies": [
+    "54733ee9ee60a5e6c0dbecacf5073133bf42f468",
+    "f6f3975794b50ebd116d0b0484eefd171e8c1412"
+  ],
+  "reportsGitBlobSHA256": "47d2331f53f667af1ed745efb2d4d84e2e8e7f70ff04635ab4adb2b5ebf137f2",
+  "frontendIdenticalTo": "9534486c685ddc09436629d8a47bc9faffbb1b66",
+  "apiPort": 3224,
+  "freshReadOnlyObserver": true
+}

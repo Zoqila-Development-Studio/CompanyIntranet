@@ -1,0 +1,45 @@
+{
+  "scope": "Readable review-copy encoding and trailing-whitespace normalization only; original process logs retained byte-for-byte in owned tmp/calendar-overviews",
+  "files": [
+    {
+      "file": "models-normalized.txt",
+      "rawTmpEncoding": "UTF-16LE with BOM from Windows PowerShell stdout redirection",
+      "rawTmpSha256": "352cde60c1458cad016939961386f2b8e9627f91e481d9a4dd0248fcf31178ef",
+      "publicEncoding": "UTF-8 without BOM",
+      "semanticTextUnchanged": true,
+      "trailingWhitespaceNormalized": true
+    },
+    {
+      "file": "models.txt",
+      "rawTmpEncoding": "UTF-16LE with BOM from Windows PowerShell stdout redirection",
+      "rawTmpSha256": "38eee8abdaa9858ee2c4d5d20a0d3aa4c303a5712c232157aa72089d1d7c490c",
+      "publicEncoding": "UTF-8 without BOM",
+      "semanticTextUnchanged": true,
+      "trailingWhitespaceNormalized": true
+    },
+    {
+      "file": "vite-normalized.txt",
+      "rawTmpEncoding": "UTF-16LE with BOM from Windows PowerShell stdout redirection",
+      "rawTmpSha256": "ea38426622b428be41c5b313db6fff8c939c48e02941aeadf2e860e71953f0ea",
+      "publicEncoding": "UTF-8 without BOM",
+      "semanticTextUnchanged": true,
+      "trailingWhitespaceNormalized": true
+    },
+    {
+      "file": "vite-print-layout.txt",
+      "rawTmpEncoding": "UTF-16LE with BOM from Windows PowerShell stdout redirection",
+      "rawTmpSha256": "a7ec4c69b37b9bea8e9c64ed48666cd82c4b85c1d94d98c90a3671a9e7d8ff0c",
+      "publicEncoding": "UTF-8 without BOM",
+      "semanticTextUnchanged": true,
+      "trailingWhitespaceNormalized": true
+    },
+    {
+      "file": "vite.txt",
+      "rawTmpEncoding": "UTF-16LE with BOM from Windows PowerShell stdout redirection",
+      "rawTmpSha256": "5ced91b8678c3031965c68a791d501aa5c468d85604dbedaf81e19e765488e77",
+      "publicEncoding": "UTF-8 without BOM",
+      "semanticTextUnchanged": true,
+      "trailingWhitespaceNormalized": true
+    }
+  ]
+}

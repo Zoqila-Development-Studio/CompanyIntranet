@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<!--[if lte IE 9]>
+<html lang="en" class="unsupported_browser">
+<![endif]-->
+<!--[if (!IE)|(gt IE 9)]><!-->
+<html lang="en">
+<!--<![endif]-->
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf_token" content="[REDACTED-CREDENTIAL]">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Meeting Room Booking System</title>
+<link rel="stylesheet" type="text/css" href="jquery/ui/css/jquery-ui.structure.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/ui/css/cupertino/jquery-ui.theme.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/datatables/datatables.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="js/flatpickr/css/flatpickr.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/select2/dist/css/select2.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="css/mrbs.css.php?v=1796837191">
+<link rel="stylesheet" type="text/css" href="css/mrbs-print.css.php?v=1796837191" media="print">
+<!--[if IE]>
+<link rel="stylesheet" type="text/css" href="css/mrbs-ie.css?v=1796837191">
+<![endif]-->
+<link rel="stylesheet" type="text/css" href="Themes/default/theme.css?v=1796837191">
+<script src="js/init.js.php?v=1796837191"></script>
+<script src="jquery/jquery-4.0.0.min.js"></script>
+<script src="jquery/jquery-migrate-4.0.2.min.js"></script>
+<script src="jquery/ui/jquery-ui.min.js?v=1796837191"></script>
+<script src="js/functions.js.php?area=1&amp;v=1796837191"></script>
+<script src="js/general.js.php?area=1&amp;v=1796837191"></script>
+<script src="js/flatpickr/flatpickr.min.js?v=1796837191"></script>
+<script src="js/flatpickr/l10n/en.js?v=1796837191"></script>
+<script src="js/datepicker.js.php?area=1&amp;lang=en&amp;v=1796837191"></script>
+<script src="jquery/select2/dist/js/select2.full.min.js?v=1796837191"></script>
+<script src="jquery/select2/dist/js/i18n/en.js?v=1796837191"></script>
+<script src="js/edit_entry.js.php?area=1&amp;v=1796837191"></script>
+<!--[if lte IE 8]>
+<script src="js/html5shiv.min.js?v=1796837191"></script>
+<![endif]-->
+</head>
+<body class="edit_entry logged_in" data-view="day" data-view_all="1" data-area="1" data-room="1" data-page="edit_entry" data-page-date="2031-01-04" data-is-admin="true" data-is-book-admin="true" data-lang-prefs="[&quot;en-us&quot;,&quot;en&quot;]" data-username="ownership_admin">
+<div class="unsupported_message">
+<header class="banner simple">
+<div class="company">
+<span>Synthetic ownership handler review</span><a href="index.php">Meeting Room Booking System</a>
+</div>
+</header>
+<div class="contents">
+<p>Unfortunately your browser isn't supported by MRBS.  You will need to upgrade to a more recent version, or else use another browser.</p>
+</div>
+</div>
+<header class="banner">
+<div class="company">
+<span>Synthetic ownership handler review</span><a href="index.php">Meeting Room Booking System</a>
+</div>
+<nav class="container">
+<nav>
+<nav class="menu">
+<a href="help.php?view=day&amp;page_date=2031-01-04&amp;area=1&amp;room=1">Help</a>
+<a href="report.php?view=day&amp;page_date=2031-01-04&amp;area=1&amp;room=1">Report</a>
+<a href="import.php?view=day&amp;page_date=2031-01-04&amp;area=1&amp;room=1">Import</a>
+<a href="admin.php?view=day&amp;page_date=2031-01-04&amp;area=1&amp;room=1">Rooms</a>
+<a href="edit_users.php?view=day&amp;page_date=2031-01-04&amp;area=1&amp;room=1">Users</a>
+</nav>
+<nav class="logon">
+<form method="post" action="report.php" id="show_my_entries">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="phase" value="2">
+<input type="hidden" name="creatormatch" value="ownership_admin">
+<input type="submit" title="Click to display my upcoming entries" value="Ownership admin">
+</form>
+<form method="post" action="admin.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="target_url" value="edit_entry.php?area=1&amp;room=1&amp;year=2031&amp;month=1&amp;day=4&amp;hour=9&amp;minute=0">
+<input type="hidden" name="action" value="SetName">
+<input type="hidden" name="username" value="">
+<input type="hidden" name="password" value="">
+<input type="submit" value="Log off">
+</form>
+</nav>
+</nav>
+<nav>
+<form method="get" id="form_nav" class="js_hidden" action="index.php">
+<input type="hidden" name="view" value="day">
+<input type="hidden" name="area" value="1">
+<input type="date" name="page_date" value="2031-01-04" class="navigation" aria-label="Go to" required data-submit="form_nav">
+<input type="submit" value="Go to">
+</form>
+<div>
+<form method="post" id="header_search" action="search.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="view" value="day">
+<input type="hidden" name="year" value="2031">
+<input type="hidden" name="month" value="1">
+<input type="hidden" name="day" value="4">
+<input type="hidden" name="from_date" value="2031-01-04">
+<input type="hidden" name="area" value="1">
+<input type="hidden" name="room" value="1">
+<input type="search" name="search_str" placeholder="Search" aria-label="Search" required>
+<input type="submit" value="Search" class="js_none">
+</form>
+</div>
+</nav>
+</nav>
+</header>
+<div class="contents">
+<form method="post" class="standard js_hidden" id="main" action="edit_entry_handler.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="returl" value="http://127.0.0.1:8196/index.php">
+<input type="hidden" name="rep_id" value="0">
+<input type="hidden" name="edit_series" value="0">
+<fieldset>
+<legend>Add Entry</legend>
+<div>
+<label for="create_by">Created by</label>
+<select id="create_by" name="create_by" class="ajax_usernames">
+<option value="ownership_admin" selected>Ownership admin</option>
+</select>
+</div>
+<div>
+<label for="name">Brief description</label>
+<input type="text" id="name" name="name" required pattern="\s*\S+.*" value="" maxlength="80">
+</div>
+<div class="field_text_area">
+<label for="description">Full description</label>
+<textarea id="description" name="description"></textarea>
+</div>
+<div class="start_end">
+<label>Start</label>
+<div>
+<input type="date" id="start_date" name="start_date" value="2031-01-04" aria-label="Start" required>
+<select id="start_seconds" name="start_seconds">
+<option value="25200">7:00 AM</option>
+<option value="27000">7:30 AM</option>
+<option value="28800">8:00 AM</option>
+<option value="30600">8:30 AM</option>
+<option value="32400" selected>9:00 AM</option>
+<option value="34200">9:30 AM</option>
+<option value="36000">10:00 AM</option>
+<option value="37800">10:30 AM</option>
+<option value="39600">11:00 AM</option>
+<option value="41400">11:30 AM</option>
+<option value="43200">12:00 PM</option>
+<option value="45000">12:30 PM</option>
+<option value="46800">1:00 PM</option>
+<option value="48600">1:30 PM</option>
+<option value="50400">2:00 PM</option>
+<option value="52200">2:30 PM</option>
+<option value="54000">3:00 PM</option>
+<option value="55800">3:30 PM</option>
+<option value="57600">4:00 PM</option>
+<option value="59400">4:30 PM</option>
+<option value="61200">5:00 PM</option>
+<option value="63000">5:30 PM</option>
+<option value="64800">6:00 PM</option>
+<option value="66600">6:30 PM</option>
+</select>
+<div>
+<label class="no_suffix"><input type="checkbox" name="all_day" id="all_day" data-show="1">All day</label>
+</div>
+<select id="start_seconds1" name="start_seconds" disabled class="keep_disabled none">
+<option value="25200">7:00 AM</option>
+<option value="27000">7:30 AM</option>
+<option value="28800">8:00 AM</option>
+<option value="30600">8:30 AM</option>
+<option value="32400" selected>9:00 AM</option>
+<option value="34200">9:30 AM</option>
+<option value="36000">10:00 AM</option>
+<option value="37800">10:30 AM</option>
+<option value="39600">11:00 AM</option>
+<option value="41400">11:30 AM</option>
+<option value="43200">12:00 PM</option>
+<option value="45000">12:30 PM</option>
+<option value="46800">1:00 PM</option>
+<option value="48600">1:30 PM</option>
+<option value="50400">2:00 PM</option>
+<option value="52200">2:30 PM</option>
+<option value="54000">3:00 PM</option>
+<option value="55800">3:30 PM</option>
+<option value="57600">4:00 PM</option>
+<option value="59400">4:30 PM</option>
+<option value="61200">5:00 PM</option>
+<option value="63000">5:30 PM</option>
+<option value="64800">6:00 PM</option>
+<option value="66600">6:30 PM</option>
+</select>
+<div class="none">
+<label class="no_suffix"><input type="checkbox" name="all_day" id="all_day1" data-show="1" disabled class="keep_disabled">All day</label>
+</div>
+</div>
+</div>
+<div class="start_end">
+<label>End</label>
+<div>
+<input type="date" id="end_date" name="end_date" value="2031-01-04" aria-label="End" required>
+<select id="end_seconds" name="end_seconds">
+<option value="25200">7:00 AM</option>
+<option value="27000">7:30 AM</option>
+<option value="28800">8:00 AM</option>
+<option value="30600">8:30 AM</option>
+<option value="32400">9:00 AM</option>
+<option value="34200">9:30 AM</option>
+<option value="36000" selected>10:00 AM</option>
+<option value="37800">10:30 AM</option>
+<option value="39600">11:00 AM</option>
+<option value="41400">11:30 AM</option>
+<option value="43200">12:00 PM</option>
+<option value="45000">12:30 PM</option>
+<option value="46800">1:00 PM</option>
+<option value="48600">1:30 PM</option>
+<option value="50400">2:00 PM</option>
+<option value="52200">2:30 PM</option>
+<option value="54000">3:00 PM</option>
+<option value="55800">3:30 PM</option>
+<option value="57600">4:00 PM</option>
+<option value="59400">4:30 PM</option>
+<option value="61200">5:00 PM</option>
+<option value="63000">5:30 PM</option>
+<option value="64800">6:00 PM</option>
+<option value="66600">6:30 PM</option>
+<option value="68400">7:00 PM</option>
+</select>
+<select id="end_seconds1" name="end_seconds" disabled class="keep_disabled none">
+<option value="25200">7:00 AM</option>
+<option value="27000">7:30 AM</option>
+<option value="28800">8:00 AM</option>
+<option value="30600">8:30 AM</option>
+<option value="32400">9:00 AM</option>
+<option value="34200">9:30 AM</option>
+<option value="36000" selected>10:00 AM</option>
+<option value="37800">10:30 AM</option>
+<option value="39600">11:00 AM</option>
+<option value="41400">11:30 AM</option>
+<option value="43200">12:00 PM</option>
+<option value="45000">12:30 PM</option>
+<option value="46800">1:00 PM</option>
+<option value="48600">1:30 PM</option>
+<option value="50400">2:00 PM</option>
+<option value="52200">2:30 PM</option>
+<option value="54000">3:00 PM</option>
+<option value="55800">3:30 PM</option>
+<option value="57600">4:00 PM</option>
+<option value="59400">4:30 PM</option>
+<option value="61200">5:00 PM</option>
+<option value="63000">5:30 PM</option>
+<option value="64800">6:00 PM</option>
+<option value="66600">6:30 PM</option>
+<option value="68400">7:00 PM</option>
+</select>
+<span id="end_time_error" class="error"></span>
+</div>
+</div>
+<div class="multiline" id="div_rooms">
+<label title="Use Control-Click to select more than one room" for="rooms">Rooms</label>
+<select id="rooms" name="rooms[]" multiple required size="5">
+<option value="1" selected>Ownership source</option>
+<option value="2">Copy destination</option>
+</select>
+<select id="rooms1" name="rooms[]" multiple required disabled size="5" class="none" data-enable_periods="0" data-n_periods="2" data-default_duration="3600" data-default_duration_all_day="0" data-max_duration_enabled="0" data-max_duration_secs="0" data-max_duration_periods="0" data-max_duration_string="0 seconds" data-timezone="Africa/Johannesburg">
+<option value="1" selected>Ownership source</option>
+<option value="2">Copy destination</option>
+</select>
+</div>
+<div>
+<label for="type">Type</label>
+<select id="type" name="type">
+<option value="E" selected>External</option>
+<option value="I">Internal</option>
+</select>
+</div>
+<div>
+<label>Privacy status</label>
+<div class="group">
+<label><input type="radio" name="private" value="0" checked>Public</label>
+<label><input type="radio" name="private" value="1">Private</label>
+</div>
+</div>
+</fieldset>
+<fieldset id="registration">
+<div>
+<label for="allow_registration">Allow registration</label>
+<input type="checkbox" id="allow_registration" name="allow_registration">
+</div>
+<div>
+<label for="registrant_limit_enabled">Set event capacity</label>
+<input type="checkbox" id="registrant_limit_enabled" name="registrant_limit_enabled" class="enabler" checked>
+</div>
+<div>
+<label for="registrant_limit">Event capacity</label>
+<input type="number" step="1" id="registrant_limit" name="registrant_limit" min="0" value="1">
+</div>
+<div>
+<label>Registration opens</label>
+<div>
+<input type="checkbox" name="registration_opens_enabled" class="enabler">
+<input type="number" step="1" name="registration_opens_value" value="2" min="0">
+<select name="registration_opens_units">
+<option value="seconds">seconds</option>
+<option value="minutes">minutes</option>
+<option value="hours">hours</option>
+<option value="days">days</option>
+<option value="weeks" selected>weeks</option>
+</select>
+<span>in advance</span>
+</div>
+</div>
+<div>
+<label>Registration closes</label>
+<div>
+<input type="checkbox" name="registration_closes_enabled" class="enabler">
+<input type="number" step="1" name="registration_closes_value" value="0">
+<select name="registration_closes_units">
+<option value="seconds" selected>seconds</option>
+<option value="minutes">minutes</option>
+<option value="hours">hours</option>
+<option value="days">days</option>
+<option value="weeks">weeks</option>
+</select>
+<span>in advance</span>
+</div>
+</div>
+</fieldset>
+<fieldset id="rep_info">
+<div id="rep_type" class="multiline">
+<label>Repeat type</label>
+<div>
+<div class="group long">
+<label><input type="radio" name="rep_type" value="0" checked>None</label>
+<label><input type="radio" name="rep_type" value="1">Daily</label>
+<label><input type="radio" name="rep_type" value="2">Weekly</label>
+<label><input type="radio" name="rep_type" value="3">Monthly</label>
+<label><input type="radio" name="rep_type" value="4">Yearly</label>
+</div>
+<fieldset class="rep_type_details js_none" id="rep_weekly">
+<div id="rep_day">
+<label>Repeat day</label>
+<div class="group">
+<label><input type="checkbox" name="rep_day[]" value="0">Sun</label>
+<label><input type="checkbox" name="rep_day[]" value="1">Mon</label>
+<label><input type="checkbox" name="rep_day[]" value="2">Tue</label>
+<label><input type="checkbox" name="rep_day[]" value="3">Wed</label>
+<label><input type="checkbox" name="rep_day[]" value="4">Thu</label>
+<label><input type="checkbox" name="rep_day[]" value="5">Fri</label>
+<label><input type="checkbox" name="rep_day[]" value="6" checked>Sat</label>
+</div>
+</div>
+</fieldset>
+<fieldset class="rep_type_details js_none" id="rep_monthly">
+<fieldset>
+<label class="no_suffix"><input type="radio" name="month_type" value="0" checked>On day</label>
+<select name="month_absolute">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4" selected>4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20">20</option>
+<option value="21">21</option>
+<option value="22">22</option>
+<option value="23">23</option>
+<option value="24">24</option>
+<option value="25">25</option>
+<option value="26">26</option>
+<option value="27">27</option>
+<option value="28">28</option>
+<option value="29">29</option>
+<option value="30">30</option>
+<option value="31">31</option>
+</select>
+</fieldset>
+<fieldset>
+<label class="no_suffix"><input type="radio" name="month_type" value="1">On the</label>
+<select name="month_relative_ord">
+<option value="1" selected>first</option>
+<option value="2">second</option>
+<option value="3">third</option>
+<option value="4">fourth</option>
+<option value="5">fifth</option>
+<option value="-1">last</option>
+<option value="-2">second last</option>
+<option value="-3">third last</option>
+<option value="-4">fourth last</option>
+<option value="-5">fifth last</option>
+</select>
+<select name="month_relative_day">
+<option value="SU">Sunday</option>
+<option value="MO">Monday</option>
+<option value="TU">Tuesday</option>
+<option value="WE">Wednesday</option>
+<option value="TH">Thursday</option>
+<option value="FR">Friday</option>
+<option value="SA" selected>Saturday</option>
+</select>
+</fieldset>
+</fieldset>
+</div>
+</div>
+<div>
+<label for="rep_interval">Repeat every</label>
+<input type="number" step="1" id="rep_interval" name="rep_interval" min="1" value="1">
+<span id="interval_units"></span>
+</div>
+<div>
+<label for="rep_end_date">Repeat end date</label>
+<input type="date" id="rep_end_date" name="rep_end_date" value="2031-01-04" data-min="2031-01-04">
+</div>
+<div>
+<label for="skip">Skip past conflicts</label>
+<input type="checkbox" id="skip" name="skip">
+</div>
+</fieldset>
+<fieldset>
+<div class="submit_buttons">
+<label class="no_suffix">
+<input type="submit" name="back_button" value="Back" formnovalidate>
+</label>
+<div>
+<input type="submit" class="default_action" name="save_button" value="Save">
+<div id="checks">
+<span id="conflict_check"></span>
+<span id="policy_check"></span>
+</div>
+</div>
+</div>
+</fieldset>
+</form>
+</div>
+</body>
+</html>

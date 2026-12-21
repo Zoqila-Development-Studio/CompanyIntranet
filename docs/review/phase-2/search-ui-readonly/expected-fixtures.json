@@ -1,0 +1,82 @@
+[
+  {
+    "id": "S01",
+    "case": "Dedicated Search empty",
+    "expected": "Required nonempty keyword; optional From blank; error and no result table."
+  },
+  {
+    "id": "S02",
+    "case": "Header quick Search",
+    "expected": "Pass selected calendar date as From but search all visible rooms, ignoring selected area/room scope."
+  },
+  {
+    "id": "S03",
+    "case": "Keyword without From",
+    "expected": "All permitted matching retained bookings across time; no current-day or one-year implicit bound;33public fixtures across7rooms."
+  },
+  {
+    "id": "S04",
+    "case": "From2030-03-19 /2035-01-01 /invalid2030-02-30",
+    "expected": "End strictly after default-zone midnight; futurezero; invalidignored and removed from form."
+  },
+  {
+    "id": "S05",
+    "case": "Exact end at From midnight and crossing booking",
+    "expected": "Exclude exact-end; include crossing. Static predicate, no source boundary fixtures inserted."
+  },
+  {
+    "id": "S06",
+    "case": "Inactive room/area matches",
+    "expected": "Stock source Search has no disabled predicate and is_visible always true; retain authorised historical-resource matches. Static only, source inactive records not mutated."
+  },
+  {
+    "id": "S07",
+    "case": "Pending/tentative/deleted statuses",
+    "expected": "No source Search status exclusion beyond private bit. Native cancelled/rejected audit versions need explicit mapping; source deletion does not retain equivalent entries."
+  },
+  {
+    "id": "S08",
+    "case": "Owner/type",
+    "expected": "No dedicated owner/type controls; creator username is part of text predicate;16reviewemployee matches; External type label0matches."
+  },
+  {
+    "id": "S09",
+    "case": "Mapped choices",
+    "expected": "Separate current-label mb_strtolower/mb_strpos predicate, not SQL accent folding; see custom-choice packet."
+  },
+  {
+    "id": "S10",
+    "case": "33records",
+    "expected": "Four columns Brief description/Created by/Start time/Description. DataTables titleasc25/page,10/25/50/100/All; legacy20/page startasc."
+  },
+  {
+    "id": "S11",
+    "case": "Secondary reviewemployee filter10/page",
+    "expected": "16matches; date sort; CSV all16filtered not10visible. ICS33primary query results, ignores secondary tablefilter."
+  },
+  {
+    "id": "S12",
+    "case": "Reload and links",
+    "expected": "Persist page length/sort/secondaryfilter; title details carries returl; date link has area/room/localdate."
+  },
+  {
+    "id": "S13",
+    "case": "Private and live grants",
+    "expected": "No hidden title/notes/customvalue search oracle or export leak. Native must re-resolve group access for results/details/exports; new search path needs acceptance coverage."
+  },
+  {
+    "id": "S14",
+    "case": "CAF\u00c9 versus cafe; CAFE versus caf\u00e9",
+    "expected": "Actual stock utf8mb4_unicode_ci LIKE matches; current native JS lower/includes misses. Deployment collation remains separate."
+  },
+  {
+    "id": "S15",
+    "case": "Sharp-s,spaces,wildcards",
+    "expected": "LIKE does not expand sharp-s to ss here; repeated spaces significant; percent/underscore/backslash literal escaped."
+  },
+  {
+    "id": "S16",
+    "case": "Direct empty Ajax/ICS",
+    "expected": "Observed source endpoint quirk100permitted entries versus required UI keyword. Native may reject blank server query deliberately; document mapping."
+  }
+]

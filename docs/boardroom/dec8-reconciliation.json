@@ -1,0 +1,39 @@
+{
+  "snapshotDate": "2026-12-08",
+  "sourceVersion": "1.12.2",
+  "sourceCounts": {
+    "areas": 1,
+    "rooms": 6,
+    "entries": 1533,
+    "repeats": 17
+  },
+  "unmappedOwnerRecords": 1550,
+  "sourceOwnerKeys": 3,
+  "blankEntryOwners": 924,
+  "nonemptyCustomEmailRecords": 1466,
+  "distinctCustomEmails": 51,
+  "surrogatePlan": {
+    "areas": 1,
+    "rooms": 6,
+    "series": 17,
+    "bookings": 1533,
+    "skipped": 0
+  },
+  "surrogateErrors": 0,
+  "surrogateConflicts": 0,
+  "timezone": "Africa/Johannesburg",
+  "customFieldKeys": [
+    "Person",
+    "Email",
+    "Department"
+  ],
+  "recurrencePatterns": [
+    "monthly",
+    "weekly"
+  ],
+  "reservationWrites": 0,
+  "accountTablesConvertedOrImported": 0,
+  "sourceMailCustomization": "Snapshot routes booker receipts to the custom Email field instead of the MRBS account mailbox; current native recipients use authenticated persisted accounts. This requires an explicit native equivalence decision/verification in MAIL-03 and owner mapping in AUTH-04/DEPLOY-02.",
+  "ownerMapping": "Synthetic local administrator surrogate only for dry-run reconciliation; real stable native owner assignments remain unresolved",
+  "currentLiveDrift": "Snapshot evidence does not verify settings/data changes after December 8"
+}

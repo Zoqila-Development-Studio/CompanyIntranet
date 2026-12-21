@@ -1,0 +1,13 @@
+{
+  "commit": "8853f9cca282997fe05fa29218356bcc6364c4c7",
+  "checks": [
+    "Preview sign-in and dashboard",
+    "Personal Quick Access controls in integrated profile",
+    "Personal selectors fit phone",
+    "Company Quick Access in Admin URLs",
+    "Boardroom Admin category retained",
+    "Whiteboard library still opens"
+  ],
+  "errors": [],
+  "readOnly": true
+}

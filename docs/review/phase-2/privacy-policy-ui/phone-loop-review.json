@@ -1,0 +1,99 @@
+{
+  "scene": "mandatory-public-phone-dark",
+  "frames": 4,
+  "engines": {
+    "playwright": 2,
+    "puppeteer": 2
+  },
+  "nonblank": true,
+  "visuallyReviewed": true,
+  "geometryChecks": [
+    {
+      "scene": "phone",
+      "engine": "playwright",
+      "index": 1,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "dialogWidth": 390,
+      "target": {
+        "top": 503.6015625,
+        "bottom": 516.6015625,
+        "left": 168.734375,
+        "right": 181.734375
+      },
+      "disabled": true,
+      "checked": false,
+      "bodyBackground": "rgb(15, 23, 42)"
+    },
+    {
+      "scene": "phone",
+      "engine": "playwright",
+      "index": 2,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "dialogWidth": 390,
+      "target": {
+        "top": 503.6015625,
+        "bottom": 516.6015625,
+        "left": 168.734375,
+        "right": 181.734375
+      },
+      "disabled": true,
+      "checked": false,
+      "bodyBackground": "rgb(15, 23, 42)"
+    },
+    {
+      "scene": "phone",
+      "engine": "puppeteer",
+      "index": 1,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "dialogWidth": 390,
+      "target": {
+        "top": 503.6015625,
+        "bottom": 516.6015625,
+        "left": 168.734375,
+        "right": 181.734375
+      },
+      "disabled": true,
+      "checked": false,
+      "bodyBackground": "rgb(15, 23, 42)"
+    },
+    {
+      "scene": "phone",
+      "engine": "puppeteer",
+      "index": 2,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "dialogWidth": 390,
+      "target": {
+        "top": 503.6015625,
+        "bottom": 516.6015625,
+        "left": 168.734375,
+        "right": 181.734375
+      },
+      "disabled": true,
+      "checked": false,
+      "bodyBackground": "rgb(15, 23, 42)"
+    }
+  ],
+  "framesSha256": {
+    "playwright-loop-01.png": "020700759cccde3d2877a4525d2f43e2a583643857844d2c69f90a2c32c2542c",
+    "playwright-loop-02.png": "020700759cccde3d2877a4525d2f43e2a583643857844d2c69f90a2c32c2542c",
+    "puppeteer-loop-01.png": "020700759cccde3d2877a4525d2f43e2a583643857844d2c69f90a2c32c2542c",
+    "puppeteer-loop-02.png": "020700759cccde3d2877a4525d2f43e2a583643857844d2c69f90a2c32c2542c"
+  },
+  "consoleErrors": 0
+}

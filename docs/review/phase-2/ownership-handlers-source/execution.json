@@ -1,0 +1,21 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reviewBase": "90496e36e8009fa214f380d5d89715853cadc4aa",
+  "node": "v22.12.0",
+  "php": [
+    "PHP 8.4.29 (cli) (built: Dec 15 2026 21:31:14) (NTS Visual C++ 2022 x64)",
+    "Copyright (c) The PHP Group"
+  ],
+  "python": "Python 3.13.14",
+  "actualWorkflowGroups": 22,
+  "actualHttpResponses": 45,
+  "preliminaryHttpResponses": 2,
+  "noBrowserRun": true,
+  "productChanges": 0,
+  "matrixChanges": 0,
+  "ownedPhpServer": "127.0.0.1:8196",
+  "ownedDatabase": "mrbs_ownership_handlers_review",
+  "databasePort": 3317,
+  "pinnedRuntimeFilesUnchanged": 2095,
+  "mailDisabled": true
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://downloads.php.net/~windows/releases/archives/php-8.4.29-nts-Win32-vs17-x64.zip",
+  "expectedSHA256": "ed349675f2a8d34dd19867285465ee594e24157c4969c1fe7538366892f0eaa6",
+  "actualSHA256": "ed349675f2a8d34dd19867285465ee594e24157c4969c1fe7538366892f0eaa6",
+  "officialDigestPage": "https://www.php.net/downloads.php?os=windows&version=8.4"
+}

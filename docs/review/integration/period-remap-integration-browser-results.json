@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Area preview includes all-room active/cancelled history and repeat anchors with skipped dates",
+    "Editing a suggested boundary invalidates its prior review",
+    "A booking created after preview rejects stale settings without silently applying the remap",
+    "Confirmed settings atomically remap named units while preserving booking identities and private content",
+    "Removed or renamed periods require explicit destination choices",
+    "Collapsing active reservations into one unit lists conflicting dates and prevents acknowledgement",
+    "Tablet review fits the viewport with explicit conflict feedback"
+  ],
+  "errors": [],
+  "productionRequests": 0
+}

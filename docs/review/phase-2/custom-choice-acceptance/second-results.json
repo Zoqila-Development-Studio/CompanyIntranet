@@ -1,0 +1,1207 @@
+{
+  "commit": "998adc78312551fdf3445af79d03cf3d5c7f1ec3",
+  "upstreamCandidate": [
+    "ee45a6d",
+    "b9ea504"
+  ],
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "sourceHashes": {
+    "web/functions.inc": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+    "web/search.php": "0229cbd8d8cb3856b8423fbcb891a7e808d4e1b89c9c1cc6906ae8fdaec68131",
+    "web/report.php": "f91b7658037b264aa278b3776d5ba94e149fb7ea7f6a274137f3392dd2dc1484",
+    "web/edit_entry_handler.php": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+    "web/lib/MRBS/ICalendar/Event.php": "c95204af1530413c40f664015f12865b78adf03b584609aa143d7660628462da",
+    "web/import.php": "b19f4a59f8454993551a516677c94f0caedb35945efeda9ac9bfe6d5eb570e49"
+  },
+  "expectedFixtureHash": "40d9c6cda86360979ca52111b3bc44093dabccb2e97c0fefa60977e7a91ecd9d",
+  "scope": "Actual Express auth+booking routers and current persisted-user middleware, loopback MariaDB; excludes global server middleware/browser",
+  "database": {
+    "version": "12.2.2-MariaDB",
+    "port": 3317,
+    "databaseName": "company_intranet_custom_choice_acceptance"
+  },
+  "observations": [
+    {
+      "name": "strict persisted metadata through current-auth admin HTTP, with forbidden role writes",
+      "status": "passed",
+      "start": "2026-12-21T09:18:33.887Z",
+      "end": "2026-12-21T09:18:34.052Z",
+      "evidence": {
+        "invalidPolicies": 8,
+        "persistedRoundTrip": true,
+        "editorRoleAloneDenied": true
+      }
+    },
+    {
+      "name": "required, default, strict select, constructor own-property, datalist and atomic recurring validation",
+      "status": "passed",
+      "start": "2026-12-21T09:18:34.053Z",
+      "end": "2026-12-21T09:18:34.190Z",
+      "evidence": {
+        "rawDefault": "zzq",
+        "label": "Coffee",
+        "invalidRecurringWrites": 0,
+        "inheritedConstructorRejected400": true
+      }
+    },
+    {
+      "name": "mapped search uses current labels, Unicode case without accent folding, never raw/empty placeholders",
+      "status": "passed",
+      "start": "2026-12-21T09:18:34.190Z",
+      "end": "2026-12-21T09:18:36.187Z",
+      "evidence": {
+        "labelAndUnicodeQueries": 4,
+        "blankReportFormats": 4
+      }
+    },
+    {
+      "name": "label rename and historical values preserve raw state and unrelated edits",
+      "status": "passed",
+      "start": "2026-12-21T09:18:36.187Z",
+      "end": "2026-12-21T09:18:38.431Z",
+      "evidence": {
+        "unchangedRaw": "zzq",
+        "currentLabelRename": true,
+        "preservedHistoricalEdit": true,
+        "removedDefinitionHidden": true
+      }
+    },
+    {
+      "name": "private and hidden values are redacted before details, queries and every report generator",
+      "status": "passed",
+      "start": "2026-12-21T09:18:38.431Z",
+      "end": "2026-12-21T09:18:41.849Z",
+      "evidence": {
+        "formats": [
+          "json",
+          "csv",
+          "xlsx",
+          "pdf",
+          "html",
+          "ical"
+        ],
+        "authorisationActors": 6,
+        "parsedBinaryFormats": [
+          "xlsx",
+          "pdf"
+        ]
+      }
+    },
+    {
+      "name": "same JWT resolves group removal and direct grant revocation before field and export access",
+      "status": "passed",
+      "start": "2026-12-21T09:18:41.850Z",
+      "end": "2026-12-21T09:18:43.038Z",
+      "evidence": {
+        "unchangedJWT": true,
+        "membershipRemovalEffective": true,
+        "directGrantRevocationEffective": true
+      }
+    },
+    {
+      "name": "raw custom and type iCalendar round trip, idempotence, unknown property rejection",
+      "status": "passed",
+      "start": "2026-12-21T09:18:43.038Z",
+      "end": "2026-12-21T09:18:43.389Z",
+      "evidence": {
+        "rawRoundTrip": true,
+        "duplicateWrites": 0,
+        "unknownPropertyAndTypeAtomicReject": true
+      }
+    },
+    {
+      "name": "MRBS metadata sidecar HTTP dry run, guarded local apply, raw history and source-ID rerun",
+      "status": "passed",
+      "start": "2026-12-21T09:18:43.389Z",
+      "end": "2026-12-21T09:18:43.525Z",
+      "evidence": {
+        "nativeHTTPDryRun": true,
+        "noHTTPApplyEndpointAdded": true,
+        "guardedServiceApply": true,
+        "historicalRawPreserved": true,
+        "rerunSkipped": 1,
+        "unknownAreaRejected": true
+      }
+    },
+    {
+      "name": "PHP source-option numeric, leading-zero and mixed key normalization through MRBS HTTP sidecar",
+      "status": "passed",
+      "start": "2026-12-21T09:18:43.525Z",
+      "end": "2026-12-21T09:18:43.559Z",
+      "evidence": {
+        "cases": [
+          "numeric",
+          "leading-zero",
+          "mixed"
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "cleanup": {
+    "actorsRetired": 6,
+    "membershipsRemoved": true,
+    "areasDeactivated": 14,
+    "roomsDeactivated": 14,
+    "historyPreserved": true,
+    "productHashesUnchanged": true
+  },
+  "requestCount": 144,
+  "requests": [
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "role": "anonymous",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "role": "anonymous",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "role": "anonymous",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "role": "anonymous",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "role": "anonymous",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "role": "anonymous",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "editor",
+      "actor": "73a57084-17ff-46e7-9e0b-73867fa311a5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c/future",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/rooms?include_inactive=true",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/8d548046-efb2-4091-a970-badb2955929c",
+      "role": "editor",
+      "actor": "73a57084-17ff-46e7-9e0b-73867fa311a5",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/booking/rooms?include_inactive=true",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/94ff79f0-f4af-49a9-8cf7-8bbb0b627ce2",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&search=Coffee",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&search=zzq",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&search=caf%C3%89",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&search=cafe",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion&fields=%7B%22catering%22%3A%22Coffee%22%7D",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion&fields=%7B%22catering%22%3A%22zzq%22%7D",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion&fields=%7B%22catering%22%3A%22caf%C3%89%22%7D",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=d2ac55fa-31fc-4a42-be57-2e0bb41cc821&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion&fields=%7B%22catering%22%3A%22cafe%22%7D",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/9ac4de27-ec5e-4284-9380-2feb4e68c742",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=2137985d-a627-4d46-b22c-3e22d705bb6a&start_date=2030-01-07&end_date=2030-01-08&search=Please+select+one+option",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2137985d-a627-4d46-b22c-3e22d705bb6a&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2137985d-a627-4d46-b22c-3e22d705bb6a&start_date=2030-01-07&end_date=2030-01-08&format=csv&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2137985d-a627-4d46-b22c-3e22d705bb6a&start_date=2030-01-07&end_date=2030-01-08&format=xlsx&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2137985d-a627-4d46-b22c-3e22d705bb6a&start_date=2030-01-07&end_date=2030-01-08&format=pdf&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2137985d-a627-4d46-b22c-3e22d705bb6a&start_date=2030-01-07&end_date=2030-01-08&format=html&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/rooms/6f5ac19b-9911-4951-b78e-0e5f863807f6/future",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/6f5ac19b-9911-4951-b78e-0e5f863807f6",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/33acd98d-16fc-400c-9436-9c66afcb61ce",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&search=Coffee",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&search=Tea+and+biscuits",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=csv&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=xlsx&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=pdf&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=html&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/rooms/6f5ac19b-9911-4951-b78e-0e5f863807f6/future",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/6f5ac19b-9911-4951-b78e-0e5f863807f6",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/33acd98d-16fc-400c-9436-9c66afcb61ce",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&search=zzq",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion&fields=%7B%22catering%22%3A%22zzq%22%7D",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=csv&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=xlsx&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=pdf&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=6f5ac19b-9911-4951-b78e-0e5f863807f6&start_date=2030-01-07&end_date=2030-01-08&format=html&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/33acd98d-16fc-400c-9436-9c66afcb61ce",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/reservations/33acd98d-16fc-400c-9436-9c66afcb61ce",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/04e80f34-d52a-4b7a-99ff-bbddff82ed41",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "route": "/booking/rooms/6f5ac19b-9911-4951-b78e-0e5f863807f6/future",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/booking/rooms/6f5ac19b-9911-4951-b78e-0e5f863807f6",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/04e80f34-d52a-4b7a-99ff-bbddff82ed41",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/04e80f34-d52a-4b7a-99ff-bbddff82ed41",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/04e80f34-d52a-4b7a-99ff-bbddff82ed41",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/742c9624-7c35-4a85-aeb1-512cd3c0e643",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/742c9624-7c35-4a85-aeb1-512cd3c0e643",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/742c9624-7c35-4a85-aeb1-512cd3c0e643",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/742c9624-7c35-4a85-aeb1-512cd3c0e643",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/742c9624-7c35-4a85-aeb1-512cd3c0e643",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&search=HIDDEN_RAW_91",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion&fields=%7B%22hidden_choice%22%3A%22HIDDEN_RAW_91%22%7D",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&search=HIDDEN_LABEL_91",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&output=detail&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion&fields=%7B%22hidden_choice%22%3A%22HIDDEN_LABEL_91%22%7D",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=json&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=json&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=json&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=csv&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=csv&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=csv&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=xlsx&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=xlsx&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=xlsx&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=pdf&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=pdf&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=pdf&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=html&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=html&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=html&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=ical&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "256ffab4-674a-49cc-a873-295ffa8bf2f8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=ical&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=2f6257b2-3477-40cb-beee-f3647eea5055&start_date=2030-01-07&end_date=2030-01-08&format=ical&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/66c14750-7a4d-4e7b-96c0-2dedf951bf1d",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/66c14750-7a4d-4e7b-96c0-2dedf951bf1d",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=209a794f-57f2-48d6-8c0c-e3ff08dd3a98&start_date=2030-01-07&end_date=2030-01-08&search=Coffee",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=209a794f-57f2-48d6-8c0c-e3ff08dd3a98&start_date=2030-01-07&end_date=2030-01-08&format=json&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=209a794f-57f2-48d6-8c0c-e3ff08dd3a98&start_date=2030-01-07&end_date=2030-01-08&format=csv&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=209a794f-57f2-48d6-8c0c-e3ff08dd3a98&start_date=2030-01-07&end_date=2030-01-08&format=xlsx&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=209a794f-57f2-48d6-8c0c-e3ff08dd3a98&start_date=2030-01-07&end_date=2030-01-08&format=pdf&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=209a794f-57f2-48d6-8c0c-e3ff08dd3a98&start_date=2030-01-07&end_date=2030-01-08&format=html&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=209a794f-57f2-48d6-8c0c-e3ff08dd3a98&start_date=2030-01-07&end_date=2030-01-08&format=ical&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/66c14750-7a4d-4e7b-96c0-2dedf951bf1d",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/66c14750-7a4d-4e7b-96c0-2dedf951bf1d",
+      "role": "user",
+      "actor": "55eeb101-1145-4a46-918f-11b75b27b52b",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/reservations",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reports?room=ac2ec34b-3ac3-4ca5-9f18-d9b8aba901c2&start_date=2030-01-07&end_date=2030-01-08&format=ical&columns=title%2Cfields.catering%2Cfields.hidden_choice%2Cfields.suggestion",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/dry-run",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/apply",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=11cfd0ad-b2cc-4495-ab60-2b0cdc147c0e&start_date=2030-01-07&end_date=2030-01-08",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/apply",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/dry-run",
+      "role": "editor",
+      "actor": "73a57084-17ff-46e7-9e0b-73867fa311a5",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/dry-run",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/apply",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/dry-run",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/apply",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/ical/apply",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations?room=a1e26260-39ff-4513-9e3d-0e8a32f638a7&start_date=2030-01-07&end_date=2030-01-08",
+      "role": "editor",
+      "actor": "4deb0bc1-b292-4256-9e28-23f02504f995",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "user",
+      "actor": "bdf8da52-d505-4307-888d-a8671c2b9823",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/booking/reservations/e6cb3bce-bd29-49ef-966d-8882590b62e6",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/auth/me",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/booking/imports/mrbs/dry-run",
+      "role": "admin",
+      "actor": "81e16ac7-1cfa-4390-9f8b-6139e4c8b2f7",
+      "status": 200
+    }
+  ],
+  "productHashes": {
+    "backend/src/booking/batch.js": "95195b208ed37ea02c4d2ff84a5a9e0a737e2fac78b5151c5097314d320fae87",
+    "backend/src/booking/calendar-import.js": "cd94565a630028f34c37afefaeb86503d9339a253c85c950db7d2357b431aa2f",
+    "backend/src/booking/calendar-settings.js": "9232c85b2b535ee868b460ed152c3201e091503fc0fec8aca706205cbbe38928",
+    "backend/src/booking/entry-fields.js": "8f97422d89dc1491b05b9729b312e53cb961d27b011b0a6b53e30bf35a4e219f",
+    "backend/src/booking/importer.js": "7aa8d4742586542bb63eb7eb005d48009d8c6c16ad98e82e266f91e9b7fb8f18",
+    "backend/src/booking/lifecycle.js": "50cce6749daf6684dec73cb39a03d4ce8a84fc64995bf8fa44100b7f85114f1e",
+    "backend/src/booking/mail.js": "f5b42ba15e271c822e31a23e21ccaac5e306cc0a2be52ebcc2b3a2e809789f6d",
+    "backend/src/booking/migrate.js": "247004fbc0415875b21f9da922efb809021f1b92e8534470a1135277c7711b21",
+    "backend/src/booking/notice.js": "0a68b78da4c3dc0bdcb53335433f7ed6d329020e581e019f8cecdcba3060fa1d",
+    "backend/src/booking/period-remap.js": "e6d6aacc27fee682d3d0bdd5fb5cffb0d3febfbe8fec64979f9a8c22446d70ee",
+    "backend/src/booking/periods.js": "126c370d2a1b96fc6c0e5203d25dbbf8c15bbccc82f3eca3761193ab0ec90584",
+    "backend/src/booking/privacy.js": "30990770741e35107459f8a332940b594f2e06074237759d4ea65bb40a4cf0d6",
+    "backend/src/booking/quota-intervals.js": "ea5222608201e0ed2411e9140eebbb0c4f5419376e64bcf2dd3cb21747cae075",
+    "backend/src/booking/report-options.js": "c68b905ccf7e3c76bf332597484cf143a368518a345bc23957e8b222b177fc36",
+    "backend/src/booking/report-table.js": "4f28b93db3d9edd2054b8d96a52ba0cff0d7380c47bb1d9322d68c673ddcf681",
+    "backend/src/booking/reports.js": "21b9429aafd7acca0fb3aab36fcd69d0074a0953df5b79bf9a2c552d09fe2383",
+    "backend/src/booking/resolution.js": "0732f056a9179db5c8ae68e39df427f14ffd7b39543e6233f3f41ddd8ad9d3ef",
+    "backend/src/booking/room-field-values.js": "144a8bac73db7d089774013c0837d6af851b84142031bfcd6f9465fc8684bf9a",
+    "backend/src/booking/room-fields.js": "30d681a0474d1f414c3daa7d33abe1db657d9abb2d6fb69df67707b47e0e1328",
+    "backend/src/booking/routes.js": "d1160bb9e363129cf651766eb4dcfe3636b2255cb44ae3d8067fafd5e4660d9b",
+    "backend/src/booking/schema.sql": "21ae0beff7f53395623dce9128585b30a3f22168c9d5b99cdcf155b6c3a5884b",
+    "backend/src/booking/service.js": "c9ceba6c0bf480594a14ace38b8f62183703432e830ede0cd2967663d6644627",
+    "backend/src/booking/slot-rounding.js": "5bda7ef963bdf921141cca710adfb9c2fdc1833733f43ffe0fbb08caa142aafa",
+    "backend/src/database/connection.js": "3a3296d5c65588d7d38c87ab99d9d1a7b77f8f71091dfeaa8c81413145b22075",
+    "backend/src/database/migrate-icon-url.js": "e20d3bd0f1f0cf95de2333ed4dddab1d9519025e96fa859863d88c32eb865e1e",
+    "backend/src/database/migrate-preferences.js": "3f3400cd8cf82da596ae85ab78a9e09ae77bcf4989844ee917f00e9ef0a4a614",
+    "backend/src/database/migrate.js": "727e50f3eaf98f27f80b7bd1ba492acb80751649b1a1229abc2454024adc5366",
+    "backend/src/database/migrations/add_email_signatures_table.sql": "9c73dbaae0257b56f4caede15d2f39ae072dfaaa6dc8b4707b8648c47cff3d5e",
+    "backend/src/database/migrations/add_faqs_table.sql": "35e302e55abc1afebd2bdaea418ec66fd6c5f1da538089a8a5d2a457b887c706",
+    "backend/src/database/migrations/add_signature_companies_departments.sql": "45dc00d67c482d36ab0797d9e2551eb5e707a352e4f8ae3f9d5ca51b9c9ce1ab",
+    "backend/src/database/migrations/add_signature_company_website_disclaimer.sql": "5449f55922365203f37c39a4965356ada6850c64978d0d18be343ea03bfcf582",
+    "backend/src/database/migrations/add_url_category_groups.sql": "a5a9cbc4f0d17239f303a026d59698665ef9b2025d096e0f1c2b7b1180b47d04",
+    "backend/src/database/migrations/add_url_icon_url.sql": "5c527a4f0f4007dfb5978d37f914bed34293cecec8fc415fcede67e4544c3fd5",
+    "backend/src/database/schema.sql": "5ac1d8349e40c5c7ae5bf15c7bbc563fecbb5be770751800cfbcb462ac77dc72",
+    "backend/src/database/seed.js": "e66410beaed852ccee1f42e31be0fc28418d5af7668c17aa3b9b99a25060f31b",
+    "backend/src/index.js": "98f355de8b752339338debf523f17accc2abbe2cf15c59b8cfb34074de1e3709",
+    "backend/src/middleware/audit.js": "e3dc3c2942dbc94a039d8008ccc558e8c58f375e64186465169926922c03e775",
+    "backend/src/middleware/auth.js": "93a59e5abe57582e19cc552de528d7eb194259427dc2c2cdb301e66f534c79db",
+    "backend/src/routes/articles.js": "35e521e6392232520373ea283804025558336fade69c898d25cf0b17c81691f2",
+    "backend/src/routes/auth.js": "470ec434668ddb6c6f822e8dfa6b4b58e70826c4554306ce28ffb2e8a98ed527",
+    "backend/src/routes/categories.js": "623c485e04ecf79ba5e03ebc630c1ba081f547bc1dbb0d1e299413165ab2a5a6",
+    "backend/src/routes/faqs.js": "b14fcfbcd711f3805d7d8e4fd6cff1dd13219bd021b7366bb1eb826fbf06ed5a",
+    "backend/src/routes/groups.js": "26601a8f680f3f1bb6690066875844a12270322f530ee8207f38a5dbb6d44caa",
+    "backend/src/routes/notifications.js": "35d254727468bf958f14c23b2113aae5613fa9618433c2bd6ea3c566f888328c",
+    "backend/src/routes/preferences.js": "c97bfc3a64584346069046f6bfe8257c02943d7de63d7cd4c8eae4af005229e8",
+    "backend/src/routes/settings.js": "88b75914123675fa7900a7b0327d3d6945c0abcefb08fae0901acc62e310768e",
+    "backend/src/routes/signatureCompanies.js": "9799abc266e26d8ce97e3d71a9c226d3596e878419203e303f5dfb0ba6716350",
+    "backend/src/routes/signatureDepartments.js": "5b66ae657a2a1839a288f96b15f957d6def34112aa62402584da926effe5f19b",
+    "backend/src/routes/signatures.js": "309473210253db58a80545485849f0bf18d0376a5d7f177ac213a6ee33c69c48",
+    "backend/src/routes/urlCategories.js": "0fa9cf3508f89d49f9d1bed24809029e287d5fc487ae988d627cc2099c4bc63c",
+    "backend/src/routes/users.js": "a67be9a1d4e074ec38853815ce9d0bfd3646b31fd0a6c46832d79ace03507d26"
+  }
+}

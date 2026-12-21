@@ -1,0 +1,66 @@
+Boardroom booking search
+Detailed reservations. Dates use each area's timezone.
+Brief description: NeedleAlpha 01
+Created by: Search employee
+Start time: 2020-02-03T09:00:00.000+02:00
+Description: Description 01
+Brief description: NeedleAlpha 02
+Created by: Search employee
+Start time: 2030-03-05T09:00:00.000+02:00
+Description: Description 02
+Brief description: NeedleAlpha 03
+Created by: Search employee
+Start time: 2030-03-06T09:00:00.000+02:00
+Description: Description 03
+Brief description: NeedleAlpha 04
+Created by: Search employee
+Start time: 2030-03-07T09:00:00.000+00:00
+Description: Description 04
+Brief description: NeedleAlpha 05
+Created by: Search employee
+Start time: 2030-03-08T09:00:00.000+00:00
+Description: Description 05
+Brief description: NeedleAlpha 06
+Created by: Search employee
+Start time: 2030-03-09T09:00:00.000+02:00
+Description: Description 06
+Brief description: NeedleAlpha 07
+Created by: Search employee
+Start time: 2030-03-10T09:00:00.000+02:00
+Description: Description 07
+Brief description: NeedleAlpha 08
+Created by: Search employee
+Start time: 2030-03-11T09:00:00.000+02:00
+Description: Description 08
+Brief description: NeedleAlpha 09
+Created by: Search employee
+Start time: 2030-03-12T09:00:00.000+02:00
+Description: Description 09
+Brief description: NeedleAlpha 10
+Created by: Search employee
+Start time: 2030-03-13T09:00:00.000+02:00
+Description: Description 10
+Brief description: NeedleAlpha 11
+Created by: Search employee
+Start time: 2030-03-14T09:00:00.000+00:00
+Description: Description 11
+Brief description: NeedleAlpha 12
+Created by: Search employee
+Start time: 2030-03-15T09:00:00.000+00:00
+Description: Description 12
+Brief description: NeedleAlpha 13
+Created by: Search employee
+Start time: 2030-03-16T09:00:00.000+02:00
+Description: Description 13
+Brief description: NeedleAlpha 14
+Created by: Search employee
+Start time: 2030-03-17T09:00:00.000+02:00
+Description: Description 14
+Brief description: NeedleAlpha 15
+Created by: Search employee
+Start time: 2030-03-18T09:00:00.000+02:00
+Description: Description 15
+Brief description: NeedleAlpha 16
+Created by: Search employee
+Start time: 2030-03-19T09:00:00.000+02:00
+Description: Description 16

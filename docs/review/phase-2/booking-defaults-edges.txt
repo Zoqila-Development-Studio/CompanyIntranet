@@ -1,0 +1,10 @@
+(node:28216) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+PASS Overnight day queries include reservations beginning after midnight in the final operating day
+PASS After-midnight blocks occupy the correct position in the preceding operating-day timetable
+PASS Pointer selection snaps to a valid next-day slot without crossing the closing time
+PASS Search retains out-of-hours history and never treats a filtered response as free availability
+PASS Pending public requests retain an explicit question-mark label alongside their lighter type colour
+PASS Private recurring/pending entries expose only Busy and time, without recurrence or approval markers
+PASS Pending and Busy labels retain AA contrast under a dark card surface
+PASS No uncaught browser errors
