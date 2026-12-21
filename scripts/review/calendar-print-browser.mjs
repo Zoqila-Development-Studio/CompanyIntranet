@@ -171,7 +171,7 @@ async function pdf(p, name) {
   assert.equal(
     await p
       .locator(
-        "[data-booking-print-ancestor],[data-booking-print-exclude],.mrbs-print-bookings,.mrbs-print-tile,.mrbs-print-context-row",
+        "[data-booking-print-ancestor],[data-booking-print-exclude],[data-booking-print-label-col],.mrbs-print-bookings,.mrbs-print-tile,.mrbs-print-context-row",
       )
       .count(),
     0,
@@ -340,7 +340,7 @@ try {
   assert.equal(
     await p
       .locator(
-        "[data-booking-print-ancestor],[data-booking-print-exclude],.mrbs-print-bookings",
+        "[data-booking-print-ancestor],[data-booking-print-exclude],[data-booking-print-label-col],.mrbs-print-bookings",
       )
       .count(),
     0,
