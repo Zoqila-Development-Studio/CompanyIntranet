@@ -1,0 +1,24 @@
+{
+  "commit": "262fdc112f2f8aedc2743daf2e91d0595e9e359e",
+  "groups": [
+    {
+      "name": "report detail same-session group revocation clears previous label and closes stale detail before refresh",
+      "status": "passed"
+    },
+    {
+      "name": "historical choice is explicit and survives an unrelated actual editor save",
+      "status": "passed"
+    },
+    {
+      "name": "stable read-only permitted fields screenshot after current group refresh",
+      "status": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screens": [
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\employee-historical-form.png",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\reader-desktop-stable.png"
+  ],
+  "contextsClosed": true
+}

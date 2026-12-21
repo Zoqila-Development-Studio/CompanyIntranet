@@ -1,0 +1,31 @@
+{
+  "candidate": "262fdc112f2f8aedc2743daf2e91d0595e9e359e",
+  "upstreamCandidate": "e2ece66",
+  "backendGitTree": "3990667e01bc11be8fa256e6e3cdfbdad46a8f44",
+  "frontendGitTree": "65c157f8fe92392ceac9d2d840ef1abb36b46f03",
+  "api": "http://127.0.0.1:3215",
+  "vite": "http://127.0.0.1:5215",
+  "health": 200,
+  "currentAuth": 200,
+  "remainingOrdinaryLimit": null,
+  "watchIgnore": "Absolute owned worktree/tmp prefix; parent tmp path remains watched",
+  "captures": {
+    "src/pages/Boardrooms.tsx": {
+      "servedTransformSha256": "8469b115f5c3bdc19b90e57fccffa6753afa7cda1461cf63462cc84e2d944ea1",
+      "sourceSha256": "c8630ed9bb31cd7fb12578e2ec017e66dee0c395c9d1d575880c6ae6f51e36b3"
+    },
+    "src/components/BookingEntryFields.tsx": {
+      "servedTransformSha256": "9387cfb267d82b8d574b1357553fa63b95ee98d138f9e8655a711d5fc0b72f75",
+      "sourceSha256": "d4fd1c6ac0c7681bf626f8652ec15795a2fddf91f6b9e533bf066452f78f5a02"
+    },
+    "src/components/BookingReports.tsx": {
+      "servedTransformSha256": "9c3ef09ccafb8e2212c6b7bb2bef576a847e17163e0b737f9536c4f7d2f09219",
+      "sourceSha256": "c292a127aaaae149f582cf16c353caccd62b2e6d9995a221cad8d4884a84de74"
+    },
+    "src/components/BookingReportDetails.tsx": {
+      "servedTransformSha256": "9d599f7d8bcd90da51feec8572f285e6f692506b08a02c2ee0cb59b6ea409e63",
+      "sourceSha256": "d302f82673f3d1a039fe66b9e7d217d74271305ed6ffdef33f00b1df8daa2dc7"
+    }
+  },
+  "time": "2026-12-21T09:32:30.668Z"
+}
