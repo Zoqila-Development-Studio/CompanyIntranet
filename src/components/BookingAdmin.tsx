@@ -96,6 +96,10 @@ export default function BookingAdmin({
       return null;
     }
   })();
+  const lastValidCustomFields = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (customFieldDraft) lastValidCustomFields.current = JSON.stringify(customFieldDraft.customFields);
+  }, [advanced]);
   const ownCustomFields = Object.prototype.hasOwnProperty.call(policyChanges, "customFields")
     ? policyChanges.customFields
     : customFieldDraft?.customFields;
@@ -107,7 +111,7 @@ export default function BookingAdmin({
     try {
       const next = JSON.parse(value);
       if (next && typeof next === "object" && !Array.isArray(next) &&
-        (!customFieldDraft || JSON.stringify(next.customFields) !== JSON.stringify(customFieldDraft.customFields))) {
+        (JSON.stringify(next.customFields) !== (customFieldDraft ? JSON.stringify(customFieldDraft.customFields) : lastValidCustomFields.current))) {
         setPolicyChanges((current) => {
           const copy = { ...current };
           delete copy.customFields;
