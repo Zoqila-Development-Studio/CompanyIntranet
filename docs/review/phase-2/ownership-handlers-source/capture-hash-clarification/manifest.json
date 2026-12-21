@@ -1,0 +1,20 @@
+{
+  "originalManifestUnchanged": true,
+  "files": [
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/capture-hash-clarification/README.md",
+      "bytes": 2362,
+      "sha256": "083360d9d5a75b63594241ee439031f7e637714154f1f719dd93e5e2210f7ba2"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/capture-hash-clarification/mapping.json",
+      "bytes": 41038,
+      "sha256": "9302f8a7580a2600911611410de04e658259006656d0089158e581dc5b0a670f"
+    },
+    {
+      "path": "docs/review/phase-2/ownership-handlers-source/capture-hash-clarification/verify.cjs",
+      "bytes": 1660,
+      "sha256": "a1e147580d2e180930ae604cdfad05500852c4fd22e25b0d88b943e1ce7ee84c"
+    }
+  ]
+}
