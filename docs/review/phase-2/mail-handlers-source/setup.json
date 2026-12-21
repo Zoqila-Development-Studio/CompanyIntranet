@@ -1,0 +1,58 @@
+{
+  "pin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "sourceFiles": 2095,
+  "archiveSha256": "b40f0c6f503e4acaf6a93507a23a30397ab510f3811cbd0a8f2a67147d654f48",
+  "sourceStatus": "",
+  "database": "mrbs_mail_handlers_review",
+  "dbPort": 3317,
+  "phpPort": 8198,
+  "users": [
+    {
+      "role": "admin",
+      "level": 2,
+      "name": "mail_admin",
+      "id": 1
+    },
+    {
+      "role": "employee",
+      "level": 1,
+      "name": "mail_employee",
+      "id": 2
+    },
+    {
+      "role": "viewer",
+      "level": 1,
+      "name": "mail_viewer",
+      "id": 3
+    }
+  ],
+  "area": 1,
+  "areas": [
+    1,
+    2
+  ],
+  "rooms": [
+    1,
+    2
+  ],
+  "initializedAreaDefaults": {
+    "min_create_ahead_enabled": false,
+    "min_create_ahead_secs": 0,
+    "max_create_ahead_enabled": false,
+    "max_create_ahead_secs": 604800,
+    "min_delete_ahead_enabled": false,
+    "min_delete_ahead_secs": 0,
+    "max_delete_ahead_enabled": false,
+    "max_delete_ahead_secs": 604800,
+    "reminders_enabled": true,
+    "periods": "[\"Period 1\",\"Period 2\"]",
+    "confirmed_default": true
+  },
+  "mailDisabled": false,
+  "smtpSinkOnly": true,
+  "smtpPort": 1028,
+  "zoneinfoNetworkUpdate": false,
+  "privateConfigHash": "821851047830cfdc99f364c5c3aced46361ca4c9f875539c1c9642302ce997dd",
+  "productionRequests": 0,
+  "existingRuntimeChanges": 0
+}

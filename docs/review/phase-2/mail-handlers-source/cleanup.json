@@ -1,0 +1,43 @@
+{
+  "database": "mrbs_mail_handlers_review",
+  "loopbackPort": 3317,
+  "actors": [
+    {
+      "id": 1,
+      "name": "mail_admin",
+      "email": "mail_admin@example.invalid",
+      "level": 0
+    },
+    {
+      "id": 2,
+      "name": "mail_employee",
+      "email": "mail_employee@example.invalid",
+      "level": 0
+    },
+    {
+      "id": 3,
+      "name": "mail_viewer",
+      "email": "mail_viewer@example.invalid",
+      "level": 0
+    }
+  ],
+  "allActorPasswordsRotated": true,
+  "areasAndRoomsInactive": true,
+  "historyPreserved": true,
+  "bookingCount": 16,
+  "repeatCount": 1,
+  "actualCachedTimezones": [
+    "Africa/Johannesburg"
+  ],
+  "historyAndZoneinfoBeforeAfterSha256": "521b7687b6150e67918abd43f1fe38cac6cc146cb6eb1c0b82e8968978132e73",
+  "ownSessionsArchived": 34,
+  "activeOwnSessionFiles": 0,
+  "pinnedRuntimeFilesVerified": 2095,
+  "originalSourceStatusUnchanged": true,
+  "privateDbConfigUnchanged": true,
+  "capturedSmtpMessages": 23,
+  "allEnvelopeAddressesSynthetic": true,
+  "smtpRelays": 0,
+  "productionRequests": 0,
+  "existingRuntimeMutations": 0
+}

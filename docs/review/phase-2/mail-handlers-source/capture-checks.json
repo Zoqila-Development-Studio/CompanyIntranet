@@ -1,0 +1,16 @@
+{
+  "workflowGroups": 28,
+  "receivedSmtpMessages": 23,
+  "credentialRedactedHttpResponses": 60,
+  "originalTextHashVsSavedBytesCorrections": 60,
+  "originalMetadataPreserved": true,
+  "mailBytesUnmodified": true,
+  "privateNotesInActualCalendarDespiteDetailsFalse": true,
+  "sharedDatabaseDiagnostic": [
+    "SQLSTATE[08004] [1040] Too many connections"
+  ],
+  "rootAuthorizedResourceCleanupRecorded": true,
+  "sourceTransportPatched": false,
+  "sourceHandlersPatched": false,
+  "noExternalDelivery": true
+}

@@ -1,0 +1,26 @@
+from mail_helpers import *
+if not any(item['case']=='unauthorized-no-mail-ignored'for item in checks):
+ saved,messages,form=create('forged-no-mail-denied',10,no_mail='1');assert not form.find('input',{'name':'no_mail'});record('unauthorized-no-mail-ignored',row=saved[0],messages=messages,checkboxAbsent=True)
+if not any(item['case']=='authorized-employee-no-mail-suppresses'for item in checks):
+ configure(allow_no_mail=True);saved,messages,form=create('employee-no-mail-authorized',11,expected=0,no_mail='1');assert form.find('input',{'name':'no_mail'});record('authorized-employee-no-mail-suppresses',row=saved[0],messages=[],checkboxPresent=True)
+if not any(item['case']=='admin-only-no-mail-denies-employee-forgery'for item in checks):
+ configure(allow_no_mail=False,allow_admins_no_mail=True);saved,messages,form=create('admin-only-no-mail-employee-forgery',12,no_mail='1');assert not form.find('input',{'name':'no_mail'});record('admin-only-no-mail-denies-employee-forgery',row=saved[0],messages=messages)
+if not any(item['case']=='authorized-admin-no-mail-suppresses'for item in checks):
+ saved,messages,form=create('admin-no-mail-authorized',13,'admin',0,no_mail='1');assert form.find('input',{'name':'no_mail'});record('authorized-admin-no-mail-suppresses',row=saved[0],messages=[])
+if not any(item['case']=='global-mail-disabled-keeps-booking'for item in checks):
+ configure(allow_admins_no_mail=False,disabled=True);saved,messages,form=create('global-disabled',14,expected=0);record('global-mail-disabled-keeps-booking',row=saved[0],messages=[])
+if not any(item['case']=='new-event-disabled-keeps-booking'for item in checks):
+ configure(disabled=False,on_new=False);saved,messages,form=create('new-mail-disabled',15,expected=0);row=saved[0];record('new-event-disabled-keeps-booking',row=row,messages=[])
+if not any(item['case']=='change-event-disabled-keeps-edit'for item in checks):
+ configure(on_new=True,on_change=False);response,form,data=booking_form(sessions['employee'],id=row['id']);data.update(description='Change without message',save_button='Save');before=count();submit(sessions['employee'],'change-event-disabled',data);received(before,0);changed=rows(row['name'])[0];assert changed['description']=='Change without message';record('change-event-disabled-keeps-edit',row=changed,messages=[])
+if not any(item['case']=='delete-event-disabled-keeps-cancellation'for item in checks):
+ configure(on_change=True,on_delete=False);messages=action('employee',changed,'delete-event-disabled','delete',expected=0);assert rows(changed['name'])==[];record('delete-event-disabled-keeps-cancellation',deletedRow=changed,messages=[])
+if not any(item['case']=='approval-recipient-switch-alone-has-no-delivery'for item in checks):
+ configure(on_delete=True,admin_on_bookings=False,area_admin_on_bookings=False,room_admin_on_bookings=False,booker=False,book_admin_on_approval=True);db({'action':'areaSettings','area':fixture['areas'][0],'values':{'approval_enabled':1}});saved,messages,form=create('approval-switch-alone',16,expected=0);assert saved[0]['status']&2;record('approval-recipient-switch-alone-has-no-delivery',row=saved[0],messages=[],sourceSettingIneffectiveWithoutAdminCategory=True);db({'action':'areaSettings','area':fixture['areas'][0],'values':{'approval_enabled':0}})
+if not any(item['case']=='configured-cc-flattened-into-to'for item in checks):
+ configure(admin_on_bookings=True,area_admin_on_bookings=True,room_admin_on_bookings=True,booker=True,treat_cc_as_to=True,cc='copy@example.invalid');saved,messages,form=create('cc-flattened',17);assert 'copy@example.invalid'in {address for _,address in messages[0]['to']}and not messages[0]['cc'];record('configured-cc-flattened-into-to',row=saved[0],messages=messages)
+if not any(item['case']=='private-title-still-disclosed-with-details-disabled'for item in checks):
+ configure(treat_cc_as_to=False,cc='',details=False);saved,messages,form=create('private-title-disclosure',18,private='1',description='Private note source disclosure probe');mail=messages[0];ical=request_calendar(mail);assert saved[0]['status']&1 and saved[0]['name']in mail['subject']and saved[0]['name']in mail['plain']and 'SUMMARY:'+saved[0]['name']in ical;record('private-title-still-disclosed-with-details-disabled',row=saved[0],messages=messages,configuredContactRecipientsLackPersistedAccounts=True,doNotReplicateNatively=True)
+if not any(item['case']=='series-one-message-with-skipped-date-exception'for item in checks):
+ configure(details=True);blocker,blocker_messages,form=create('series-blocker',31);date=date0+datetime.timedelta(days=30);response,form,data=booking_form(sessions['employee'],str(date));data.update(name=f'MailRun {run} series-with-exception',description='Series notification snapshot',rep_type='1',rep_interval='1',rep_end_date=str(date+datetime.timedelta(days=2)),skip='1',save_button='Save');before=count();submit(sessions['employee'],'series-with-exception',data);messages=received(before);saved=rows(data['name']);assert len(saved)==2;ical=request_calendar(messages[0]);assert'RRULE:'in ical and'EXDATE'in ical;record('series-one-message-with-skipped-date-exception',rows=saved,messages=messages,supportingBlocker=blocker[0],supportingMessages=blocker_messages)
+print('Mail options accumulated groups',len(checks),'passed',flush=True)

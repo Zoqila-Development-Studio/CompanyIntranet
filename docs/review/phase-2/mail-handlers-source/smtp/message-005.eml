@@ -1,0 +1,221 @@
+Date: Mon, 21 Dec 2026 12:44:44 +0200
+To: global-admin@example.invalid, area-old@example.invalid, room-old@example.invalid, Mail employee <mail_employee@example.invalid>
+From: no-reply@example.invalid
+Reply-To: Mail employee <mail_employee@example.invalid>
+Subject: MailRun 26d2b6d9 pending-approve
+Message-ID: <qD8U7l1cB7sDaRFDj4HNMv5o1FnPG5QjjfCer26vjI@127.0.0.1>
+X-Mailer: PHPMailer 7.5.0 (https://github.com/PHPMailer/PHPMailer)
+Auto-Submitted: auto-generated
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_6d9e12386735b88db42bbf495121cb63"; charset=utf-8
+
+--=_6d9e12386735b88db42bbf495121cb63
+Content-Transfer-Encoding: 8bit
+Content-Type: multipart/alternative;
+ boundary="=_05fe805c7c34325687e7681e5b879f86"
+
+--=_05fe805c7c34325687e7681e5b879f86
+Content-ID: <MRBS-6b29031cc6556-add5281c@127.0.0.1>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+
+A new entry has been booked by Mail employee, here are the details:
+
+http://127.0.0.1:8198/view_entry.php?id=4
+
+
+Brief description: MailRun 26d2b6d9 pending-approve
+Description: Original mail description
+Approval status: Awaiting approval
+Room: Synthetic mail - Mail source
+Start time: Thursday, January 6, 2033 at 9:00 AM
+Duration: 1 hour
+End time: Thursday, January 6, 2033 at 10:00 AM
+Type: External
+Created by: Mail employee
+Last updated: Monday, December 21, 2026 at 12:44 PM
+Repeat type: None
+
+--=_05fe805c7c34325687e7681e5b879f86
+Content-Transfer-Encoding: 8bit
+Content-ID: <MRBS-6b29031cc656d-1ff69ce2@127.0.0.1>
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Synthetic mail handler review</title>
+<style type="text/css">
+
+body#mrbs {
+background-color: #f9fbfc;
+color: #0B263B;
+font-family: Arial, 'Arial Unicode MS', Verdana, sans-serif;
+margin: 0;
+padding: 0;
+}
+div#header {
+width: 100%;
+background-color: #1976D2;
+color: #ffffff;
+margin: 0;
+padding: 10px;
+}
+div#contents {
+width: 100%;
+padding: 10px;
+margin-bottom: 1em;
+}
+#mrbs a:link {
+color: #0B263B;
+text-decoration: none;
+font-weight: bold;
+}
+#mrbs a:visited {
+color: #0B263B;
+text-decoration: none;
+font-weight: bold;
+}
+#mrbs a:hover {
+color: #ff0066;
+text-decoration: underline;
+font-weight: bold;
+}
+#mrbs tr {
+padding: 0;
+margin: 0;
+}
+#mrbs th, #mrbs td {
+text-align: left;
+padding: 1px 1em;
+margin: 0;
+}
+</style>
+</head>
+<body id="mrbs">
+<div id="header">Synthetic mail handler review - Meeting Room Booking System</div>
+<div id="contents">
+<p>A new entry has been booked by Mail employee, here are the details:</p><p><a target="_blank" href="http://127.0.0.1:8198/view_entry.php?id=4">MailRun 26d2b6d9 pending-approve</a></p>
+<table>
+<tbody>
+<tr>
+<td>Brief description: </td>
+<td>MailRun 26d2b6d9 pending-approve</td>
+</tr>
+<tr>
+<td>Description: </td>
+<td>Original mail description</td>
+</tr>
+<tr>
+<td>Approval status: </td>
+<td>Awaiting approval</td>
+</tr>
+<tr>
+<td>Room: </td>
+<td>Synthetic mail - Mail source</td>
+</tr>
+<tr>
+<td>Start time: </td>
+<td>Thursday, January 6, 2033 at 9:00 AM</td>
+</tr>
+<tr>
+<td>Duration: </td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td>End time: </td>
+<td>Thursday, January 6, 2033 at 10:00 AM</td>
+</tr>
+<tr>
+<td>Type: </td>
+<td>External</td>
+</tr>
+<tr>
+<td>Created by: </td>
+<td>Mail employee</td>
+</tr>
+<tr>
+<td>Last updated: </td>
+<td>Monday, December 21, 2026 at 12:44 PM</td>
+</tr>
+<tr>
+<td>Repeat type: </td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
+
+--=_05fe805c7c34325687e7681e5b879f86
+Content-Transfer-Encoding: base64
+Content-Type: text/calendar; method=REQUEST; charset=utf-8
+
+QkVHSU46VkNBTEVOREFSDQpQUk9ESUQ6LS8vTVJCUy8vTk9OU0dNTCBNUkJTIDEuMTMuMitnaXQg
+KHJldmlldy9tYWlsLWhhbmRsZXItYmFzZWxpbmUgZDZlNzANCiAwZCkvL0VODQpWRVJTSU9OOjIu
+MA0KQ0FMU0NBTEU6R1JFR09SSUFODQpNRVRIT0Q6UkVRVUVTVA0KQkVHSU46VlRJTUVaT05FDQpU
+WklEOkFmcmljYS9Kb2hhbm5lc2J1cmcNCkxBU1QtTU9ESUZJRUQ6MjAyNTEyMTFUMDk0NzMwWg0K
+VFpVUkw6aHR0cHM6Ly93d3cudHp1cmwub3JnL3pvbmVpbmZvLW91dGxvb2svQWZyaWNhL0pvaGFu
+bmVzYnVyZw0KWC1MSUMtTE9DQVRJT046QWZyaWNhL0pvaGFubmVzYnVyZw0KQkVHSU46U1RBTkRB
+UkQNClRaTkFNRTpTQVNUDQpUWk9GRlNFVEZST006KzAyMDANClRaT0ZGU0VUVE86KzAyMDANCkRU
+U1RBUlQ6MTk3MDAxMDFUMDAwMDAwDQpFTkQ6U1RBTkRBUkQNCkVORDpWVElNRVpPTkUNCkJFR0lO
+OlZFVkVOVA0KVUlEOk1SQlMtNmIyOTAzMWM3Mjg1Mi0yZTRlYjExZkAxMjcuMC4wLjENCkRUU1RB
+TVA6MjAyNjEyMjFUMTA0NDQ0Wg0KTEFTVC1NT0RJRklFRDoyMDI2MTIyMVQxMDQ0NDRaDQpEVFNU
+QVJUO1RaSUQ9QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwNlQwOTAwMDANCkRURU5EO1RaSUQ9
+QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwNlQxMDAwMDANClNVTU1BUlk6TWFpbFJ1biAyNmQy
+YjZkOSBwZW5kaW5nLWFwcHJvdmUNCkRFU0NSSVBUSU9OOk9yaWdpbmFsIG1haWwgZGVzY3JpcHRp
+b24NCkxPQ0FUSU9OOlN5bnRoZXRpYyBtYWlsL01haWwgc291cmNlDQpTRVFVRU5DRTowDQpTVEFU
+VVM6Q09ORklSTUVEDQpPUkdBTklaRVI7Q049TWVldGluZyBSb29tIEJvb2tpbmcgU3lzdGVtOm1h
+aWx0bzpjYWxlbmRhckBleGFtcGxlLmludmFsaWQNCkFUVEVOREVFO1JPTEU9UkVRLVBBUlRJQ0lQ
+QU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWlsdG86Z2xvYmFsLWFkbWluQGV4YQ0KIG1wbGUu
+aW52YWxpZA0KQVRURU5ERUU7Uk9MRT1SRVEtUEFSVElDSVBBTlQ7UEFSVFNUQVQ9TkVFRFMtQUNU
+SU9OOm1haWx0bzphcmVhLW9sZEBleGFtcGxlDQogLmludmFsaWQNCkFUVEVOREVFO1JPTEU9UkVR
+LVBBUlRJQ0lQQU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWlsdG86cm9vbS1vbGRAZXhhbXBs
+ZQ0KIC5pbnZhbGlkDQpBVFRFTkRFRTtDTj1NYWlsIGVtcGxveWVlO1JPTEU9UkVRLVBBUlRJQ0lQ
+QU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWlsdG8NCiA6bWFpbF9lbXBsb3llZUBleGFtcGxl
+LmludmFsaWQNClgtTVJCUy1UWVBFOkV4dGVybmFsDQpYLU1SQlMtQUxMT1ctUkVHSVNUUkFUSU9O
+OjANClgtTVJCUy1SRUdJU1RSQU5ULUxJTUlUOg0KWC1NUkJTLVJFR0lTVFJBTlQtTElNSVQtRU5B
+QkxFRDowDQpYLU1SQlMtUkVHSVNUUkFUSU9OLU9QRU5TOg0KWC1NUkJTLVJFR0lTVFJBVElPTi1P
+UEVOUy1FTkFCTEVEOjANClgtTVJCUy1SRUdJU1RSQVRJT04tQ0xPU0VTOg0KWC1NUkJTLVJFR0lT
+VFJBVElPTi1DTE9TRVMtRU5BQkxFRDowDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=
+--=_05fe805c7c34325687e7681e5b879f86--
+
+--=_6d9e12386735b88db42bbf495121cb63
+Content-Transfer-Encoding: base64
+Content-Type: application/ics;
+ name=booking.ics
+Content-Disposition: attachment;
+ filename=booking.ics;
+ size=1535
+
+QkVHSU46VkNBTEVOREFSDQpQUk9ESUQ6LS8vTVJCUy8vTk9OU0dNTCBNUkJTIDEuMTMuMitnaXQg
+KHJldmlldy9tYWlsLWhhbmRsZXItYmFzZWxpbmUgZDZlNzANCiAwZCkvL0VODQpWRVJTSU9OOjIu
+MA0KQ0FMU0NBTEU6R1JFR09SSUFODQpNRVRIT0Q6UkVRVUVTVA0KQkVHSU46VlRJTUVaT05FDQpU
+WklEOkFmcmljYS9Kb2hhbm5lc2J1cmcNCkxBU1QtTU9ESUZJRUQ6MjAyNTEyMTFUMDk0NzMwWg0K
+VFpVUkw6aHR0cHM6Ly93d3cudHp1cmwub3JnL3pvbmVpbmZvLW91dGxvb2svQWZyaWNhL0pvaGFu
+bmVzYnVyZw0KWC1MSUMtTE9DQVRJT046QWZyaWNhL0pvaGFubmVzYnVyZw0KQkVHSU46U1RBTkRB
+UkQNClRaTkFNRTpTQVNUDQpUWk9GRlNFVEZST006KzAyMDANClRaT0ZGU0VUVE86KzAyMDANCkRU
+U1RBUlQ6MTk3MDAxMDFUMDAwMDAwDQpFTkQ6U1RBTkRBUkQNCkVORDpWVElNRVpPTkUNCkJFR0lO
+OlZFVkVOVA0KVUlEOk1SQlMtNmIyOTAzMWM3Mjg1Mi0yZTRlYjExZkAxMjcuMC4wLjENCkRUU1RB
+TVA6MjAyNjEyMjFUMTA0NDQ0Wg0KTEFTVC1NT0RJRklFRDoyMDI2MTIyMVQxMDQ0NDRaDQpEVFNU
+QVJUO1RaSUQ9QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwNlQwOTAwMDANCkRURU5EO1RaSUQ9
+QWZyaWNhL0pvaGFubmVzYnVyZzoyMDMzMDEwNlQxMDAwMDANClNVTU1BUlk6TWFpbFJ1biAyNmQy
+YjZkOSBwZW5kaW5nLWFwcHJvdmUNCkRFU0NSSVBUSU9OOk9yaWdpbmFsIG1haWwgZGVzY3JpcHRp
+b24NCkxPQ0FUSU9OOlN5bnRoZXRpYyBtYWlsL01haWwgc291cmNlDQpTRVFVRU5DRTowDQpTVEFU
+VVM6Q09ORklSTUVEDQpPUkdBTklaRVI7Q049TWVldGluZyBSb29tIEJvb2tpbmcgU3lzdGVtOm1h
+aWx0bzpjYWxlbmRhckBleGFtcGxlLmludmFsaWQNCkFUVEVOREVFO1JPTEU9UkVRLVBBUlRJQ0lQ
+QU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWlsdG86Z2xvYmFsLWFkbWluQGV4YQ0KIG1wbGUu
+aW52YWxpZA0KQVRURU5ERUU7Uk9MRT1SRVEtUEFSVElDSVBBTlQ7UEFSVFNUQVQ9TkVFRFMtQUNU
+SU9OOm1haWx0bzphcmVhLW9sZEBleGFtcGxlDQogLmludmFsaWQNCkFUVEVOREVFO1JPTEU9UkVR
+LVBBUlRJQ0lQQU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWlsdG86cm9vbS1vbGRAZXhhbXBs
+ZQ0KIC5pbnZhbGlkDQpBVFRFTkRFRTtDTj1NYWlsIGVtcGxveWVlO1JPTEU9UkVRLVBBUlRJQ0lQ
+QU5UO1BBUlRTVEFUPU5FRURTLUFDVElPTjptYWlsdG8NCiA6bWFpbF9lbXBsb3llZUBleGFtcGxl
+LmludmFsaWQNClgtTVJCUy1UWVBFOkV4dGVybmFsDQpYLU1SQlMtQUxMT1ctUkVHSVNUUkFUSU9O
+OjANClgtTVJCUy1SRUdJU1RSQU5ULUxJTUlUOg0KWC1NUkJTLVJFR0lTVFJBTlQtTElNSVQtRU5B
+QkxFRDowDQpYLU1SQlMtUkVHSVNUUkFUSU9OLU9QRU5TOg0KWC1NUkJTLVJFR0lTVFJBVElPTi1P
+UEVOUy1FTkFCTEVEOjANClgtTVJCUy1SRUdJU1RSQVRJT04tQ0xPU0VTOg0KWC1NUkJTLVJFR0lT
+VFJBVElPTi1DTE9TRVMtRU5BQkxFRDowDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=
+--=_6d9e12386735b88db42bbf495121cb63--
+

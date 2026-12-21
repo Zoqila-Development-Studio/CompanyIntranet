@@ -1,0 +1,9 @@
+﻿{
+    "stoppedPort":  3215,
+    "stoppedPid":  37436,
+    "verifiedLauncher":  "--env-file=tmp/custom-choice-ui.env backend/src/index.js",
+    "reason":  "Root-authorized completed fixture resource cleanup after shared MariaDB1040",
+    "vite5215StillListening":  true,
+    "mailDatabaseRequestsHeld":  true,
+    "sharedCapChanges":  0
+}

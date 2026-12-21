@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--[if lte IE 9]>
+<html lang="en" class="unsupported_browser">
+<![endif]-->
+<!--[if (!IE)|(gt IE 9)]><!-->
+<html lang="en">
+<!--<![endif]-->
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf_token" content="[REDACTED-CREDENTIAL]">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Meeting Room Booking System</title>
+<link rel="stylesheet" type="text/css" href="jquery/ui/css/jquery-ui.structure.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/ui/css/cupertino/jquery-ui.theme.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/datatables/datatables.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="js/flatpickr/css/flatpickr.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="jquery/select2/dist/css/select2.min.css?v=1796837191">
+<link rel="stylesheet" type="text/css" href="css/mrbs.css.php?v=1796837191">
+<link rel="stylesheet" type="text/css" href="css/mrbs-print.css.php?v=1796837191" media="print">
+<!--[if IE]>
+<link rel="stylesheet" type="text/css" href="css/mrbs-ie.css?v=1796837191">
+<![endif]-->
+<link rel="stylesheet" type="text/css" href="Themes/default/theme.css?v=1796837191">
+<script src="js/init.js.php?v=1796837191"></script>
+<script src="jquery/jquery-4.0.0.min.js"></script>
+<script src="jquery/jquery-migrate-4.0.2.min.js"></script>
+<script src="jquery/ui/jquery-ui.min.js?v=1796837191"></script>
+<script src="js/functions.js.php?area=2&amp;v=1796837191"></script>
+<script src="js/general.js.php?area=2&amp;v=1796837191"></script>
+<script src="js/flatpickr/flatpickr.min.js?v=1796837191"></script>
+<script src="js/flatpickr/l10n/en.js?v=1796837191"></script>
+<script src="js/datepicker.js.php?area=2&amp;lang=en&amp;v=1796837191"></script>
+<script src="jquery/select2/dist/js/select2.full.min.js?v=1796837191"></script>
+<script src="jquery/select2/dist/js/i18n/en.js?v=1796837191"></script>
+<script src="jquery/datatables/datatables.min.js?v=1796837191"></script>
+<script src="jquery/datatables/plugins.js?v=1796837191"></script>
+<script src="js/datatables.js.php?area=2&amp;v=1796837191"></script>
+<script src="js/view_entry.js.php?area=2&amp;v=1796837191"></script>
+<!--[if lte IE 8]>
+<script src="js/html5shiv.min.js?v=1796837191"></script>
+<![endif]-->
+</head>
+<body class="view_entry logged_in" data-view="day" data-view_all="1" data-area="2" data-room="2" data-page="view_entry" data-page-date="2026-12-21" data-is-admin="false" data-is-book-admin="false" data-lang-prefs="[&quot;en-us&quot;,&quot;en&quot;]" data-username="mail_employee">
+<div class="unsupported_message">
+<header class="banner simple">
+<div class="company">
+<span>Synthetic mail handler review</span><a href="index.php">Meeting Room Booking System</a>
+</div>
+</header>
+<div class="contents">
+<p>Unfortunately your browser isn't supported by MRBS.  You will need to upgrade to a more recent version, or else use another browser.</p>
+</div>
+</div>
+<header class="banner">
+<div class="company">
+<span>Synthetic mail handler review</span><a href="index.php">Meeting Room Booking System</a>
+</div>
+<nav class="container">
+<nav>
+<nav class="menu">
+<a href="help.php?view=day&amp;page_date=2026-12-21&amp;area=2&amp;room=2">Help</a>
+<a href="admin.php?view=day&amp;page_date=2026-12-21&amp;area=2&amp;room=2">Rooms</a>
+<a href="edit_users.php?view=day&amp;page_date=2026-12-21&amp;area=2&amp;room=2">Users</a>
+</nav>
+<nav class="logon">
+<form method="post" action="search.php" id="show_my_entries">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="search_str" value="mail_employee">
+<input type="hidden" name="from_date" value="2026-12-21">
+<input type="submit" title="Click to display my upcoming entries" value="Mail employee">
+</form>
+<form method="post" action="admin.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="target_url" value="view_entry.php?id=3">
+<input type="hidden" name="action" value="SetName">
+<input type="hidden" name="username" value="">
+<input type="hidden" name="password" value="">
+<input type="submit" value="Log off">
+</form>
+</nav>
+</nav>
+<nav>
+<form method="get" id="form_nav" class="js_hidden" action="index.php">
+<input type="hidden" name="view" value="day">
+<input type="hidden" name="area" value="2">
+<input type="date" name="page_date" value="2026-12-21" class="navigation" aria-label="Go to" required data-submit="form_nav">
+<input type="submit" value="Go to">
+</form>
+<div>
+<form method="post" id="header_search" action="search.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="view" value="day">
+<input type="hidden" name="year" value="2026">
+<input type="hidden" name="month" value="12">
+<input type="hidden" name="day" value="21">
+<input type="hidden" name="from_date" value="2026-12-21">
+<input type="hidden" name="area" value="2">
+<input type="hidden" name="room" value="2">
+<input type="search" name="search_str" placeholder="Search" aria-label="Search" required>
+<input type="submit" value="Search" class="js_none">
+</form>
+</div>
+</nav>
+</nav>
+</header>
+<div class="contents">
+<h3>
+MailRun 26d2b6d9 changed-title</h3>
+<h4>Event details</h4>
+<table id="entry" class="list">
+<tbody>
+<tr>
+<td>Start time</td>
+<td>Saturday, January 1, 2033 at 9:00 AM</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td>End time</td>
+<td>Saturday, January 1, 2033 at 10:00 AM</td>
+</tr>
+<tr>
+<td>Room</td>
+<td>Mail destination - Copy destination</td>
+</tr>
+<tr>
+<td>Last updated</td>
+<td>Monday, December 21, 2026 at 12:39 PM</td>
+</tr>
+<tr>
+<td>Created by</td>
+<td><span class="contact" data-html="PGEgaHJlZj0ibWFpbHRvOm1haWxfZW1wbG95ZWUlNDBleGFtcGxlLmludmFsaWQiPk1haWwgZW1wbG95ZWU8L2E+">Mail employee</span></td>
+</tr>
+<tr>
+<td>Modified by</td>
+<td><span class="contact" data-html="PGEgaHJlZj0ibWFpbHRvOm1haWxfZW1wbG95ZWUlNDBleGFtcGxlLmludmFsaWQiPk1haWwgZW1wbG95ZWU8L2E+">Mail employee</span></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>External</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Changed mail description</td>
+</tr>
+<tr>
+<td>Repeat type</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<div id="view_entry_nav">
+<div>
+<div>
+<form method="post" action="edit_entry.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="id" value="3">
+<input type="hidden" name="returl" value="index.php?view=day&amp;view_all=1&amp;year=2033&amp;month=1&amp;day=1&amp;area=2&amp;room=2">
+<input type="submit" value="Edit Entry">
+</form>
+</div>
+</div>
+<div>
+<div>
+<form method="post" action="del_entry.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="id" value="3">
+<input type="hidden" name="series" value="0">
+<input type="hidden" name="returl" value="index.php?view=day&amp;view_all=1&amp;year=2033&amp;month=1&amp;day=1&amp;area=2&amp;room=2">
+<input type="submit" value="Delete Entry" onclick="return confirm(&#039;Are you sure you want to delete this entry?&#039;);">
+</form>
+</div>
+</div>
+<div>
+<div>
+<form method="post" action="edit_entry.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="id" value="3">
+<input type="hidden" name="copy" value="1">
+<input type="hidden" name="returl" value="index.php?view=day&amp;view_all=1&amp;year=2033&amp;month=1&amp;day=1&amp;area=2&amp;room=2">
+<input type="submit" value="Copy Entry">
+</form>
+</div>
+</div>
+<div>
+<div>
+<form method="post" action="view_entry.php">
+<input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+<input type="hidden" name="csrf_token" value="[REDACTED-CREDENTIAL]">
+<input type="hidden" name="id" value="3">
+<input type="hidden" name="action" value="export">
+<input type="hidden" name="returl" value="index.php?view=day&amp;view_all=1&amp;year=2033&amp;month=1&amp;day=1&amp;area=2&amp;room=2">
+<input type="submit" value="Export Entry">
+</form>
+</div>
+</div>
+</div>
+<div id="returl">
+<a href="http://127.0.0.1:8198/index.php?view=day&amp;view_all=1&amp;year=2033&amp;month=1&amp;day=1&amp;area=2&amp;room=2">Return to previous page</a>
+</div>
+</div>
+</body>
+</html>

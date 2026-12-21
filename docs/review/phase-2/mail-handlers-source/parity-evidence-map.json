@@ -1,0 +1,102 @@
+{
+  "scope": "Source comparison only; no matrix row closure",
+  "rows": [
+    {
+      "row": "MAIL-01",
+      "sourceCases": [
+        "created-full-pipeline",
+        "moved-old-new-recipient-categories",
+        "approved-booker-to-administrators-cc",
+        "rejected-reason-cancel-and-booker-addressing",
+        "fixed-from-reminder-copies-actor",
+        "unauthorized-no-mail-ignored",
+        "authorized-employee-no-mail-suppresses",
+        "admin-only-no-mail-denies-employee-forgery",
+        "authorized-admin-no-mail-suppresses",
+        "global-mail-disabled-keeps-booking",
+        "approval-recipient-switch-alone-has-no-delivery",
+        "private-title-still-disclosed-with-details-disabled"
+      ],
+      "remainingLocal": [
+        "Native current-grant/private recipient acceptance",
+        "Actual rate and SMTP failure paths",
+        "All participant/account mail workflows"
+      ],
+      "remainingExternal": [
+        "Approved external test mailbox receipt",
+        "Current production recipient/custom Email authorization configuration"
+      ]
+    },
+    {
+      "row": "MAIL-02",
+      "sourceCases": [
+        "changed-old-new-snapshot",
+        "cancelled-calendar-and-old-snapshot",
+        "pending-create-notifies-configured-approvers",
+        "approved-booker-to-administrators-cc",
+        "more-info-reason-no-calendar-and-raw-html-note",
+        "owner-has-no-more-info-response-handler",
+        "rejected-reason-cancel-and-booker-addressing",
+        "direct-owner-reminder-bypasses-disabled-and-fresh-interval-ui",
+        "other-user-cannot-remind-owner-booking",
+        "fixed-from-reminder-copies-actor",
+        "delete-event-disabled-keeps-cancellation",
+        "approval-recipient-switch-alone-has-no-delivery",
+        "series-one-message-with-skipped-date-exception",
+        "named-unmapped-period-message-omits-calendar",
+        "mapped-period-message-has-real-time-calendar",
+        "discontinuous-periods-split-real-calendar-messages"
+      ],
+      "remainingLocal": [
+        "Native scheduling MIME/UID/sequence/exception/period interoperability comparisons",
+        "All series edit/approval/cancel combinations"
+      ],
+      "remainingExternal": [
+        "Supported calendar-client import/update/cancel evidence"
+      ]
+    },
+    {
+      "row": "MAIL-03",
+      "sourceCases": [
+        "created-full-pipeline",
+        "changed-old-new-snapshot",
+        "moved-old-new-recipient-categories",
+        "cancelled-calendar-and-old-snapshot",
+        "pending-create-notifies-configured-approvers",
+        "approved-booker-to-administrators-cc",
+        "more-info-reason-no-calendar-and-raw-html-note",
+        "owner-has-no-more-info-response-handler",
+        "owner-response-through-ordinary-edit",
+        "rejected-reason-cancel-and-booker-addressing",
+        "direct-owner-reminder-bypasses-disabled-and-fresh-interval-ui",
+        "other-user-cannot-remind-owner-booking",
+        "fixed-from-reminder-copies-actor",
+        "unauthorized-no-mail-ignored",
+        "authorized-employee-no-mail-suppresses",
+        "admin-only-no-mail-denies-employee-forgery",
+        "authorized-admin-no-mail-suppresses",
+        "global-mail-disabled-keeps-booking",
+        "new-event-disabled-keeps-booking",
+        "change-event-disabled-keeps-edit",
+        "delete-event-disabled-keeps-cancellation",
+        "approval-recipient-switch-alone-has-no-delivery",
+        "configured-cc-flattened-into-to",
+        "private-title-still-disclosed-with-details-disabled",
+        "series-one-message-with-skipped-date-exception",
+        "named-unmapped-period-message-omits-calendar",
+        "mapped-period-message-has-real-time-calendar",
+        "discontinuous-periods-split-real-calendar-messages"
+      ],
+      "remainingLocal": [
+        "Native immutable event/old-new/note snapshots and series envelope",
+        "Native suppression/preferences/localisation/HTML current-permission checks",
+        "Delayed delivery/retry ordering",
+        "Source locale and non-SMTP deployment options"
+      ],
+      "remainingExternal": [
+        "Verified live MRBS version/settings",
+        "Production custom booking Email/owner/branding mapping and receipt permission decision"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+Date: Mon, 21 Dec 2026 12:49:30 +0200
+To: global-admin@example.invalid, area-new@example.invalid, room-new@example.invalid, Mail employee <mail_employee@example.invalid>
+From: no-reply@example.invalid
+Reply-To: Mail employee <mail_employee@example.invalid>
+Subject: Entry added for Synthetic mail handler review MRBS
+Message-ID: <22i9XfTVaxWl8KfDp8GDQNNKZghwtcIcCqfLL4zTY@127.0.0.1>
+X-Mailer: PHPMailer 7.5.0 (https://github.com/PHPMailer/PHPMailer)
+Auto-Submitted: auto-generated
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_ab2a86558e97bf9ccb75df5a8d98ebce"; charset=utf-8
+
+--=_ab2a86558e97bf9ccb75df5a8d98ebce
+Content-ID: <MRBS-6b29043a6c226-965cbde2@127.0.0.1>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+
+A new entry has been booked by Mail employee, here are the details:
+
+http://127.0.0.1:8198/view_entry.php?id=21
+
+
+Brief description: MailRun 26d2b6d9 unmapped-period
+Description: Period mail comparison
+Room: Mail destination - Copy destination
+Start time: Morning, Thursday, February 10, 2033
+Duration: 1 period
+End time: Morning, Thursday, February 10, 2033
+Type: External
+Created by: Mail employee
+Last updated: Monday, December 21, 2026 at 12:49 PM
+Repeat type: None
+
+--=_ab2a86558e97bf9ccb75df5a8d98ebce
+Content-Transfer-Encoding: 8bit
+Content-ID: <MRBS-6b29043a6c237-1ec04f9c@127.0.0.1>
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Synthetic mail handler review</title>
+<style type="text/css">
+
+body#mrbs {
+background-color: #f9fbfc;
+color: #0B263B;
+font-family: Arial, 'Arial Unicode MS', Verdana, sans-serif;
+margin: 0;
+padding: 0;
+}
+div#header {
+width: 100%;
+background-color: #1976D2;
+color: #ffffff;
+margin: 0;
+padding: 10px;
+}
+div#contents {
+width: 100%;
+padding: 10px;
+margin-bottom: 1em;
+}
+#mrbs a:link {
+color: #0B263B;
+text-decoration: none;
+font-weight: bold;
+}
+#mrbs a:visited {
+color: #0B263B;
+text-decoration: none;
+font-weight: bold;
+}
+#mrbs a:hover {
+color: #ff0066;
+text-decoration: underline;
+font-weight: bold;
+}
+#mrbs tr {
+padding: 0;
+margin: 0;
+}
+#mrbs th, #mrbs td {
+text-align: left;
+padding: 1px 1em;
+margin: 0;
+}
+</style>
+</head>
+<body id="mrbs">
+<div id="header">Synthetic mail handler review - Meeting Room Booking System</div>
+<div id="contents">
+<p>A new entry has been booked by Mail employee, here are the details:</p><p><a target="_blank" href="http://127.0.0.1:8198/view_entry.php?id=21">MailRun 26d2b6d9 unmapped-period</a></p>
+<table>
+<tbody>
+<tr>
+<td>Brief description: </td>
+<td>MailRun 26d2b6d9 unmapped-period</td>
+</tr>
+<tr>
+<td>Description: </td>
+<td>Period mail comparison</td>
+</tr>
+<tr>
+<td>Room: </td>
+<td>Mail destination - Copy destination</td>
+</tr>
+<tr>
+<td>Start time: </td>
+<td>Morning, Thursday, February 10, 2033</td>
+</tr>
+<tr>
+<td>Duration: </td>
+<td>1 period</td>
+</tr>
+<tr>
+<td>End time: </td>
+<td>Morning, Thursday, February 10, 2033</td>
+</tr>
+<tr>
+<td>Type: </td>
+<td>External</td>
+</tr>
+<tr>
+<td>Created by: </td>
+<td>Mail employee</td>
+</tr>
+<tr>
+<td>Last updated: </td>
+<td>Monday, December 21, 2026 at 12:49 PM</td>
+</tr>
+<tr>
+<td>Repeat type: </td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
+
+--=_ab2a86558e97bf9ccb75df5a8d98ebce--
+
