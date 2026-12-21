@@ -68,7 +68,8 @@ function defaults(definitions, values) {
 }
 function validate(definitions, values, historical = {}) {
   for (const field of definitions) {
-    const value = values[field.key] ?? "";
+    const value = Object.hasOwn(values, field.key) ? values[field.key] : "";
+    if (typeof value !== "string") return `Use a text value for ${field.label}`;
     if (field.required && !value.trim()) return `${field.label} is required`;
     if (field.type === "select" && value !== "" &&
         !field.options.some((option) => option.value === value) &&
