@@ -1,0 +1,44 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "db": "mrbs_choice_handlers_review",
+  "port": 3317,
+  "phpPort": 8195,
+  "version": "12.2.2-MariaDB",
+  "users": [
+    {
+      "role": "admin",
+      "level": 2,
+      "name": "choice_admin",
+      "id": 1
+    },
+    {
+      "role": "employee",
+      "level": 1,
+      "name": "choice_employee",
+      "id": 2
+    },
+    {
+      "role": "viewer",
+      "level": 1,
+      "name": "choice_viewer",
+      "id": 3
+    }
+  ],
+  "area": 1,
+  "room": 1,
+  "customColumns": {
+    "mapped": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'zzq'",
+    "numeric_choice": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'Coffee'",
+    "mixed_choice": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'Coffee'",
+    "leading_choice": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '02'",
+    "required_choice": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT ''",
+    "suggestion": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'Coffee'",
+    "plain_text": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT ''",
+    "private_choice": "varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'secret'"
+  },
+  "mailDisabled": true,
+  "privateConfigSha256": "71581ab402a6114823916a3fe28634f01c05129a38dceb621a119c633672c69b",
+  "sourceHandlersModified": 0,
+  "existingDatabasesModified": 0,
+  "productionRequests": 0
+}

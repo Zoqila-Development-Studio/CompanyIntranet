@@ -1,0 +1,18 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "release": "1.13.2",
+  "trackedArchiveSha256": "a5af69cd10fe66757924d5981cafe2cd1314ca37f1569f61159790d435879d3e",
+  "trackedFilesVerifiedUnmodified": 2095,
+  "sourceGitStatusClean": true,
+  "runtimeExtraConfigOnly": true,
+  "localPhpVersion": "8.4.29",
+  "browser": "Edge159.0.4402.72",
+  "sourceApiPort": 8195,
+  "sourceDbPort": 3317,
+  "sourceDb": "mrbs_choice_handlers_review",
+  "nativeProductChanges": 0,
+  "sourcePhpModifications": 0,
+  "productionRequests": 0,
+  "versionAnnotationCaveat": "Portable archive has no.git;sourceVersion appends containing native worktree branch/hash to PRODID.This annotation is not upstream provenance. All tracked files verified against pinned upstream archive.",
+  "wireIcsLineEndings": "Actual HTTP upload used CRLF;curated textual .ics artifacts canonicalized LF for Git.Replay generator restores CRLF."
+}

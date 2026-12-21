@@ -1,0 +1,7 @@
+{
+  "preliminaryImports": 3,
+  "qualifying": false,
+  "reason": "Harness line rewrite mixed LF/CRLF, causing DESCRIPTION to join SUMMARY; raw values were not qualifying roundtrip evidence. Source accepted malformed input leniently. Entries retained.",
+  "qualifiedRun": "Consistent CRLF, different UID prefix and2032year, exact titles/raw fields asserted.",
+  "sourceExportPrivacy": "CLASS is deliberately commented in pinned Event.php; private not emitted asX-MRBS either. Qualified import therefore becomes public. Native should preserve privacy deliberately."
+}

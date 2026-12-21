@@ -1,0 +1,8 @@
+{
+  "initialExpected": "All private-booking custom values hidden from viewer details",
+  "actual": "Only configured is_private_field custom values hidden; unmarked plain_text remains displayed on private viewer details",
+  "sourcePolicy": "private_choice explicitly marked private; plain_text deliberately unmarked. Source supports per-field privacy flags rather than native whole-record Busy-only redaction. Search/report still omit others private rows.",
+  "nativeEquivalent": "Deliberately stricter native Busy-only visibility must remain unchanged",
+  "initialReadPassHaltedOnFailedAssumption": true,
+  "sourceProductModified": false
+}

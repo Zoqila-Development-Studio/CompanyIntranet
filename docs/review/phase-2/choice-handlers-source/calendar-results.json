@@ -1,0 +1,52 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "actualAdminSearchIcsExport": true,
+  "actualMultipartImport": true,
+  "realCsrf": true,
+  "eventsExported": 12,
+  "eventsImported": 3,
+  "results": [
+    {
+      "case": "defaults",
+      "originalId": 1,
+      "importedId": 13,
+      "allEightRawCustomValuesPreserved": true,
+      "originalPrivate": false,
+      "importedPrivate": false,
+      "sourceExportOmitsClass": true,
+      "ownerPreserved": true,
+      "originalMapped": "zzq",
+      "importedMapped": "zzq",
+      "handlerStatus": 200
+    },
+    {
+      "case": "unknown",
+      "originalId": 3,
+      "importedId": 14,
+      "allEightRawCustomValuesPreserved": true,
+      "originalPrivate": false,
+      "importedPrivate": false,
+      "sourceExportOmitsClass": true,
+      "ownerPreserved": true,
+      "originalMapped": "retired_key",
+      "importedMapped": "retired_key",
+      "handlerStatus": 200
+    },
+    {
+      "case": "private",
+      "originalId": 8,
+      "importedId": 15,
+      "allEightRawCustomValuesPreserved": true,
+      "originalPrivate": true,
+      "importedPrivate": false,
+      "sourceExportOmitsClass": true,
+      "ownerPreserved": true,
+      "originalMapped": "sand",
+      "importedMapped": "sand",
+      "handlerStatus": 200
+    }
+  ],
+  "level1ImportDenied": true,
+  "changesToImportedFixture": "NewUID,summary suffix and DTSTART/DTEND year2030->2032 avoid source reservations;raw custom properties unchanged",
+  "sourceHandlersModified": 0
+}

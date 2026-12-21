@@ -1,0 +1,2 @@
+"Brief description",Area,Room,"Start time","End time",Duration,"Full Description",Type,"Created by",mapped,numeric_choice,mixed_choice,leading_choice,required_choice,suggestion,plain_text,private_choice,"Last updated"
+"ChoiceRun 8cdb8302 C2","Synthetic choices","Choice reference","Wednesday, April 3, 2030 at 9:00 AM","Wednesday, April 3, 2030 at 10:00 AM","1 hour","Synthetic choice handler comparison",External,"choice_employee (Choice employee)",retired_key,2,sand,99,unexpected,Coffee,,"Hidden special choice","Monday, December 21, 2026 at 11:43 AM"

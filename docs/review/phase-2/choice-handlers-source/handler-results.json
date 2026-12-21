@@ -1,0 +1,446 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "run": "8cdb8302",
+  "realAuthenticatedFormAndCsrf": true,
+  "results": [
+    {
+      "case": "defaults",
+      "role": "employee",
+      "submittedFields": {},
+      "saves": true,
+      "handlerStatus": 302,
+      "httpStatus": 200,
+      "confirmedDatabaseWrite": true,
+      "entryId": 1,
+      "stored": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "ok",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C0"
+    },
+    {
+      "case": "selected",
+      "role": "employee",
+      "submittedFields": {
+        "mapped": "sand",
+        "numeric_choice": "Sandwiches",
+        "mixed_choice": "Choose",
+        "leading_choice": "04",
+        "suggestion": "Unlisted suggestion"
+      },
+      "saves": true,
+      "handlerStatus": 302,
+      "httpStatus": 200,
+      "confirmedDatabaseWrite": true,
+      "entryId": 2,
+      "stored": {
+        "mapped": "sand",
+        "numeric_choice": "Sandwiches",
+        "mixed_choice": "Choose",
+        "leading_choice": "04",
+        "required_choice": "ok",
+        "suggestion": "Unlisted suggestion",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C1"
+    },
+    {
+      "case": "unknown",
+      "role": "employee",
+      "submittedFields": {
+        "mapped": "retired_key",
+        "numeric_choice": "2",
+        "mixed_choice": "sand",
+        "leading_choice": "99",
+        "required_choice": "unexpected"
+      },
+      "saves": true,
+      "handlerStatus": 302,
+      "httpStatus": 200,
+      "confirmedDatabaseWrite": true,
+      "entryId": 3,
+      "stored": {
+        "mapped": "retired_key",
+        "numeric_choice": "2",
+        "mixed_choice": "sand",
+        "leading_choice": "99",
+        "required_choice": "unexpected",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C2"
+    },
+    {
+      "case": "accent_label",
+      "role": "employee",
+      "submittedFields": {
+        "mapped": "accent",
+        "numeric_choice": "Sandwiches",
+        "mixed_choice": "Sandwiches",
+        "suggestion": "Tea"
+      },
+      "saves": true,
+      "handlerStatus": 302,
+      "httpStatus": 200,
+      "confirmedDatabaseWrite": true,
+      "entryId": 4,
+      "stored": {
+        "mapped": "accent",
+        "numeric_choice": "Sandwiches",
+        "mixed_choice": "Sandwiches",
+        "leading_choice": "02",
+        "required_choice": "ok",
+        "suggestion": "Tea",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C3"
+    },
+    {
+      "case": "accent_plain",
+      "role": "employee",
+      "submittedFields": {
+        "mapped": "sand",
+        "numeric_choice": "Sandwiches",
+        "mixed_choice": "Sandwiches",
+        "suggestion": "Tea",
+        "plain_text": "CAF\u00c9"
+      },
+      "saves": true,
+      "handlerStatus": null,
+      "httpStatus": null,
+      "resumedExistingSqlReadbackAfterHarnessUtf8Fix": true,
+      "confirmedDatabaseWrite": true,
+      "entryId": 5,
+      "stored": {
+        "mapped": "sand",
+        "numeric_choice": "Sandwiches",
+        "mixed_choice": "Sandwiches",
+        "leading_choice": "02",
+        "required_choice": "ok",
+        "suggestion": "Tea",
+        "plain_text": "CAF\u00c9",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C4"
+    },
+    {
+      "case": "empty_optional",
+      "role": "employee",
+      "submittedFields": {
+        "mapped": ""
+      },
+      "saves": true,
+      "handlerStatus": 302,
+      "httpStatus": 200,
+      "resumedExistingSqlReadbackAfterHarnessUtf8Fix": false,
+      "confirmedDatabaseWrite": true,
+      "entryId": 6,
+      "stored": {
+        "mapped": "",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "ok",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C5"
+    },
+    {
+      "case": "required_empty",
+      "role": "employee",
+      "submittedFields": {
+        "required_choice": ""
+      },
+      "saves": false,
+      "handlerStatus": 200,
+      "httpStatus": 200,
+      "resumedExistingSqlReadbackAfterHarnessUtf8Fix": false,
+      "confirmedDatabaseWrite": false,
+      "errorTextTail": "Meeting Room Booking System Synthetic choice handler review Meeting Room Booking System Unfortunately your browser isn't supported by MRBS.  You will need to upgrade to a more recent version, or else use another browser. Synthetic choice handler review Meeting Room Booking System Help Rooms Users Invalid booking You have not supplied a value for the mandatory field \"required_choice\""
+    },
+    {
+      "case": "required_spaces",
+      "role": "employee",
+      "submittedFields": {
+        "required_choice": "   "
+      },
+      "saves": false,
+      "handlerStatus": 200,
+      "httpStatus": 200,
+      "resumedExistingSqlReadbackAfterHarnessUtf8Fix": false,
+      "confirmedDatabaseWrite": false,
+      "errorTextTail": "Meeting Room Booking System Synthetic choice handler review Meeting Room Booking System Unfortunately your browser isn't supported by MRBS.  You will need to upgrade to a more recent version, or else use another browser. Synthetic choice handler review Meeting Room Booking System Help Rooms Users Invalid booking You have not supplied a value for the mandatory field \"required_choice\""
+    },
+    {
+      "case": "required_omitted",
+      "role": "employee",
+      "submittedFields": {
+        "required_choice": null
+      },
+      "saves": true,
+      "handlerStatus": null,
+      "httpStatus": null,
+      "resumedExistingSqlReadbackAfterHarnessUtf8Fix": true,
+      "confirmedDatabaseWrite": true,
+      "entryId": 7,
+      "stored": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": null,
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C8"
+    },
+    {
+      "case": "private",
+      "role": "employee",
+      "submittedFields": {
+        "mapped": "sand",
+        "private_choice": "secret",
+        "plain_text": "Private hidden text",
+        "private": "1"
+      },
+      "saves": true,
+      "handlerStatus": 302,
+      "httpStatus": 200,
+      "resumedExistingSqlReadbackAfterHarnessUtf8Fix": false,
+      "confirmedDatabaseWrite": true,
+      "entryId": 8,
+      "stored": {
+        "mapped": "sand",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "ok",
+        "suggestion": "Coffee",
+        "plain_text": "Private hidden text",
+        "private_choice": "secret"
+      },
+      "private": true,
+      "title": "ChoiceRun 8cdb8302 C9"
+    },
+    {
+      "case": "admin_default",
+      "role": "admin",
+      "submittedFields": {},
+      "saves": true,
+      "handlerStatus": 302,
+      "httpStatus": 200,
+      "resumedExistingSqlReadbackAfterHarnessUtf8Fix": false,
+      "confirmedDatabaseWrite": true,
+      "entryId": 9,
+      "stored": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "ok",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "private": false,
+      "title": "ChoiceRun 8cdb8302 C10"
+    }
+  ],
+  "forms": [
+    {
+      "case": "defaults",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "selected",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "unknown",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "accent_label",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "accent_plain",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "empty_optional",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "required_empty",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "required_spaces",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "required_omitted",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "private",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    },
+    {
+      "case": "admin_default",
+      "defaults": {
+        "mapped": "zzq",
+        "numeric_choice": "Coffee",
+        "mixed_choice": "Coffee",
+        "leading_choice": "02",
+        "required_choice": "",
+        "suggestion": "Coffee",
+        "plain_text": "",
+        "private_choice": "secret"
+      },
+      "selectOptionsVerified": true,
+      "requiredAttribute": true,
+      "datalistPresent": true
+    }
+  ]
+}
