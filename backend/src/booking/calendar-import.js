@@ -245,6 +245,12 @@ function calendarEvents(calendars, room) {
           private: ["PRIVATE", "CONFIDENTIAL"].includes(
             String(property("class") || "").toUpperCase(),
           ),
+          type: property("x-mrbs-type") === null ? null : String(property("x-mrbs-type")),
+          fields: Object.fromEntries((room.policy?.customFields || []).map((field) => {
+            const value = String(property("x-mrbs-" + field.key.toLowerCase().replace(/_/g, "-")) ?? "");
+            if (value.length > 2000) invalid(`Custom field ${field.key} exceeds 2000 characters`);
+            return [field.key, value];
+          })),
           confirmed: property("status") !== "TENTATIVE",
           organiser: organiser
             ? String(organiser)
@@ -259,6 +265,9 @@ function calendarEvents(calendars, room) {
       uid,
       sequence,
       cancelled,
+      unsupported_properties: [...new Set(entries.flatMap((entry) => entry.getAllProperties().map((property) => property.name)).filter((name) =>
+        name.startsWith("x-mrbs-") && name !== "x-mrbs-type" &&
+        !(room.policy?.customFields || []).some((field) => name === "x-mrbs-" + field.key.toLowerCase().replace(/_/g, "-"))))],
       recurring: event.isRecurring(),
       anchor:
         root.hasProperty("dtstart") && event.endDate
@@ -312,6 +321,8 @@ async function importCalendar(user, input, apply = false) {
       conflicts = [],
       allExisting = [];
     for (const event of events) {
+      if (event.unsupported_properties.length)
+        issues.push({ uid: event.uid, error: "Unmapped MRBS calendar properties: " + event.unsupported_properties.join(", ") });
       const existing = await conn.query(
         "SELECT * FROM booking_ical_sources WHERE room_id=? AND uid=?",
         [room.id, event.uid],
@@ -392,13 +403,16 @@ async function importCalendar(user, input, apply = false) {
             error: "Unmatched active owner",
           });
         else item.owner_id = owner.id;
+        if (item.type !== null && !room.policy.types.includes(item.type))
+          issues.push({ uid: event.uid, error: "Unmapped booking type: " + item.type });
         if (action !== "skip" && input.enforcePolicy !== false)
           try {
             s.policyCheck(
-              { type: room.policy.types[0], kind: "booking", fields: {} },
+              { type: item.type ?? room.policy.types[0], kind: "booking", fields: item.fields },
               [item],
               room,
               true,
+              item.fields, // Imports retain source/history values rather than inventing current choices.
             );
           } catch (e) {
             issues.push({
@@ -535,11 +549,11 @@ async function importCalendar(user, input, apply = false) {
               item.end,
               item.title,
               item.notes,
-              room.policy.types[0],
+              item.type ?? room.policy.types[0],
               privacy,
               item.confirmed,
               "approved",
-              "{}",
+              JSON.stringify(item.fields),
               plan.source_id,
             ],
           );

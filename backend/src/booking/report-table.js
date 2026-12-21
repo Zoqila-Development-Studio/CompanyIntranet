@@ -9,7 +9,7 @@ exports.reportPageSizes = [10, 25, 50, 100, -1];
 const reportCell = (row, column) => column.startsWith("fields.")
     ? row.fields &&
         Object.prototype.hasOwnProperty.call(row.fields, column.slice(7))
-        ? (row.fields[column.slice(7)] ?? "")
+        ? ((row.field_report_labels || row.fields)[column.slice(7)] ?? "")
         : ""
     : (row[column] ?? "");
 exports.reportCell = reportCell;

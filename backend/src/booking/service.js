@@ -4,6 +4,7 @@ const { RRule } = require("rrule");
 const { z } = require("zod");
 const { pool } = require("../database/connection");
 const roomFields = require("./room-field-values");
+const entryFields = require("./entry-fields");
 const periods = require("./periods");
 const resolution = require("./resolution");
 const quotaIntervals = require("./quota-intervals");
@@ -190,17 +191,7 @@ const policySchema = z
         }),
       )
       .optional(),
-    customFields: z
-      .array(
-        z.object({
-          key: z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/),
-          label: z.string().min(1).max(80),
-          required: z.boolean(),
-          hidden: z.boolean().optional(),
-        }),
-      )
-      .max(20)
-      .optional(),
+    customFields: entryFields.definitionsSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
@@ -605,7 +596,7 @@ function expand(input, zone, allowZero = false) {
     .filter((t) => !r.exceptions.includes(t.toISODate()))
     .map((t) => ({ start: t.toMillis(), end: t.toMillis() + duration }));
 }
-function policyCheck(input, occurrences, r, manager) {
+function policyCheck(input, occurrences, r, manager, historicalFields = {}) {
   const p = r.policy,
     now = Date.now();
   if (!r.active || !r.area_active)
@@ -699,12 +690,8 @@ function policyCheck(input, occurrences, r, manager) {
     )
       throw new BookingError(400, "Booking exceeds maximum number of periods");
   }
-  for (const f of p.customFields)
-    if (
-      f.required &&
-      (!Object.hasOwn(input.fields, f.key) || !input.fields[f.key]?.trim())
-    )
-      throw new BookingError(400, `${f.label} is required`);
+  const fieldError = entryFields.validate(p.customFields, input.fields, historicalFields);
+  if (fieldError) throw new BookingError(400, fieldError);
 }
 function preservedScheduleRoom(r) {
   if (!r.resolution_override) return r;
@@ -794,11 +781,16 @@ function redacted(row, p, user, r) {
             !key.startsWith("__") &&
             (own ||
               p.manage ||
-              !r.policy.customFields.find((f) => f.key === key)?.hidden),
+              r.policy.customFields.some((f) => f.key === key && !f.hidden)),
         ),
       ),
       registration: json(row.fields).__registration,
     });
+  if (canSee) {
+    value.field_labels = entryFields.present(r.policy.customFields, value.fields);
+    value.field_report_labels = entryFields.present(r.policy.customFields, value.fields, { report: true });
+    value.field_search_values = entryFields.searchValues(r.policy.customFields, value.fields);
+  }
   return value;
 }
 function withinChangeWindow(row, r, now = Date.now()) {
@@ -1092,7 +1084,7 @@ async function listBookings(conn, user, query = {}) {
           item.owner_id,
           item.owner_name,
           item.owner_email,
-          ...Object.values(item.fields || {}),
+          ...Object.values(item.field_search_values || {}),
         ])
           .toLowerCase()
           .includes(String(query.search).toLowerCase())
@@ -1232,6 +1224,7 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
       if (!p.manage && previous.some((row) => !withinChangeWindow(row, r)))
         throw new BookingError(400, "Outside cancellation/edit window");
     }
+    if (!id) input.fields = entryFields.defaults(r.policy.customFields, input.fields);
     if (input.preserve_schedule) {
       const selected = previous.find((row) => row.id === id);
       if (
@@ -1298,7 +1291,7 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
           fields,
         };
         // Reuse current policy validation without expanding or replacing the source recurrence.
-        policyCheck(next, [occurrences[i]], preservedScheduleRoom(r), p.manage);
+        policyCheck(next, [occurrences[i]], preservedScheduleRoom(r), p.manage, json(row.fields));
         next.private = storedPrivacy(r.policy, next.private, p.manage);
         if (!r.policy.confirmationEnabled) next.confirmed = true;
         return { row, next };
@@ -1408,6 +1401,7 @@ async function writeBooking(user, raw, id, preview = false, connection = null) {
       occurrences,
       sameSchedule ? preservedScheduleRoom(r) : r,
       p.manage,
+      previous.length ? json(previous.find((row) => row.id === id)?.fields || previous[0].fields) : {},
     );
     const exclude = previous.map((x) => x.id),
       overlaps = await conflicts(conn, r, occurrences, exclude);

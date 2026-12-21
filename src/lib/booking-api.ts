@@ -73,6 +73,16 @@ export interface RoomFieldConfiguration {
   revision: number;
   definitions: RoomFieldDefinition[];
 }
+export interface BookingEntryField {
+  key: string;
+  label: string;
+  required: boolean;
+  hidden?: boolean;
+  type?: "text" | "textarea" | "select" | "datalist";
+  options?: { value: string; label: string }[];
+  default?: string;
+  help?: string;
+}
 export interface BookingRoom {
   resolution_override?: {
     slotMinutes: number;
@@ -142,5 +152,7 @@ export interface Reservation {
   stored_private?: boolean;
   confirmed?: boolean;
   fields?: Record<string, string>;
+  field_labels?: Record<string, string>;
+  field_report_labels?: Record<string, string>;
   recurrence?: any;
 }

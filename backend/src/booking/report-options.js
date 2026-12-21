@@ -195,7 +195,7 @@ function filterRows(rows, config) {
         filter &&
         (!row.fields ||
           !Object.hasOwn(row.fields, key) ||
-          !contains(row.fields[key], filter))
+          !contains((row.field_search_values || row.fields)[key], filter))
       )
         return false;
     return true;
@@ -359,7 +359,7 @@ function prepare(rows, config, query, roomMap = new Map()) {
 function cell(row, key) {
   return key.startsWith("fields.")
     ? row.fields && Object.hasOwn(row.fields, key.slice(7))
-      ? (row.fields[key.slice(7)] ?? "")
+      ? ((row.field_report_labels || row.fields)[key.slice(7)] ?? "")
       : ""
     : (row[key] ?? "");
 }
