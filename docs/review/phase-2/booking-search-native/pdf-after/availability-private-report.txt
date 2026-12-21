@@ -1,6 +1,6 @@
 Boardroom booking report
 Detailed reservations. Dates use each area's timezone.
 title: Busy
-owner_name: 
+owner_name:
 local_start: 2030-06-03T09:00:00.000+02:00
-notes: 
+notes:
