@@ -7,7 +7,15 @@ import {
   bookingBase,
   type BookingRoom,
 } from "@/lib/booking-api";
-import { getAuthToken } from "@/lib/api";
+import { authAPI, getAuthToken } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  reportOrganiserEmails,
+  reportSessionIdentity,
+} from "@/lib/booking-report-actions";
+import BookingReportDetails, {
+  type ReportDetailTarget,
+} from "./BookingReportDetails";
 import BookingReportTable, {
   type ReportFileSettings,
 } from "./BookingReportTable";
@@ -83,6 +91,8 @@ export default function BookingReports({
   query: () => URLSearchParams;
   ownerId?: string;
 }) {
+  const { user, refreshUser } = useAuth();
+  const identity = reportSessionIdentity(user);
   const base = query();
   const scope = new URLSearchParams();
   for (const key of ["room", "area", "search", "status"])
@@ -95,12 +105,16 @@ export default function BookingReports({
         room.permissions.availability,
         room.permissions.details,
         room.permissions.manage,
-        room.policy.customFields?.map((field) => [field.key, field.hidden]),
+        room.timezone,
+        room.area_name,
+        room.name,
+        room.policy,
       ])
       .sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
   );
   const latestScope = useRef("");
-  latestScope.current = ownerId + ":" + scopeKey + ":" + accessKey;
+  latestScope.current =
+    ownerId + ":" + identity + ":" + scopeKey + ":" + accessKey;
   const [from, setFrom] = useState(
     () =>
       base.get("start_date") || DateTime.local().startOf("month").toISODate()!,
@@ -133,6 +147,31 @@ export default function BookingReports({
       request: number;
     } | null>(null),
     [tableNotice, setTableNotice] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [selected, setSelected] = useState<{
+    target: ReportDetailTarget;
+    authority: string;
+    request: number;
+  } | null>(null);
+  const detailTrigger = useRef<HTMLButtonElement | null>(null),
+    runButton = useRef<HTMLButtonElement | null>(null);
+  const latestForm = useRef("");
+  latestForm.current = JSON.stringify([
+    from,
+    through,
+    filters,
+    custom,
+    output,
+    sortby,
+    sumby,
+    columns,
+    charset,
+    separator,
+    rowSeparator,
+    bom,
+    paper,
+    orientation,
+  ]);
   const definitions = useMemo(() => {
     const found = new Map<string, string>();
     for (const room of rooms)
@@ -156,7 +195,9 @@ export default function BookingReports({
     setExporting("");
     setCompleted(null);
     setTableNotice("");
-  }, [scopeKey, accessKey, ownerId]);
+    setEmailError("");
+    setSelected(null);
+  }, [scopeKey, accessKey, ownerId, identity]);
   useEffect(
     () => () => {
       sequence.current++;
@@ -203,9 +244,12 @@ export default function BookingReports({
       requestedScope === latestScope.current &&
       auth === getAuthToken();
     setLoading(true);
+    setExporting("");
     setError("");
     setResult(null);
     setTableNotice("");
+    setEmailError("");
+    setSelected(null);
     try {
       const params = reportQuery();
       const data = await bookingRequest<Report>("/reports?" + params);
@@ -228,6 +272,72 @@ export default function BookingReports({
         requestedScope === latestScope.current
       )
         setLoading(false);
+    }
+  }
+  async function copyOrganiserEmails() {
+    if (!completed || !result || user?.role !== "admin" || user.id !== ownerId)
+      return;
+    const requestedScope = latestScope.current,
+      current = sequence.current,
+      form = latestForm.current,
+      auth = getAuthToken(),
+      completedQuery = completed.query;
+    const guard = () =>
+      requestedScope === latestScope.current &&
+      current === sequence.current &&
+      form === latestForm.current &&
+      auth === getAuthToken() &&
+      !document.hidden;
+    setExporting("emails");
+    setEmailError("");
+    setTableNotice("");
+    try {
+      // The unpaged form query deliberately excludes local table search/order/visibility.
+      const fresh = await bookingRequest<Report>("/reports?" + completedQuery);
+      if (!guard()) return;
+      // Resolve persisted role/membership last, immediately before clipboard access.
+      const me = await authAPI.getCurrentUser();
+      if (!guard()) return;
+      if (!me.success || !me.data)
+        throw Error(
+          me.message ||
+            "Current organiser access could not be verified. Retry to check again.",
+        );
+      if (
+        me.data.role !== "admin" ||
+        me.data.id !== ownerId ||
+        reportSessionIdentity(me.data) !== identity
+      ) {
+        setResult(null);
+        setSelected(null);
+        void refreshUser();
+        throw Error(
+          "Your access changed. Refresh the report before copying organiser emails.",
+        );
+      }
+      if (fresh.presentation.output !== "detail")
+        throw Error("Run a detailed report before copying organiser emails.");
+      const emails = reportOrganiserEmails(fresh.rows);
+      if (!guard()) return;
+      setResult(fresh);
+      await navigator.clipboard.writeText(emails.join(", "));
+      if (guard()) {
+        setTableNotice(
+          `Copied ${emails.length} unique organiser email${emails.length === 1 ? "" : "s"} from all ${fresh.rows.length} authorised report records.`,
+        );
+      }
+    } catch (error) {
+      if (guard())
+        setEmailError(
+          error.message ||
+            "Email copy failed. Check clipboard permission and retry.",
+        );
+    } finally {
+      if (
+        current === sequence.current &&
+        requestedScope === latestScope.current
+      )
+        setExporting("");
     }
   }
   async function download(format: string) {
@@ -641,7 +751,7 @@ export default function BookingReports({
           </div>
         </details>
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={loading}>
+          <Button ref={runButton} type="submit" disabled={loading}>
             <RefreshCw
               size={15}
               className={`mr-2 ${loading ? "animate-spin" : ""}`}
@@ -706,15 +816,63 @@ export default function BookingReports({
             summaries.
           </p>
           {result.presentation.output === "detail" ? (
-            <BookingReportTable
-              key={completed.request}
-              rows={result.report_rows}
-              columns={result.presentation.columns}
-              sortby={result.presentation.sortby || sortby}
-              ownerId={ownerId}
-              exporting={!!exporting}
-              onExport={exportTable}
-            />
+            <>
+              {user?.role === "admin" && user.id === ownerId && (
+                <div className="mb-3 space-y-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={!!exporting}
+                    onClick={() => void copyOrganiserEmails()}
+                  >
+                    {exporting === "emails"
+                      ? "Checking organiser access…"
+                      : "Copy organiser emails (all report results)"}
+                  </Button>
+                  <p className="text-xs text-muted-foreground">
+                    Uses all authorised records from the last completed report,
+                    across pages and hidden columns. Local table search does not
+                    narrow recipients; use the report form filters and Run
+                    report to change them.
+                  </p>
+                  {emailError && (
+                    <div role="alert" className="text-sm">
+                      <p>{emailError}</p>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="mt-2"
+                        disabled={!!exporting}
+                        onClick={() => void copyOrganiserEmails()}
+                      >
+                        Retry email copy
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              )}
+              <BookingReportTable
+                key={completed.request}
+                rows={result.report_rows}
+                columns={result.presentation.columns}
+                sortby={result.presentation.sortby || sortby}
+                ownerId={ownerId}
+                exporting={!!exporting}
+                onExport={exportTable}
+                onOpenDetails={(row, trigger) => {
+                  detailTrigger.current = trigger;
+                  setSelected({
+                    target: {
+                      id: row.id,
+                      room_id: row.room_id,
+                      revision: row.revision,
+                    },
+                    authority: latestScope.current,
+                    request: completed.request,
+                  });
+                }}
+              />
+            </>
           ) : (
             <div className="overflow-auto rounded-md border">
               <table className="w-full border-collapse text-left text-sm">
@@ -782,6 +940,29 @@ export default function BookingReports({
           )}
         </div>
       )}
+      {selected &&
+        selected.authority === latestScope.current &&
+        selected.request === completed?.request && (
+          <BookingReportDetails
+            target={selected.target}
+            room={rooms.find((room) => room.id === selected.target.room_id)}
+            authority={selected.authority}
+            identity={identity}
+            onClose={() => setSelected(null)}
+            onAccessChanged={() => {
+              setSelected(null);
+              setResult(null);
+              void refreshUser();
+            }}
+            onRoomChanged={() => setResult(null)}
+            onReturnFocus={() =>
+              (detailTrigger.current?.isConnected
+                ? detailTrigger.current
+                : runButton.current
+              )?.focus()
+            }
+          />
+        )}
     </section>
   );
 }
