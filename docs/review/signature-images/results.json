@@ -1,0 +1,38 @@
+{
+  "commit": "da7ed5caa9962af2c582c794ab99cba155538e15",
+  "checks": [
+    "Actual company-logo upload decodes in the edit-dialog thumbnail using the configured API origin",
+    "Saved company logo reloads in the companies-list thumbnail without rewriting the persisted relative path",
+    "Actual signature-photo upload decodes both its thumbnail and the live photo/company-logo preview",
+    "Real Copy HTML clipboard output contains absolute, configured image URLs suitable for email clients",
+    "Saved signature reopens after a full page reload with photo, logo and thumbnail decoded",
+    "Assigned profile signature uses the saved custom photo rather than losing it to the profile-avatar fallback",
+    "Horizontal, vertical and modern image layouts all resolve saved uploads consistently",
+    "Uploaded thumbnail and live preview still decode in the narrow phone dialog"
+  ],
+  "errors": [],
+  "templates": [
+    {
+      "template": "horizontal",
+      "sources": [
+        "http://127.0.0.1:3211/uploads/sig-photos/1797840023111-83583531.png",
+        "http://127.0.0.1:3211/uploads/company-logos/1797840022343-181899061.png"
+      ]
+    },
+    {
+      "template": "vertical",
+      "sources": [
+        "http://127.0.0.1:3211/uploads/sig-photos/1797840023111-83583531.png",
+        "http://127.0.0.1:3211/uploads/company-logos/1797840022343-181899061.png"
+      ]
+    },
+    {
+      "template": "modern",
+      "sources": [
+        "http://127.0.0.1:3211/uploads/sig-photos/1797840023111-83583531.png",
+        "http://127.0.0.1:3211/uploads/company-logos/1797840022343-181899061.png"
+      ]
+    }
+  ],
+  "productionRequests": 0
+}
