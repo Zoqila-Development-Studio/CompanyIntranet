@@ -1471,6 +1471,7 @@ export default function Boardrooms({
                   <BookingEntryFields
                     definitions={formRoom?.policy.customFields}
                     values={form.fields || {}}
+                    labels={editing?.field_labels}
                     disabled={!!editing && !editing.can_edit}
                     onChange={(fields) => { setForm({ ...form, fields }); setPreview(null); }}
                   />

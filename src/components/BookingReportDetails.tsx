@@ -260,7 +260,7 @@ export default function BookingReportDetails({
                       currentRoom?.policy.customFields?.find(
                         (definition) => definition.key === field,
                       )?.label || field,
-                      value,
+                      Object.prototype.hasOwnProperty.call(detail.field_labels || {}, field) ? detail.field_labels[field] : value,
                     ),
                   )}
                 </>
