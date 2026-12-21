@@ -1,0 +1,34 @@
+{
+  "database": "mrbs_ownership_handlers_review",
+  "loopbackPort": 3317,
+  "actors": [
+    {
+      "id": 1,
+      "name": "ownership_admin",
+      "level": 0
+    },
+    {
+      "id": 2,
+      "name": "ownership_employee",
+      "level": 0
+    },
+    {
+      "id": 3,
+      "name": "ownership_viewer",
+      "level": 0
+    }
+  ],
+  "allActorPasswordsRotated": true,
+  "areaAndRoomsInactive": true,
+  "historyPreserved": true,
+  "bookingCount": 20,
+  "repeatCount": 2,
+  "historyRowsBeforeAfterSha256": "3fdac5be3a1d3d77a6ab6baab39e81fd61f0cb770e4bcc33892772fd006d68ab",
+  "ownSessionsArchived": 18,
+  "activeOwnSessionFiles": 0,
+  "pinnedRuntimeFilesVerified": 2095,
+  "originalSourceStatusUnchanged": true,
+  "privateDbConfigUnchanged": true,
+  "productionRequests": 0,
+  "existingRuntimeMutations": 0
+}

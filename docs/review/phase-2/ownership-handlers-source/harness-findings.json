@@ -1,0 +1,29 @@
+{
+  "initialActorAssumption": {
+    "expected": "modified_by acting administrator",
+    "observed": "empty string on new booking",
+    "firstBookingRetained": true
+  },
+  "ajaxIncompleteContext": {
+    "httpStatus": 500,
+    "diagnostics": [
+      "Caught exception: MRBS\\Calendar\\CalendarFactory::create(): Argument #2 ($view_all) must be of type int, string given, called in C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\ownership-handler-baseline\\tmp\\ownership-source\\runtime\\web\\edit_entry_handler.php on line 858"
+    ],
+    "submittedEntryId": "6",
+    "retryCurrentEntryId": "7",
+    "retryView": "day",
+    "retryViewAll": "1",
+    "retryStatus": 200,
+    "noRollbackClaim": true
+  },
+  "linkedOccurrenceAssumption": {
+    "observed": "actual normal one-occurrence edit detaches it into repeat_id=null entry_type=0",
+    "sourceRowsRetainedThroughCleanup": true
+  },
+  "disabledRadioAssumption": {
+    "observed": "direct repeat radios lack disabled; handler still denies forged repeating POST",
+    "qualifiedZeroWrites": true
+  },
+  "allEarlierFailuresRetained": true,
+  "noSourceEdits": true
+}

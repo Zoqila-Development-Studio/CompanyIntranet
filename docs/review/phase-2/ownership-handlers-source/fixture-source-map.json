@@ -1,0 +1,135 @@
+{
+  "scope": "Source evidence only; no native fixture or matrix closure",
+  "originalFixtureSha256": "55a6b0aa80d9574d4108b9b51004b847b8e756de66ec771a674288dc018a2550",
+  "fixtures": [
+    {
+      "id": "ordinary-owner-spoof",
+      "sourceCases": [
+        "ordinary-owner-forgery"
+      ],
+      "limits": "Actual source normalizes another submitted username to session employee."
+    },
+    {
+      "id": "admin-on-behalf",
+      "sourceCases": [
+        "admin-on-behalf"
+      ],
+      "limits": "Actual string owner is stored; new modified_by is empty. Native stable target validation/audit remain separate."
+    },
+    {
+      "id": "self-only-policy",
+      "sourceCases": [
+        "self-only-new",
+        "self-only-existing-retained",
+        "self-only-existing-transfer"
+      ],
+      "limits": "Source forces new self but permits existing retained or explicit transferred owner."
+    },
+    {
+      "id": "editor-without-grant",
+      "sourceCases": [],
+      "limits": "No native editor role/grant equivalence in the pinned DB level1/2 authentication baseline."
+    },
+    {
+      "id": "room-manager-grant",
+      "sourceCases": [],
+      "limits": "No persisted intranet room grants substituted; native acceptance required."
+    },
+    {
+      "id": "same-jwt-group-removal",
+      "sourceCases": [],
+      "limits": "Native current JWT/group membership acceptance is separate, not a source HTTP claim."
+    },
+    {
+      "id": "inactive-or-inaccessible-target",
+      "sourceCases": [
+        "admin-unmatched-owner-string"
+      ],
+      "limits": "Nonexistent creator string is accepted. Inactive target and native room-access validation are not qualified here."
+    },
+    {
+      "id": "mixed-room-authority",
+      "sourceCases": [],
+      "limits": "No authenticated multiroom room-scope restriction test; earlier facade audit is not counted."
+    },
+    {
+      "id": "delegated-policy-charging",
+      "sourceCases": [
+        "quota-first-target",
+        "quota-same-target-rejected",
+        "quota-other-target-allowed",
+        "quota-admin-policy-bypass"
+      ],
+      "limits": "Actual quota follows creator and actor controls admin-must-obey bypass."
+    },
+    {
+      "id": "copy-own",
+      "sourceCases": [
+        "inactive-source-active-destination"
+      ],
+      "limits": "Real own-source copy preserves source and obtains a new UID in active destination."
+    },
+    {
+      "id": "copy-other-policy",
+      "sourceCases": [
+        "restrictive-copy-is-view-button-gate"
+      ],
+      "limits": "Source view hides buttons but direct form/write works. Native protected copy authorization is separate."
+    },
+    {
+      "id": "copy-private",
+      "sourceCases": [
+        "private-copy-redaction",
+        "private-safe-copy-created"
+      ],
+      "limits": "Actual private title/notes omitted from non-owner template; safe manual title/blank-note new copy. No custom private columns in this fixture."
+    },
+    {
+      "id": "copy-from-inactive-room",
+      "sourceCases": [
+        "inactive-source-active-destination"
+      ],
+      "limits": "Disabled source remains readable/copyable; destination is enabled and source unchanged."
+    },
+    {
+      "id": "copy-series",
+      "sourceCases": [
+        "single-occurrence-copy",
+        "whole-series-copy-regenerates-rule-with-detached-source-gap"
+      ],
+      "limits": "Actual edit detaches source occurrence. Remaining attached source rule copy regenerates three dates, not detached changed content."
+    },
+    {
+      "id": "source-default-repeat-sentinel",
+      "sourceCases": [],
+      "limits": "Default366 source pure/static evidence exists in earlier audit; this actual HTTP fixture deliberately uses sentinel4 only."
+    },
+    {
+      "id": "configured-repeat-boundary",
+      "sourceCases": [
+        "sentinel-four-allows-three-ordinary",
+        "sentinel-four-rejects-four-ordinary"
+      ],
+      "limits": "Actual source boundary3/4 proved. Native configurable maximum and atomic variants are separate."
+    },
+    {
+      "id": "repeat-admin-policy",
+      "sourceCases": [
+        "sentinel-admin-preview-with-obey-true"
+      ],
+      "limits": "Actual AJAX just-check valid plus maximum3 notice under obey=true. No unsafe/admin boundary write or HTTP proof of truncation."
+    },
+    {
+      "id": "repeat-exceptions-and-history",
+      "sourceCases": [
+        "single-occurrence-edit-detaches-in-pinned-source"
+      ],
+      "limits": "Actual source detach plus regenerated series observed; lowering policy/import history not qualified. Cleanup preserves current history."
+    },
+    {
+      "id": "large-source-import",
+      "sourceCases": [],
+      "limits": "Representative source import is outside this local handler pass."
+    }
+  ]
+}
