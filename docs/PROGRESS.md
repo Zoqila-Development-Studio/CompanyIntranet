@@ -280,3 +280,11 @@ Fresh booking details from report rows and administrator organiser-email copying
 Two read-only source audits now provide explicit contracts and independent fixtures for [custom entry choices](review/phase-2/custom-choice-source-readonly.md) and [on-behalf booking, copying and repeat limits](review/phase-2/ownership-copy-repeat-readonly.md). They identify implementation gaps rather than mark them verified. Custom-choice implementation is underway in isolated `review/booking-custom-choices`; its unqualified changes are not in the preview. The gate remains12/59 verified until the independent privacy comparison review completes.
 
 The integrated report-action tree at `711734b` passes75 registered models, generated report-core consistency, TypeScript and the separately run Vite production build. [Check logs](review/phase-2/report-actions-integration/results.json). Existing chunk-size warnings remain. Backend is unchanged by this frontend batch.
+
+## December 21 configured-privacy capability verified
+
+BOOK-05 is now **verified** after the pinned application's actual authenticated handlers/UI and the native route/UI/ordinary-edit packets passed independent review. The integrator reran the read-only evidence assessment successfully and verified40 canonical source artifact hashes; the independent assessment also reconciles86 retained native evidence artifacts. [Completion assessment](review/phase-2/privacy-row-closure-review.md).
+
+The gate is now **13 verified,36 in progress,7 pending,3 blocked:46 of59 remain unresolved**. The three observed CLASS/X-MRBS property-order/case differences remain explicit ICAL-02/IMPORT-03 ingestion obligations. Fresh production configuration, owner reconciliation and the overall gate remain open. Report detail/admin-copy subsets are integrated and qualified; custom choices and global/history search are the current independent implementation scopes.
+
+The combined user preview at `6b44f63` passes six additional read-only actual smoke checks after the report integration: sign-in/dashboard, personal and company Quick Access, phone selector bounds, Boardroom admin navigation and the Whiteboard library. API/service environments and existing local changes are preserved.

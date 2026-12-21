@@ -1,0 +1,10 @@
+{
+  "sourceEvidenceCommit": "8bb2986e2a16b9311af3ff03e485baea7545335e",
+  "integrationCommit": "51daf99d94392b91f7072484e77107c5370fa54c",
+  "nativeTestCommit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+  "files": {
+    "docs/review/phase-2/privacy-row-closure-review/review.py": "9e5c248c711ae0d76fd45730d9716541e2ee4596355091c49df2d078be1a86e5",
+    "docs/review/phase-2/privacy-row-closure-review/results.json": "6fb06807dd6940a6a5cde6399182982e2e38156e86e843473f9376667d9b11a4",
+    "docs/review/phase-2/privacy-row-closure-review.md": "35ef3e9f42ebfd270578e2ad3f54a3c7b66c06c76c6f0d48eca727ddaccb95be"
+  }
+}

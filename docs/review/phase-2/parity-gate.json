@@ -2,8 +2,8 @@
   "capabilities": 59,
   "counts": {
     "pending": 7,
-    "in progress": 37,
-    "verified": 12,
+    "in progress": 36,
+    "verified": 13,
     "blocked": 3
   },
   "gatePassed": false,
@@ -26,10 +26,6 @@
     },
     {
       "id": "BOOK-03",
-      "status": "in progress"
-    },
-    {
-      "id": "BOOK-05",
       "status": "in progress"
     },
     {
