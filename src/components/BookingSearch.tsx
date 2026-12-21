@@ -91,7 +91,8 @@ export default function BookingSearch({
     trigger = useRef<HTMLButtonElement | null>(null),
     runButton = useRef<HTMLButtonElement | null>(null),
     keywordInput = useRef<HTMLInputElement | null>(null),
-    printWindow = useRef<Window | null>(null);
+    printWindow = useRef<Window | null>(null),
+    printRequest = useRef<number | null>(null);
   completedRef.current = completed;
   function invalidate() {
     sequence.current++;
@@ -103,6 +104,7 @@ export default function BookingSearch({
     setNotice("");
     printWindow.current?.close();
     printWindow.current = null;
+    printRequest.current = null;
   }
   useEffect(() => {
     invalidate();
@@ -133,7 +135,10 @@ export default function BookingSearch({
       token === getAuthToken() &&
       latest.current.identity === requestedIdentity &&
       latest.current.active &&
-      !document.hidden;
+      (!document.hidden ||
+        (printRequest.current === request &&
+          !!printWindow.current &&
+          !printWindow.current.closed));
   }
   async function confirmIdentity(guard: () => boolean) {
     const me = await authAPI.getCurrentUser();
@@ -223,6 +228,12 @@ export default function BookingSearch({
   useEffect(() => {
     if (!active) return;
     const resume = () => {
+      if (
+        printRequest.current === sequence.current &&
+        printWindow.current &&
+        !printWindow.current.closed
+      )
+        return;
       if (document.hidden) {
         invalidate();
         return;
@@ -300,7 +311,10 @@ export default function BookingSearch({
     if (!operationState) return;
     const { value, token, guard } = operationState,
       popup = format === "print" ? window.open("", "_blank") : null;
-    if (popup) printWindow.current = popup;
+    if (popup) {
+      printWindow.current = popup;
+      printRequest.current = value.request;
+    }
     setExporting(format);
     setError("");
     setNotice("");
@@ -371,6 +385,10 @@ export default function BookingSearch({
         );
       }
     } finally {
+      if (printRequest.current === value.request) {
+        printRequest.current = null;
+        printWindow.current = null;
+      }
       if (value.request === sequence.current) setExporting("");
     }
   }
