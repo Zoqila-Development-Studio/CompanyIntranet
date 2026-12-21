@@ -1,0 +1,29 @@
+{
+  "testedCommit": "db031673cb03a16345ddd872daf422b392711b5c",
+  "loops": [
+    {
+      "name": "company-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "frames": 4,
+      "blankFrames": 0,
+      "consoleErrors": [],
+      "exitCode": 0
+    },
+    {
+      "name": "saved-dark-tablet",
+      "viewport": {
+        "width": 1024,
+        "height": 1366
+      },
+      "frames": 4,
+      "blankFrames": 0,
+      "consoleErrors": [],
+      "exitCode": 0
+    }
+  ],
+  "minimumRemaining": 618,
+  "productionWrites": 0
+}

@@ -1,0 +1,39 @@
+TAP version 13
+# (node:32004) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: print projection respects room access, current activation, reserved status and exact selection
+ok 1 - print projection respects room access, current activation, reserved status and exact selection
+  ---
+  duration_ms: 44.0697
+  ...
+# Subtest: Busy projection contains reserved time only and never copies owner, notes or hidden states
+ok 2 - Busy projection contains reserved time only and never copies owner, notes or hidden states
+  ---
+  duration_ms: 1.545
+  ...
+# Subtest: multi-day rows are printed once, use their room timezone and preserve visible pending type text
+ok 3 - multi-day rows are printed once, use their room timezone and preserve visible pending type text
+  ---
+  duration_ms: 1.8841
+  ...
+# Subtest: ordinary print follows operating windows; search prints the matched civil day
+ok 4 - ordinary print follows operating windows; search prints the matched civil day
+  ---
+  duration_ms: 3.285
+  ...
+# Subtest: periods keep their named range and maintenance labels without exposing metadata
+ok 5 - periods keep their named range and maintenance labels without exposing metadata
+  ---
+  duration_ms: 1.5915
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 353.5906
+(node:17668) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)

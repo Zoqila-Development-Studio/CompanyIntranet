@@ -1,0 +1,164 @@
+{
+  "testedCommit": "db031673cb03a16345ddd872daf422b392711b5c",
+  "baseCommit": "87bd5895727fab8b040d2924aa5caa5907c9efc5",
+  "browser": "Microsoft Edge 159.0.4402.72",
+  "node": "22.12.0",
+  "database": "MariaDB 12.2.2; owned loopback review database on 3317",
+  "modelGroupsPassed": 5,
+  "actualBrowserGroupsPassed": 9,
+  "repeatFramesPassed": 8,
+  "pdfFiles": 6,
+  "pdfPages": 30,
+  "matrixRows": [
+    "CAL-03"
+  ],
+  "wholeRowVerified": false,
+  "productionWrites": 0,
+  "typeScriptCheckSourceCommit": "3c8fcacac9fbd07f88fe7bea3e1ce1d1386d7ee4",
+  "viteBuildSourceCommit": "f6be097ef81f4c7af616fac56b7f4eb28045c066",
+  "productSourcesIdenticalAcrossThoseCommits": true,
+  "productFiles": {
+    "src/components/BookingCalendar.tsx": {
+      "gitBlob": "e381482d5f139aabebec6b1f114a9aec75ac7e8c",
+      "workingFileSha256": "f473f0dd76b67b5b9bef5e0ff69dfe186015a0a3dcc95729b4dd84705a6f6b97"
+    },
+    "src/components/booking-calendar-print.ts": {
+      "gitBlob": "c0667de62c234ff70e1d9b5ac5c28ad0832646f1",
+      "workingFileSha256": "69a06427aadb3736ba53bacd581514a607ecb1347a8b7538a556bd3b61f58366"
+    },
+    "src/components/booking-calendar.css": {
+      "gitBlob": "84735f2c69f80e0dd7ada730caa3a34c5fbb7778",
+      "workingFileSha256": "60f0234862c996d176faf6b0bfbb48164b1882e17a1f83cdbc01dca099eacaa5"
+    },
+    "src/components/booking-year.css": {
+      "gitBlob": "d95cb3f72a71c6de1b9e9e1747e0843fac182d8e",
+      "workingFileSha256": "6b8ab6c8d791bd72c22bd530a6b40985f854af6652ef9d4c69e6addaa5594be1"
+    }
+  },
+  "artifacts": {
+    "checks.json": {
+      "bytes": 114,
+      "sha256": "db025a70b9464759027fa208907d7d39d10bbbcd034e7e306567b79de0a7825c"
+    },
+    "cleanup.json": {
+      "bytes": 152,
+      "sha256": "7a97cf13f65e19f2f5e9c076fc9e81138f41a88e1874432acf73c0cfba2a7647"
+    },
+    "company-desktop-contact.png": {
+      "bytes": 134067,
+      "sha256": "37b09dd67b32fac4f33ee982f9cc92d3d79cdbded6de55d8501fe05492e18e19"
+    },
+    "company-desktop-playwright-loop-01.png": {
+      "bytes": 71742,
+      "sha256": "fcb859763be945db08fac9e57ea18c64539a4d19bbb59ddf538f4c6adff0b0b7"
+    },
+    "company-desktop-playwright-loop-02.png": {
+      "bytes": 71742,
+      "sha256": "fcb859763be945db08fac9e57ea18c64539a4d19bbb59ddf538f4c6adff0b0b7"
+    },
+    "company-desktop-puppeteer-loop-01.png": {
+      "bytes": 71742,
+      "sha256": "fcb859763be945db08fac9e57ea18c64539a4d19bbb59ddf538f4c6adff0b0b7"
+    },
+    "company-desktop-puppeteer-loop-02.png": {
+      "bytes": 71742,
+      "sha256": "fcb859763be945db08fac9e57ea18c64539a4d19bbb59ddf538f4c6adff0b0b7"
+    },
+    "day-clock.pdf": {
+      "bytes": 70348,
+      "sha256": "3419a81d9a186531cb8c88d7ace762c6bae650eeb70649da484e69e12ec5948c"
+    },
+    "model.txt": {
+      "bytes": 1671,
+      "sha256": "7ab9ef7ebd11e0a6cb23da2ab51e7ba08a211956fb074d3eb358959b91e669e8"
+    },
+    "month-all-rooms.pdf": {
+      "bytes": 72230,
+      "sha256": "78eaea159d1031e61794c217156d8692a0353609cd2a211df500fef3fbe2d0e8"
+    },
+    "month-dense-saved-dark.pdf": {
+      "bytes": 57330,
+      "sha256": "748c00fe121f06e5a8ea9d4f28ec561cdd4c5e39e3995c75659a0895a2326899"
+    },
+    "month-dense.pdf": {
+      "bytes": 57330,
+      "sha256": "5467f557275b596e67dfc6eca20e9f835fc16037f6bfcf183f7f300a20f30ba4"
+    },
+    "pdf-contact-1.png": {
+      "bytes": 318246,
+      "sha256": "70a05a74c9f4d83f915c78c892615761b4dab7b4b7af56a51ac0c615d2adbd82"
+    },
+    "pdf-contact-2.png": {
+      "bytes": 278050,
+      "sha256": "7a0d2bb89563e814dbc68d0ec7b0dfe4acf943408a16be690d98c45f8c9b7e67"
+    },
+    "pdf-contact-3.png": {
+      "bytes": 269188,
+      "sha256": "eac6dae5e32af645aa338094b34230e0a18c9d349b6dcf6b19d3d2035134c2c1"
+    },
+    "pdf-contact-4.png": {
+      "bytes": 268099,
+      "sha256": "c8f03885b34f38ad688feb51d017c298c471782642116c06088e567823ab8317"
+    },
+    "pdf-contact-5.png": {
+      "bytes": 270192,
+      "sha256": "c9b1a73700a72756c7cf836478866b000ef08d60f42727e594acc9b17a9b5eff"
+    },
+    "pdf-results.json": {
+      "bytes": 797,
+      "sha256": "da4e09e10225b5fb8261bba1f09ed0db644bb8f2a500332ed86fbb01bf3b2a9b"
+    },
+    "render.py": {
+      "bytes": 1303,
+      "sha256": "9ab5368eefee2f2b8e14133627a899989a805fa29c4bcb0ed9e7f80b350a7f06"
+    },
+    "results.json": {
+      "bytes": 4175,
+      "sha256": "ef44c1dbb25a9398361a73c1df254289991aec4b992716060976f59a1e32e93d"
+    },
+    "saved-dark-tablet-contact.png": {
+      "bytes": 158349,
+      "sha256": "11278a8bda953114df6de7458b0846d3314a36bce198521a877477a75ee56a6f"
+    },
+    "saved-dark-tablet-playwright-loop-01.png": {
+      "bytes": 97615,
+      "sha256": "5ffa0c9ff82e56848b8475ac960021588ec7a2ef455b47ce620eed0d88ad3e02"
+    },
+    "saved-dark-tablet-playwright-loop-02.png": {
+      "bytes": 97615,
+      "sha256": "5ffa0c9ff82e56848b8475ac960021588ec7a2ef455b47ce620eed0d88ad3e02"
+    },
+    "saved-dark-tablet-puppeteer-loop-01.png": {
+      "bytes": 97615,
+      "sha256": "5ffa0c9ff82e56848b8475ac960021588ec7a2ef455b47ce620eed0d88ad3e02"
+    },
+    "saved-dark-tablet-puppeteer-loop-02.png": {
+      "bytes": 97615,
+      "sha256": "5ffa0c9ff82e56848b8475ac960021588ec7a2ef455b47ce620eed0d88ad3e02"
+    },
+    "typescript.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "visual-results.json": {
+      "bytes": 585,
+      "sha256": "2aa090fc7c83fad15641616bbc710ad6d0356cfb61a805c6dafa51c1766b1c74"
+    },
+    "vite-build-result.json": {
+      "bytes": 78,
+      "sha256": "38952c3b3df6f66777c571b179a94831fdfbce525abf27f7573a04d8e6e7d290"
+    },
+    "vite-build.txt": {
+      "bytes": 929,
+      "sha256": "bd035b2f57392d741c51c5a8fce9ad58b86757274f8d8612822cff6ebcb28843"
+    },
+    "week-period-horizontal.pdf": {
+      "bytes": 113589,
+      "sha256": "367c121a84c5a5c649d75102718cff9c8871010e56118dab74ae2fd7e9b34346"
+    },
+    "year-occupancy.pdf": {
+      "bytes": 64613,
+      "sha256": "1f39e3226509bf0158b09ae5b32636d4d2ce7f845d81759a37e89f62d28c3ddd"
+    }
+  }
+}

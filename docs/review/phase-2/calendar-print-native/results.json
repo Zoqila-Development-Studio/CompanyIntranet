@@ -1,0 +1,188 @@
+{
+  "checks": [
+    "Real employee sign-in and current room grants redact the private reservation and omit the ungranted room",
+    "The actual keyboard-reachable Print action invokes reversible preparation and returns to the original screen",
+    "Day print hides shell/actions/resize handles, removes clipping, and restores all temporary markup after PDF",
+    "Horizontal Week uses named periods and proportionally sized booking lanes",
+    "Dense single-room Month includes all nineteen reservations in a readable untruncated print list",
+    "All-room Month tiles its thirty-one dates into five weekly tables with repeated context and end labels",
+    "Year occupancy prints with room/date context and reserved-time detail list",
+    "Persisted dark user theme prints the same dense schedule on a neutral monochrome surface",
+    "Actual DOM restores exact preexisting attributes/styles on repeated beforeprint, print failure, preparation failure and unmount, with no leaked listeners"
+  ],
+  "errors": [],
+  "geometries": {
+    "day": {
+      "excluded": true,
+      "controls": true,
+      "scroll": true,
+      "tables": [
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1440,
+          "scroll": 1440
+        }
+      ],
+      "entries": 19
+    },
+    "period": {
+      "excluded": true,
+      "controls": true,
+      "scroll": true,
+      "tables": [
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1440,
+          "scroll": 1440
+        }
+      ],
+      "entries": 1
+    },
+    "month": {
+      "excluded": true,
+      "controls": true,
+      "scroll": true,
+      "tables": [
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1440,
+          "scroll": 1440
+        }
+      ],
+      "entries": 19
+    },
+    "matrix": {
+      "excluded": true,
+      "controls": true,
+      "scroll": true,
+      "tables": [
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1440,
+          "scroll": 1440
+        }
+      ],
+      "entries": 20
+    },
+    "year": {
+      "excluded": true,
+      "controls": true,
+      "scroll": true,
+      "tables": [
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1440,
+          "scroll": 1440
+        }
+      ],
+      "entries": 19
+    },
+    "dark": {
+      "excluded": true,
+      "controls": true,
+      "scroll": true,
+      "tables": [
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 0,
+          "scroll": 0
+        },
+        {
+          "width": 1438,
+          "scroll": 1438
+        },
+        {
+          "width": 1440,
+          "scroll": 1440
+        }
+      ],
+      "entries": 19
+    }
+  },
+  "lifecycle": {
+    "repeatedBeforePrint": true,
+    "printFailure": true,
+    "unmount": true,
+    "removedListeners": true,
+    "preparationFailure": true,
+    "exactAttributeAndStyleRestoration": true
+  },
+  "testedCommit": "db031673cb03a16345ddd872daf422b392711b5c",
+  "backendStartedCommit": "87bd5895727fab8b040d2924aa5caa5907c9efc5",
+  "backendBytesUnchanged": true,
+  "productionWrites": 0
+}
