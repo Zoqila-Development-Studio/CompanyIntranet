@@ -1,0 +1,35 @@
+# Global and historical Search: backend qualification
+
+BOOK-06 remains **in progress**. This packet qualifies the new backend and shared report-renderer regression; the employee Search interface and its actual browser/export/navigation acceptance remain separate work. The pinned source Search comparison is `search-ui-readonly.md` on the integration branch: MRBS 1.13.2 commit `87e8b90a77554915cf0386fae1abd343e01969b3`.
+
+## Implementation contract
+
+`GET /api/booking/search` runs behind the existing current persisted-user authentication and no-store middleware. It requires `search`, accepts an optional blank `from_date`, and searches every currently permitted room independently of the selected calendar room/area and its bounded date interval. Inactive resources remain searchable with current authority. From compares reservation end strictly after each area's local midnight. Invalid optional dates normalize to blank as in the pinned dedicated Search form. New areas and all timestamps continue to use the existing timezone/UTC model.
+
+Results carry the existing redacted reservation fields plus room, area, timezone and local-start/end metadata. Title, creator display name/email, description and permitted custom values are searchable. Native creator name/email maps the source's authentication username predicate to persisted intranet accounts; native booking type/owner-ID search remains available in the existing calendar search. Global Search does not accept a room, area or status argument that it would silently ignore.
+
+Mapped select labels use current case-insensitive literal matching with significant accents; raw keys, empty placeholders and retired labels do not match. Ordinary permitted text uses actual MariaDB `utf8mb4_unicode_ci LIKE`, not a JavaScript accent-fold approximation. Parameterized comparisons escape percent, underscore and the escape character. Backslash remains literal. The 14 independent source probes include accent equivalences, sharp-s non-expansion, repeated spaces and literal wildcard characters. Comparisons are grouped into at most 50-row/512 KiB parameter batches and receive only redacted values.
+
+Availability-only Busy placeholders are omitted from global content Search; availability remains visible on the calendar. The existing native separate detail permission remains stronger than stock source visibility. Retained cancelled/rejected audit versions are excluded for all roles because source physical deletion leaves no equivalent search entry; the native register/reports retain authorised audit history. Pending/unconfirmed reservations remain searchable when details are permitted. These are explicit native permission/history mappings, not inferred source settings.
+
+The four default table columns are title, creator, local start and description, initially sorted by title. JSON exposes the primary permitted rows; optional table presentation reuses the existing validated smart-filter/order/column core. CSV, XLSX, PDF and printable HTML include all matching secondary-filtered rows and selected columns, independent of client pagination. `.ics` includes all primary-query matches and ignores secondary table presentation, matching the source distinction. Named-period calendar export retains the existing clock-mapping requirement. The existing report renderer was extracted without changing report filtering/authorisation; report routes and formats are covered by the full regression suite.
+
+Blank direct API searches consistently reject rather than reproduce the source direct-empty Ajax/ICS quirk. Search terms are limited to 500 characters. More than 50,000 matching records or 12 MiB of redacted result JSON fails explicitly with a request to narrow the search rather than truncate silently. These bounds count only permitted matching rows, so hidden records cannot affect totals or limit responses.
+
+## Executed checks
+
+Qualified immutable commit: `898767aaa33e6c7a3fb8eb309e05f085e7a27c82`.
+
+- 12 focused groups passed against actual MariaDB and an ephemeral Express server mounting the real booking router, persisted-user authentication and real reservation/report routes. Tests cover all-history/future/inactive resources; two area-local midnight boundaries; invalid From; 14 source LIKE pairs; current/renamed/hidden choice labels; strict/blank inputs; private/availability-only non-oracles; ungranted editors; same-JWT group removal across JSON and all five file formats; direct details; secondary-filter/export projection versus primary ICS; HTML escaping; actual XLSX/iCalendar parsing; PDF generation; visible-range calendar regression; 510 cursor-paged matches; persisted account deactivation.
+- All **269 registered booking tests passed**, including the new 12 and the existing transaction, concurrency, recurrence, permissions, privacy, imports, kiosk and report tests. The two existing authentication tests passed separately. This is regression of those existing tests, not a claim to close their entire MRBS parity rows.
+- Product and test fingerprints were identical before/after each frozen run. Commands, exact commit, local database and fingerprints are in `qualified-manifest.json`; logs are retained. No frontend browser, Vite, TypeScript, physical tablet, production or SMTP claim is made by this backend packet.
+
+The first run at `c19df67` passed 11/12 groups. The 510-row test fixture omitted required `notes` and `fields` database columns, so SQL rejected its initial insert before the pagination assertion. Test-only commit `898767a` supplies those columns; no product or expected result changed. Original failed log/manifest and the complete corrected run are both retained. The full booking suite then reran the 12 focused groups as part of its 269, rather than counting those duplicates as extra capabilities.
+
+The test PDF assertion checks generated bytes plus the actual PDFKit text calls; it does not independently parse/render every PDF. XLSX and ICS are parsed with ExcelJS/ical.js. The harness mounts the actual authentication/booking routers, but not the full application's global middleware or background services. Full SPA/current-session/capture acceptance is still required.
+
+## Reproduction and ownership
+
+`reproduce.py` is the exact guarded local wrapper used from the repository root. It reads an ignored local environment file, verifies loopback port 3317, selects the dedicated `company_intranet_global_search_review` database, runs additive migrations, then frozen focused/full/auth commands. Private credentials are not in this packet. All source/native production systems, shared preview databases and other workers' services were untouched.
+
+Fixtures use random stable IDs; cleanup retires only their accounts/areas and removes their synthetic group memberships. It retains reservations, audit history and source identifiers. The initial and corrected runs retained their own fixtures. Artifact hashes in `evidence.json` describe raw committed bytes under the packet's `-text` attributes; the manifest does not hash itself or this explanatory README.
