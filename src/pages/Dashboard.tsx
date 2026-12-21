@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bell, User, Settings, LogOut, X, Menu, ChevronLeft, ChevronRight } from "lucide-react";
 import QuickAccess from "@/components/QuickAccess";
+import { useQuickAccessResources } from "@/hooks/useQuickAccessResources";
 import ResourceSearch from "@/components/ResourceSearch";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,31 +20,16 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import NewsFeed from "@/components/NewsFeed";
 import SideNavigation from "@/components/SideNavigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { settingsAPI, articlesAPI, notificationsAPI, type Article, urlCategoriesAPI, type URLCategory } from "@/lib/api";
+import { settingsAPI, articlesAPI, notificationsAPI, type Article } from "@/lib/api";
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const resourceOwner = JSON.stringify([user?.id, user?.role, user?.groups]);
-  const [resources, setResources] = useState<{ owner: string; categories: URLCategory[]; loading: boolean; error?: string }>({ owner: '', categories: [], loading: true });
-  const resourceCategories = resources.owner === resourceOwner ? resources.categories : [];
-  const resourcesLoading = resources.owner !== resourceOwner || resources.loading;
-  const resourcesError = resources.owner === resourceOwner ? resources.error : undefined;
-
-  useEffect(() => {
-    let cancelled = false;
-    setResources({ owner: resourceOwner, categories: [], loading: true });
-    if (user?.id) {
-      urlCategoriesAPI.getAll({ filterByUser: true }).then(result => {
-        if (cancelled) return;
-        setResources({ owner: resourceOwner, categories: result.success ? result.data || [] : [], loading: false,
-          error: result.success ? undefined : 'Unable to load resources. Refresh to retry.' });
-      }).catch(() => {
-        if (!cancelled) setResources({ owner: resourceOwner, categories: [], loading: false, error: 'Unable to load resources. Refresh to retry.' });
-      });
-    }
-    return () => { cancelled = true; };
-  }, [resourceOwner]);
+  const quickAccess = useQuickAccessResources("dashboard");
+  const resourceOwner = quickAccess.owner;
+  const resourceCategories = quickAccess.categories;
+  const resourcesLoading = quickAccess.loading;
+  const resourcesError = quickAccess.resourceError || undefined;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
@@ -302,7 +288,8 @@ export default function Dashboard() {
         <main className="flex-1 overflow-y-auto px-5 py-6 md:px-10 md:py-8">
           <div className="mx-auto max-w-[1100px]">
             {showWelcome && <div className="mb-6"><h1 className="text-xl font-semibold">{welcomeMessage}{user?.name ? `, ${user.name.split(" ")[0]}` : ""}</h1><p className="mt-1 text-sm text-muted-foreground">{welcomeSubtext}</p></div>}
-            <QuickAccess categories={resourceCategories} loading={resourcesLoading} />
+            {quickAccess.error && <div className="mb-6"><p role="alert" className="text-sm text-destructive">{quickAccess.error}</p><Button variant="outline" className="mt-2" onClick={() => void quickAccess.reload()}>Retry loading shortcuts</Button></div>}
+            <QuickAccess categories={resourceCategories} loading={resourcesLoading || !!quickAccess.error} company={quickAccess.company} personal={quickAccess.personal} />
             <div>
               <NewsFeed useApi={true} />
             </div>

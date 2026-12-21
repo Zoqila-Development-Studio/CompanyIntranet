@@ -1,3 +1,4 @@
+import QuickAccessSettings from "@/components/QuickAccessSettings";
 import AdminSideNavigation from "@/components/AdminSideNavigation";
 import ToolbarUserMenu from "@/components/ToolbarUserMenu";
 import { getThemePrimaryHex, emailColors } from "@/lib/theme-colors";
@@ -2001,6 +2002,7 @@ const AdminPanel = () => {
                 {/* URL CATEGORIES TAB */}
                 {canViewTab("urls") && (
                 <TabsContent value="urls" className="space-y-4">
+                  {authUser?.role === "admin" && <QuickAccessSettings company key={authUser.id} />}
                   <Card>
                     <CardHeader>
                       <CardTitle>Manage URL Categories</CardTitle>

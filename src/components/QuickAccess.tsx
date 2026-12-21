@@ -2,9 +2,10 @@ import { ChevronRight } from "lucide-react";
 import { type URLCategory } from "@/lib/api";
 import { resourceHref } from "@/lib/resources";
 import ResourceIcon from "@/components/ResourceIcon";
+import { quickAccessLinks } from "@/lib/quick-access";
 
-export default function QuickAccess({ categories, loading }: { categories: URLCategory[]; loading: boolean }) {
-  const links = categories.flatMap(category => (category.links || []).map(link => ({ ...link, categoryName: category.name }))).slice(0, 3);
+export default function QuickAccess({ categories, loading, company, personal }: { categories: URLCategory[]; loading: boolean; company?: unknown; personal?: unknown }) {
+  const links = quickAccessLinks(categories, company, personal);
   if (loading || !links.length) return null;
   return <section aria-labelledby="quick-access-title" className="mb-8">
     <h2 id="quick-access-title" className="mb-3 text-lg font-semibold">Quick Access</h2>

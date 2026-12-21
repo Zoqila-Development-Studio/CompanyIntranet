@@ -1,3 +1,4 @@
+import QuickAccessSettings from "@/components/QuickAccessSettings";
 import ToolbarUserMenu from "@/components/ToolbarUserMenu";
 import { applyThemeSemantics } from "@/lib/theme-colors";
 import { profileDefaultColors as defaultColors, userColorPresets as colorPresets, defaultColors as sharedDefaultColors } from "@/lib/theme-presets";
@@ -455,6 +456,7 @@ export default function UserProfile() {
 
         <div className="space-y-6">
           <Card><CardHeader><CardTitle>My Whiteboards</CardTitle><CardDescription>Your private drawing library. Pick up your ideas on any device.</CardDescription></CardHeader><CardContent><Button asChild><Link to="/whiteboards">Open My Whiteboards</Link></Button></CardContent></Card>
+          <QuickAccessSettings key={user?.id} />
           {/* Profile Picture Section */}
           <Card>
             <CardHeader>
