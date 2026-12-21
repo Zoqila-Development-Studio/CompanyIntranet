@@ -1,0 +1,28 @@
+--- reported1.12.2-process_event
++++ pinned1.13.2-process_event
+@@ -205,6 +205,12 @@
+   if (!$import_past && ($booking['end_time'] < time()))
+   {
+     return false;
++  }
++
++  // If we haven't got an ORGANIZER then use the current user
++  if (!isset($booking['create_by']))
++  {
++    $booking['create_by'] = session()->getCurrentUser()->username;
+   }
+ 
+   // A UID is mandatory in RFC 5545.   We'll be lenient and provide one if it is missing
+@@ -296,7 +302,11 @@
+                                       $am7);
+     // Make the bookings
+     $bookings = array($booking);
+-    $result = mrbsMakeBookings($bookings, null, false, $skip);
++    $result = BookingLocks::transaction(db(), function () use ($bookings, $skip)
++    {
++      BookingLocks::lockRooms(db(), array_column($bookings, 'room_id'));
++      return mrbsMakeBookings($bookings, null, false, $skip);
++    });
+ 
+     if ($result['valid_booking'])
+     {

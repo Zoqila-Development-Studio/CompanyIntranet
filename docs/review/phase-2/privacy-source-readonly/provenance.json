@@ -1,0 +1,42 @@
+{
+  "referenceCommit": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "reportedProductionTag": "38d51e05f4a0ab39820f3830ca5dcae5f34d8546",
+  "matrixRows": [
+    "BOOK-05"
+  ],
+  "mode": "read-only source branch/helper execution and real importer function with instrumented dependencies; no authenticated handler E2E",
+  "nativeProductChanges": 0,
+  "databaseConnections": 0,
+  "browserUse": false,
+  "phpExecutableSHA256": "e934b76a6a8db298d85e724a712d84013589a0890d99cd7ef03a53653f4daaa2",
+  "mbstringDLLSHA256": "675971c4c5263dbc350cda2587040ccde95016f0f5d9afb8d711f8f174a43d5f",
+  "probeSHA256": "9ec1058238dee4474268c2c7b0bf55c07924afae361b4436eddbc6815a1a00d5",
+  "sourceFiles": {
+    "web/edit_entry_handler.php": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+    "web/edit_entry.php": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e",
+    "web/functions.inc": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+    "web/import.php": "b19f4a59f8454993551a516677c94f0caedb35945efeda9ac9bfe6d5eb570e49",
+    "web/areadefaults.inc.php": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6",
+    "web/mrbs_sql.inc": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+    "web/mrbs_auth.inc": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+    "web/internalconfig.inc.php": "acf1b08483543bf8ecfd39ffdcbbc873c17a87b1041e24f3713495c026b84b58",
+    "web/defaultincludes.inc": "912bc6e092ab747dc16498caa797f47fbe9174a2dbfb2666528d9895212a47ad",
+    "web/lib/MRBS/ICalendar/Property.php": "a1db44d67a31b8c5cc224b2554dbeb9b9a6f9649beb64aad6eacbb770f3e82f6",
+    "web/lib/MRBS/ICalendar/Component.php": "cc257e630d25be506aac794d5f9898896e19410e29297fbec31c282dee43c31d",
+    "web/lib/MRBS/ICalendar/ComponentFactory.php": "d185b01732cc1b5a17129f9edf90270abfe53baf03ac7e8babcaf59f5874ef33",
+    "web/lib/MRBS/ICalendar/Calendar.php": "c421c190ad4f9779d613649c333112890f94fb56193ef74005ab825519953eac",
+    "web/version.inc": "d45479d0f49aaed021c99a0ba8fde488b022e82cced2edc38f78f1d1bdb68853",
+    "web/lib/MRBS/ICalendar/Alarm.php": "dbb0b7ff8d431dab8048a67fc23fc3e222301c4417f3f9df1a295fae1fd86e08",
+    "web/lib/MRBS/ICalendar/Daylight.php": "0b14267d1a6a7816c88d741af005370aeacc93530c4a645e0edf6c69f9979bff",
+    "web/lib/MRBS/ICalendar/Timezone.php": "2ba22cf6d47fe8af949fc81cfd246aed8b20a8c7bd024d6e359fec8878785061",
+    "web/lib/MRBS/ICalendar/Event.php": "c95204af1530413c40f664015f12865b78adf03b584609aa143d7660628462da",
+    "web/lib/MRBS/Utf8/Utf8String.php": "b4a1d30fc6fe2a0ab85168b60c904950b988c2381695d4d0b508bf526a6f3dcc",
+    "web/lib/MRBS/RepeatRule.php": "f90c2f35715c468b546f8dae3cd09b36e24f658404644882492c12cd18e97b12",
+    "web/lib/MRBS/DateTime.php": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1"
+  },
+  "staticSourceReferences": {
+    "web/edit_area_handler.php": "72debb05b6dab82ae9dc6f8b76fc33b58be3212e635d2f94cc5b17574a814611",
+    "web/systemdefaults.inc.php": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b"
+  },
+  "runtimeBootstrap": "portable PHP -n; only process-local settings and mbstring; no shared ini/config/service changes"
+}

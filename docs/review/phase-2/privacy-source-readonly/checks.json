@@ -1,0 +1,225 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "exitCode": 0,
+  "runtime": "8.4.29",
+  "argv": [
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-print\\tmp\\privacy-source-readonly\\php-runtime\\php.exe",
+    "-n",
+    "-d",
+    "extension_dir=\"C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-print\\tmp\\privacy-source-readonly\\php-runtime\\ext\"",
+    "-d",
+    "extension=mbstring",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\calendar-print\\tmp\\privacy-source-readonly\\probe.php",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\mrbs"
+  ],
+  "probeSHA256": "9ec1058238dee4474268c2c7b0bf55c07924afae361b4436eddbc6815a1a00d5",
+  "checks": [
+    "48 extracted handler branches match the enabled/mandatory/default/administrator truth table, including omitted input; three effective-override outputs each",
+    "64 form-function contexts expose/disable the private/public control as configured; FieldInputRadioGroup is an instrumented stub, not HTML rendering",
+    "32 existing-entry form-value contexts preserve stored privacy except mandatory employee defaults",
+    "6 effective-helper cases and18 override transitions alter effective visibility without mutating the stored flag",
+    "32 exact-order AJAX branch replays identify6 omitted-private ordering discrepancies; authenticated handler/DB reproduction is not claimed",
+    "176 full process_event calls use real parser/Event/Property/RepeatRule and actual status packing, with identity/area/rounding/locks/write sink stubbed; page authorization and persistence are not qualified"
+  ],
+  "counts": {
+    "saveCases": 48,
+    "formCases": 64,
+    "existingEditCases": 32,
+    "effectiveOverrideCases": 6,
+    "overrideTransitionCases": 18,
+    "ajaxOrderingCases": 32,
+    "importCases": 176
+  },
+  "ajaxOrderingDiscrepancies": [
+    {
+      "enabled": true,
+      "default": false,
+      "mandatory": false,
+      "admin": false,
+      "oldStored": true,
+      "privateAfterFill": true,
+      "isPrivateStill": false
+    },
+    {
+      "enabled": true,
+      "default": false,
+      "mandatory": false,
+      "admin": true,
+      "oldStored": true,
+      "privateAfterFill": true,
+      "isPrivateStill": false
+    },
+    {
+      "enabled": true,
+      "default": false,
+      "mandatory": true,
+      "admin": true,
+      "oldStored": true,
+      "privateAfterFill": true,
+      "isPrivateStill": false
+    },
+    {
+      "enabled": true,
+      "default": true,
+      "mandatory": false,
+      "admin": false,
+      "oldStored": true,
+      "privateAfterFill": true,
+      "isPrivateStill": false
+    },
+    {
+      "enabled": true,
+      "default": true,
+      "mandatory": false,
+      "admin": true,
+      "oldStored": true,
+      "privateAfterFill": true,
+      "isPrivateStill": false
+    },
+    {
+      "enabled": true,
+      "default": true,
+      "mandatory": true,
+      "admin": true,
+      "oldStored": true,
+      "privateAfterFill": true,
+      "isPrivateStill": false
+    }
+  ],
+  "sourceBeforeAfter": {
+    "web/edit_entry_handler.php": {
+      "before": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8",
+      "after": "62db23e5bfd4f46c27290db820d44946efb47f2a70a51f26d1ab6e2069ce6ca8"
+    },
+    "web/edit_entry.php": {
+      "before": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e",
+      "after": "951ee645fbd2c31424b6703830ee55a3adabde8ca27f03dd6ba3a67931b3f82e"
+    },
+    "web/functions.inc": {
+      "before": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790",
+      "after": "29959822db4f53c4d4d515b93854d7dfd1130750455bf8414d850b8c065b8790"
+    },
+    "web/import.php": {
+      "before": "b19f4a59f8454993551a516677c94f0caedb35945efeda9ac9bfe6d5eb570e49",
+      "after": "b19f4a59f8454993551a516677c94f0caedb35945efeda9ac9bfe6d5eb570e49"
+    },
+    "web/areadefaults.inc.php": {
+      "before": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6",
+      "after": "9bbb4887353365048eb53cb2a2721e5736ad7080e54a43e23ed608dd6e1e5de6"
+    },
+    "web/mrbs_sql.inc": {
+      "before": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965",
+      "after": "365a4831d705ee3b0f6f32897946fe7a80ff2852b70bd0b07ea957baaf803965"
+    },
+    "web/mrbs_auth.inc": {
+      "before": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c",
+      "after": "d194495a309dc0ca9804b2927dae75733815df587beb4570d6108edd1b972d9c"
+    },
+    "web/internalconfig.inc.php": {
+      "before": "acf1b08483543bf8ecfd39ffdcbbc873c17a87b1041e24f3713495c026b84b58",
+      "after": "acf1b08483543bf8ecfd39ffdcbbc873c17a87b1041e24f3713495c026b84b58"
+    },
+    "web/defaultincludes.inc": {
+      "before": "912bc6e092ab747dc16498caa797f47fbe9174a2dbfb2666528d9895212a47ad",
+      "after": "912bc6e092ab747dc16498caa797f47fbe9174a2dbfb2666528d9895212a47ad"
+    },
+    "web/version.inc": {
+      "before": "d45479d0f49aaed021c99a0ba8fde488b022e82cced2edc38f78f1d1bdb68853",
+      "after": "d45479d0f49aaed021c99a0ba8fde488b022e82cced2edc38f78f1d1bdb68853"
+    },
+    "web/edit_area_handler.php": {
+      "before": "72debb05b6dab82ae9dc6f8b76fc33b58be3212e635d2f94cc5b17574a814611",
+      "after": "72debb05b6dab82ae9dc6f8b76fc33b58be3212e635d2f94cc5b17574a814611"
+    },
+    "web/systemdefaults.inc.php": {
+      "before": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b",
+      "after": "66521ffa67cc64e39ecd68ba1f6c4b91f15b863775cdbb1df57b7367e504a09b"
+    },
+    "web/lib/MRBS/ICalendar/Alarm.php": {
+      "before": "dbb0b7ff8d431dab8048a67fc23fc3e222301c4417f3f9df1a295fae1fd86e08",
+      "after": "dbb0b7ff8d431dab8048a67fc23fc3e222301c4417f3f9df1a295fae1fd86e08"
+    },
+    "web/lib/MRBS/ICalendar/Calendar.php": {
+      "before": "c421c190ad4f9779d613649c333112890f94fb56193ef74005ab825519953eac",
+      "after": "c421c190ad4f9779d613649c333112890f94fb56193ef74005ab825519953eac"
+    },
+    "web/lib/MRBS/ICalendar/CalendarException.php": {
+      "before": "52148ef72ab533ae1b1b7ac35fc75eeffe455b6bcd0b286b0f5443ebbfc407ff",
+      "after": "52148ef72ab533ae1b1b7ac35fc75eeffe455b6bcd0b286b0f5443ebbfc407ff"
+    },
+    "web/lib/MRBS/ICalendar/Component.php": {
+      "before": "cc257e630d25be506aac794d5f9898896e19410e29297fbec31c282dee43c31d",
+      "after": "cc257e630d25be506aac794d5f9898896e19410e29297fbec31c282dee43c31d"
+    },
+    "web/lib/MRBS/ICalendar/ComponentFactory.php": {
+      "before": "d185b01732cc1b5a17129f9edf90270abfe53baf03ac7e8babcaf59f5874ef33",
+      "after": "d185b01732cc1b5a17129f9edf90270abfe53baf03ac7e8babcaf59f5874ef33"
+    },
+    "web/lib/MRBS/ICalendar/Daylight.php": {
+      "before": "0b14267d1a6a7816c88d741af005370aeacc93530c4a645e0edf6c69f9979bff",
+      "after": "0b14267d1a6a7816c88d741af005370aeacc93530c4a645e0edf6c69f9979bff"
+    },
+    "web/lib/MRBS/ICalendar/Event.php": {
+      "before": "c95204af1530413c40f664015f12865b78adf03b584609aa143d7660628462da",
+      "after": "c95204af1530413c40f664015f12865b78adf03b584609aa143d7660628462da"
+    },
+    "web/lib/MRBS/ICalendar/Freebusy.php": {
+      "before": "434f2dda2ca11d25a7d6cfda3c6ca3cc905cd9d45d26535acf7fcfcafdf9fa15",
+      "after": "434f2dda2ca11d25a7d6cfda3c6ca3cc905cd9d45d26535acf7fcfcafdf9fa15"
+    },
+    "web/lib/MRBS/ICalendar/Journal.php": {
+      "before": "1f2d04691fe2a741044c1b3fc3a21809dc2d0511728ad63f080bcb2caf5c36da",
+      "after": "1f2d04691fe2a741044c1b3fc3a21809dc2d0511728ad63f080bcb2caf5c36da"
+    },
+    "web/lib/MRBS/ICalendar/Property.php": {
+      "before": "a1db44d67a31b8c5cc224b2554dbeb9b9a6f9649beb64aad6eacbb770f3e82f6",
+      "after": "a1db44d67a31b8c5cc224b2554dbeb9b9a6f9649beb64aad6eacbb770f3e82f6"
+    },
+    "web/lib/MRBS/ICalendar/RFC5545.php": {
+      "before": "7433de87ca2499b9d3e5966db66347e8c0838cc3f6cb85dea7bcdf2109f406cc",
+      "after": "7433de87ca2499b9d3e5966db66347e8c0838cc3f6cb85dea7bcdf2109f406cc"
+    },
+    "web/lib/MRBS/ICalendar/RFC5545Exception.php": {
+      "before": "c371dae5c7016bd4d88d68dd5c1f2ec313cfcf3b609773c85c50a6dc478ad04e",
+      "after": "c371dae5c7016bd4d88d68dd5c1f2ec313cfcf3b609773c85c50a6dc478ad04e"
+    },
+    "web/lib/MRBS/ICalendar/Series.php": {
+      "before": "855da572e8f5f8cec25f33be0b329beaca2494cfd7fb29928e40b53df622ccc1",
+      "after": "855da572e8f5f8cec25f33be0b329beaca2494cfd7fb29928e40b53df622ccc1"
+    },
+    "web/lib/MRBS/ICalendar/Standard.php": {
+      "before": "71264925955f7e0c647e973317d7703bff692e2c0263d5317daf51f7205282ee",
+      "after": "71264925955f7e0c647e973317d7703bff692e2c0263d5317daf51f7205282ee"
+    },
+    "web/lib/MRBS/ICalendar/Timezone.php": {
+      "before": "2ba22cf6d47fe8af949fc81cfd246aed8b20a8c7bd024d6e359fec8878785061",
+      "after": "2ba22cf6d47fe8af949fc81cfd246aed8b20a8c7bd024d6e359fec8878785061"
+    },
+    "web/lib/MRBS/ICalendar/Todo.php": {
+      "before": "123b9206e683a48cbcd0178ff6084d7eb92746214d2cf08402d98c2d39fad655",
+      "after": "123b9206e683a48cbcd0178ff6084d7eb92746214d2cf08402d98c2d39fad655"
+    },
+    "web/lib/MRBS/Utf8/Utf8Char.php": {
+      "before": "4c6952f9f561c537f60fb56ccc9e23c3a06ee1250165b6cd91b68f175136c063",
+      "after": "4c6952f9f561c537f60fb56ccc9e23c3a06ee1250165b6cd91b68f175136c063"
+    },
+    "web/lib/MRBS/Utf8/Utf8String.php": {
+      "before": "b4a1d30fc6fe2a0ab85168b60c904950b988c2381695d4d0b508bf526a6f3dcc",
+      "after": "b4a1d30fc6fe2a0ab85168b60c904950b988c2381695d4d0b508bf526a6f3dcc"
+    },
+    "web/lib/MRBS/DateTime.php": {
+      "before": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1",
+      "after": "b7fc1d9963c793e37d4a4654dd8de6915532280953460173eebdc29bc83674e1"
+    },
+    "web/lib/MRBS/RepeatRule.php": {
+      "before": "f90c2f35715c468b546f8dae3cd09b36e24f658404644882492c12cd18e97b12",
+      "after": "f90c2f35715c468b546f8dae3cd09b36e24f658404644882492c12cd18e97b12"
+    }
+  },
+  "unchangedSourceFiles": 32,
+  "sourceStatusUnchanged": true,
+  "sourceWrites": 0,
+  "nativeWrites": 0,
+  "databaseConnections": 0,
+  "browserUse": false
+}
