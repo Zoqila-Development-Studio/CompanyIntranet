@@ -1,0 +1,17 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "actualAuthenticatedHandler": true,
+  "realCsrf": true,
+  "actualSourceDragUi": false,
+  "request": "POST edit_entry_handler.php with ajax=1, existing booking fields, omitted private",
+  "entryIdBefore": 150,
+  "entryIdAfter": 162,
+  "entryIdRestored": 163,
+  "stableCalendarUid": "MRBS-6b28e5c10e3ac-65b191ba@127.0.0.1",
+  "privateBefore": true,
+  "privateAfter": false,
+  "httpStatus": 200,
+  "responseSha256": "bb6527d22fa0e1f18d46d03c314e09b3906b7b2303fd805da2610cc2a1a3dce9",
+  "privateRestoredThroughNormalHandler": true,
+  "nativeMapping": "Native editor and pointer full writes send explicit stored_private and preserve the raw flag under overrides. This packet makes no claim that arbitrary omitted-private native PUT requests behave as PATCH."
+}

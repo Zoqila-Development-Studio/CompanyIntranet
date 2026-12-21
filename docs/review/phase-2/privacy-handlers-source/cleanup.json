@@ -1,0 +1,13 @@
+{
+  "database": "mrbs_privacy_handler_review",
+  "ownedLocalDatabaseOnly": true,
+  "syntheticUserPasswordsRotated": 3,
+  "activeSessionFilesArchived": 39,
+  "sessionsRetainedUnderOwnedTmp": true,
+  "oldAuthenticatedSessionCannotOpenBookingEditor": true,
+  "bookingHistoryRetained": 151,
+  "sourceGlobalSettingsOrOriginalConfigChanged": false,
+  "productionRequests": 0,
+  "serviceStops": 0,
+  "rateCapChanges": 0
+}

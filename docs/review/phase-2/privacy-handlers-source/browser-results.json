@@ -1,0 +1,34 @@
+{
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "checks": [
+    {
+      "role": "admin",
+      "case": "E1M1D1",
+      "entryId": 139,
+      "actualBrowserSave": true,
+      "finalPath": "/favicon.ico",
+      "privacyInputsDisabled": false,
+      "storedPrivate": false
+    },
+    {
+      "role": "employee",
+      "case": "E1M1D0",
+      "entryId": 140,
+      "actualBrowserSave": true,
+      "finalPath": "/favicon.ico",
+      "privacyInputsDisabled": true,
+      "storedPrivate": false
+    },
+    {
+      "role": "other employee",
+      "entryId": 38,
+      "titleHidden": true,
+      "descriptionHidden": true,
+      "reservedTimesVisible": true
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "sourceFunctionsMocked": 0,
+  "productionRequests": 0
+}

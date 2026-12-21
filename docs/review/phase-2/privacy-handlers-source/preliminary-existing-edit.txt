@@ -1,0 +1,24 @@
+python : Traceback (most recent call last):
+At line:15 char:1
++ python tmp/privacy-handler-source/overrides.py *> tmp/privacy-handler ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & 
+Other\Github\CompanyIntranet\tmp\phase-review\calendar-url-selection\tmp\privacy-handler-source\overrides.py", line 
+11, in <module>
+    edit=owner.get(base+'edit_entry.php',params={'id':entry['entryId']},timeout=25);editForm=next(f for f in 
+BeautifulSoup(edit.text,'html.parser').find_all('form')if 'edit_entry_handler' in 
+f.get('action',''));rawRadio=editForm.find('input',{'name':'private','checked':True});assert rawRadio is not None and b
+ool(int(rawRadio['value']))==entry['storedPrivate'];saved=owner.post(urljoin(base,editForm['action']),data=fields(editF
+orm)+[('save_button','Save')],timeout=35);savedRow=query('SELECT id,status FROM mrbs_entry WHERE 
+id=?',[entry['entryId']])[0];assert bool(savedRow['status']&1)==entry['storedPrivate'];checks.append({'override':overri
+de,'entryId':savedRow['id'],'actualExistingEditHandler':True,'formRawPrivate':bool(int(rawRadio['value'])),'storedFlagB
+efore':bool(originalRow['status']&1),'storedFlagAfter':bool(savedRow['status']&1),'handlerStatus':saved.history[0].stat
+us_code if saved.history else saved.status_code})
+                                                                                                                       
+                                                                                                                       
+                                              
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

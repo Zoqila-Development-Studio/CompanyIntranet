@@ -1,0 +1,81 @@
+{
+  "nativeCommit": "748813dca6fe131ce4bc6882ec430d8a852ba0a0",
+  "nativeFile": "backend/src/booking/calendar-import.js",
+  "nativeRuntimeFileSha256": "f6f18fc22c23ad11aed481677d0c402f46d27f8875857e1dd7d3ecb74aa8c291",
+  "nativeCanonicalBlobSha256": "8dd2926edea369671eb8dc2fa16e71ee0d2689272ef88c7cc8291d002920b732",
+  "scope": "Actual exported native decodeUpload/calendarEvents functions only; not route/permission/import-write qualification.",
+  "nativeImportsApplied": 0,
+  "checks": [
+    {
+      "variant": "absent",
+      "sourcePrivate": false,
+      "nativePrivate": false,
+      "equal": true
+    },
+    {
+      "variant": "public",
+      "sourcePrivate": false,
+      "nativePrivate": false,
+      "equal": true
+    },
+    {
+      "variant": "private",
+      "sourcePrivate": true,
+      "nativePrivate": true,
+      "equal": true
+    },
+    {
+      "variant": "confidential",
+      "sourcePrivate": true,
+      "nativePrivate": true,
+      "equal": true
+    },
+    {
+      "variant": "lowercase",
+      "sourcePrivate": false,
+      "nativePrivate": true,
+      "equal": false
+    },
+    {
+      "variant": "padded",
+      "sourcePrivate": false,
+      "nativePrivate": false,
+      "equal": true
+    },
+    {
+      "variant": "unknown",
+      "sourcePrivate": false,
+      "nativePrivate": false,
+      "equal": true
+    },
+    {
+      "variant": "x0after",
+      "sourcePrivate": false,
+      "nativePrivate": true,
+      "equal": false
+    },
+    {
+      "variant": "x0before",
+      "sourcePrivate": true,
+      "nativePrivate": true,
+      "equal": true
+    },
+    {
+      "variant": "x1after",
+      "sourcePrivate": true,
+      "nativePrivate": false,
+      "equal": false
+    },
+    {
+      "variant": "x1before",
+      "sourcePrivate": false,
+      "nativePrivate": false,
+      "equal": true
+    }
+  ],
+  "comparisonToFrozenNativeAcceptance": {
+    "commit": "47b84937d97dd36005fa784f98b0c1cb52f30978",
+    "canonicalParserSha256": "8dd2926edea369671eb8dc2fa16e71ee0d2689272ef88c7cc8291d002920b732",
+    "parserByteIdentical": true
+  }
+}

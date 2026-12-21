@@ -1,0 +1,5 @@
+PASS none 2existing edits,6details,6searches,2calendars
+PASS private 2existing edits,6details,6searches,2calendars
+PASS public 2existing edits,6details,6searches,2calendars
+PASS none 2existing edits,6details,6searches,2calendars
+Authenticated existing edit/override/detail/search/calendar checks 64 passed
