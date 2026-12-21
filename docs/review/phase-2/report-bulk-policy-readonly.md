@@ -28,6 +28,8 @@ The remaining capability spans **ADMIN-10, REPORT-01 and REPORT-04**, with the e
 
 `BookingRegister.tsx:30–117` already provides selected-occurrence actions, exact cached revisions, 25-row pages, visible-page selection, a count confirmation, a maximum of 100, and selection removal when rows/permissions change. It is separate from `BookingReports.tsx`/`BookingReportTable.tsx`, which have no bulk operation. `BookingReportTable.tsx:98–125` computes all `matching` rows before page slicing, making a narrow callback feasible after the lead reviews the policy.
 
+The ordinary unprojected report retains stable `id`, `room_id`, `revision` and `can_edit` because `report-options.js:255–273` spreads the already redacted reservation. **Do not reuse the table-export projection as a mutation target response**: `report-table.js:118–131` intentionally reconstructs only visible export columns, so identifiers/revisions can disappear when they are not selected columns. Fetch the authorised unprojected form report and apply the same original-column local filter, or introduce a reviewed server action-preview contract that returns protected mutation metadata independently of display columns.
+
 Existing service tests in `backend/test/batch.test.js:249–347` cover bulk approval/owner cancellation, stale or unauthorised later items rolling back earlier changes, and simultaneous opposite-order approval/cancellation producing one consistent winner. The lead reports the frozen identical backend tree `3990667e01bc11be8fa256e6e3cdfbdad46a8f44` passed the full booking suite. This read-only pass did **not** rerun it and does not substitute those service tests for current-auth report-specific HTTP/browser evidence.
 
 ## Recommended implementation contract for lead review
