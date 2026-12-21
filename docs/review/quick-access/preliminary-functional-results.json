@@ -1,0 +1,20 @@
+{
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    "Unconfigured dashboard uses existing resource ordering, up to three links",
+    "Profile choices and keyboard reordering save confirmed personal order",
+    "Another browser session reopens the same persisted personal shortcuts",
+    "Explicit empty personal override hides Quick Access instead of restoring defaults",
+    "Reset is server-confirmed and restores automatic company fallback",
+    "Admin company defaults preserve failed draft, avoid premature Saved, and retry successfully",
+    "Inherited dashboard follows the administrator's ordered company selection",
+    "Restricted company shortcuts are filtered without backfill; profile lists permitted resources only",
+    "Personal save failure/retry preserves draft and other accounts' defaults",
+    "Current server group removal takes effect on focus with the same signed-in session",
+    "Saved user Dark Professional theme applies through existing profile controls",
+    "Profile selectors/actions fit a 390px phone and retain keyboard focus",
+    "Phone dashboard stacks the configured shortcuts within the viewport"
+  ],
+  "uncaught": []
+}

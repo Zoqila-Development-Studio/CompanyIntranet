@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Four persisted roles authenticate through the full application",
+    "Administrator company order persists and reads back as JSON",
+    "Direct single/bulk company writes reject editor, staff and anonymous actors without changes",
+    "Explicit-empty personal preferences persist only for the authenticated stable owner",
+    "Personal reset persists null inheritance, distinct from explicit empty",
+    "Same-session membership removal immediately removes restricted resource metadata and direct access",
+    "Server checks current administrator role rather than a stale token role"
+  ],
+  "passed": 7,
+  "failed": 0,
+  "fullApplication": true,
+  "database": "company_intranet_quick_access_review",
+  "reset": true
+}

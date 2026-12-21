@@ -1,0 +1,54 @@
+{
+  "product_commit": "60369852ff559e98f543b499823d59263fa0650c",
+  "base": "9ba11bf2cecbbe2cda5740d03ecae0a41b650796",
+  "node": "22.12.0",
+  "database": "company_intranet_quick_access_review",
+  "database_port": 3317,
+  "api": "http://127.0.0.1:3221/api",
+  "vite": "http://127.0.0.1:5221",
+  "source_sha256": {
+    "src/lib/quick-access.ts": "a3b73c22300bd6f1f6270212e347dd08e646be8bf055e3360f9c2c18b567112c",
+    "src/hooks/useQuickAccessResources.ts": "5ce796f71d2850e687969339d4702e9e1d4efdec966d020938f0e648697abc04",
+    "src/components/QuickAccessSettings.tsx": "c603c5ca66ff8adc9ed5f010db491404262f79aae81b26b3d0e2b53d530b33cc",
+    "src/components/QuickAccess.tsx": "ad02b356f0f4d24072791a520856036906460eacbb3b117d58131b72e0374b31",
+    "src/pages/Dashboard.tsx": "1aa5591f11cfcd7b20dc01585a9e7a8d70090df8e998baf73583d43575d575a1",
+    "src/pages/UserProfile.tsx": "7b6bc385eb295d51dfff21540666c1b172c8487eb5d8de359539d9009c3a5a9e",
+    "src/pages/AdminPanel.tsx": "9e2b86b3afa0b5e08cffdb1cfc508cb1d004833232e62947333d4f420f789985",
+    "backend/src/routes/settings.js": "5f159f559868fab39a3169afc3d265f3f7ad062ff106d9a3ad7bd926d70e5352",
+    "backend/src/routes/preferences.js": "c97bfc3a64584346069046f6bfe8257c02943d7de63d7cd4c8eae4af005229e8",
+    "backend/src/routes/urlCategories.js": "0fa9cf3508f89d49f9d1bed24809029e287d5fc487ae988d627cc2099c4bc63c",
+    "backend/src/middleware/auth.js": "93a59e5abe57582e19cc552de528d7eb194259427dc2c2cdb301e66f534c79db"
+  },
+  "checks": {
+    "models": 5,
+    "full_application_api": 7,
+    "typescript": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0
+    },
+    "vite": {
+      "command": "node --no-experimental-require-module node_modules/vite/bin/vite.js build",
+      "exit": 0
+    },
+    "affected_layout": {
+      "passed": 6,
+      "failed": 0,
+      "commit": "60369852ff559e98f543b499823d59263fa0650c"
+    },
+    "repeated_frames": {
+      "passed": 16,
+      "pending": 0
+    }
+  },
+  "preliminary_functional_snapshot": "f3141d77b86f0f782ee5077b22d06a2ddcacbe8e",
+  "no_new_database_migration": true,
+  "backend_routes_unchanged": true,
+  "production_changes": false,
+  "request_limits_unchanged": true,
+  "fixture_cleanup": {
+    "cleanup": true,
+    "actorsInactive": 4,
+    "membershipsRemoved": true,
+    "readback": true
+  }
+}
