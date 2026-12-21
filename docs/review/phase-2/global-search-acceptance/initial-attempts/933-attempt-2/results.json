@@ -1,0 +1,180 @@
+{
+  "commit": "933846c032f169a4f4d61c25d3bf4e0b72ccda86",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "run": "d662f87b",
+  "marker": "GSd662f87b",
+  "fullExpressApp": true,
+  "globalMiddlewareAndCapsUnchanged": true,
+  "checks": [
+    "Full application login creates persisted sessions and current groups",
+    "Unauthenticated,blank,oversized and unsupported search inputs reject",
+    "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+    "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+    "Creator name and email map persisted intranet accounts while type andowner IDs are not global content criteria",
+    "Fourteen source LIKE contracts execute through real authenticated Search",
+    "Mapped label case folds with accents distinct from plain collation and hides raw historical placeholder keys"
+  ],
+  "failures": [
+    {
+      "check": "Availability-only and ungranted editor have no content search oracle in every export",
+      "message": "ICAL.parse is not a function",
+      "stack": "TypeError: ICAL.parse is not a function\n    at exported (C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance-v2\\scripts\\review\\global-search-acceptance.cjs:12:653)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance-v2\\scripts\\review\\global-search-acceptance.cjs:25:335\n    at async check (C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance-v2\\scripts\\review\\global-search-acceptance.cjs:10:46)\n    at async C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\global-search-acceptance-v2\\scripts\\review\\global-search-acceptance.cjs:25:1"
+    }
+  ],
+  "observations": [
+    {
+      "check": "Full application login creates persisted sessions and current groups",
+      "data": {
+        "actors": [
+          {
+            "id": "ed4cd379-41a3-41a1-8d76-04e8613b7819",
+            "role": "admin"
+          },
+          {
+            "id": "de51b591-d624-4cd4-bae5-1d66b6f32f3e",
+            "role": "user"
+          },
+          {
+            "id": "33dd5198-cf95-4bf4-9add-9a4c81ba81cd",
+            "role": "user"
+          },
+          {
+            "id": "095bbc21-87c2-4116-9cb1-08f2195b667d",
+            "role": "user"
+          },
+          {
+            "id": "99933099-49b7-4ce9-badb-d1e7b8fe225b",
+            "role": "editor"
+          },
+          {
+            "id": "811158a5-6cf6-44d0-9b03-4833aedf5ab1",
+            "role": "user"
+          }
+        ],
+        "identity": {
+          "db": "company_intranet_global_search_acceptance_v2_review",
+          "port": 3317,
+          "version": "12.2.2-MariaDB"
+        }
+      }
+    },
+    {
+      "check": "All-history future inactive pending and tentative results have source-compatible statuses and title ordering",
+      "data": {
+        "matchingRows": 32,
+        "defaultColumns": [
+          "title",
+          "owner_name",
+          "local_start",
+          "notes"
+        ]
+      }
+    },
+    {
+      "check": "Optional From uses strict local midnight in ZA and NewYork and invalid input is ignored",
+      "data": [
+        {
+          "title": "GSd662f87bNYCross",
+          "local_start": "2034-01-01T23:30:00.000-05:00",
+          "local_end": "2034-01-02T00:30:00.000-05:00"
+        },
+        {
+          "title": "GSd662f87bZACross",
+          "local_start": "2034-01-01T23:30:00.000+02:00",
+          "local_end": "2034-01-02T00:30:00.000+02:00"
+        }
+      ]
+    },
+    {
+      "check": "Fourteen source LIKE contracts execute through real authenticated Search",
+      "data": [
+        {
+          "value": "CAFÉ",
+          "term": "cafe",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFÉ",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "CAFE",
+          "term": "café",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "Straße",
+          "term": "strasse",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Straße",
+          "term": "STRASSE",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "SS",
+          "term": "ß",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe room",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "Cafe  room",
+          "term": "cafe  room",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "100% booked",
+          "term": "%",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "ordinary",
+          "term": "%",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "A_B",
+          "term": "_",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "AXB",
+          "term": "_",
+          "expectedSourceLike": false,
+          "actual": false
+        },
+        {
+          "value": "C:\\room",
+          "term": "\\",
+          "expectedSourceLike": true,
+          "actual": true
+        },
+        {
+          "value": "C:/room",
+          "term": "\\",
+          "expectedSourceLike": false,
+          "actual": false
+        }
+      ]
+    }
+  ],
+  "requests": 70,
+  "minRateRemaining": 864
+}

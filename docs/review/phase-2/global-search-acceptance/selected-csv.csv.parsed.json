@@ -1,0 +1,16 @@
+{
+  "rows": [
+    [
+      "Brief description",
+      "Description"
+    ],
+    [
+      "GSe5962725ExportB",
+      "exportPick two"
+    ],
+    [
+      "GSe5962725ExportA<script>alert(1)</script>",
+      "exportPick one"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "commit": "933846c032f169a4f4d61c25d3bf4e0b72ccda86",
+  "database": "company_intranet_global_search_acceptance_v2_review",
+  "port": 3317,
+  "apiPort": 3219,
+  "fullAppMiddlewareUnchanged": true,
+  "migrations": "core+booking additive migrations exit0",
+  "existingDatabasesModified": false,
+  "productionRequests": 0
+}

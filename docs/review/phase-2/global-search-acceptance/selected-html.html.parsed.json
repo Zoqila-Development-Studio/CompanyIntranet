@@ -1,0 +1,18 @@
+{
+  "rows": [
+    [
+      "Brief description",
+      "Description"
+    ],
+    [
+      "GSe5962725ExportB",
+      "exportPick two"
+    ],
+    [
+      "GSe5962725ExportA<script>alert(1)</script>",
+      "exportPick one"
+    ]
+  ],
+  "scriptTags": 0,
+  "text": "Boardroom booking search Boardroom booking search Detailed reservations. Dates use each area\ufffds timezone. Print report Permitted reservations Brief description Description GSe5962725ExportB exportPick two GSe5962725ExportA<script>alert(1)</script> exportPick one"
+}

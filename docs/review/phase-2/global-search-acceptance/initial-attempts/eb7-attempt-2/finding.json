@@ -1,0 +1,9 @@
+{
+  "kind": "Fixture collision",
+  "term": "RETIREDChoice",
+  "collision": "Fixture title GS<run>RetiredChoice independently matches case-insensitive text; source-compatible native result1 was correct.",
+  "executedGroups": 5,
+  "productFailure": false,
+  "fix": "Use raw historical key LEGACYONLYKEY absent from every title/notes/owner.",
+  "rateObservationCorrection": "Read X-RateLimit-Remaining; prior Number(null)=0 was a harness metric only;no429 or cap changes."
+}

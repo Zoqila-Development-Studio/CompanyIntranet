@@ -1,0 +1,7 @@
+{
+  "kind": "MariaDB JSON identity harness assumption",
+  "message": "Unchanged fields column is automatically decoded to a fresh JavaScript object on each query;strict reference equality failed despite same key/value.",
+  "groupsPassed": 10,
+  "fix": "Deep structural equality for parsed fields,unchanged expected raw key. Fresh owned actors,same3219service/cap,no429.",
+  "productFailure": false
+}
