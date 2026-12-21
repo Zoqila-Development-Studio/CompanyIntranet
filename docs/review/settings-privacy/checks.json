@@ -1,0 +1,62 @@
+{
+  "product_commit": "2175fabfe77497ad19fc8448519996755efa9cf4",
+  "base": "9ba11bf2cecbbe2cda5740d03ecae0a41b650796",
+  "node": "22.12.0",
+  "database": "company_intranet_settings_privacy_review",
+  "database_port": 3317,
+  "http_groups": {
+    "passed": 8,
+    "failed": 0
+  },
+  "existing_auth_tests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "syntax_checks": {
+    "route": 0,
+    "inventory": 0,
+    "http": 0
+  },
+  "baseline_negative_control": true,
+  "inventory": {
+    "public_keys": 28,
+    "base_generic_calls": 8,
+    "quick_generic_calls": 9,
+    "seeded_keys": 13,
+    "quick_product_commit": "60369852ff559e98f543b499823d59263fa0650c"
+  },
+  "source_sha256_canonical_git": {
+    "backend/src/routes/settings.js": "c9a5c84e78283eeb065596181bbe34d64ea4e52156448eb7dcad31e009bcd1d9",
+    "scripts/review/settings-public-inventory.cjs": "2d5d362fb93a927aa9b727daca2ca8924e2bef8664e5a5cd61dbc4cb76d97a4d",
+    "scripts/review/settings-public-http.cjs": "04e551b12f6bba80cc5fb020a1643f6c4251b6b582314f91b5ec92cedd99aa7c",
+    "scripts/review/settings-public-baseline.cjs": "10615664ca59cb50379c26b51e0b60b1d8dfcb2762b5b2050ef461a58e698e6d"
+  },
+  "source_sha256_executed_worktree": {
+    "backend/src/routes/settings.js": "88b75914123675fa7900a7b0327d3d6945c0abcefb08fae0901acc62e310768e",
+    "scripts/review/settings-public-inventory.cjs": "2d5d362fb93a927aa9b727daca2ca8924e2bef8664e5a5cd61dbc4cb76d97a4d",
+    "scripts/review/settings-public-http.cjs": "04e551b12f6bba80cc5fb020a1643f6c4251b6b582314f91b5ec92cedd99aa7c",
+    "scripts/review/settings-public-baseline.cjs": "10615664ca59cb50379c26b51e0b60b1d8dfcb2762b5b2050ef461a58e698e6d"
+  },
+  "consumer_sha256_executed_base": {
+    "src/App.tsx": "ee9b232ea16bb85af773b33ea9332a2f3b1ba81ae13e5028d2ffe2efd663fe1a",
+    "src/components/ThemeCustomizer.tsx": "1361ca3c17735003c542e1431296efcc1ad4d0138ffa1961436049c7dd6b124d",
+    "src/components/WorkspaceShell.tsx": "eb35f3b1a7447549210dd143d97e8c0710e9e599d2ccd1c0de4532f52082e4c4",
+    "src/components/home.tsx": "07c6b4f52cdcf299273f5bd6ab2bb89da76e14b767ce759de9cc1c0f2157d54b",
+    "src/pages/AdminPanel.tsx": "944047291eeb11a0f23cabb961ac161314891e22634e4f97850a31b3060682fe",
+    "src/pages/Dashboard.tsx": "b22b47f0b14dc079b0b7c3d30533feadbb1b57b92dc7ea51630795d08a6b4b59",
+    "src/pages/UserProfile.tsx": "e7e8a84592ca4a9a30932d07b7351becd7393db69644e6702064e9c3716733d5"
+  },
+  "consumer_sha256_executed_quick": {
+    "src/App.tsx": "ee9b232ea16bb85af773b33ea9332a2f3b1ba81ae13e5028d2ffe2efd663fe1a",
+    "src/components/ThemeCustomizer.tsx": "1361ca3c17735003c542e1431296efcc1ad4d0138ffa1961436049c7dd6b124d",
+    "src/components/WorkspaceShell.tsx": "eb35f3b1a7447549210dd143d97e8c0710e9e599d2ccd1c0de4532f52082e4c4",
+    "src/components/home.tsx": "07c6b4f52cdcf299273f5bd6ab2bb89da76e14b767ce759de9cc1c0f2157d54b",
+    "src/hooks/useQuickAccessResources.ts": "5ce796f71d2850e687969339d4702e9e1d4efdec966d020938f0e648697abc04",
+    "src/pages/AdminPanel.tsx": "9e2b86b3afa0b5e08cffdb1cfc508cb1d004833232e62947333d4f420f789985",
+    "src/pages/Dashboard.tsx": "1aa5591f11cfcd7b20dc01585a9e7a8d70090df8e998baf73583d43575d575a1",
+    "src/pages/UserProfile.tsx": "7b6bc385eb295d51dfff21540666c1b172c8487eb5d8de359539d9009c3a5a9e"
+  },
+  "production_access": false,
+  "smtp_connections": false,
+  "frontend_product_changes": false
+}

@@ -1,0 +1,9 @@
+{
+  "baseline": "9ba11bf2cecbbe2cda5740d03ecae0a41b650796",
+  "routeSha256": "5f159f559868fab39a3169afc3d265f3f7ad062ff106d9a3ad7bd926d70e5352",
+  "anonymousListIncludesSmtpPassword": true,
+  "anonymousDirectPrivateStatus": 200,
+  "expectedRegressionReproduced": true,
+  "readOnly": true,
+  "productionAccess": false
+}
