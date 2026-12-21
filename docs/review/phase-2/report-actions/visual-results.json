@@ -1,0 +1,105 @@
+{
+  "product_commit": "c1d139c1683ff5516a08e92a97e3e1d132a58b05",
+  "frames": [
+    {
+      "batch": "company-desktop",
+      "engine": "playwright",
+      "index": 1,
+      "file": "company-desktop-playwright-01.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "company-desktop",
+      "engine": "playwright",
+      "index": 2,
+      "file": "company-desktop-playwright-02.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "company-desktop",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "company-desktop-puppeteer-01.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "company-desktop",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "company-desktop-puppeteer-02.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "company-tablet",
+      "engine": "playwright",
+      "index": 1,
+      "file": "company-tablet-playwright-01.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "company-tablet",
+      "engine": "playwright",
+      "index": 2,
+      "file": "company-tablet-playwright-02.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "company-tablet",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "company-tablet-puppeteer-01.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "company-tablet",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "company-tablet-puppeteer-02.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "dark-phone",
+      "engine": "playwright",
+      "index": 1,
+      "file": "dark-phone-playwright-01.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "dark-phone",
+      "engine": "playwright",
+      "index": 2,
+      "file": "dark-phone-playwright-02.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "dark-phone",
+      "engine": "puppeteer",
+      "index": 1,
+      "file": "dark-phone-puppeteer-01.png",
+      "blank": false,
+      "visuallyInspected": true
+    },
+    {
+      "batch": "dark-phone",
+      "engine": "puppeteer",
+      "index": 2,
+      "file": "dark-phone-puppeteer-02.png",
+      "blank": false,
+      "visuallyInspected": true
+    }
+  ],
+  "passed": 12,
+  "severeConsoleErrors": 0,
+  "allContextsClosed": true,
+  "browserBinary": "Microsoft Edge for both frameworks"
+}

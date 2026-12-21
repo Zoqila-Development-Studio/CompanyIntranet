@@ -1,0 +1,12 @@
+{
+  "ownerNormalisations": 32,
+  "actualWritableChecks": 32,
+  "copyButtonContexts": 32,
+  "actualRepeatAndJustCheckContexts": 56,
+  "unchangedSourceFiles": 8,
+  "unchangedNativeFiles": 3,
+  "explicitExpectedAssertions": "all passed",
+  "databaseConnections": 0,
+  "browserRequests": 0,
+  "productWrites": 0
+}

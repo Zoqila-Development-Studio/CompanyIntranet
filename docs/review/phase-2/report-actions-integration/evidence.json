@@ -1,0 +1,11 @@
+{
+  "testedCommit": "711734b",
+  "files": {
+    "docs\\review\\phase-2\\report-actions-integration\\.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "docs\\review\\phase-2\\report-actions-integration\\models.txt": "b4e6206f4bad2d4fdbe252fdc9dbc8af2776ea130897eceb0ce2a9ec29d452bd",
+    "docs\\review\\phase-2\\report-actions-integration\\report-core.txt": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c",
+    "docs\\review\\phase-2\\report-actions-integration\\results.json": "28dbff96891634e11621a9366f5dd2669293fe676b85e6499acb311ff7c4dd07",
+    "docs\\review\\phase-2\\report-actions-integration\\typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs\\review\\phase-2\\report-actions-integration\\vite.txt": "7797fd12fd3aa04ec26ea5f633a3149154dc3cec4496eda25c2462d759722f43"
+  }
+}

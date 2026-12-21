@@ -1,0 +1,114 @@
+{
+  "scope": "Independent acceptance expectations for future native implementation; not executed native feature tests",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "fixtures": [
+    {
+      "id": "ordinary-owner-spoof",
+      "actor": "standard user",
+      "submittedOwner": "another user",
+      "expected": "reject explicit delegated write or derive session owner; never silently persist spoofed owner"
+    },
+    {
+      "id": "admin-on-behalf",
+      "actor": "admin",
+      "target": "active stable user ID",
+      "allowOnBehalf": true,
+      "expected": "new booking owner is target; audit actor is admin"
+    },
+    {
+      "id": "self-only-policy",
+      "actor": "admin or explicit room manager",
+      "allowOnBehalf": false,
+      "expected": "new delegated booking rejected; ordinary edits preserve existing owner"
+    },
+    {
+      "id": "editor-without-grant",
+      "actor": "editor",
+      "target": "another user",
+      "expected": "forbidden without explicit manage/delegate capability"
+    },
+    {
+      "id": "room-manager-grant",
+      "actor": "editor with explicit room manage grant",
+      "expected": "delegate only within current authorised room scope"
+    },
+    {
+      "id": "same-jwt-group-removal",
+      "actor": "explicit manager via group",
+      "expected": "removing current group membership denies later preview/create/edit/copy with unchanged JWT"
+    },
+    {
+      "id": "inactive-or-inaccessible-target",
+      "target": [
+        "inactive",
+        "deleted",
+        "no required room access"
+      ],
+      "expected": "reject before writes and do not disclose inaccessible target profile"
+    },
+    {
+      "id": "mixed-room-authority",
+      "rooms": [
+        "managed",
+        "unmanaged"
+      ],
+      "expected": "atomic rejection of delegated multiroom request; no partial source-style filtering"
+    },
+    {
+      "id": "delegated-policy-charging",
+      "expected": "quota/simultaneous ownership is defined for target, not accidentally actor; actor bypass depends explicit policy"
+    },
+    {
+      "id": "copy-own",
+      "expected": "current owner can copy permitted source into active allowed destination; new IDs/owner/audit; original unchanged"
+    },
+    {
+      "id": "copy-other-policy",
+      "onlyManagersCopyOthers": true,
+      "actor": "detail viewer with book grant",
+      "expected": "dedicated copy request forbidden server-side; ordinary manual new booking remains a separate workflow"
+    },
+    {
+      "id": "copy-private",
+      "actor": "availability-only",
+      "expected": "no copied title/notes/custom fields; explicit safe Busy template or deny by documented native mapping"
+    },
+    {
+      "id": "copy-from-inactive-room",
+      "source": "retained readable historical booking",
+      "destination": "active permitted room",
+      "expected": "allow reviewed copy under source/current grants without reactivating source; source unchanged"
+    },
+    {
+      "id": "copy-series",
+      "expected": "explicit one-occurrence versus whole-series workflow; preserve documented recurrence anchor/exceptions/ownership semantics without mutating source"
+    },
+    {
+      "id": "source-default-repeat-sentinel",
+      "sentinel": 366,
+      "ordinaryAcceptedOccurrences": 365,
+      "ordinaryRejectedOccurrences": 366,
+      "sourceAdminBehaviour": "notice and truncated at366; do not copy truncation or omitted-conflict checking"
+    },
+    {
+      "id": "configured-repeat-boundary",
+      "nativeMaximumOccurrences": 3,
+      "accepted": 3,
+      "rejected": 4,
+      "expected": "expose clear non-sentinel count; preview/write agree; all single/multiroom/edit/import paths preserve atomicity"
+    },
+    {
+      "id": "repeat-admin-policy",
+      "expected": "explicit choice for manager/admin override; safe hard resource ceiling always enforced, no silent truncation and conflict checks always run"
+    },
+    {
+      "id": "repeat-exceptions-and-history",
+      "expected": "state whether configured maximum counts nominal candidates before exceptions as source does; retain historical series and exact owners when lowering limits; do not silently discard occurrences"
+    },
+    {
+      "id": "large-source-import",
+      "source": "materialized series beyond native limit",
+      "expected": "dry-run reports exact unsupported rule versus records; retain source IDs/counts; never silently drop extra source reservations"
+    }
+  ]
+}

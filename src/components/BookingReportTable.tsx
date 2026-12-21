@@ -24,12 +24,14 @@ export default function BookingReportTable({
   ownerId = "",
   exporting,
   onExport,
+  onOpenDetails,
 }: {
   rows: ReportRow[];
   columns: string[];
   sortby: string;
   ownerId?: string;
   exporting: boolean;
+  onOpenDetails?: (row: ReportRow, trigger: HTMLButtonElement) => void;
   onExport: (
     format: string,
     state: ReportTableState,
@@ -341,7 +343,7 @@ export default function BookingReportTable({
                           ? "other"
                           : "none"
                     }
-                className="border-b bg-muted p-3 capitalize first:sticky first:left-0 first:z-10"
+                    className="border-b bg-muted p-3 capitalize first:sticky first:left-0 first:z-10"
                     draggable
                     onDragStart={(event) => {
                       drag.current = column;
@@ -389,9 +391,24 @@ export default function BookingReportTable({
                 {visible.map((column) => (
                   <td
                     key={column}
-                  className="max-w-80 whitespace-pre-wrap break-words border-b p-3 first:sticky first:left-0 first:bg-card"
+                    className="max-w-80 whitespace-pre-wrap break-words border-b p-3 first:sticky first:left-0 first:bg-card"
                   >
-                    {String(reportCell(row, column))}
+                    {onOpenDetails &&
+                    (column === "title" ||
+                      (!columns.includes("title") && column === columns[0])) ? (
+                      <button
+                        type="button"
+                        className="rounded text-left text-primary underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                        aria-label={`Open booking details: ${String(reportCell(row, column)) || "Booking"}`}
+                        onClick={(event) =>
+                          onOpenDetails(row, event.currentTarget)
+                        }
+                      >
+                        {String(reportCell(row, column)) || "View booking"}
+                      </button>
+                    ) : (
+                      String(reportCell(row, column))
+                    )}
                   </td>
                 ))}
               </tr>

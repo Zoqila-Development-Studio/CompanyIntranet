@@ -1,0 +1,8 @@
+
+Warning: PHP Startup: Unable to load dynamic library 'mbstring' (tried: 0\mbstring (The specified module could not be found), 0\php_mbstring.dll (The specified module could not be found)) in Unknown on line 0
+
+Fatal error: Uncaught Error: Call to undefined function MRBS\is_assoc() in C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\mrbs\web\lib\MRBS\Form\Element.php:229
+Stack trace:
+#0 C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\phase2-parity\docs\review\phase-2\custom-choice-source-readonly\probe.php(47): MRBS\Form\Element->addSelectOptions(Array, 'c')
+#1 {main}
+  thrown in C:\Users\tiaan\My Drive\Tiaan\Personal\Documents & Other\Github\CompanyIntranet\tmp\phase-review\mrbs\web\lib\MRBS\Form\Element.php on line 229
