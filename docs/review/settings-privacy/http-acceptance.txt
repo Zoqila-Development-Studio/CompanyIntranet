@@ -1,0 +1,8 @@
+PASS anonymous/user/editor/admin generic lists expose only exact public keys and retain typed values
+PASS private/unknown/direct/encoded keys are uniformly unavailable to every generic reader
+PASS public scalar reads preserve number/boolean/JSON and JSON null/empty distinctions
+PASS case-insensitive and trailing-space MariaDB matches cannot expand the public policy
+PASS theme branding fallback preserves logo precedence and active favicon behavior
+PASS dedicated email/template GET and PUT enforce current persisted administrator role
+PASS generic writes remain admin-only and new configuration remains private by default
+PASS same administrator JWT loses email access immediately on demotion and inactivity
