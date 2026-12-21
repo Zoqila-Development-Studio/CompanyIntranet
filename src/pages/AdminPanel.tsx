@@ -70,6 +70,7 @@ import {
   PenLine,
 } from "lucide-react";
 import SignaturePreview, { generateSignatureHTML } from "@/components/SignaturePreview";
+import { resolveUploadUrl } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -2932,7 +2933,7 @@ const AdminPanel = () => {
                                 <TableRow key={c.id}>
                                   <TableCell>
                                     <div className="flex items-center gap-2">
-                                      {c.logo_url && <img src={c.logo_url} alt="" className="h-6 w-6 object-contain rounded" />}
+                                      {c.logo_url && <img src={resolveUploadUrl(c.logo_url)} alt="" className="h-6 w-6 object-contain rounded" />}
                                       <span className="font-medium">{c.name}</span>
                                     </div>
                                   </TableCell>
@@ -3692,7 +3693,7 @@ const AdminPanel = () => {
                   <Label>Signature Photo</Label>
                   <div className="flex items-center gap-3">
                     {sigPhotoPreviewUrl && (
-                      <img src={sigPhotoPreviewUrl.startsWith('blob:') ? sigPhotoPreviewUrl : `http://localhost:3001${sigPhotoPreviewUrl}`}
+                      <img src={resolveUploadUrl(sigPhotoPreviewUrl)}
                         alt="Photo" className="h-12 w-12 rounded-full object-cover border" />
                     )}
                     <label className="cursor-pointer">
@@ -3729,12 +3730,12 @@ const AdminPanel = () => {
               <h3 className="text-sm font-semibold mb-3 text-muted-foreground uppercase tracking-wide">Live Preview</h3>
               <SignaturePreview
                 signature={signatureForm}
-                userAvatarUrl={sigPhotoPreviewUrl ? (sigPhotoPreviewUrl.startsWith('blob:') ? sigPhotoPreviewUrl : `http://localhost:3001${sigPhotoPreviewUrl}`) : undefined}
-                companyLogoUrl={selectedCompanyLogoUrl ? `http://localhost:3001${selectedCompanyLogoUrl}` : undefined}
+                userAvatarUrl={sigPhotoPreviewUrl || undefined}
+                companyLogoUrl={selectedCompanyLogoUrl || undefined}
                 disclaimerText={signatureForm.disclaimer_text}
               />
               <Button variant="outline" size="sm" className="mt-2" onClick={() => {
-                const html = generateSignatureHTML(signatureForm, sigPhotoPreviewUrl || undefined, selectedCompanyLogoUrl ? `http://localhost:3001${selectedCompanyLogoUrl}` : undefined, signatureForm.disclaimer_text);
+                const html = generateSignatureHTML(signatureForm, sigPhotoPreviewUrl || undefined, selectedCompanyLogoUrl || undefined, signatureForm.disclaimer_text);
                 navigator.clipboard.writeText(html).then(() => showSuccess("HTML copied to clipboard!"));
               }}>
                 Copy HTML
@@ -3809,7 +3810,7 @@ const AdminPanel = () => {
               <Label>Company Logo</Label>
               <div className="flex items-center gap-3">
                 {companyForm.logo_url && (
-                  <img src={companyForm.logo_url.startsWith('/uploads') ? `http://localhost:3001${companyForm.logo_url}` : companyForm.logo_url}
+                  <img src={resolveUploadUrl(companyForm.logo_url)}
                     alt="Logo" className="h-10 w-24 object-contain border rounded p-1 bg-card" />
                 )}
                 <label className="cursor-pointer flex-1">

@@ -1,6 +1,7 @@
 import { getThemePrimaryHex, emailColors } from "@/lib/theme-colors";
 import React from 'react';
 import type { CreateSignatureData } from '@/lib/api';
+import { resolveUploadUrl } from '@/lib/utils';
 
 export interface SignaturePreviewProps {
   signature: Partial<CreateSignatureData>;
@@ -284,6 +285,15 @@ export function generateSignatureHTML(
   logoUrl?: string,
   disclaimerText?: string | null
 ): string {
+  // Uploaded files live on the configured backend. Copied email HTML also
+  // needs absolute URLs when the API is served through a same-origin /api.
+  const imageUrl = (url?: string) => {
+    const resolved = resolveUploadUrl(url);
+    if (!resolved || typeof window === 'undefined') return resolved || undefined;
+    return new URL(resolved, window.location.href).href;
+  };
+  avatarUrl = imageUrl(sig.custom_photo_url || avatarUrl);
+  logoUrl = imageUrl(logoUrl);
   const font = sig.font_family || 'Arial';
   const template = sig.template || 'horizontal';
   let body: string;
