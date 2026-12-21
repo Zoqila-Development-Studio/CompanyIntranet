@@ -10,3 +10,10 @@ privacy-search-acceptance.cjs -text
 privacy-search-fix-acceptance.cjs -text
 privacy-policy-ui.mjs -text
 privacy-occurrence-edit-acceptance.cjs -text
+custom-choice-acceptance.cjs -text
+custom-choice-expected.json -text
+custom-choice-ui-browser.mjs -text
+custom-choice-ui-fixture.cjs -text
+custom-choice-ui-loop-setup.mjs -text
+custom-choice-ui-loops.mjs -text
+custom-choice-screenshot-loop.mjs -text

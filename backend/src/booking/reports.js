@@ -60,6 +60,9 @@ function ical(rows) {
         `CLASS:${row.private ? "PRIVATE" : "PUBLIC"}`,
         `STATUS:${["cancelled", "rejected"].includes(row.status) ? "CANCELLED" : row.status === "pending" || row.confirmed === false ? "TENTATIVE" : "CONFIRMED"}`,
         `SEQUENCE:${row.revision}`,
+        ...(row.type ? [`X-MRBS-TYPE:${escapeICS(row.type)}`] : []),
+        ...Object.entries(row.fields || {}).filter(([key]) => /^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(key)).map(([key, value]) =>
+          `X-MRBS-${key.toUpperCase().replace(/_/g, "-")}:${escapeICS(value)}`),
         "END:VEVENT",
       );
   }

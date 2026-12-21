@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:5216/admin?section=boardroom&view=rooms",
+  "repo": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\entry-field-policy-ui",
+  "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\entry-field-policy-ui\\tmp\\screenshot-loop\\2026-12-21T09-44-51-569Z",
+  "loops": 2,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "selector": null,
+  "playwright": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\entry-field-policy-ui\\tmp\\screenshot-loop\\2026-12-21T09-44-51-569Z\\playwright-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\entry-field-policy-ui\\tmp\\screenshot-loop\\2026-12-21T09-44-51-569Z\\playwright-loop-02.png",
+      "blank": false
+    }
+  ],
+  "puppeteer": [
+    {
+      "index": 1,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\entry-field-policy-ui\\tmp\\screenshot-loop\\2026-12-21T09-44-51-569Z\\puppeteer-loop-01.png",
+      "blank": false
+    },
+    {
+      "index": 2,
+      "screenshotPath": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\entry-field-policy-ui\\tmp\\screenshot-loop\\2026-12-21T09-44-51-569Z\\puppeteer-loop-02.png",
+      "blank": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "exitCode": 0,
+  "passed": 9,
+  "failed": 0,
+  "requests": 144,
+  "candidate": "998adc78312551fdf3445af79d03cf3d5c7f1ec3",
+  "backendSourceTree": "3990667e01bc11be8fa256e6e3cdfbdad46a8f44",
+  "sourcePin": "87e8b90a77554915cf0386fae1abd343e01969b3",
+  "cleanup": {
+    "actorsRetired": 6,
+    "membershipsRemoved": true,
+    "areasDeactivated": 14,
+    "roomsDeactivated": 14,
+    "cleanupReadbackConfirmed": true,
+    "historyRows": 10,
+    "historyPreserved": true,
+    "productHashesUnchanged": true
+  },
+  "scope": "Current-auth Express/MariaDB HTTP plus explicitly separate guarded local MRBS service apply",
+  "browser": false,
+  "production": false
+}

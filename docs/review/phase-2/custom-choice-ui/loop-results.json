@@ -1,0 +1,50 @@
+[
+  {
+    "scene": "employee",
+    "name": "desktop",
+    "viewport": "1440x1000",
+    "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\screenshot-loop\\2026-12-21T09-41-23-239Z",
+    "frames": 4,
+    "severeErrors": []
+  },
+  {
+    "scene": "employee",
+    "name": "tablet",
+    "viewport": "768x1024",
+    "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\screenshot-loop\\2026-12-21T09-42-14-952Z",
+    "frames": 4,
+    "severeErrors": []
+  },
+  {
+    "scene": "employee",
+    "name": "dark-phone",
+    "viewport": "390x844",
+    "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\screenshot-loop\\2026-12-21T09-43-39-622Z",
+    "frames": 4,
+    "severeErrors": []
+  },
+  {
+    "scene": "report",
+    "name": "desktop",
+    "viewport": "1440x1000",
+    "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\screenshot-loop\\2026-12-21T09-44-01-822Z",
+    "frames": 4,
+    "severeErrors": []
+  },
+  {
+    "scene": "report",
+    "name": "tablet",
+    "viewport": "768x1024",
+    "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\screenshot-loop\\2026-12-21T09-56-14-862Z",
+    "frames": 4,
+    "severeErrors": []
+  },
+  {
+    "scene": "report",
+    "name": "dark-phone",
+    "viewport": "390x844",
+    "runRoot": "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\screenshot-loop\\2026-12-21T09-56-31-891Z",
+    "frames": 4,
+    "severeErrors": []
+  }
+]

@@ -1,0 +1,1 @@
+Report table generated core matches the canonical frontend model

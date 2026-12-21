@@ -1,0 +1,366 @@
+(node:37884) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:34944) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: print projection respects room access, current activation, reserved status and exact selection
+ok 1 - print projection respects room access, current activation, reserved status and exact selection
+  ---
+  duration_ms: 55.4821
+  ...
+# Subtest: Busy projection contains reserved time only and never copies owner, notes or hidden states
+ok 2 - Busy projection contains reserved time only and never copies owner, notes or hidden states
+  ---
+  duration_ms: 4.3546
+  ...
+# Subtest: multi-day rows are printed once, use their room timezone and preserve visible pending type text
+ok 3 - multi-day rows are printed once, use their room timezone and preserve visible pending type text
+  ---
+  duration_ms: 4.0291
+  ...
+# Subtest: ordinary print follows operating windows; search prints the matched civil day
+ok 4 - ordinary print follows operating windows; search prints the matched civil day
+  ---
+  duration_ms: 8.5493
+  ...
+# Subtest: periods keep their named range and maintenance labels without exposing metadata
+ok 5 - periods keep their named range and maintenance labels without exposing metadata
+  ---
+  duration_ms: 2.8709
+  ...
+# (node:440) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: period defaults count units, clamp at closing and retain explicit drag ranges
+ok 6 - period defaults count units, clamp at closing and retain explicit drag ranges
+  ---
+  duration_ms: 108.819
+  ...
+# Subtest: default All Day restores its ordinary duration and explicit selections ignore automatic All Day
+ok 7 - default All Day restores its ordinary duration and explicit selections ignore automatic All Day
+  ---
+  duration_ms: 26.1326
+  ...
+# Subtest: period limits use counts consistently and forbidden All Day defaults fall back to a legal range
+ok 8 - period limits use counts consistently and forbidden All Day defaults fall back to a legal range
+  ---
+  duration_ms: 15.8828
+  ...
+# Subtest: clock defaults round to area slots, clamp at closing and obey maximum duration
+ok 9 - clock defaults round to area slots, clamp at closing and obey maximum duration
+  ---
+  duration_ms: 13.443
+  ...
+# Subtest: All Day covers overnight operating days and recognises exclusive midnight boundaries
+ok 10 - All Day covers overnight operating days and recognises exclusive midnight boundaries
+  ---
+  duration_ms: 9.7298
+  ...
+# Subtest: All Day preserves local boundaries across daylight-saving and multi-day dates
+ok 11 - All Day preserves local boundaries across daylight-saving and multi-day dates
+  ---
+  duration_ms: 10.2787
+  ...
+# Subtest: named units override clock hours/slots and preserve uniform positions independently of real clock mappings
+ok 12 - named units override clock hours/slots and preserve uniform positions independently of real clock mappings
+  ---
+  duration_ms: 4.8844
+  ...
+# Subtest: period rectangles include the full named endpoints and every selected room
+ok 13 - period rectangles include the full named endpoints and every selected room
+  ---
+  duration_ms: 23.136
+  ...
+# Subtest: period resize snaps to whole units and clamps adjacent bookings despite an unrelated forced clock slot
+ok 14 - period resize snaps to whole units and clamps adjacent bookings despite an unrelated forced clock slot
+  ---
+  duration_ms: 14.033
+  ...
+# Subtest: untimed and mapped period forms resolve the same inclusive start/end dates without exposing placeholder clock times
+ok 15 - untimed and mapped period forms resolve the same inclusive start/end dates without exposing placeholder clock times
+  ---
+  duration_ms: 5.4498
+  ...
+# Subtest: period Week rectangles preserve local noon indices across DST rather than adding elapsed days
+ok 16 - period Week rectangles preserve local noon indices across DST rather than adding elapsed days
+  ---
+  duration_ms: 20.7383
+  ...
+# Subtest: all sixty named units remain individually selectable at the end of the operating day
+ok 17 - all sixty named units remain individually selectable at the end of the operating day
+  ---
+  duration_ms: 19.1844
+  ...
+# Subtest: configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date
+ok 18 - configured defaults and remembered all-room/all-area selections use only current active grants and the area-local date
+  ---
+  duration_ms: 2.456
+  ...
+# Subtest: fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries
+ok 19 - fiscal and rolling year windows follow MRBS month selection and retain complete leap-year boundaries
+  ---
+  duration_ms: 2.3898
+  ...
+# Subtest: a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts
+ok 20 - a rectangle across hidden week dates previews the complete daily recurrence, including hidden conflicts
+  ---
+  duration_ms: 11.9787
+  ...
+# Subtest: source-style Sunday weeks preserve calendar dates across year boundaries
+ok 21 - source-style Sunday weeks preserve calendar dates across year boundaries
+  ---
+  duration_ms: 2.4029
+  ...
+# Subtest: free intervals merge blocking reservations, allow adjacency and ignore cancelled history
+ok 22 - free intervals merge blocking reservations, allow adjacency and ignore cancelled history
+  ---
+  duration_ms: 1.5077
+  ...
+# Subtest: overnight reservations after midnight belong to the preceding operating day
+ok 23 - overnight reservations after midnight belong to the preceding operating day
+  ---
+  duration_ms: 1.6519
+  ...
+# Subtest: DST dates use local opening times and real elapsed ranges
+ok 24 - DST dates use local opening times and real elapsed ranges
+  ---
+  duration_ms: 1.964
+  ...
+# Subtest: closed dates never offer a free-booking target; precise slot snapping stays within gaps
+ok 25 - closed dates never offer a free-booking target; precise slot snapping stays within gaps
+  ---
+  duration_ms: 1.7285
+  ...
+# Subtest: drag rectangles select complete slots in either direction across bookable rooms
+ok 26 - drag rectangles select complete slots in either direction across bookable rooms
+  ---
+  duration_ms: 10.8796
+  ...
+# Subtest: week rectangles create daily wall-time occurrences and obey current repeat permission
+ok 27 - week rectangles create daily wall-time occurrences and obey current repeat permission
+  ---
+  duration_ms: 15.9353
+  ...
+# Subtest: time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency
+ok 28 - time-edge resizing snaps, preserves the other edge, clamps at neighbours and permits adjacency
+  ---
+  duration_ms: 1.2939
+  ...
+# Subtest: overnight and DST edge changes retain actual instants and disallow joined or period-mode edges
+ok 29 - overnight and DST edge changes retain actual instants and disallow joined or period-mode edges
+  ---
+  duration_ms: 2.3936
+  ...
+# (node:22676) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: Year navigation uses normal local slots, global effective boundaries, period counts and current active grants
+ok 30 - Year navigation uses normal local slots, global effective boundaries, period counts and current active grants
+  ---
+  duration_ms: 8.0326
+  ...
+# Subtest: Clock strips retain occupied within-day slots and do not become reservation-count widgets
+ok 31 - Clock strips retain occupied within-day slots and do not become reservation-count widgets
+  ---
+  duration_ms: 47.7407
+  ...
+# Subtest: Slot strips round partial occupancy outward and disclose adjacent meetings sharing a display slot
+ok 32 - Slot strips round partial occupancy outward and disclose adjacent meetings sharing a display slot
+  ---
+  duration_ms: 2.8693
+  ...
+# Subtest: Cancelled, rejected, superseded, other-room and merely adjacent intervals never paint occupied slots
+ok 33 - Cancelled, rejected, superseded, other-room and merely adjacent intervals never paint occupied slots
+  ---
+  duration_ms: 2.0247
+  ...
+# Subtest: A second-resolution operating year allocates runs proportional to bookings rather than millions of slots
+ok 34 - A second-resolution operating year allocates runs proportional to bookings rather than millions of slots
+  ---
+  duration_ms: 34.1528
+  ...
+# Subtest: Named periods retain ordinal geometry regardless of optional real-clock gaps
+ok 35 - Named periods retain ordinal geometry regardless of optional real-clock gaps
+  ---
+  duration_ms: 10.2631
+  ...
+# Subtest: Multi-day named reservations fill each day's logical units without painting overnight wall-time gaps
+ok 36 - Multi-day named reservations fill each day's logical units without painting overnight wall-time gaps
+  ---
+  duration_ms: 14.9429
+  ...
+# Subtest: Overnight reservations belong to the preceding local operating date, including a Year boundary
+ok 37 - Overnight reservations belong to the preceding local operating date, including a Year boundary
+  ---
+  duration_ms: 2.2427
+  ...
+# Subtest: DST spring and fall days preserve real UTC occupancy and distinguish both repeated local hours
+ok 38 - DST spring and fall days preserve real UTC occupancy and distinguish both repeated local hours
+  ---
+  duration_ms: 3.4372
+  ...
+# Subtest: Fiscal and rolling Year months include leap day and every weekday without invalid-date spillover
+ok 39 - Fiscal and rolling Year months include leap day and every weekday without invalid-date spillover
+  ---
+  duration_ms: 21.1187
+  ...
+# Subtest: Unverified/forbidden data and invalid schedules never become unreserved time
+ok 40 - Unverified/forbidden data and invalid schedules never become unreserved time
+  ---
+  duration_ms: 1.7381
+  ...
+# Subtest: Closed policy dates remain closed while retained reservations remain visible as reserved
+ok 41 - Closed policy dates remain closed while retained reservations remain visible as reserved
+  ---
+  duration_ms: 0.8458
+  ...
+# (node:38308) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: an incoming room/date/view overrides asynchronous owner preferences coherently
+ok 42 - an incoming room/date/view overrides asynchronous owner preferences coherently
+  ---
+  duration_ms: 10.6175
+  ...
+# Subtest: explicit all-room and all-area selections remain distinct from absent selection
+ok 43 - explicit all-room and all-area selections remain distinct from absent selection
+  ---
+  duration_ms: 6.3525
+  ...
+# Subtest: area changes choose an allowed default or first room only when necessary
+ok 44 - area changes choose an allowed default or first room only when necessary
+  ---
+  duration_ms: 2.4099
+  ...
+# Subtest: private, revoked, inactive and unknown room IDs never become selected resources
+ok 45 - private, revoked, inactive and unknown room IDs never become selected resources
+  ---
+  duration_ms: 1.8239
+  ...
+# Subtest: reopening a link after group removal or room relocation resolves current resources
+ok 46 - reopening a link after group removal or room relocation resolves current resources
+  ---
+  duration_ms: 1.9904
+  ...
+# Subtest: native date, source page_date and complete numeric date have explicit precedence
+ok 47 - native date, source page_date and complete numeric date have explicit precedence
+  ---
+  duration_ms: 3.3489
+  ...
+# Subtest: invalid real dates, partial components, extended years and ambiguous duplicates are ignored
+ok 48 - invalid real dates, partial components, extended years and ambiguous duplicates are ignored
+  ---
+  duration_ms: 4.2563
+  ...
+# Subtest: unknown or wrong-case views fall back while direct Year remains valid at a zero navigation threshold
+ok 49 - unknown or wrong-case views fall back while direct Year remains valid at a zero navigation threshold
+  ---
+  duration_ms: 3.7805
+  ...
+# Subtest: hidden-day normalization applies to every incoming view and handles seven hidden days
+ok 50 - hidden-day normalization applies to every incoming view and handles seven hidden days
+  ---
+  duration_ms: 5.8782
+  ...
+# Subtest: fresh linked locations derive today in the selected area timezone across UTC midnight
+ok 51 - fresh linked locations derive today in the selected area timezone across UTC midnight
+  ---
+  duration_ms: 2.9855
+  ...
+# Subtest: empty grants produce an empty selection and kiosk parameters cannot grant room access
+ok 52 - empty grants produce an empty selection and kiosk parameters cannot grant room access
+  ---
+  duration_ms: 1.5504
+  ...
+# (node:26960) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: Backend generated model stays identical to the canonical frontend source
+ok 53 - Backend generated model stays identical to the canonical frontend source
+  ---
+  duration_ms: 981.706
+  ...
+# Subtest: Missing reserved-name custom fields remain blank while explicit values remain searchable and exportable
+ok 54 - Missing reserved-name custom fields remain blank while explicit values remain searchable and exportable
+  ---
+  duration_ms: 16.204
+  ...
+# Subtest: Smart search matches the six actual source cases and hidden original columns
+ok 55 - Smart search matches the six actual source cases and hidden original columns
+  ---
+  duration_ms: 7.4834
+  ...
+# Subtest: Normalization, literal syntax, empty negatives and quoted exclusions agree across runtimes
+ok 56 - Normalization, literal syntax, empty negatives and quoted exclusions agree across runtimes
+  ---
+  duration_ms: 1.81
+  ...
+# Subtest: String collator, numeric/custom fields, UTC time and stable multisort match server results
+ok 57 - String collator, numeric/custom fields, UTC time and stable multisort match server results
+  ---
+  duration_ms: 1.3701
+  ...
+# Subtest: Sort cycles asc/desc/unsorted with optional stable multi-column ordering
+ok 58 - Sort cycles asc/desc/unsorted with optional stable multi-column ordering
+  ---
+  duration_ms: 0.5072
+  ...
+# Subtest: Column movement preserves IDs and rejects outside/drop values
+ok 59 - Column movement preserves IDs and rejects outside/drop values
+  ---
+  duration_ms: 0.4756
+  ...
+# Subtest: Optional owner preferences contain only layout; malformed and revoked columns cannot supply data
+ok 60 - Optional owner preferences contain only layout; malformed and revoked columns cannot supply data
+  ---
+  duration_ms: 1.4047
+  ...
+# Subtest: Table export parameters preserve original form scope while sending all matching-page presentation
+ok 61 - Table export parameters preserve original form scope while sending all matching-page presentation
+  ---
+  duration_ms: 1.1105
+  ...
+# Subtest: Copy protects formula cells and Print escapes stored markup in visible columns only
+ok 62 - Copy protects formula cells and Print escapes stored markup in visible columns only
+  ---
+  duration_ms: 1.8499
+  ...
+# (node:17372) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: clock thirty and forty-five minute source policies share calendar/form closing boundaries with raw values preserved
+ok 63 - clock thirty and forty-five minute source policies share calendar/form closing boundaries with raw values preserved
+  ---
+  duration_ms: 62.0384
+  ...
+# Subtest: overnight and exact midnight effective boundaries keep their explicit local day offsets
+ok 64 - overnight and exact midnight effective boundaries keep their explicit local day offsets
+  ---
+  duration_ms: 3.9599
+  ...
+# Subtest: explicit ranges remain exact and existing off-grid reservations remain within calendar data
+ok 65 - explicit ranges remain exact and existing off-grid reservations remain within calendar data
+  ---
+  duration_ms: 6.4179
+  ...
+# Subtest: effective local closing time survives DST while UTC duration reflects the relevant area timezone
+ok 66 - effective local closing time survives DST while UTC duration reflects the relevant area timezone
+  ---
+  duration_ms: 3.1324
+  ...
+# (node:36340) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node-v22.12.0 --trace-warnings ...` to show where the warning was created)
+# Subtest: rounded calendar suggestions exclude gaps too narrow for a whole reserved slot
+ok 67 - rounded calendar suggestions exclude gaps too narrow for a whole reserved slot
+  ---
+  duration_ms: 52.9913
+  ...
+# Subtest: resizing on a rounded room cannot advertise a partial slot against a confirmed neighbour
+ok 68 - resizing on a rounded room cannot advertise a partial slot against a confirmed neighbour
+  ---
+  duration_ms: 5.1424
+  ...
+1..68
+# tests 68
+# suites 0
+# pass 68
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1500.3859

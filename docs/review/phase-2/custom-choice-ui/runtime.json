@@ -1,0 +1,14 @@
+{
+  "node": "v22.12.0",
+  "playwright": "1.62.0",
+  "puppeteer": "25.4.0",
+  "platform": "win32",
+  "physicalDevice": false,
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844"
+  ],
+  "engines": "Playwright and Puppeteer both use installed Microsoft Edge; no cross-engine coverage",
+  "edgeVersion": "159.0.4402.72"
+}

@@ -1,0 +1,63 @@
+{
+  "commit": "262fdc112f2f8aedc2743daf2e91d0595e9e359e",
+  "groups": [
+    {
+      "name": "employee select default, keyboard, required empty, datalist and explicit saved raw values",
+      "status": "passed"
+    },
+    {
+      "name": "changing new booking room presents the destination configured default",
+      "status": "passed"
+    },
+    {
+      "name": "copy starts independent per-room drafts and retains copied raw choice after room round trip",
+      "status": "passed"
+    },
+    {
+      "name": "non-editable detail viewer sees permitted mapped fields as read-only content",
+      "status": "passed"
+    },
+    {
+      "name": "availability-only employee details remain Busy without raw or mapped fields",
+      "status": "passed"
+    },
+    {
+      "name": "report suggestions allow substring and show labels while editable calendar download retains raw values",
+      "status": "passed"
+    },
+    {
+      "name": "report detail same-session group revocation clears previous label and retries as Busy",
+      "status": "failed",
+      "message": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByText('Your access changed. Refresh the report before opening this booking.', { exact: true }) to be visible\u001b[22m\n"
+    },
+    {
+      "name": "current label rename reaches employee editor and report detail",
+      "status": "passed"
+    },
+    {
+      "name": "historical choice is explicit and survives an unrelated actual editor save",
+      "status": "failed",
+      "message": "locator.fill: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByLabel('Notes', { exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "employee-tablet bounds, readable choices and keyboard focus",
+      "status": "passed"
+    },
+    {
+      "name": "employee-dark-phone bounds, readable choices and keyboard focus",
+      "status": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screens": [
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\employee-desktop-form.png",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\reader-desktop-fields.png",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\report-desktop-labels.png",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\failure-7.png",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\failure-9.png",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\employee-tablet.png",
+    "C:\\Users\\tiaan\\My Drive\\Tiaan\\Personal\\Documents & Other\\Github\\CompanyIntranet\\tmp\\phase-review\\custom-choice-ui-acceptance\\tmp\\custom-choice-ui-browser\\employee-dark-phone.png"
+  ],
+  "contextsClosed": true
+}

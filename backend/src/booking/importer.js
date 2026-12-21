@@ -1,3 +1,4 @@
+const entryFields = require("./entry-fields");
 const express = require("express");
 const { randomUUID } = require("crypto");
 const { DateTime } = require("luxon");
@@ -258,12 +259,12 @@ async function dryRun(conn, user, input) {
   if (
     !Object.hasOwn(input, "data") ||
     Object.keys(input).some(
-      (key) => !["source", "data", "owners", "site", "timezone"].includes(key),
+      (key) => !["source", "data", "owners", "site", "timezone", "entry_fields"].includes(key),
     )
   )
     throw new s.BookingError(
       400,
-      "Expected an export data object with source/data/owners/site/timezone headers only; remove unsupported fields, accounts and passwords",
+      "Expected a data-only export with source/data/owners/site/timezone/entry_fields headers only; remove unsupported fields, accounts and passwords",
     );
   const source = input.source ?? "mrbs";
   if (typeof source !== "string" || !/^[a-zA-Z0-9._-]{1,60}$/.test(source))
@@ -438,6 +439,23 @@ async function dryRun(conn, user, input) {
     customKeys.length > 20
   )
     throw new s.BookingError(400, "Unsupported custom booking fields");
+  const entryMetadata = input.entry_fields || {};
+  if (!entryMetadata || typeof entryMetadata !== "object" || Array.isArray(entryMetadata) ||
+      Object.keys(entryMetadata).some((key) => !["defaults", "areas"].includes(key)) ||
+      (entryMetadata.areas !== undefined && (!entryMetadata.areas || typeof entryMetadata.areas !== "object" || Array.isArray(entryMetadata.areas))))
+    throw new s.BookingError(400, "Invalid data-only custom entry metadata sidecar");
+  if (Object.keys(entryMetadata.areas || {}).some((id) => !areas.some((area) => String(area.id) === id)))
+    throw new s.BookingError(400, "Custom entry metadata references an unknown source area");
+  if (entryMetadata.defaults !== undefined) {
+    try { entryFields.importedDefinitions(entryMetadata.defaults); }
+    catch (error) { throw new s.BookingError(400, "Invalid default entry metadata: " + error.message); }
+  }
+  const definitionsFor = (area) => {
+    const configured = entryMetadata.areas?.[String(area.id)] ?? entryMetadata.defaults;
+    const definitions = configured === undefined ? [] : entryFields.importedDefinitions(configured);
+    return [...definitions, ...customKeys.filter((key) => !definitions.some((field) => field.key === key))
+      .map((key) => ({ key, label: key, required: false, hidden: true }))];
+  };
   const types = [...new Set(entries.map((e) => String(e.type || "I")))];
   const key = (kind, id) => `${source}:${kind}:${id}`;
   for (const a of areas) {
@@ -471,12 +489,7 @@ async function dryRun(conn, user, input) {
       policy = areaPolicy(
         a,
         types,
-        customKeys.map((key) => ({
-          key,
-          label: key,
-          required: false,
-          hidden: true,
-        })),
+        definitionsFor(a),
       );
       // Retain source timestamps and raw settings; validate against the current
       // scheduling override under the same locks used by import apply.

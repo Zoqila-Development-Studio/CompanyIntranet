@@ -104,7 +104,7 @@ async function deliver(transportOverride) {
             },
             to: user.email,
             subject: "Boardroom booking: " + m.event,
-            text: `${row.title}\n${room.name}\n${range}\nStatus: ${row.status}\nOpen the intranet for current details.`,
+            text: `${row.title}\n${room.name}\n${range}\nStatus: ${row.status}\n${Object.entries(row.field_labels || {}).map(([key, value]) => `${room.policy.customFields.find((field) => field.key === key)?.label || key}: ${value}`).join("\n")}\nOpen the intranet for current details.`,
             attachments,
           });
         }

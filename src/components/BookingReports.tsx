@@ -173,12 +173,16 @@ export default function BookingReports({
     orientation,
   ]);
   const definitions = useMemo(() => {
-    const found = new Map<string, string>();
+    const found = new Map<string, { key: string; name: string; suggestions: Set<string> }>();
     for (const room of rooms)
-      for (const field of room.policy.customFields || [])
-        if (!field.hidden || room.permissions.manage)
-          found.set(field.key, field.label || field.key);
-    return [...found].map(([key, name]) => ({ key, name }));
+      for (const field of room.policy.customFields || []) {
+        if (field.hidden && !room.permissions.manage) continue;
+        const item = found.get(field.key) || { key: field.key, name: field.label || field.key, suggestions: new Set<string>() };
+        for (const option of field.options || [])
+          if (option.value !== "") item.suggestions.add(field.type === "select" ? option.label : option.value);
+        found.set(field.key, item);
+      }
+    return [...found.values()];
   }, [rooms]);
   const availableColumns =
     output === "summary"
@@ -629,7 +633,8 @@ export default function BookingReports({
                 {definition.name} contains
                 <input
                   className={input}
-                  value={custom[definition.key] || ""}
+                  value={Object.prototype.hasOwnProperty.call(custom, definition.key) ? custom[definition.key] : ""}
+                  list={"report-custom-" + definition.key}
                   onChange={(event) =>
                     setCustom({
                       ...custom,
@@ -637,6 +642,7 @@ export default function BookingReports({
                     })
                   }
                 />
+                <datalist id={"report-custom-" + definition.key}>{[...definition.suggestions].map((value) => <option key={value} value={value} />)}</datalist>
               </label>
             ))}
           </div>

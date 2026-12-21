@@ -1,0 +1,10 @@
+const fs=require('node:fs'), assert=require('node:assert/strict'), {randomUUID}=require('node:crypto');
+const env=JSON.parse(fs.readFileSync('tmp/entry-fields-private-env.json'));assert.equal(env.DB_NAME,'company_intranet_entry_fields_ui_review');assert.equal(env.PORT,'3216');assert.equal(env.DB_HOST,'127.0.0.1');assert.equal(env.DB_PORT,'3317');Object.assign(process.env,env);
+const {query,pool}=require('../backend/src/database/connection'),bcrypt=require('../backend/node_modules/bcryptjs');
+(async()=>{const actor={id:randomUUID(),email:randomUUID()+'@example.invalid',password:randomUUID()};await query("INSERT INTO users(id,email,name,password,role,status)VALUES(?,?,?,?,?,'active')",[actor.id,actor.email,'Entry fields synthetic admin',await bcrypt.hash(actor.password,4),'admin']);
+const login=await fetch('http://127.0.0.1:3216/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(actor)}).then(r=>r.json());assert.ok(login.success);actor.token=login.data.token;
+async function api(path,body){const r=await fetch('http://127.0.0.1:3216/api/booking'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+actor.token},body:JSON.stringify(body)});const j=await r.json();assert.ok(r.ok&&j.success,JSON.stringify(j));return j.data;}
+const fields=[{key:'reference',label:'Reference',required:false,type:'text',default:'Original',help:'Reference help'},{key:'service',label:'Service',required:false,type:'select',options:[{value:'milk',label:'Milk'},{value:'cheese',label:'Cheese'}],default:'milk'}];
+const area=await api('/areas',{name:'Field settings area',site:'Entry field acceptance',timezone:'Africa/Johannesburg',policy:{open:'08:00',close:'17:00',slotMinutes:30,weekdays:[0,1,2,3,4,5,6],customFields:fields}});
+const room=await api('/rooms',{area_id:area.id,name:'Field settings room'});
+fs.writeFileSync('tmp/entry-fields-fixture.json',JSON.stringify({actor,area,room,fields}));await pool.end();console.log('Synthetic admin, area and inherited room created in owned database');})().catch(e=>{console.error(e.message);process.exitCode=1;});

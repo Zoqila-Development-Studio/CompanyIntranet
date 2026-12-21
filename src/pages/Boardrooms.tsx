@@ -16,6 +16,7 @@ import BookingReports from "@/components/BookingReports";
 import BookingNotice from "@/components/BookingNotice";
 import BookingCalendar from "@/components/BookingCalendar";
 import BookingPeriodFields from "@/components/BookingPeriodFields";
+import BookingEntryFields, { entryFieldDefaults, EntryFieldsDisplay } from "@/components/BookingEntryFields";
 import BookingAllDayDates from "@/components/BookingAllDayDates";
 import { periodRangeLabel } from "@/lib/booking-periods";
 import {
@@ -76,7 +77,7 @@ const blank = (room?: BookingRoom) => ({
   type: room?.policy.types?.[0] || "Internal",
   private: !!room?.policy.privateDefault,
   confirmed: room?.policy.confirmedDefault !== false,
-  fields: {},
+  fields: entryFieldDefaults(room?.policy.customFields),
   kind: "booking",
   scope: "occurrence",
 });
@@ -84,6 +85,7 @@ export default function Boardrooms({
   adminView,
 }: { adminView?: "rooms" | "reports" | "approvals" } = {}) {
   const { user } = useAuth();
+  const entryDrafts = useRef<Record<string, Record<string, string>>>({});
   const location = useLocation();
   const calendarLinkKey = adminView ? "" : location.key;
   const calendarLinkSearch = adminView ? "" : location.search;
@@ -492,6 +494,7 @@ export default function Boardrooms({
   ) => {
     setPreserveSchedule(true);
     setEditing(null);
+    entryDrafts.current = {};
     const room =
       target ||
       bookableRooms.find((r) => r.id === selected?.id) ||
@@ -1206,9 +1209,11 @@ export default function Boardrooms({
                       previousRange.current = range.normal;
                       setAllDay(range.allDay);
                     }
+                    entryDrafts.current[form.room_id] = { ...form.fields };
                     setForm({
                       ...form,
                       room_id: e.target.value,
+                      fields: entryDrafts.current[e.target.value] || entryFieldDefaults(room?.policy.customFields),
                       ...(range ? { start: range.start, end: range.end } : {}),
                     });
                     setAdditionalRooms([]);
@@ -1375,6 +1380,13 @@ export default function Boardrooms({
                   />
                 </label>
               )}
+              {editing && !editing.can_edit && editing.fields && (
+                <EntryFieldsDisplay
+                  definitions={formRoom?.policy.customFields}
+                  values={editing.fields}
+                  labels={editing.field_labels}
+                />
+              )}
               {(!editing || editing.can_edit) && (
                 <>
                   <div className="flex flex-wrap items-center gap-4">
@@ -1467,21 +1479,13 @@ export default function Boardrooms({
                       Allow employee registration (room capacity limit)
                     </label>
                   )}
-                  {(formRoom?.policy.customFields || []).map((f) => (
-                    <label key={f.key} className="block text-sm">
-                      {f.label}
-                      <Input
-                        required={f.required}
-                        value={form.fields[f.key] || ""}
-                        onChange={(e) =>
-                          setForm({
-                            ...form,
-                            fields: { ...form.fields, [f.key]: e.target.value },
-                          })
-                        }
-                      />
-                    </label>
-                  ))}
+                  <BookingEntryFields
+                    definitions={formRoom?.policy.customFields}
+                    values={form.fields || {}}
+                    labels={editing?.field_labels}
+                    disabled={!!editing && !editing.can_edit}
+                    onChange={(fields) => { setForm({ ...form, fields }); setPreview(null); }}
+                  />
                   {editing?.series_id && (
                     <label className="block text-sm">
                       Change{" "}
@@ -1934,6 +1938,7 @@ export default function Boardrooms({
                       type="button"
                       variant="outline"
                       onClick={() => {
+                        entryDrafts.current = {};
                         setEditing(null);
                         setForm({
                           ...form,
