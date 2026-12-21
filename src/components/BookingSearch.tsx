@@ -330,7 +330,9 @@ export default function BookingSearch({
       );
       if (format === "copy") {
         if (!guard()) return;
-        await navigator.clipboard.writeText(reportClipboard(matching, visible));
+        await navigator.clipboard.writeText(
+          reportClipboard(matching, visible, labels),
+        );
         if (guard())
           setNotice(
             `Copied ${matching.length} matching bookings across all filtered pages.`,
@@ -341,7 +343,12 @@ export default function BookingSearch({
           return;
         }
         popup.document.open();
-        popup.document.write(reportPrintDocument(matching, visible));
+        popup.document.write(
+          reportPrintDocument(matching, visible, {
+            title: "Boardroom booking search",
+            labels,
+          }),
+        );
         popup.document.close();
         popup.focus();
         popup.print();
