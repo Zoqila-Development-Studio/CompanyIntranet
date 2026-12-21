@@ -10,3 +10,5 @@ privacy-search-acceptance.cjs -text
 privacy-search-fix-acceptance.cjs -text
 privacy-policy-ui.mjs -text
 privacy-occurrence-edit-acceptance.cjs -text
+custom-choice-acceptance.cjs -text
+custom-choice-expected.json -text
