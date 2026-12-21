@@ -1,0 +1,6 @@
+PASS Server rejects duplicate stable keys and retains advanced/structured drafts for correction
+PASS Twenty-field limit prevents adding another definition
+PASS Two-hundred-choice limit prevents adding another option
+PASS desktop actual edit, keyboard toggles/Tab focus, server-confirmed save and reopen preserve stable identity
+PASS tablet actual edit, keyboard toggles/Tab focus, server-confirmed save and reopen preserve stable identity
+PASS phone actual edit, keyboard toggles/Tab focus, server-confirmed save and reopen preserve stable identity

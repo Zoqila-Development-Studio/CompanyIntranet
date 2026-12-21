@@ -1,0 +1,20 @@
+{
+  "commit": "5dae5ee9be122a72c7aba5b26838ed2512076d38",
+  "checks": [
+    "Server rejects duplicate stable keys and retains advanced/structured drafts for correction",
+    "Twenty-field limit prevents adding another definition",
+    "Two-hundred-choice limit prevents adding another option",
+    "desktop actual edit, keyboard toggles/Tab focus, server-confirmed save and reopen preserve stable identity",
+    "tablet actual edit, keyboard toggles/Tab focus, server-confirmed save and reopen preserve stable identity",
+    "phone actual edit, keyboard toggles/Tab focus, server-confirmed save and reopen preserve stable identity"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "expectedErrors": [
+    {
+      "path": "/api/booking/areas/0979c35a-c8fc-4e5f-bae0-2c98a392c4b1",
+      "status": 400
+    }
+  ],
+  "minRemaining": 759
+}

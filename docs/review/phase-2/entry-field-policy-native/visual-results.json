@@ -1,0 +1,78 @@
+{
+  "commit": "5dae5ee9be122a72c7aba5b26838ed2512076d38",
+  "runs": [
+    {
+      "viewport": "desktop",
+      "engine": "playwright",
+      "count": 2,
+      "pixelDifferenceBounds": null,
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "consolePageErrors": 0,
+      "httpErrors": 0,
+      "run": "2026-12-21T09-43-12-416Z"
+    },
+    {
+      "viewport": "desktop",
+      "engine": "puppeteer",
+      "count": 2,
+      "pixelDifferenceBounds": null,
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "consolePageErrors": 0,
+      "httpErrors": 0,
+      "run": "2026-12-21T09-43-12-416Z"
+    },
+    {
+      "viewport": "tablet",
+      "engine": "playwright",
+      "count": 2,
+      "pixelDifferenceBounds": [
+        615,
+        27,
+        1000,
+        1060
+      ],
+      "changedPixels": 12,
+      "maxChannelDelta": 4,
+      "consolePageErrors": 0,
+      "httpErrors": 0,
+      "run": "2026-12-21T09-44-04-719Z"
+    },
+    {
+      "viewport": "tablet",
+      "engine": "puppeteer",
+      "count": 2,
+      "pixelDifferenceBounds": null,
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "consolePageErrors": 0,
+      "httpErrors": 0,
+      "run": "2026-12-21T09-44-04-719Z"
+    },
+    {
+      "viewport": "phone",
+      "engine": "playwright",
+      "count": 2,
+      "pixelDifferenceBounds": null,
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "consolePageErrors": 0,
+      "httpErrors": 0,
+      "run": "2026-12-21T09-44-51-569Z"
+    },
+    {
+      "viewport": "phone",
+      "engine": "puppeteer",
+      "count": 2,
+      "pixelDifferenceBounds": null,
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "consolePageErrors": 0,
+      "httpErrors": 0,
+      "run": "2026-12-21T09-44-51-569Z"
+    }
+  ],
+  "minimumRemainingInPlaywrightHAR": 167,
+  "allBrowserContextsClosed": true
+}

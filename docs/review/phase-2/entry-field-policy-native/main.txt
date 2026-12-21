@@ -1,0 +1,17 @@
+PASS Actual authenticated Admin Panel opens persisted text and choice definitions
+PASS Advanced customFields draft immediately populates structured editor
+PASS Unrelated advanced JSON changes preserve staged field edits
+PASS Malformed advanced JSON disables field writes and retains structured draft
+PASS Repairing only JSON syntax retains staged custom fields
+PASS Repairing advanced JSON respects its latest customFields value
+PASS Stable keys/values, labels, multiline, required/hidden/help, ordered choices and default retirement work
+PASS Full Admin save persists structured choices and unrelated advanced policy
+PASS Persisted reload and explicit field retirement remove only definition
+PASS Room inherits area definitions and structured edit creates isolated override
+PASS Use area definitions removes room override without replacing unrelated policy
+PASS Explicit empty room definitions disable inherited fields
+PASS Empty room override can return to current area definitions
+PASS Unsupported advanced metadata is preserved and cannot be silently normalised away
+PASS desktop layout has reachable controls and no horizontal overflow
+PASS tablet layout has reachable controls and no horizontal overflow
+PASS phone layout has reachable controls and no horizontal overflow

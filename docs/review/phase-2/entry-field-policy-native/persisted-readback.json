@@ -1,0 +1,251 @@
+{
+  "area": {
+    "id": "0979c35a-c8fc-4e5f-bae0-2c98a392c4b1",
+    "name": "Field settings area",
+    "site": "Entry field acceptance",
+    "timezone": "Africa/Johannesburg",
+    "active": true,
+    "restricted": false,
+    "policy": {
+      "open": "08:00",
+      "close": "17:00",
+      "slotMinutes": 30,
+      "timesAlongTop": true,
+      "holidays": [
+        "2031-01-02"
+      ],
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "customFields": [
+        {
+          "key": "field_a5a4247a550a2e4fa37b6f16",
+          "label": "Suggested location",
+          "required": false,
+          "type": "datalist",
+          "options": [
+            {
+              "value": "option_131842003fe4b61f131b80fd",
+              "label": "New choice"
+            },
+            {
+              "value": "option_22dbc0f0c6a46b789cbdff76",
+              "label": "Office"
+            }
+          ],
+          "default": "Unlisted suggestion"
+        },
+        {
+          "key": "service",
+          "label": "Service",
+          "required": false,
+          "type": "select",
+          "options": [
+            {
+              "value": "milk",
+              "label": "Milk renamed"
+            },
+            {
+              "value": "option_0e0c08217ca5092c3c6cf11a",
+              "label": "Yoghurt"
+            }
+          ],
+          "default": "option_0e0c08217ca5092c3c6cf11a"
+        }
+      ]
+    },
+    "source_id": null,
+    "sort_key": "",
+    "admin_emails": []
+  },
+  "room": {
+    "id": "41e12d8c-c6d0-4baa-b192-9ebdf38d0238",
+    "area_id": "0979c35a-c8fc-4e5f-bae0-2c98a392c4b1",
+    "name": "Field settings room",
+    "capacity": 0,
+    "equipment": [],
+    "active": true,
+    "restricted": false,
+    "policy": {
+      "open": "08:00",
+      "close": "17:00",
+      "slotMinutes": 30,
+      "forceSlots": false,
+      "slotAlignment": "free",
+      "timesAlongTop": true,
+      "defaultDurationMinutes": 60,
+      "defaultAllDay": false,
+      "maxDurationMinutes": 480,
+      "maxDurationPeriods": null,
+      "periodBookingOpens": "00:00",
+      "minAdvanceMinutes": 0,
+      "maxAdvanceDays": 365,
+      "minCancelMinutes": 0,
+      "maxCancelDays": 3650,
+      "allowOwnChanges": true,
+      "approvals": false,
+      "privateEnabled": true,
+      "privateDefault": false,
+      "privateMandatory": false,
+      "approvedImmutable": false,
+      "confirmedDefault": true,
+      "periods": [],
+      "types": [
+        "Internal",
+        "External"
+      ],
+      "invalidTypes": [],
+      "holidays": [
+        "2031-01-02"
+      ],
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "quotas": {},
+      "customFields": [
+        {
+          "key": "field_a5a4247a550a2e4fa37b6f16",
+          "label": "Suggested location",
+          "required": false,
+          "type": "datalist",
+          "options": [
+            {
+              "value": "option_131842003fe4b61f131b80fd",
+              "label": "New choice"
+            },
+            {
+              "value": "option_22dbc0f0c6a46b789cbdff76",
+              "label": "Office"
+            }
+          ],
+          "default": "Unlisted suggestion"
+        },
+        {
+          "key": "service",
+          "label": "Service",
+          "required": false,
+          "type": "select",
+          "options": [
+            {
+              "value": "milk",
+              "label": "Milk renamed"
+            },
+            {
+              "value": "option_0e0c08217ca5092c3c6cf11a",
+              "label": "Yoghurt"
+            }
+          ],
+          "default": "option_0e0c08217ca5092c3c6cf11a"
+        }
+      ],
+      "exemptTypes": [],
+      "privateOverride": "none",
+      "preventSimultaneous": false,
+      "registrationEnabled": true,
+      "userRegistrationBookings": false,
+      "showRegistrantNames": false,
+      "remindersEnabled": true,
+      "confirmationEnabled": true,
+      "reminderIntervalMinutes": 2880,
+      "workingDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "allowMultiDay": false,
+      "allowMultiRoom": true,
+      "allowRepeats": true,
+      "measureMaxToStart": true
+    },
+    "source_id": null,
+    "sort_key": "",
+    "admin_emails": [],
+    "description": "",
+    "custom_fields": {},
+    "area_name": "Field settings area",
+    "site": "Entry field acceptance",
+    "timezone": "Africa/Johannesburg",
+    "area_active": true,
+    "area_restricted": false,
+    "area_policy": {
+      "open": "08:00",
+      "close": "17:00",
+      "slotMinutes": 30,
+      "timesAlongTop": true,
+      "holidays": [
+        "2031-01-02"
+      ],
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "customFields": [
+        {
+          "key": "field_a5a4247a550a2e4fa37b6f16",
+          "label": "Suggested location",
+          "required": false,
+          "type": "datalist",
+          "options": [
+            {
+              "value": "option_131842003fe4b61f131b80fd",
+              "label": "New choice"
+            },
+            {
+              "value": "option_22dbc0f0c6a46b789cbdff76",
+              "label": "Office"
+            }
+          ],
+          "default": "Unlisted suggestion"
+        },
+        {
+          "key": "service",
+          "label": "Service",
+          "required": false,
+          "type": "select",
+          "options": [
+            {
+              "value": "milk",
+              "label": "Milk renamed"
+            },
+            {
+              "value": "option_0e0c08217ca5092c3c6cf11a",
+              "label": "Yoghurt"
+            }
+          ],
+          "default": "option_0e0c08217ca5092c3c6cf11a"
+        }
+      ]
+    },
+    "area_admin_emails": [],
+    "room_policy": {},
+    "resolution_override": null,
+    "permissions": {
+      "availability": true,
+      "details": true,
+      "book": true,
+      "approve": true,
+      "manage": true
+    },
+    "room_fields_revision": 1,
+    "room_field_definitions": []
+  }
+}

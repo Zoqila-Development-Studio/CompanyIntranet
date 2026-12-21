@@ -1,0 +1,10 @@
+{
+  "observedUtc": "2026-12-21T09:32:15Z",
+  "limit": 1000,
+  "remaining": 0,
+  "resetEpoch": 1797846111,
+  "resetUtc": "2026-12-21T09:41:51Z",
+  "retryAfterSeconds": 575,
+  "capChanged": false,
+  "serviceRestarted": false
+}

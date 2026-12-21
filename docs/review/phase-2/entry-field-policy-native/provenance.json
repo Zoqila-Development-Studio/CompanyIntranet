@@ -1,0 +1,21 @@
+{
+  "productCommit": "5dae5ee9be122a72c7aba5b26838ed2512076d38",
+  "baseCommit": "b9ea50433b9f1e32c9aa51c094b906667ee2be22",
+  "productFiles": {
+    "src/components/BookingAdmin.tsx": "736b6c7d1b9c240650a7b1e697056fe314d2c4666fc1b99a9d5f0dfbb04ef6cb",
+    "src/components/BookingEntryFieldPolicy.tsx": "8b85df680ebf3c6686bf8e742588baf91c5f6ad28fef9a8540fbf0208482f3f1"
+  },
+  "changedFiles": [
+    "src/components/BookingAdmin.tsx",
+    "src/components/BookingEntryFieldPolicy.tsx"
+  ],
+  "node": "v22.12.0",
+  "api": "http://127.0.0.1:3216/api",
+  "frontend": "http://127.0.0.1:5216",
+  "database": "company_intranet_entry_fields_ui_review",
+  "databaseHost": "127.0.0.1:3317",
+  "backendChanged": false,
+  "schemaChanged": false,
+  "permissionsChanged": false,
+  "rateLimitChanged": false
+}
