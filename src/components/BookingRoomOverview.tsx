@@ -49,8 +49,6 @@ export default function BookingRoomOverview({ rooms, days, rows, onOpen, onNew, 
     <table className={`mrbs-room-matrix mrbs-occupancy-matrix ${month ? "mrbs-month-matrix" : ""}`}
       aria-label={`All rooms ${month ? "Month" : "Week"} occupancy`}
       style={{ minWidth: 145 * (options.rowLabelsBothSides ? 2 : 1) + dates.length * dateWidth }}>
-      <colgroup><col style={{ width: 145 }} />{dates.map((day) => <col key={day.toISODate()} style={{ width: dateWidth }} />)}
-        {options.rowLabelsBothSides && <col style={{ width: 145 }} />}</colgroup>
       <thead>{header()}</thead><tbody>{visible.map((room) => <tr key={room.id}>
         <th scope="row">{roomLabel(room)}</th>{dates.map((date) => {
           const day = data.get(room.id).find((value) => value.date === date.toISODate());
