@@ -1,0 +1,818 @@
+[
+  {
+    "time": "2026-12-21T08:43:08.161Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:08.172Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:08.338Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:08.357Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:08.922Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:08.939Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:09.328Z",
+    "engine": "playwright",
+    "type": "info",
+    "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+  },
+  {
+    "time": "2026-12-21T08:43:09.486Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.484Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.489Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.487Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.511Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.507Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.516Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.517Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.509Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.521Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.530Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.531Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.532Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.527Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.541Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/auth/me, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.542Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/auth/me, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.543Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.545Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.548Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/preferences, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.549Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.819Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.818Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.822Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.820Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.824Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.822Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.879Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.882Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.883Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.997Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.998Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.998Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:09.993Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:09.999Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:10.080Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/preferences, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:10.157Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:10.726Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:10.744Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:10.790Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:10.798Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:11.373Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:11.488Z",
+    "engine": "playwright",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:11.631Z",
+    "engine": "playwright",
+    "type": "info",
+    "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+  },
+  {
+    "time": "2026-12-21T08:43:11.632Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.491Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.632Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.492Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.648Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.608Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.649Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.651Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/auth/me, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.609Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.652Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.653Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/auth/me, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.656Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.657Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.658Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.623Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.659Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/auth/me, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.659Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.719Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/auth/me, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.721Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/preferences, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.722Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.822Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.820Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.824Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.822Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.825Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/settings, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.823Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.916Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.918Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.923Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/settings, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.936Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.937Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.937Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Request: {url: http://127.0.0.1:3213/api/preferences, method: GET, hasAuth: true, timestamp: 2026-12-21T08:43:11.919Z}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.938Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/settings, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:11.985Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response: {url: http://127.0.0.1:3213/api/preferences, status: 200, statusText: OK, ok: true}"
+  },
+  {
+    "time": "2026-12-21T08:43:12.054Z",
+    "engine": "playwright",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: {url: http://127.0.0.1:3213/api/preferences, success: true, dataKeys: Array(2), hasArticles: false, articleCount: 0}"
+  },
+  {
+    "time": "2026-12-21T08:43:14.258Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:14.277Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:14.321Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:14.344Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:15.298Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:15.325Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:15.645Z",
+    "engine": "puppeteer",
+    "type": "info",
+    "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+  },
+  {
+    "time": "2026-12-21T08:43:15.760Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.762Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.777Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.783Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.785Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.787Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.788Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.790Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.790Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.793Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.794Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.798Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.799Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.800Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:15.801Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.040Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.045Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.047Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.107Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.132Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.133Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.143Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.144Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.145Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.146Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.229Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.301Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:16.838Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:16.854Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:16.892Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:16.902Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:17.977Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "time": "2026-12-21T08:43:17.985Z",
+    "engine": "puppeteer",
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "time": "2026-12-21T08:43:18.056Z",
+    "engine": "puppeteer",
+    "type": "info",
+    "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+  },
+  {
+    "time": "2026-12-21T08:43:18.090Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.091Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.188Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.190Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.191Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.193Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.197Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.198Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.199Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.201Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.203Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.208Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.210Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.211Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.211Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.325Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.326Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.328Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.355Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.356Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.359Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.395Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.395Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.396Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Request: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.397Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.450Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response: [object Object]"
+  },
+  {
+    "time": "2026-12-21T08:43:18.511Z",
+    "engine": "puppeteer",
+    "type": "log",
+    "text": "[DEBUG] API Response Data: [object Object]"
+  }
+]

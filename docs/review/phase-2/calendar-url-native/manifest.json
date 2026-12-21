@@ -1,0 +1,29 @@
+{
+  "canonicalFormat": "SHA-256 of staged canonical Git blob bytes",
+  "testedProductCommit": "9f91fefeb64e7fe5e6ab341c7dcb6513806513d3",
+  "actualBrowserCommit": "12d5d49324b2cfbb9aac6625c85e4cabba832968",
+  "loopCommit": "404340ae4d3db879d00a2a26599f07835242afd8",
+  "files": {
+    "cleanup.json": "be5de443f52372a95e7e9ad3db57f8d9ccc4081ce4906a9c0dae94262111bfb2",
+    "desktop-console.json": "de9771f3a4ebc8f7e1c2847fbb5b5e638079f5fee8ee9fb41c092553c347eafa",
+    "desktop-contact.png": "cd409cb9b2afcb5fbae6becab1aaee70f2167d18f340a9438532c52497be0240",
+    "desktop-loop-summary.json": "e3ed149b05e610e96394a164f8f9ae75e154b217cc2bacc137b6b4dd67657831",
+    "desktop-playwright-loop-01.png": "727a2ab05c86371802ab71854caaa008f084c4eaa4df261751e965243b1e1b48",
+    "desktop-playwright-loop-02.png": "5d5166713b66e19d393ce4094f171d65e7ac65afcd03cf89212840556640c16b",
+    "desktop-puppeteer-loop-01.png": "bae6b80df3b3b46ce3858e8e31386d4566510057cc6c4057a7cb641fd0de1c57",
+    "desktop-puppeteer-loop-02.png": "798a75d2264f23161c1f1bd585fac2adc895cbb0acee0b6d16c1d96f4a18db72",
+    "linked-day-desktop.png": "5d5166713b66e19d393ce4094f171d65e7ac65afcd03cf89212840556640c16b",
+    "linked-month-tablet.png": "02097e260b7519a2e835532da4bcebf01c9b172c618b0e088d1fd42890ab94dd",
+    "linked-year-phone.png": "8882d47b726448e9d4ae7609d1e3fd836eb2a1d43aba4a41f886e92ddd350b5f",
+    "loop-results.json": "ff8853e3f507a4467256a27e4654e1c95d68bc95db3d6d3701645eaf3d0456e9",
+    "results.json": "f36ae7e72991226a3b5e8e02853b5a2aa60bb3d1ea6a4721fd7efb3de6233cef",
+    "source-identity.json": "b28e75961fe9e862bc69b79b43230691afafae2bdce232746cf446ca5a874464",
+    "tablet-console.json": "bae5537391db9a4c95e5cf14a5202e610051277fdc53f6daf3d1bc824fa0ad40",
+    "tablet-contact.png": "da2079580894c46e46784e719cce776fc403fd725a078914f1e14f183fd154f9",
+    "tablet-loop-summary.json": "af6c443d739d95967b35433a1779efb538cb4b8e4409517dd7dbb220fcd12dde",
+    "tablet-playwright-loop-01.png": "02097e260b7519a2e835532da4bcebf01c9b172c618b0e088d1fd42890ab94dd",
+    "tablet-playwright-loop-02.png": "02097e260b7519a2e835532da4bcebf01c9b172c618b0e088d1fd42890ab94dd",
+    "tablet-puppeteer-loop-01.png": "f8622858abc8cf6d0b3b54d0cb9f3c6947a9f9a85ee572a3bd23d1e5b771cc94",
+    "tablet-puppeteer-loop-02.png": "f8622858abc8cf6d0b3b54d0cb9f3c6947a9f9a85ee572a3bd23d1e5b771cc94"
+  }
+}

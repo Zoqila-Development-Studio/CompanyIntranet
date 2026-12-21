@@ -1,0 +1,25 @@
+{
+  "frontendCommit": "12d5d49324b2cfbb9aac6625c85e4cabba832968",
+  "backendCommit": "12d5d49324b2cfbb9aac6625c85e4cabba832968",
+  "checks": [
+    "Incoming room wins a mismatched area and delayed saved preferences; Saturday advances to the visible Monday",
+    "Source page_date overrides numeric fields; actual linked calendar and reservation payload retain Busy with reserved times",
+    "Native date wins page_date and numeric components; complete numeric date normalizes a hidden weekend",
+    "Actual SPA Dashboard navigation and browser Back rehydrate the incoming link ahead of subsequently saved preferences",
+    "Explicit all-room Year link remains valid when its optional navigation threshold is zero",
+    "Explicit empty area and room mean all accessible resources; view_all=0 selects an allowed room in the requested area",
+    "Unknown stale IDs and ambiguous duplicate view/date keys retain the current saved selection",
+    "Malformed date/view and restricted or inactive UUIDs fall back safely without offering or exposing the unavailable room",
+    "The same browser session loses linked restricted-room availability after current group removal",
+    "Tablet incoming Month link retains the selected date, accessible room controls and redacted booking",
+    "A direct Year room link opens the private-safe compact phone agenda with reachable controls and no page overflow"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "minimumRemaining": 563,
+  "geometry": {
+    "width": 390,
+    "document": 390
+  },
+  "productionRequests": 0
+}

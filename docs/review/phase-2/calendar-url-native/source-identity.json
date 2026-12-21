@@ -1,0 +1,20 @@
+{
+  "testedCommit": "12d5d49324b2cfbb9aac6625c85e4cabba832968",
+  "productCommit": "9f91fefeb64e7fe5e6ab341c7dcb6513806513d3",
+  "backendTree": "4ea387d53669e9eb008b06232da36cd30f315a79",
+  "gitBlobSha256": {
+    "src/lib/booking-calendar-links.ts": "3418db2bab62a2a0815b0ebad3ae7cad340d858ae82eefa350d720a35b1c52e3",
+    "src/pages/Boardrooms.tsx": "5e4ff94902a588d88200bde1312225d93b4f6392ca95a37bd527fe960b5f381e",
+    "backend/src/index.js": "e2d9d1c8cef4e51421c50eda916b894d9bad7bbf8dd54f2b9e02c8208e0524b4",
+    "backend/src/booking/routes.js": "f77da1170abccbf73e7cdd7a44d6808bd400d84d5b86029b3feedf2bbe9193d0",
+    "backend/src/booking/service.js": "9292476b4ba85c9612ed40556d83ab767d455a1034a1fbd1b37c49dcfa420b64"
+  },
+  "apiPort": 3213,
+  "frontendPort": 5213,
+  "database": "company_intranet_calendar_links_review",
+  "databaseHost": "127.0.0.1",
+  "databasePort": 3317,
+  "defaultRateCapUnchanged": 1000,
+  "serviceStops": 0,
+  "productionRequests": 0
+}

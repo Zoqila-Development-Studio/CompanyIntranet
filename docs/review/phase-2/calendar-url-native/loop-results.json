@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "engine": "playwright",
+      "index": 1,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "day",
+      "overflow": false
+    },
+    {
+      "engine": "playwright",
+      "index": 2,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "day",
+      "overflow": false
+    },
+    {
+      "engine": "puppeteer",
+      "index": 1,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "day",
+      "overflow": false
+    },
+    {
+      "engine": "puppeteer",
+      "index": 2,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "day",
+      "overflow": false
+    },
+    {
+      "engine": "playwright",
+      "index": 1,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "month",
+      "overflow": false
+    },
+    {
+      "engine": "playwright",
+      "index": 2,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "month",
+      "overflow": false
+    },
+    {
+      "engine": "puppeteer",
+      "index": 1,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "month",
+      "overflow": false
+    },
+    {
+      "engine": "puppeteer",
+      "index": 2,
+      "area": "8a428d3a-8cbd-4dc0-bf8f-ff27db39ba39",
+      "room": "9c61fe7f-c82d-4e7c-b49e-d6d1571b64fe",
+      "date": "2030-03-18",
+      "view": "month",
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "minimumRemaining": 111,
+  "engines": [
+    "playwright",
+    "puppeteer"
+  ],
+  "frames": 8,
+  "sourceCommit": "404340a",
+  "productUnchangedSince": "9f91fef",
+  "skillRunnerAdaptations": [
+    "installed Edge executable path for both engines",
+    "viewport screenshots rather than fullPage"
+  ],
+  "preliminaryHarnessIssues": [
+    "A generic visible body selector waited on an intentionally empty auth bootstrap; it was removed.",
+    "The first successful loops reported2 incidental favicon404s from that bootstrap. It now declares an inline empty icon; all8 final frames passed with zero HTTP/console errors."
+  ],
+  "capChanges": 0,
+  "serviceRestarts": 0
+}
