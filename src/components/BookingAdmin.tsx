@@ -5,6 +5,7 @@ import BookingCalendarSettings from "./BookingCalendarSettings";
 import BookingPeriodPolicy from "./BookingPeriodPolicy";
 import BookingSlotPolicy from "./BookingSlotPolicy";
 import BookingQuotaPolicy from "./BookingQuotaPolicy";
+import BookingEntryFieldPolicy from "./BookingEntryFieldPolicy";
 import BookingPeriodRemap, {
   type PeriodRemapApproval,
 } from "./BookingPeriodRemap";
@@ -85,6 +86,39 @@ export default function BookingAdmin({
     kind === "rooms"
       ? { ...targetArea?.policy, ...edit?.room_policy, ...policyChanges }
       : { ...edit?.policy };
+  const customFieldDraft = (() => {
+    try {
+      const value = JSON.parse(advanced);
+      return value && typeof value === "object" && !Array.isArray(value)
+        ? value
+        : null;
+    } catch {
+      return null;
+    }
+  })();
+  const ownCustomFields = Object.prototype.hasOwnProperty.call(policyChanges, "customFields")
+    ? policyChanges.customFields
+    : customFieldDraft?.customFields;
+  const inheritedCustomFields = kind === "rooms" && ownCustomFields === undefined;
+  const customFields = ownCustomFields === undefined
+    ? (inheritedCustomFields ? targetArea?.policy?.customFields : undefined) ?? []
+    : ownCustomFields;
+  const changeAdvanced = (value: string) => {
+    try {
+      const next = JSON.parse(value);
+      if (next && typeof next === "object" && !Array.isArray(next) &&
+        (!customFieldDraft || JSON.stringify(next.customFields) !== JSON.stringify(customFieldDraft.customFields))) {
+        setPolicyChanges((current) => {
+          const copy = { ...current };
+          delete copy.customFields;
+          return copy;
+        });
+      }
+    } catch {
+      // Keep all staged controls while JSON is incomplete; structured editing is disabled.
+    }
+    setAdvanced(value);
+  };
   const movedRoom =
     kind === "rooms" &&
     !!originalRoom &&
@@ -1092,6 +1126,13 @@ export default function BookingAdmin({
                     policy={periodPolicy}
                     onChange={changePolicy}
                   />
+                  <BookingEntryFieldPolicy
+                    value={customFields}
+                    inherited={inheritedCustomFields}
+                    canInherit={kind === "rooms"}
+                    draftValid={customFieldDraft !== null}
+                    onChange={(value) => changePolicy("customFields", value)}
+                  />
                   <details className="rounded border p-3">
                     <summary className="cursor-pointer text-sm font-medium">
                       Advanced booking policies
@@ -1100,7 +1141,8 @@ export default function BookingAdmin({
                       JSON policy options: periods (name, optional paired
                       start/end clock mappings), types, holidays (YYYY-MM-DD),
                       weekdays (0–6), quotas by day/week/month/year/future
-                      (count/minutes), customFields (key/label/required/hidden),
+                      (count/minutes), customFields (stable key, label, required, hidden, type,
+                      ordered options, default and help),
                       exemptTypes, quotaCountExemptTypes,
                       quotaDurationExemptTypes, reminderIntervalMinutes and
                       workingDays. Changed controls above take precedence;
@@ -1110,7 +1152,7 @@ export default function BookingAdmin({
                       aria-label="Advanced booking policies"
                       rows={10}
                       value={advanced}
-                      onChange={(e) => setAdvanced(e.target.value)}
+                      onChange={(e) => changeAdvanced(e.target.value)}
                     />
                   </details>
                   {movedRoom && (
