@@ -1,0 +1,100 @@
+{
+  "commit": "8853f9cca282997fe05fa29218356bcc6364c4c7",
+  "files": [
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/.gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/assets-whiteboards.txt",
+      "bytes": 54,
+      "sha256": "7a3999cd156de1a604107f1f27344b3e3e3e9e7e052b1524bf0129f632fd7d0e"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/auth.txt",
+      "bytes": 650,
+      "sha256": "b02dc14c844c6bcfb925099f960a8d90d8d078f306acf0cd548298b4d7816eb6"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/booking.txt",
+      "bytes": 60966,
+      "sha256": "6d3fa67ea67604a107ce0f844057d5aadb7633214eeb839174f4207bd12a2d74"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/build-three-phase-custom.py",
+      "bytes": 1185,
+      "sha256": "abb01f2a5ac303dc7036f0e0c702a57c91c9580877b2ce8d272eab02bc27e348"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/check-three-phase-custom.py",
+      "bytes": 3034,
+      "sha256": "9a213cb87e9cdaadd9467f658baa2890973aa1e6419c9e8ec1c59f253a4296c7"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/checks.json",
+      "bytes": 59821,
+      "sha256": "1f631562fcf196ec91aca92178387d0a8229766be9a339ff07566b61508ebf15"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/migrate-booking.txt",
+      "bytes": 38,
+      "sha256": "a7310fde8f7d95061f29f687e02d83214d3cd3719d5fed622a75cfe02978734a"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/migrate-native.txt",
+      "bytes": 2588,
+      "sha256": "637f34374336c14e7b818bac6ccd1526095ae84b21e891aa87efbf7326713ef3"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/migrate-whiteboards.txt",
+      "bytes": 40,
+      "sha256": "92adc711d5b1da5cbc79dd523d268dfbfb03db7635fd3f74ec20fc59c764985d"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/models.txt",
+      "bytes": 19241,
+      "sha256": "216dd84e277a47a8ad51b90e6ff0e0399ded88dd793d6057fb50a554dd5c70da"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/preview-admin-quick-access.png",
+      "bytes": 64945,
+      "sha256": "23e154725393be2fc59a94158c7826b2831fef6ac4202810246c4071db03991f"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/preview-profile-phone.png",
+      "bytes": 41209,
+      "sha256": "e755c6d8d99d869f36d40a7ff6725addca82323402312a18488482447b2051f5"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/preview-profile-quick-access.png",
+      "bytes": 59297,
+      "sha256": "2dc360acb982a7ad422a0869db16113b95e45ccb11fa78b486243b98ef388bd8"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/preview-results.json",
+      "bytes": 366,
+      "sha256": "b184b90213517daa0f7b74e11b7f485c7931b8f7bfb18cd9a333d682821ea3dc"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/report-core.txt",
+      "bytes": 65,
+      "sha256": "c71b03e5f46358a6fc11943d4226bdf631dd13fd3171ac5f119ec044a48f3b5c"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/typescript.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/vite.txt",
+      "bytes": 11218,
+      "sha256": "d66881aa5c7f3c76c5c15f2714aff56567da7eb5317621a4e8c73f71299616ed"
+    },
+    {
+      "path": "docs/review/integration/custom-fields-checkpoint/whiteboards.txt",
+      "bytes": 1691,
+      "sha256": "80bbc4e9d737cc75ab640bbd5626171b82c62d5e35526f57892bbe4c3936998e"
+    }
+  ]
+}
