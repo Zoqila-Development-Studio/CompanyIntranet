@@ -1,4 +1,16 @@
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+const testedCommit = execFileSync("git", ["rev-parse", "HEAD"], {
+  encoding: "utf8",
+}).trim();
+execFileSync("git", [
+  "diff",
+  "--exit-code",
+  "87bd5895727fab8b040d2924aa5caa5907c9efc5",
+  "HEAD",
+  "--",
+  "backend",
+]);
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
@@ -467,8 +479,9 @@ try {
         errors,
         geometries,
         lifecycle,
-        sourceCommit: "87bd5895727fab8b040d2924aa5caa5907c9efc5",
-        workingPatch: true,
+        testedCommit,
+        backendStartedCommit: "87bd5895727fab8b040d2924aa5caa5907c9efc5",
+        backendBytesUnchanged: true,
         productionWrites: 0,
       },
       null,
